@@ -179,6 +179,8 @@ dist_matrix_tucker = df_slice.distance(orient="panel", on="date")
 
 These functions calculate distances between different dates based on the market conditions or stock behaviors on those dates.
 
+The time-series versions compare every pair of dates (about 65,000 pairs for six years of weekly data), so each takes a minute or more; the cross-sectional and panel versions take seconds.
+
 <figure><img src="../.gitbook/assets/pairwise_distance_2 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### Sorting and Analyzing Date Distances
