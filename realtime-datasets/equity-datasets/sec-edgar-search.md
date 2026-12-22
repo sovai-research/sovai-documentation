@@ -50,7 +50,12 @@ df = pd.read_csv("edgar_search_results/search_for_file_name.csv")
 
 #### Accessing Specific Filings
 
+The SEC asks every program that downloads filings to say who is running it, so set `EDGAR_IDENTITY` to your name and email first. These tools need `pip install "sovai[full]"` on Python 3.11 or later.
+
 ```python
+import os
+os.environ["EDGAR_IDENTITY"] = "Your Name your.email@company.com"
+
 nflx_filing = sov.sec_filing("NFLX", "10-Q", "2022-06-06")
 ```
 

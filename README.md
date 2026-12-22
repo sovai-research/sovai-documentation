@@ -48,7 +48,7 @@ pip install sovai
 
 ```python
 import sovai as sov
-sov.data("query")
+sov.data("bankruptcy")
 ```
 
 ### Provided Datasets

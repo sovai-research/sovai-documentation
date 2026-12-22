@@ -47,6 +47,8 @@ df_grants = sov.data("patents/grants", tickers=["AAPL"],
                      columns=["title", "abstract", "claims", "description"])
 ```
 
+The full text is large: for a big filer such as AAPL, asking for `description` needs about 5 GB of memory.
+
 #### Accessing Specific Tickers and Dates
 
 You can retrieve data for specific tickers and define date ranges:

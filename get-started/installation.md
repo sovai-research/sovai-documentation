@@ -25,15 +25,14 @@ pip install sovai
 
 ```python
 import sovai as sov
-sov.data("query")
+sov.data("bankruptcy")
 ```
 
 ## Environment
 
 Sovai is tested and supported on the following 64-bit systems:
 
-* Python 3.6 – 3.11
-* Python 3.9 for Ubuntu only
+* Python 3.10 or later (`pip install sovai[full]` needs Python 3.11 or later for the time-series feature extraction and SEC filing tools)
 * Ubuntu 16.04 or later
 * Windows 7 or later
 

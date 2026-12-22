@@ -105,7 +105,7 @@ sov.report("bankruptcy", report_type="ranking")
 Filter the outputs based on the top by **Sector**, **Marketcap**, and **Revenue** and bankruptcy risk. You can also change <mark style="color:blue;">`ranking`</mark> to <mark style="color:blue;">`change`</mark> to investigate the month on month change.
 
 ```python
-sov.report("bankruptcy", report_type="sector-change")
+sov.report("bankruptcy", report_type="change")
 ```
 
 ## Plots
@@ -213,33 +213,39 @@ sov.plot("bankruptcy", chart_type="time_global")
 
 ## Computations
 
-Leverage advanced computational tools for deeper analysis:
+Leverage advanced computational tools for deeper analysis. Every SovAI DataFrame carries them:
+
+```python
+import sovai as sov
+df_bankrupt = sov.data("bankruptcy", start_date="2020-01-01", tickers=["MSFT", "TSLA", "META", "AAPL", "NVDA"])
+```
 
 *   **Distance Matrix:**
 
     ```python
-    sov.compute('distance-matrix', on="attribute", df=dataframe)
+    df_bankrupt.distance(orient="time-series")
     ```
 
-    Assess the similarity between entities based on selected attributes.
+    Assess the similarity between companies based on how their probabilities moved.
 *   **Percentile Calculation:**
 
     ```python
-    sov.compute('percentile', on="attribute", df=dataframe)
+    df_bankrupt.percentile(on="date")
     ```
 
-    Calculate the relative standing of values within a dataset.
+    Calculate the relative standing of each company on each date.
 *   **Feature Mapping:**
 
     ```python
-    sov.compute('map-accounting-features', df=dataframe)
+    df_importance = sov.data("bankruptcy/shapleys", tickers=["MSFT", "TSLA", "META"])
+    sov.compute("map-accounting-features", df=df_importance)
     ```
 
-    Map accounting features to standardized metrics.
+    Map the model's accounting features to broader categories.
 *   **PCA Calculation:**
 
     ```python
-    sov.compute('pca', df=dataframe)
+    df_bankrupt.reduce_dimensions(method="pca", n_components=3)
     ```
 
     Perform principal component analysis for dimensionality reduction.

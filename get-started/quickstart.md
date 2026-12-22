@@ -28,16 +28,16 @@ pip install sovai
 
 ```python
 import sovai as sov
-sov.data("query")
+sov.data("bankruptcy")
 ```
 
 ## Commands
 
 Utilize various commands to interact with datasets:, [`data`](quickstart.md#download-datasets) ,[`plots`](quickstart.md#visualizing-data), and [`reports`](quickstart.md#running-reports)`.`
 
-* `sov.data('query')`: Retrieve data based on the specified query.
-* `sov.plots('query')`: Generate plots for visual analysis.
-* `sov.reports('query')`: Access reports summarizing predictions.
+* `sov.data("bankruptcy")`: Retrieve a dataset by its name.
+* `sov.plot("bankruptcy", chart_type="compare")`: Generate plots for visual analysis.
+* `sov.report("bankruptcy", report_type="ranking")`: Access reports summarizing predictions.
 
 ## Authenticate Account: <mark style="color:blue;">`token_auth()`</mark>
 
@@ -86,12 +86,12 @@ df_risks[["MARKET_RISK","TURING_RISK"]].tail(15400).plot()
 Run report to explore the dataset.
 
 ```python
-sov.report("corprisk/accounting",report_type="sector-top")
+sov.report("corprisk/accounting",report_type="ranking")
 ```
 
 We can also make use of pandas' built-in functions to run queries on top of the data.
 
 ```python
-df_risks.query("ticker == 'CGRNQ'")
+gs_df.query("ticker == 'MSFT'")
 ```
 

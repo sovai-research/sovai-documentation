@@ -72,7 +72,7 @@ This dataset provides standard errors for various financial metrics, useful for 
 
 ```python
 import sovai as sov
-df_factor_std_err = get_data("factors/standard_errors",tickers=["MSFT","TSLA"])
+df_factor_std_err = sov.data("factors/standard_errors",tickers=["MSFT","TSLA"])
 ```
 
 #### T-Statistics Factors
@@ -81,7 +81,7 @@ The T-Statistics Factors dataset includes t-statistics for different financial m
 
 ```python
 import sovai as sov
-df_factor_t_stat = get_data("factors/t_statistics",tickers=["MSFT","TSLA"])
+df_factor_t_stat = sov.data("factors/t_statistics",tickers=["MSFT","TSLA"])
 ```
 
 #### Model Metrics
