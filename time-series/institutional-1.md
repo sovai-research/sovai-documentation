@@ -34,7 +34,8 @@ import sovai as sov
 # Authenticate and load data
 sov.token_auth(token="your_token_here")
 
-df_accounting = sov.data("accounting/weekly").select_stocks("mega")
+# Mega caps since 2018 (sov.data returns only the latest week unless you ask for history)
+df_accounting = sov.data("accounting/weekly", start_date="2018-01-01").select_stocks("mega")
 ```
 
 ### Time Decomposition and Statistrics

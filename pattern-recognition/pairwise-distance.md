@@ -30,10 +30,10 @@ The module is integrated into a custom DataFrame class, allowing for easy calcul
 import sovai as sov
 
 # Load data
-df_factors = sov.data("factors/accounting")
+df_factors = sov.data("factors/accounting", start_date="2020-01-01")
 
 # Select a subset of data
-df_slice = df_factors.select_stocks("mega").date_range("2020-01-01")
+df_slice = df_factors.select_stocks("mega")
 
 # Calculate distances
 dist_matrix = df_slice.distance()
@@ -48,6 +48,7 @@ dist_matrix = df_slice.distance()
 Calculates distances between stocks based on their attributes at each time point.
 
 ```python
+features = ["mean", "std", "skew", "mac"]
 dist_matrix = df_slice.distance(orient="cross-sectional", distance='cosine', calculations=features)
 ```
 

@@ -25,7 +25,7 @@ The module supports the following dimensionality reduction methods:
 ```python
 import sovai as sov
 sov.token_auth(token="your_token_here")
-df_mega = sov.data("accounting/weekly").select_stocks("mega").date_range("2018-01-01") 
+df_mega = sov.data("accounting/weekly", start_date="2018-01-01").select_stocks("mega") 
 ```
 
 #### 1. Basic Usage with PCA
@@ -65,10 +65,9 @@ print(result.head())
 The underlying `dimensionality_reduction` function offers more control over the reduction process:
 
 ```python
-from dimensionality_reduction import dimensionality_reduction
+from sovai.extensions.dimensionality_reduction import dimensionality_reduction
 
-# Assuming df is your input DataFrame
-result = dimensionality_reduction(df, method='pca', explained_variance=0.95, verbose=True)
+result = dimensionality_reduction(df_mega.select_dtypes("number"), method="pca", explained_variance=0.95)
 print(result.head())
 ```
 

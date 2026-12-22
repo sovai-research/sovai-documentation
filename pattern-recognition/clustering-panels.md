@@ -21,7 +21,8 @@ The CustomDataFrame can be initialized using the `sov.data()` function:
 import sovai as sov
 
 sov.token_auth(token="your_token_here")
-df = sov.data("accounting/weekly")
+# Mega caps since 2018: clustering compares histories, so load more than the latest week
+df = sov.data("accounting/weekly", start_date="2018-01-01").select_stocks("mega")
 ```
 
 Basic Clustering
@@ -105,8 +106,7 @@ df_dist = df_cluster.drop(columns=["labels"]).distance(orient="time-series")
 import sovai as sov
 
 sov.token_auth(token="your_token_here")
-df_accounting = sov.data("accounting/weekly")
-df_mega = df_accounting.select_stocks("mega").date_range("2018-01-01")
+df_mega = sov.data("accounting/weekly", start_date="2018-01-01").select_stocks("mega")
 df_cluster = df_mega.cluster()
 df_mega.cluster("line_plot")
 ```

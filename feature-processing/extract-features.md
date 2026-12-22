@@ -31,7 +31,7 @@ import sovai as sov
 
 # Authenticate and load data
 sov.token_auth(token="your_token_here")
-df_mega = sov.data("accounting/weekly").select_stocks("mega").date_range("2018-01-01")
+df_mega = sov.data("accounting/weekly", start_date="2018-01-01").select_stocks("mega")
 ```
 
 #### 1. Basic Usage with Default Parameters
@@ -74,12 +74,10 @@ print(result.head())
 The underlying `feature_extractor` function offers more granular control over the feature extraction process. It can be used directly for more advanced use cases:
 
 ```python
-import polars as pl
-from feature_extractor import feature_extractor
+from sovai.extensions.feature_extraction import feature_extractor
 
-# Assuming df is your input DataFrame
-result = feature_extractor(df, entity_col='ticker', date_col='date', 
-                           lookback='1mo', every='week', verbose=True)
+result = feature_extractor(df_mega.select_dtypes("number"), entity_col="ticker", date_col="date",
+                           lookback="1mo", every="week", verbose=True)
 print(result.head())
 ```
 
