@@ -41,11 +41,14 @@ This function searches for filings related to the given keyword and saves the re
 
 #### Loading Search Results
 
-After performing a search, you can load the results into a pandas DataFrame:
+Each search you run with the Search button is saved as `edgar_search_results/edgar_search_results_<date>_<time>.csv` (the widget prints the exact name). Load the newest one into a pandas DataFrame:
 
 ```python
+import glob, os
 import pandas as pd
-df = pd.read_csv("edgar_search_results/search_for_file_name.csv")
+
+latest = max(glob.glob("edgar_search_results/*.csv"), key=os.path.getmtime)
+df = pd.read_csv(latest)
 ```
 
 #### Accessing Specific Filings
