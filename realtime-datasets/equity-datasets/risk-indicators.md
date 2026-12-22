@@ -55,7 +55,7 @@ df_events_risk = sov.data("corprisk/events")
 
 ```python
 import sovai as sov
-df_miss_risk = sov.data("corprisk/misstatement")
+df_miss_risk = sov.data("corprisk/misstatements")
 ```
 
 <figure><img src="../../.gitbook/assets/risk_indicators_3 (2).png" alt=""><figcaption></figcaption></figure>

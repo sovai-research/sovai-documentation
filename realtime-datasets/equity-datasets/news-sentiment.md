@@ -33,14 +33,14 @@ It includes metrics on sentiment, tone, polarity, and article count, enabling in
 
 ```python
 import sovai as sov
-sov.data("news/sentiment", full_histor=True)
+sov.data("news/sentiment", full_history=True)
 ```
 
 #### Sentiment Data - Latest Data
 
 ```python
 import sovai as sov
-sov.data("news/sentiment", full_history=True)
+sov.data("news/sentiment")
 ```
 
 #### Sentiment Data -Filtered Dataset

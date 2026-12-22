@@ -40,6 +40,13 @@ df_apps = sov.data("patents/applications", tickers=["AAPL", "AMZN"]) # Example t
 df_grants = sov.data("patents/grants", tickers=["AAPL", "AMZN"]) # Example tickers
 ```
 
+Always pass `tickers=`. The full-text `description` column is left out by default because it is most of the data; every other column is returned, and you get `description` by naming it in `columns=` (`ticker` and `date` are always kept):
+
+```python
+df_grants = sov.data("patents/grants", tickers=["AAPL"],
+                     columns=["title", "abstract", "claims", "description"])
+```
+
 #### Accessing Specific Tickers and Dates
 
 You can retrieve data for specific tickers and define date ranges:
@@ -70,7 +77,7 @@ df_specific_grants = sov.data("patents/grants",
 | `subsidiary`     | Specific subsidiary name identified (if applicable)             |
 | `title`          | Title of the patent application                                 |
 | `abstract`       | Abstract or summary of the patent application                   |
-| `description`    | Detailed description of the invention                           |
+| `description`    | Detailed description of the invention (only when requested with `columns=`) |
 | `claims`         | Specific claims made in the patent application                  |
 | `country`        | Country code where the patent was filed (e.g., 'US')            |
 | `location`       | Geographic location associated with the applicant (e.g., State) |
@@ -100,7 +107,7 @@ _Data based on notebook output for `df_apps`_
 | `application_id` | Original application ID corresponding to the grant                |
 | `title`          | Title of the granted patent                                       |
 | `abstract`       | Abstract or summary of the granted patent                         |
-| `description`    | Detailed description of the invention                             |
+| `description`    | Detailed description of the invention (only when requested with `columns=`) |
 | `claims`         | Specific claims allowed in the granted patent                     |
 | `country`        | Country code where the patent was granted (e.g., 'US')            |
 | `location`       | Geographic location associated with the assignee (e.g., State)    |

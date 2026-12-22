@@ -58,7 +58,7 @@ Once authenticated, downloading datasets becomes easy.
 
 ```python
 # Example data retrieval
-gs_df = sov.data("bankruptcy/monthly")
+gs_df = sov.data("bankruptcy")
 ```
 
 ## Visualize Data: <mark style="color:blue;">`plot()`</mark>

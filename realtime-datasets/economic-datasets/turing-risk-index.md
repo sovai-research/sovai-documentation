@@ -56,13 +56,13 @@ import sovai as sov
 df_business = sov.data("risks/business")
 ```
 
-#### Business Risks
+#### Political Risks
 
-Isolating business risk indicators
+Isolating political risk indicators
 
 ```python
 import sovai as sov
-df_political = sov.data("risks/political")
+df_political = sov.data("risks/politics")
 ```
 
 ### Data Dictionary
