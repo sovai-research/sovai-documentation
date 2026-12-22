@@ -10,8 +10,8 @@ icon: building-lock
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Edgar Filings Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/studies/SEC%2010K%20Filings.ipynb)
 
-{% hint style="success" %}
-Dataset contains 4762+ tickers, available from 1998-03-31 onwards.
+{% hint style="warning" %}
+Not available yet: this dataset is a work in progress, and `sov.data("sec/10k")` currently returns "Not Found". The SEC filing tools, `sov.sec_search` and `sov.sec_filing`, work today; see [SEC Edgar Search](sec-edgar-search.md).
 {% endhint %}
 
 ## Description
