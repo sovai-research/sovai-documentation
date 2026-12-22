@@ -7,8 +7,8 @@ icon: users-between-lines
 
 # Earnings Surprise
 
-{% hint style="info" %}
-Data arrives late Friday night 11 pm - 12; the model also retrains weekly.
+{% hint style="warning" %}
+This dataset is not currently updated. Reads by ticker end on 2026-04-10; the default read (no tickers) ends on 2026-07-17.
 {% endhint %}
 
 {% hint style="success" %}

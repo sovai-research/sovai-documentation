@@ -7,6 +7,10 @@ icon: camera-movie
 
 # Box Office Stats
 
+{% hint style="warning" %}
+This dataset is not currently updated: the data ends on 2026-03-03 because the source stopped publishing.
+{% endhint %}
+
 {% hint style="success" %}
 Dataset contains 100+ tickers, available from 1997-07-01 onwards.
 {% endhint %}

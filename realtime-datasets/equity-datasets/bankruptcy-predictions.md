@@ -69,6 +69,10 @@ df_bankrupt = sov.data('bankruptcy', full_history=True)
 
 ### Daily Probabilities
 
+{% hint style="warning" %}
+Daily probabilities are no longer updated: `bankruptcy/daily` ends on 2025-10-13. The monthly probabilities, `sov.data('bankruptcy')`, are current through 2026-11-30.
+{% endhint %}
+
 ```python
 import sovai as sov
 df_bankrupt = sov.data('bankruptcy/daily', tickers=["MSFT","TSLA","META"])

@@ -7,6 +7,10 @@ icon: traffic-light-slow
 
 # Government Traffic
 
+{% hint style="warning" %}
+This dataset is not currently updated: the data ends on 2026-03-02. Updates resume when its new pipeline is switched on.
+{% endhint %}
+
 {% hint style="success" %}
 Dataset contains 2600+ government domains, available from 2017-04-25 onwards.
 {% endhint %}
