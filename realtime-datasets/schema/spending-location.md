@@ -20,6 +20,8 @@ Generated column table for the served endpoint `spending/location`. Edit the cat
 | **Serving bucket** | `sovai-government-enam` |
 | **Partitioning** | by ticker |
 | **Columns** | 19 |
+| **Rows** | 78,336,536 |
+| **SEID coverage** | 96.9% |
 | **Freshness** | Not yet measured |
 
 ## Columns

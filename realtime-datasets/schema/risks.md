@@ -16,25 +16,76 @@ Generated column table for the served endpoint `risks`. Edit the catalog source,
 | | |
 |---|---|
 | **SDK call** | `sov.data("risks")` |
-| **Pipeline** | `corporate_risk_fraud_red_flags` |
-| **Serving bucket** | `sovai-corporate-risk-fraud-red-flags-enam` |
-| **Partitioning** | by ticker, by date |
-| **Columns** | 11 |
-| **Freshness** | Not yet measured |
+| **Pipeline** | `risks_turing` |
+| **Serving bucket** | `sovai-risks-turing-enam` |
+| **Partitioning** | flat / unpartitioned |
+| **Columns** | 60 |
+| **Rows** | 24,462 |
+| **SEID coverage** | — (no `seid` column) |
+| **Freshness** | fresh (data through 2026-12-21, checked 2026-12-21) |
 
 ## Columns
 
 | # | Column | Type | Nullable | Unit | Description |
 |--:|--------|------|:--------:|------|-------------|
-| 1 | `ticker` | `String` | no | — | — |
-| 2 | `date` | `Datetime[ns]` | no | — | — |
-| 3 | `accounting` | `Float32` | yes | — | — |
-| 4 | `accounting_ind_adjs` | `Float32` | yes | — | — |
-| 5 | `misstatement` | `Float32` | yes | — | — |
-| 6 | `misstatement_ind_adjs` | `Float32` | yes | — | — |
-| 7 | `events` | `Float32` | yes | — | — |
-| 8 | `events_ind_adjs` | `Float32` | yes | — | — |
-| 9 | `risk` | `Float32` | yes | — | — |
-| 10 | `risk_ind_adjs` | `Float32` | yes | — | — |
-| 11 | `seid` | `String` | yes | — | — |
+| 1 | `Date` | `Datetime[ns]` | no | — | — |
+| 2 | `VIX` | `Float64` | no | — | — |
+| 3 | `HS` | `Float64` | no | — | — |
+| 4 | `MA` | `Float64` | no | — | — |
+| 5 | `EWMA` | `Float64` | no | — | — |
+| 6 | `GARCH` | `Float64` | no | — | — |
+| 7 | `ENSEMBLE` | `Float64` | no | — | — |
+| 8 | `RECESSION_6` | `Float64` | no | — | — |
+| 9 | `RECESSION_12` | `Float64` | no | — | — |
+| 10 | `RECESSION_24` | `Float64` | no | — | — |
+| 11 | `TURBULENCE` | `Float64` | no | — | — |
+| 12 | `SYSTEMIC` | `Float64` | no | — | — |
+| 13 | `CAPE` | `Float64` | no | — | — |
+| 14 | `MARKET_RISK` | `Float64` | no | — | — |
+| 15 | `SP500` | `Float64` | yes | — | — |
+| 16 | `ADS_BUSINESS_NEG` | `Float64` | no | — | — |
+| 17 | `CREDIT_SPREAD` | `Float64` | no | — | — |
+| 18 | `TERM_SPREAD` | `Float64` | no | — | — |
+| 19 | `NEWS_SENT_NEG` | `Float64` | no | — | — |
+| 20 | `CORP_BOND_DISTRESS` | `Float64` | no | — | — |
+| 21 | `NAIIM_NEG` | `Float64` | no | — | — |
+| 22 | `AAII_NEG` | `Float64` | no | — | — |
+| 23 | `WEI_NEG` | `Float64` | no | — | — |
+| 24 | `ATLANTA_UNC` | `Float64` | no | — | — |
+| 25 | `CFSEC_NEG` | `Float64` | no | — | — |
+| 26 | `CFNAI_FNEG` | `Float64` | no | — | — |
+| 27 | `BUILDING_INDEX_NEG` | `Float64` | no | — | — |
+| 28 | `CONSUMER_INDEX_NEG` | `Float64` | no | — | — |
+| 29 | `INDUSTRY_INDEX_NEG` | `Float64` | no | — | — |
+| 30 | `MAIN_INDEX_NEG` | `Float64` | no | — | — |
+| 31 | `RETAIL_INDEX_NEG` | `Float64` | no | — | — |
+| 32 | `SERVICES_INDEX_NEG` | `Float64` | no | — | — |
+| 33 | `MAN_NY_NEG` | `Float64` | no | — | — |
+| 34 | `MAN_PHIL_NEG` | `Float64` | no | — | — |
+| 35 | `MICS_ICS_NEG` | `Float64` | no | — | — |
+| 36 | `MICS_ICC_NEG` | `Float64` | no | — | — |
+| 37 | `MICS_ICE_NEG` | `Float64` | no | — | — |
+| 38 | `NEW_TRUCKS` | `Float64` | no | — | — |
+| 39 | `NEW_HOMES` | `Float64` | no | — | — |
+| 40 | `MISERY_INDEX` | `Float64` | no | — | — |
+| 41 | `HOUSING_AFFORD_NEG` | `Float64` | no | — | — |
+| 42 | `NONMAN_OUTLOOK_NEG` | `Float64` | no | — | — |
+| 43 | `MAN_TEX_NEG` | `Float64` | no | — | — |
+| 44 | `ZEW_SENT_NEG` | `Float64` | no | — | — |
+| 45 | `ZEW_ACTUAL_NEG` | `Float64` | no | — | — |
+| 46 | `BUSINESS_RISK` | `Float64` | no | — | — |
+| 47 | `US_POLICY_UNC_D` | `Float64` | no | — | — |
+| 48 | `UK_POLICY_UNC_D` | `Float64` | no | — | — |
+| 49 | `CHINA_POLICY_UNC_M` | `Float64` | no | — | — |
+| 50 | `US_MARKET_UNC_D` | `Float64` | no | — | — |
+| 51 | `US_POLICY_VOL_M` | `Float64` | no | — | — |
+| 52 | `GLOBAL_POLICY_UNC_M` | `Float64` | no | — | — |
+| 53 | `US_SOVEREIGN_UNC_M` | `Float64` | no | — | — |
+| 54 | `GEO_UNC_D` | `Float64` | no | — | — |
+| 55 | `GEO_UNC_M` | `Float64` | no | — | — |
+| 56 | `GEO_EQUAL_M` | `Float64` | no | — | — |
+| 57 | `WEB_SEARCH_UNC_M` | `Float64` | no | — | — |
+| 58 | `THINKTANK_UNC_M` | `Float64` | no | — | — |
+| 59 | `POLITICAL_RISK` | `Float64` | no | — | — |
+| 60 | `TURING_RISK` | `Float64` | no | — | — |
 

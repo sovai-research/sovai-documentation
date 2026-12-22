@@ -1,7 +1,7 @@
 ---
 description: >-
-  Every dataset served over the SovAI data API, generated from the frozen
-  serving-manifest contract — bucket, partitioning, column count and freshness.
+  Every dataset served over the SovAI data API, generated from the live serving
+  manifests — bucket, partitioning, columns and freshness.
 icon: table-list
 ---
 
@@ -13,35 +13,85 @@ icon: table-list
 This page is **generated** from the served data catalog (`sovai-catalog/index.json` + the per-bucket `_meta/manifest.json`), compiled by `scripts/build_catalog.py`. Do not edit it by hand — edit the source and run `python scripts/gen_catalog_docs.py`.
 {% endhint %}
 
-**Source:** `producer-contracts` · **manifest/index version:** `1.0.0` · **25 served endpoints**.
+**Source:** `live-serving-catalog` (snapshot `d7281f04`) · **manifest/index version:** `1.0.0` · **75 served endpoints** across **24 pipelines**.
 
-Each endpoint is read with `sov.data("<endpoint>")`. `Freshness` shows *Not yet measured* until a producer export publishes the per-bucket manifest; it fills in automatically once the live catalog is populated.
+Each endpoint is read with `sov.data("<endpoint>")`. Rows, SEID coverage and freshness are the producer's own measurements, as of the *checked* date; they update when the catalog is rebuilt. *Not yet measured* means the producer has no measurement for that endpoint yet.
 
-| Endpoint | Pipeline | Serving bucket | Partitioning | Columns | Freshness | Schema |
-|----------|----------|----------------|--------------|--------:|-----------|--------|
-| `accounting` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 22 | Not yet measured | [columns](schema/accounting.md) |
-| `accounting/weekly` | `accounting_values` | `sovai-accounting-values-enam` | by ticker, by date | 84 | Not yet measured | [columns](schema/accounting-weekly.md) |
-| `clinical/trials` | `clinical_trials` | `sovai-clinical-trials-enam` | by ticker, by date | 78 | Not yet measured | [columns](schema/clinical-trials.md) |
-| `complaints/private` | `consumer_financial_protection` | `sovai-consumer-financial-protection-enam` | by ticker, by date | 26 | Not yet measured | [columns](schema/complaints-private.md) |
-| `complaints/public` | `consumer_financial_protection` | `sovai-consumer-financial-protection-enam` | by ticker, by date | 26 | Not yet measured | [columns](schema/complaints-public.md) |
-| `events` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 44 | Not yet measured | [columns](schema/events.md) |
-| `insider/trading` | `insider` | `sovai-insider-enam` | by ticker, by date | 72 | Not yet measured | [columns](schema/insider-trading.md) |
-| `lobbying` | `lobbying` | `sovai-lobbying-enam` | by ticker, by date | 42 | Not yet measured | [columns](schema/lobbying.md) |
-| `misstatement` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 28 | Not yet measured | [columns](schema/misstatement.md) |
-| `movies/boxoffice` | `movies` | `sovai-movies-enam` | flat / unpartitioned | 15 | Not yet measured | [columns](schema/movies-boxoffice.md) |
-| `over_shorted` | `short_selling` | `sovai-short-selling-enam` | by ticker, by date | 12 | Not yet measured | [columns](schema/over_shorted.md) |
-| `patents/applications` | `patents` | `sovai-patents-enam` | by ticker, by date | 23 | Not yet measured | [columns](schema/patents-applications.md) |
-| `patents/grants` | `patents` | `sovai-patents-enam` | by ticker, by date | 24 | Not yet measured | [columns](schema/patents-grants.md) |
-| `risks` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 11 | Not yet measured | [columns](schema/risks.md) |
-| `spending/awards` | `government` | `sovai-government-enam` | by ticker, by date | 24 | Not yet measured | [columns](schema/spending-awards.md) |
-| `spending/compensation` | `government` | `sovai-government-enam` | by ticker, by date | 17 | Not yet measured | [columns](schema/spending-compensation.md) |
-| `spending/competition` | `government` | `sovai-government-enam` | by ticker, by date | 8 | Not yet measured | [columns](schema/spending-competition.md) |
-| `spending/contracts` | `government` | `sovai-government-enam` | by ticker, by date | 13 | Not yet measured | [columns](schema/spending-contracts.md) |
-| `spending/entities` | `government` | `sovai-government-enam` | by ticker | 10 | Not yet measured | [columns](schema/spending-entities.md) |
-| `spending/location` | `government` | `sovai-government-enam` | by ticker | 19 | Not yet measured | [columns](schema/spending-location.md) |
-| `spending/product` | `government` | `sovai-government-enam` | by ticker, by date | 12 | Not yet measured | [columns](schema/spending-product.md) |
-| `spending/transactions` | `government` | `sovai-government-enam` | by ticker, by date | 9 | Not yet measured | [columns](schema/spending-transactions.md) |
-| `visas/h1b` | `foreign_employment` | `sovai-foreign-employment-enam` | by ticker, by date | 44 | Not yet measured | [columns](schema/visas-h1b.md) |
-| `volume` | `short_selling` | `sovai-short-selling-enam` | by ticker, by date | 8 | Not yet measured | [columns](schema/volume.md) |
-| `wikipedia/views` | `wikipedia` | `sovai-wikipedia-enam` | by ticker, by date | 12 | Not yet measured | [columns](schema/wikipedia-views.md) |
+| Endpoint | Pipeline | Serving bucket | Partitioning | Columns | Rows | Freshness | Schema |
+|----------|----------|----------------|--------------|--------:|-----:|-----------|--------|
+| `accounting/weekly` | `accounting_values` | `sovai-accounting-values-enam` | by ticker, by date | 84 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/accounting-weekly.md) |
+| `allocation/all` | `macro` | `sovai-macro-enam` | flat / unpartitioned | 6 | 901 | fresh (data through 2026-11-30, checked 2026-12-21) | [columns](schema/allocation-all.md) |
+| `allocation/returns` | `macro` | `sovai-macro-enam` | flat / unpartitioned | 6 | 906 | fresh (data through 2026-11-30, checked 2026-12-21) | [columns](schema/allocation-returns.md) |
+| `bankruptcy` | `vertex_bankruptcy` | `sovai-vertex-bankruptcy-enam` | by ticker, by date | 13 | 1,840,715 | fresh (data through 2026-11-30, checked 2026-12-21) | [columns](schema/bankruptcy.md) |
+| `bankruptcy/description` | `vertex_bankruptcy` | `sovai-vertex-bankruptcy-enam` | by ticker, by date | 5 | 1,840,715 | fresh (data through 2026-11-30, checked 2026-12-21) | [columns](schema/bankruptcy-description.md) |
+| `bankruptcy/shapleys` | `vertex_bankruptcy` | `sovai-vertex-bankruptcy-enam` | by ticker, by date | 148 | 1,856,930 | fresh (data through 2026-11-30, checked 2026-12-21) | [columns](schema/bankruptcy-shapleys.md) |
+| `breakout` | `price_breakout` | `sovai-price-breakout-enam` | by ticker, by date | 12 | 5,282,296 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/breakout.md) |
+| `clinical/trials` | `clinical_trials` | `sovai-clinical-trials-enam` | by ticker, by date | 78 | Not yet measured | fresh (data through 2026-12-21, checked 2026-12-21) | [columns](schema/clinical-trials.md) |
+| `complaints/private` | `consumer_financial_protection` | `sovai-consumer-financial-protection-enam` | by date | 26 | Not yet measured | fresh (data through 2026-12-19, checked 2026-12-21) | [columns](schema/complaints-private.md) |
+| `complaints/public` | `consumer_financial_protection` | `sovai-consumer-financial-protection-enam` | by ticker, by date | 26 | Not yet measured | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/complaints-public.md) |
+| `congress` | `congressional_trading` | `sovai-congressional-trading-enam` | flat / unpartitioned | 18 | 104,722 | fresh (data through 2026-12-17, checked 2026-12-21) | [columns](schema/congress.md) |
+| `corprisk/accounting` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 22 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/corprisk-accounting.md) |
+| `corprisk/events` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 44 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/corprisk-events.md) |
+| `corprisk/misstatements` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 28 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/corprisk-misstatements.md) |
+| `corprisk/risks` | `corporate_risk_fraud_red_flags` | `sovai-corporate-risk-fraud-red-flags-enam` | by ticker, by date | 11 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/corprisk-risks.md) |
+| `factors/accounting` | `factor_models` | `sovai-factor-models-enam` | by ticker, by date | 23 | 9,494,556 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/factors-accounting.md) |
+| `factors/alternative` | `factor_models` | `sovai-factor-models-enam` | by ticker, by date | 8 | 9,494,556 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/factors-alternative.md) |
+| `factors/coefficients` | `factor_models` | `sovai-factor-models-enam` | by ticker, by date | 29 | 8,764,882 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/factors-coefficients.md) |
+| `factors/comprehensive` | `factor_models` | `sovai-factor-models-enam` | by ticker, by date | 29 | 9,494,556 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/factors-comprehensive.md) |
+| `factors/model_metrics` | `factor_models` | `sovai-factor-models-enam` | by ticker, by date | 10 | 8,079,542 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/factors-model_metrics.md) |
+| `factors/standard_errors` | `factor_models` | `sovai-factor-models-enam` | by ticker, by date | 29 | 8,764,882 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/factors-standard_errors.md) |
+| `factors/t_statistics` | `factor_models` | `sovai-factor-models-enam` | by ticker, by date | 29 | 8,764,882 | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/factors-t_statistics.md) |
+| `house/documents` | `house_disclosures` | `sovai-house-disclosures-enam` | flat / unpartitioned | 7 | 8,510 | fresh (data through 2026-12-17, checked 2026-12-21) | [columns](schema/house-documents.md) |
+| `house/hon` | `house_disclosures` | `sovai-house-disclosures-enam` | flat / unpartitioned | 5 | Not yet measured | Not yet measured | [columns](schema/house-hon.md) |
+| `insider/trading` | `insider` | `sovai-insider-enam` | by ticker, by date | 72 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/insider-trading.md) |
+| `institutional/flow_prediction` | `funds_13f` | `sovai-funds-13f-enam` | flat / unpartitioned | 4 | 187,374 | fresh (data through 2026-09-30, checked 2026-12-21) | [columns](schema/institutional-flow_prediction.md) |
+| `institutional/trading` | `funds_13f` | `sovai-funds-13f-enam` | by ticker, by date | 113 | 187,374 | fresh (data through 2026-09-30, checked 2026-12-21) | [columns](schema/institutional-trading.md) |
+| `liquidity/market_opportunity` | `liquidity` | `sovai-liquidity-enam` | by ticker, by date | 20 | 1,532,711 | fresh (data through 2026-12-25, checked 2026-12-21) | [columns](schema/liquidity-market_opportunity.md) |
+| `liquidity/price_improvement` | `liquidity` | `sovai-liquidity-enam` | by ticker, by date | 7 | 2,385,867 | fresh (data through 2026-12-25, checked 2026-12-21) | [columns](schema/liquidity-price_improvement.md) |
+| `lobbying` | `lobbying` | `sovai-lobbying-enam` | by ticker, by date | 42 | 316,110 | fresh (data through 2026-12-19, checked 2026-12-21) | [columns](schema/lobbying.md) |
+| `macro/features` | `macro` | `sovai-macro-enam` | flat / unpartitioned | 276 | 814 | fresh (data through 2026-11-30, checked 2026-12-21) | [columns](schema/macro-features.md) |
+| `macro/returns` | `macro` | `sovai-macro-enam` | flat / unpartitioned | 6 | 2,040 | fresh (data through 2026-12-31, checked 2026-12-21) | [columns](schema/macro-returns.md) |
+| `movies/boxoffice` | `movies` | `sovai-movies-enam` | flat / unpartitioned | 16 | 238,362 | fresh (data through 2026-03-03, checked 2026-11-25) | [columns](schema/movies-boxoffice.md) |
+| `news/activeness` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-activeness.md) |
+| `news/article_count` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-article_count.md) |
+| `news/associated_companies` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-associated_companies.md) |
+| `news/associated_people` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-associated_people.md) |
+| `news/daily` | `news` | `sovai-news-enam` | by ticker, by date | 18 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-daily.md) |
+| `news/magnitude` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-magnitude.md) |
+| `news/match_quality` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-match_quality.md) |
+| `news/negative` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-negative.md) |
+| `news/polarity` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-polarity.md) |
+| `news/polarity_score` | `news` | `sovai-news-enam` | flat / unpartitioned | 108 | 11 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-polarity_score.md) |
+| `news/positive` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-positive.md) |
+| `news/pronouns` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-pronouns.md) |
+| `news/relevance` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-relevance.md) |
+| `news/sentiment` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-sentiment.md) |
+| `news/sentiment_score` | `news` | `sovai-news-enam` | flat / unpartitioned | 108 | 11 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-sentiment_score.md) |
+| `news/tone` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-tone.md) |
+| `news/topic_probability` | `news` | `sovai-news-enam` | flat / unpartitioned | 108 | 11 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-topic_probability.md) |
+| `news/within_article` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-within_article.md) |
+| `news/word_count` | `news` | `sovai-news-enam` | by ticker, by date | 4 | 12,404 | fresh (data through 2026-12-20, checked 2026-12-21) | [columns](schema/news-word_count.md) |
+| `patents/applications` | `patents` | `sovai-patents-enam` | by ticker, by date, by year | 23 | Not yet measured | fresh (data through 2026-12-17, checked 2026-12-21) | [columns](schema/patents-applications.md) |
+| `patents/grants` | `patents` | `sovai-patents-enam` | by ticker, by date, by year | 24 | Not yet measured | fresh (data through 2026-12-15, checked 2026-12-21) | [columns](schema/patents-grants.md) |
+| `ratios/normal` | `ratios` | `sovai-ratios-enam` | by ticker, by date | 94 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/ratios-normal.md) |
+| `ratios/relative` | `ratios` | `sovai-ratios-enam` | by ticker, by date | 94 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/ratios-relative.md) |
+| `risks` | `risks_turing` | `sovai-risks-turing-enam` | flat / unpartitioned | 60 | 24,462 | fresh (data through 2026-12-21, checked 2026-12-21) | [columns](schema/risks.md) |
+| `risks/business` | `risks_turing` | `sovai-risks-turing-enam` | flat / unpartitioned | 31 | 24,462 | fresh (data through 2026-12-21, checked 2026-12-21) | [columns](schema/risks-business.md) |
+| `risks/market` | `risks_turing` | `sovai-risks-turing-enam` | flat / unpartitioned | 14 | 24,462 | fresh (data through 2026-12-21, checked 2026-12-21) | [columns](schema/risks-market.md) |
+| `risks/politics` | `risks_turing` | `sovai-risks-turing-enam` | flat / unpartitioned | 14 | 24,462 | fresh (data through 2026-12-21, checked 2026-12-21) | [columns](schema/risks-politics.md) |
+| `senators` | `senate_disclosures` | `sovai-senate-disclosures-enam` | flat / unpartitioned | 9 | 2,444 | fresh (data through 2026-12-15, checked 2026-12-21) | [columns](schema/senators.md) |
+| `senators/transactions/scanned` | `senate_disclosures` | `sovai-senate-disclosures-enam` | flat / unpartitioned | 4 | 605 | fresh (data through 2026-08-31, checked 2026-12-21) | [columns](schema/senators-transactions-scanned.md) |
+| `short/maker` | `short_selling` | `sovai-short-selling-enam` | by ticker, by date | 13 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/short-maker.md) |
+| `short/over_shorted` | `short_selling` | `sovai-short-selling-enam` | by ticker, by date | 13 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/short-over_shorted.md) |
+| `short/volume` | `short_selling` | `sovai-short-selling-enam` | by ticker, by date | 9 | Not yet measured | fresh (data through 2026-12-18, checked 2026-12-21) | [columns](schema/short-volume.md) |
+| `spending/awards` | `government` | `sovai-government-enam` | by ticker, by date | 24 | 71,246,514 | data through 2026-11-04 | [columns](schema/spending-awards.md) |
+| `spending/compensation` | `government` | `sovai-government-enam` | by ticker, by date | 17 | 78,716,955 | data through 2026-11-04 | [columns](schema/spending-compensation.md) |
+| `spending/competition` | `government` | `sovai-government-enam` | by ticker, by date | 8 | 78,716,955 | data through 2026-11-04 | [columns](schema/spending-competition.md) |
+| `spending/contracts` | `government` | `sovai-government-enam` | by ticker, by date | 13 | 78,716,955 | data through 2026-11-04 | [columns](schema/spending-contracts.md) |
+| `spending/entities` | `government` | `sovai-government-enam` | by ticker | 10 | 2,747,477 | Not yet measured | [columns](schema/spending-entities.md) |
+| `spending/location` | `government` | `sovai-government-enam` | by ticker | 19 | 78,336,536 | Not yet measured | [columns](schema/spending-location.md) |
+| `spending/product` | `government` | `sovai-government-enam` | by ticker, by date | 12 | 78,716,955 | data through 2026-11-04 | [columns](schema/spending-product.md) |
+| `spending/transactions` | `government` | `sovai-government-enam` | by ticker, by date | 9 | 78,716,955 | data through 2026-11-04 | [columns](schema/spending-transactions.md) |
+| `visas/h1b` | `foreign_employment` | `sovai-foreign-employment-enam` | by ticker, by date | 44 | Not yet measured | fresh (data through 2026-09-30, checked 2026-12-21) | [columns](schema/visas-h1b.md) |
+| `wikipedia/views` | `wikipedia` | `sovai-wikipedia-enam` | by ticker, by date | 12 | Not yet measured | fresh (data through 2026-12-19, checked 2026-12-21) | [columns](schema/wikipedia-views.md) |
 

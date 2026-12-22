@@ -18,9 +18,11 @@ Generated column table for the served endpoint `complaints/private`. Edit the ca
 | **SDK call** | `sov.data("complaints/private")` |
 | **Pipeline** | `consumer_financial_protection` |
 | **Serving bucket** | `sovai-consumer-financial-protection-enam` |
-| **Partitioning** | by ticker, by date |
+| **Partitioning** | by date |
 | **Columns** | 26 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 96.7% |
+| **Freshness** | fresh (data through 2026-12-19, checked 2026-12-21) |
 
 ## Columns
 
@@ -29,7 +31,7 @@ Generated column table for the served endpoint `complaints/private`. Edit the ca
 | 1 | `ticker` | `String` | no | — | — |
 | 2 | `date` | `Datetime[ns]` | no | — | — |
 | 3 | `company` | `String` | no | — | — |
-| 4 | `bloomberg_share_id` | `String` | no | — | — |
+| 4 | `bloomberg_share_id` | `String` | yes | — | — |
 | 5 | `culpability_score` | `Float64` | no | — | — |
 | 6 | `complaint_score` | `Float64` | no | — | — |
 | 7 | `grievance_score` | `Float64` | no | — | — |
@@ -49,7 +51,7 @@ Generated column table for the served endpoint `complaints/private`. Edit the ca
 | 21 | `company_response_to_consumer` | `String` | yes | — | — |
 | 22 | `timely_response` | `String` | no | — | — |
 | 23 | `consumer_disputed` | `String` | yes | — | — |
-| 24 | `selected_name` | `String` | no | — | — |
-| 25 | `similarity` | `Float64` | no | — | — |
+| 24 | `selected_name` | `String` | yes | — | — |
+| 25 | `similarity` | `Float64` | yes | — | — |
 | 26 | `seid` | `String` | yes | — | — |
 

@@ -6,33 +6,47 @@ the docs generator (``gen_catalog_docs.py``) renders from a committed snapshot.
 It is the twin of ``sovai-website/internals/scripts/build_catalog.py`` — keep
 the two in step.
 
-Source resolution (first that is available wins)
-------------------------------------------------
-1. ``SOVAI_CATALOG_JSON`` — a path to a JSON file that is either an
-   already-normalized catalog (top-level ``datasets``) or the frozen global
-   ``sovai-catalog/index.json`` (``CatalogIndex``, top-level ``catalogs``).
-2. ``SOVAI_CATALOG_URL`` — an http(s) URL to the same, fetched read-only.
-3. otherwise a LOCAL derivation from the producer repo's IMMUTABLE contracts
-   (``self-cleaning-new/src/pipelines/*/contracts/endpoint_config.py`` plus the
-   pandera schemas that ``selfclean/serving/column_dict.py`` reads). The
-   producer repo is found via ``SELFCLEAN_REPO`` or by walking up to the
-   ``sovai-universe`` container. This path needs the producer's Python env.
+The source of truth is the LIVE serving catalog the producer publishes: the
+global index ``r2://sovai-catalog/index.json`` plus one per-bucket manifest at
+``r2://<serving_bucket>/_meta/manifest.json`` (endpoint names, column
+dictionary, partitioning, row count, seid coverage, freshness). Endpoint names
+come only from there, so the docs list exactly what ``sov.data(...)`` can call.
 
-The catalog is NOT yet populated in R2 (no producer export has run), so path 3
-is the reliable offline source today; paths 1/2 take over the day the live
-catalog exists. Output carries NO wall-clock timestamp, so re-deriving from
-unchanged contracts is byte-identical and ``--check`` is a real drift gate.
+Source resolution (first that is set wins)
+------------------------------------------
+1. ``SOVAI_CATALOG_JSON`` — a path to a JSON file that is an already-normalized
+   catalog (top-level ``datasets``), a manifest bundle (see 3), or a bare
+   ``CatalogIndex`` (top-level ``catalogs``; endpoint names only, no columns).
+2. ``SOVAI_CATALOG_URL`` — an http(s) URL to the same, fetched read-only.
+3. ``SOVAI_MANIFEST_BUNDLE`` — a path to a manifest bundle: a JSON object keyed
+   by URI, holding ``r2://sovai-catalog/index.json`` and every
+   ``r2://<bucket>/_meta/manifest.json`` it names. This is the shape of the
+   producer's golden (``python -m selfclean.serving.manifest --emit-golden`` in
+   self-cleaning-new) and of the SDK's vendored copy of it
+   (``SovAI/tests/fixtures/serving_manifest.golden.json``). The golden is a
+   deterministic render with no ops data: row counts, seid coverage and
+   freshness are all null in it.
+4. otherwise (the default) the LIVE documents, read through the SovAI SDK
+   reader ``sovai.tools.manifest`` with the token in ``SOVAI_TOKEN``. The SDK
+   is imported from the environment, else from a sibling ``SovAI`` checkout.
+
+Nothing usable is an error, never a guess. Output carries NO wall-clock
+timestamp of its own, so re-deriving from an unchanged source is
+byte-identical. The live documents carry measured freshness and row counts
+that move daily, so ``--check`` against the live source says "the live
+catalog has changed since this snapshot", which means: rebuild.
 
 Usage
 -----
-    python scripts/build_catalog.py            # write scripts/catalog.json
-    python scripts/build_catalog.py --check    # exit 1 if that file is stale
-    python scripts/build_catalog.py --stdout   # print, write nothing
+    SOVAI_TOKEN=... python scripts/build_catalog.py           # write scripts/catalog.json
+    SOVAI_TOKEN=... python scripts/build_catalog.py --check   # exit 1 if that file is stale
+    SOVAI_TOKEN=... python scripts/build_catalog.py --stdout  # print, write nothing
+    python scripts/gen_catalog_docs.py                        # then render the pages
 """
 from __future__ import annotations
 
 import argparse
-import importlib
+import hashlib
 import json
 import os
 import re
@@ -41,25 +55,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-NORMALIZED_SCHEMA_VERSION = "1.0.0"
+NORMALIZED_SCHEMA_VERSION = "1.1.0"
+
+INDEX_URI = "r2://sovai-catalog/index.json"
 
 _HERE = Path(__file__).resolve()
 _REPO_ROOT = _HERE.parent.parent  # scripts/ -> repo root
 _OUT_PATH = _REPO_ROOT / "scripts" / "catalog.json"
-
-
-def _producer_repo() -> Path:
-    env = os.environ.get("SELFCLEAN_REPO")
-    if env:
-        return Path(env).expanduser().resolve()
-    for parent in _HERE.parents:
-        cand = parent.parent / "self-cleaning-new"
-        if cand.is_dir():
-            return cand.resolve()
-        cand = parent / "self-cleaning-new"
-        if cand.is_dir():
-            return cand.resolve()
-    return Path("self-cleaning-new")
 
 
 def _short_dtype(dtype: str | None) -> str | None:
@@ -71,152 +73,213 @@ def _short_dtype(dtype: str | None) -> str | None:
     return dtype
 
 
-def _derive_from_producer(producer_repo: Path) -> dict[str, Any]:
-    src = producer_repo / "src"
-    if not src.is_dir():
-        raise SystemExit(
-            f"producer repo not found at {producer_repo} (set SELFCLEAN_REPO). "
-            "Cannot derive the catalog and no SOVAI_CATALOG_JSON/URL was given."
-        )
-    if str(src) not in sys.path:
-        sys.path.insert(0, str(src))
+# ---------------------------------------------------------------------------
+# Manifest bundle -> normalized catalog
+# ---------------------------------------------------------------------------
+def _is_bundle(doc: Any) -> bool:
+    return isinstance(doc, dict) and isinstance(doc.get(INDEX_URI), dict)
 
-    from selfclean.pipelines import all_pipelines, discover
-    from selfclean.serving import manifest as manifest_mod
-    from selfclean.serving.column_dict import columns_for_endpoint, compile_schemas
 
-    try:
-        from selfclean.serving import schema as schema_mod
+def _bundle_sha256(bundle: dict[str, Any]) -> str:
+    """sha256 of the bundle in the producer's golden serialization.
 
-        versions = {
-            "manifest_version": schema_mod.MANIFEST_VERSION,
-            "index_version": schema_mod.INDEX_VERSION,
+    The golden is ``json.dumps(indent=2, sort_keys=True) + "\\n"``, so for the
+    vendored golden this equals its pinned sha256 (``GOLDEN_SHA256`` in the SDK).
+    """
+    canon = json.dumps(bundle, indent=2, sort_keys=True) + "\n"
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
+
+
+def _normalize_endpoint(entry: dict[str, Any], pipeline: str, bucket: str) -> dict[str, Any]:
+    prov = entry.get("provenance") or {}
+    fresh = entry.get("freshness") or {}
+    columns = [
+        {
+            "name": str(c.get("name", "")),
+            "dtype": _short_dtype(c.get("dtype")),
+            "nullable": bool(c.get("nullable")),
+            "description": c.get("description") or "",
+            "unit": c.get("unit") or "",
         }
-    except Exception:
-        versions = {"manifest_version": "unknown", "index_version": "unknown"}
+        for c in entry.get("column_dict") or []
+    ]
+    aliases = sorted(str(a) for a in (prov.get("aliases") or {}))
+    return {
+        "endpoint": str(entry["endpoint"]),
+        "pipeline": pipeline,
+        "serving_bucket": bucket,
+        "layout_version": entry.get("layout_version"),
+        "column_count": len(columns),
+        "columns": columns,
+        "provenance": {
+            "has_ticker_path": bool(prov.get("has_ticker_path")),
+            "has_date_path": bool(prov.get("has_date_path")),
+            "has_year": bool(prov.get("has_year")),
+            "has_seid": bool(prov.get("has_seid")),
+            "partition_cols_ticker": list(prov.get("partition_cols_ticker") or []),
+            "partition_cols_date": list(prov.get("partition_cols_date") or []),
+            "aliases": aliases,
+        },
+        "row_count": entry.get("row_count"),
+        "seid_coverage": entry.get("seid_coverage"),
+        "master_vintage": entry.get("master_vintage"),
+        "freshness": {
+            "verdict": fresh.get("verdict") or "unknown",
+            "watermark": fresh.get("watermark"),
+            "observed_at": fresh.get("observed_at"),
+            "tolerance_days": fresh.get("tolerance_days"),
+            "publish_lag_days": fresh.get("publish_lag_days"),
+            "detail": fresh.get("detail") or "",
+        },
+    }
 
-    discover()
+
+def _from_bundle(bundle: dict[str, Any], *, source: str) -> dict[str, Any]:
+    index = bundle[INDEX_URI]
+    catalogs = index.get("catalogs")
+    if not isinstance(catalogs, dict) or not catalogs:
+        raise SystemExit(f"manifest bundle: {INDEX_URI} has no 'catalogs'")
+
     datasets: list[dict[str, Any]] = []
-    for pipeline in all_pipelines():
-        name = str(pipeline.name)
-        try:
-            mod = importlib.import_module(f"pipelines.{name}.contracts.endpoint_config")
-        except Exception:
-            continue
-        cfg = getattr(mod, "ENDPOINT_CONFIG", None)
-        if not isinstance(cfg, dict):
-            continue
-        try:
-            bucket = manifest_mod._serving_bucket(name, mod)
-        except Exception:
-            bucket = getattr(mod, "SERVING_BUCKET", "") or ""
-        schemas = compile_schemas(name)
-        for endpoint, spec in cfg.items():
-            spec_d = dict(spec) if isinstance(spec, dict) else {}
-            folder = spec_d.get("folder")
-            cols = columns_for_endpoint(schemas, str(endpoint), folder=folder)
-            columns = [
-                {
-                    "name": c.name,
-                    "dtype": _short_dtype(c.dtype),
-                    "nullable": bool(c.nullable),
-                    "description": c.description or "",
-                    "unit": c.unit or "",
-                }
-                for c in cols
-            ]
-            has_ticker = bool(spec_d.get("has_ticker_path", False)) or bool(
-                spec_d.get("partition_cols_ticker") or spec_d.get("partition_col_ticker")
+    manifest_versions: set[str] = set()
+    for pipeline, cat in sorted(catalogs.items()):
+        uri = cat.get("manifest_uri")
+        doc = bundle.get(uri) if uri else None
+        if not isinstance(doc, dict):
+            raise SystemExit(
+                f"manifest bundle: the index lists {uri!r} for pipeline {pipeline!r} "
+                "but the bundle does not hold that manifest"
             )
-            has_date = bool(spec_d.get("has_date_path", False)) or bool(
-                spec_d.get("partition_cols_date") or spec_d.get("partition_col_date")
+        entries = [e for e in doc.get("endpoints") or [] if isinstance(e, dict)]
+        listed = sorted(str(e) for e in cat.get("endpoints") or [])
+        served = sorted(str(e.get("endpoint")) for e in entries)
+        if listed != served:
+            raise SystemExit(
+                f"manifest bundle: index and {uri} disagree on {pipeline!r} endpoints: "
+                f"index {listed} vs manifest {served}"
             )
-            datasets.append(
-                {
-                    "endpoint": str(endpoint),
-                    "pipeline": name,
-                    "serving_bucket": bucket,
-                    "column_count": len(columns),
-                    "columns": columns,
-                    "provenance": {
-                        "has_ticker_path": has_ticker,
-                        "has_date_path": has_date,
-                        "has_year": bool(spec_d.get("has_year", False)),
-                        "folder": folder,
-                    },
-                    "freshness": {
-                        "verdict": "unknown",
-                        "cadence": None,
-                        "watermark": None,
-                        "note": "populated from the live per-bucket manifest once a producer export runs",
-                    },
-                }
-            )
+        manifest_versions.add(str(doc.get("manifest_version", "unknown")))
+        bucket = str(doc.get("serving_bucket") or cat.get("serving_bucket") or "")
+        for entry in entries:
+            datasets.append(_normalize_endpoint(entry, str(doc.get("pipeline") or pipeline), bucket))
+
+    names = [d["endpoint"] for d in datasets]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    if dupes:
+        raise SystemExit(f"manifest bundle: endpoints served by more than one manifest: {dupes}")
 
     datasets.sort(key=lambda d: d["endpoint"])
     return {
         "normalized_schema_version": NORMALIZED_SCHEMA_VERSION,
-        "source": "producer-contracts",
-        "producer_versions": versions,
+        "source": source,
+        "producer_versions": {
+            "manifest_version": ",".join(sorted(manifest_versions)) or "unknown",
+            "index_version": str(index.get("index_version", "unknown")),
+        },
+        "bundle_sha256": _bundle_sha256(bundle),
+        "pipeline_count": len(catalogs),
         "datasets": datasets,
     }
 
 
-def _load_live(raw: str, *, is_url: bool) -> dict[str, Any]:
-    if is_url:
-        with urllib.request.urlopen(raw, timeout=30) as resp:  # noqa: S310
-            doc = json.loads(resp.read().decode("utf-8"))
-    else:
-        doc = json.loads(Path(raw).expanduser().read_text())
+def _import_sdk() -> Any:
+    try:
+        from sovai.tools import manifest as sdk_manifest
+    except ImportError:
+        sibling = next((p / "SovAI" for p in _HERE.parents if (p / "SovAI" / "sovai").is_dir()), None)
+        if sibling is None:
+            raise
+        sys.path.insert(0, str(sibling))
+        from sovai.tools import manifest as sdk_manifest
+    return sdk_manifest
 
+
+def _live_bundle() -> dict[str, Any]:
+    """Fetch the index and every manifest it names through the SDK reader."""
+    token = os.environ.get("SOVAI_TOKEN")
+    if not token:
+        raise SystemExit(
+            "reading the live catalog needs a sovai token in SOVAI_TOKEN "
+            "(or point SOVAI_MANIFEST_BUNDLE at a manifest bundle JSON)."
+        )
+    try:
+        sdk_manifest = _import_sdk()
+        import sovai as sov
+    except ImportError as exc:
+        raise SystemExit(f"reading the live catalog needs the sovai SDK and its dependencies: {exc}") from exc
+    sov.token_auth(token=token)
+    index = sdk_manifest.fetch_index(force=True)
+    bundle: dict[str, Any] = {INDEX_URI: index}
+    for cat in index.get("catalogs", {}).values():
+        uri = cat["manifest_uri"]
+        bundle[uri] = sdk_manifest.fetch_manifest_by_uri(uri, force=True)
+    return bundle
+
+
+# ---------------------------------------------------------------------------
+# Other accepted shapes
+# ---------------------------------------------------------------------------
+def _from_index_only(doc: dict[str, Any]) -> dict[str, Any]:
+    datasets: list[dict[str, Any]] = []
+    for pipeline, entry in doc["catalogs"].items():
+        bucket = str(entry.get("serving_bucket", ""))
+        for endpoint in entry.get("endpoints", []):
+            datasets.append(
+                {
+                    "endpoint": str(endpoint),
+                    "pipeline": str(pipeline),
+                    "serving_bucket": bucket,
+                    "column_count": 0,
+                    "columns": [],
+                    "provenance": {},
+                    "freshness": {
+                        "verdict": "unknown",
+                        "watermark": None,
+                        "detail": "CatalogIndex lists endpoints only; per-bucket manifests carry columns/freshness",
+                    },
+                }
+            )
+    datasets.sort(key=lambda d: d["endpoint"])
+    return {
+        "normalized_schema_version": NORMALIZED_SCHEMA_VERSION,
+        "source": "live-catalog-index",
+        "producer_versions": {"index_version": str(doc.get("index_version", "unknown"))},
+        "datasets": datasets,
+    }
+
+
+def _from_doc(doc: Any, *, source: str) -> dict[str, Any]:
+    if _is_bundle(doc):
+        return _from_bundle(doc, source=source)
     if isinstance(doc, dict) and isinstance(doc.get("datasets"), list):
         doc.setdefault("normalized_schema_version", NORMALIZED_SCHEMA_VERSION)
         doc.setdefault("source", "live-normalized")
         return doc
-
     if isinstance(doc, dict) and isinstance(doc.get("catalogs"), dict):
-        datasets: list[dict[str, Any]] = []
-        for pipeline, entry in doc["catalogs"].items():
-            bucket = str(entry.get("serving_bucket", ""))
-            for endpoint in entry.get("endpoints", []):
-                datasets.append(
-                    {
-                        "endpoint": str(endpoint),
-                        "pipeline": str(pipeline),
-                        "serving_bucket": bucket,
-                        "column_count": 0,
-                        "columns": [],
-                        "provenance": {},
-                        "freshness": {
-                            "verdict": "unknown",
-                            "cadence": None,
-                            "watermark": None,
-                            "note": "CatalogIndex lists endpoints only; per-bucket manifests carry columns/freshness",
-                        },
-                    }
-                )
-        datasets.sort(key=lambda d: d["endpoint"])
-        return {
-            "normalized_schema_version": NORMALIZED_SCHEMA_VERSION,
-            "source": "live-catalog-index",
-            "producer_versions": {"index_version": str(doc.get("index_version", "unknown"))},
-            "datasets": datasets,
-        }
-
+        return _from_index_only(doc)
     raise SystemExit(
-        "SOVAI_CATALOG_JSON/URL did not look like a normalized catalog "
-        "(top-level 'datasets') nor a CatalogIndex (top-level 'catalogs')."
+        "catalog source did not look like a manifest bundle (an "
+        f"'{INDEX_URI}' key), a normalized catalog (top-level 'datasets') "
+        "nor a CatalogIndex (top-level 'catalogs')."
     )
+
+
+def _read_json(path: str | Path) -> Any:
+    return json.loads(Path(path).expanduser().read_text())
 
 
 def resolve_catalog() -> dict[str, Any]:
     path = os.environ.get("SOVAI_CATALOG_JSON")
     if path:
-        return _load_live(path, is_url=False)
+        return _from_doc(_read_json(path), source="manifest-bundle")
     url = os.environ.get("SOVAI_CATALOG_URL")
     if url:
-        return _load_live(url, is_url=True)
-    return _derive_from_producer(_producer_repo())
+        with urllib.request.urlopen(url, timeout=30) as resp:  # noqa: S310
+            return _from_doc(json.loads(resp.read().decode("utf-8")), source="manifest-bundle")
+    bundle_path = os.environ.get("SOVAI_MANIFEST_BUNDLE")
+    if bundle_path:
+        return _from_doc(_read_json(bundle_path), source="manifest-bundle")
+    return _from_bundle(_live_bundle(), source="live-serving-catalog")
 
 
 def _serialize(catalog: dict[str, Any]) -> str:
@@ -242,7 +305,7 @@ def main() -> int:
                 "Regenerate with `python scripts/build_catalog.py`.\n"
             )
             return 1
-        print("scripts/catalog.json is up to date.")
+        print(f"scripts/catalog.json is up to date ({len(json.loads(body)['datasets'])} endpoints).")
         return 0
 
     _OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

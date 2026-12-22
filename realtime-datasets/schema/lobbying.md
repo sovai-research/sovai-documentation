@@ -20,7 +20,9 @@ Generated column table for the served endpoint `lobbying`. Edit the catalog sour
 | **Serving bucket** | `sovai-lobbying-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 42 |
-| **Freshness** | Not yet measured |
+| **Rows** | 316,110 |
+| **SEID coverage** | 97.8% |
+| **Freshness** | fresh (data through 2026-12-19, checked 2026-12-21) |
 
 ## Columns
 

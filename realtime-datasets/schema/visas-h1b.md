@@ -20,7 +20,9 @@ Generated column table for the served endpoint `visas/h1b`. Edit the catalog sou
 | **Serving bucket** | `sovai-foreign-employment-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 44 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 98.6% |
+| **Freshness** | fresh (data through 2026-09-30, checked 2026-12-21) |
 
 ## Columns
 

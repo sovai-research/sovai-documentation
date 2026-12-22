@@ -18,9 +18,11 @@ Generated column table for the served endpoint `patents/applications`. Edit the 
 | **SDK call** | `sov.data("patents/applications")` |
 | **Pipeline** | `patents` |
 | **Serving bucket** | `sovai-patents-enam` |
-| **Partitioning** | by ticker, by date |
+| **Partitioning** | by ticker, by date, by year |
 | **Columns** | 23 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 98.7% |
+| **Freshness** | fresh (data through 2026-12-17, checked 2026-12-21) |
 
 ## Columns
 

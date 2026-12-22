@@ -20,7 +20,9 @@ Generated column table for the served endpoint `spending/awards`. Edit the catal
 | **Serving bucket** | `sovai-government-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 24 |
-| **Freshness** | Not yet measured |
+| **Rows** | 71,246,514 |
+| **SEID coverage** | 97.1% |
+| **Freshness** | data through 2026-11-04 |
 
 ## Columns
 

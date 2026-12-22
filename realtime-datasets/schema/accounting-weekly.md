@@ -20,7 +20,9 @@ Generated column table for the served endpoint `accounting/weekly`. Edit the cat
 | **Serving bucket** | `sovai-accounting-values-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 84 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 98.8% |
+| **Freshness** | fresh (data through 2026-12-18, checked 2026-12-21) |
 
 ## Columns
 

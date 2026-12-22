@@ -20,7 +20,9 @@ Generated column table for the served endpoint `wikipedia/views`. Edit the catal
 | **Serving bucket** | `sovai-wikipedia-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 12 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 99.2% |
+| **Freshness** | fresh (data through 2026-12-19, checked 2026-12-21) |
 
 ## Columns
 

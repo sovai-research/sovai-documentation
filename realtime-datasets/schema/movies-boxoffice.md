@@ -19,8 +19,10 @@ Generated column table for the served endpoint `movies/boxoffice`. Edit the cata
 | **Pipeline** | `movies` |
 | **Serving bucket** | `sovai-movies-enam` |
 | **Partitioning** | flat / unpartitioned |
-| **Columns** | 15 |
-| **Freshness** | Not yet measured |
+| **Columns** | 16 |
+| **Rows** | 238,362 |
+| **SEID coverage** | 99.3% |
+| **Freshness** | fresh (data through 2026-03-03, checked 2026-11-25) |
 
 ## Columns
 
@@ -41,4 +43,5 @@ Generated column table for the served endpoint `movies/boxoffice`. Edit the cata
 | 13 | `distributor address` | `String` | yes | — | — |
 | 14 | `distributorwebsite` | `String` | yes | — | — |
 | 15 | `release_date` | `Datetime[ns]` | no | — | — |
+| 16 | `seid` | `String` | yes | — | — |
 

@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Generate the dataset CATALOG + per-dataset SCHEMA pages from ``scripts/catalog.json``.
 
-The served data surface is DATA — the producer's per-endpoint contracts, compiled
-into ``scripts/catalog.json`` by ``build_catalog.py`` (from the live
-``sovai-catalog/index.json`` when it exists, else from the producer repo's
-immutable pandera/endpoint contracts). Hand-writing a catalogue page and a
-column table per dataset is the exact "second list to forget to update" that goes
-stale silently — the same failure ``self-cleaning-new``'s generated
+The served data surface is DATA — the live serving catalog
+(``sovai-catalog/index.json`` + every per-bucket ``_meta/manifest.json``),
+compiled into ``scripts/catalog.json`` by ``build_catalog.py``. Hand-writing a
+catalogue page and a column table per dataset is the exact "second list to
+forget to update" that goes stale silently — the same failure
+``self-cleaning-new``'s generated
 ``docs/PIPELINES.md`` + ``test_docs_consistency`` exists to prevent.
 
 So these pages are GENERATED, never hand-edited:
 
 * ``realtime-datasets/dataset-catalog.md`` — every served endpoint with its
-  serving bucket, partitioning, column count and freshness.
+  serving bucket, partitioning, column count, row count (once measured) and
+  freshness.
 * ``realtime-datasets/schema/<endpoint>.md`` — one column table per endpoint
   (name, type, nullable, unit, description) from the manifest ``column_dict``.
 * ``SUMMARY.md`` — a marker-delimited "Data Catalog" section is kept in sync.
@@ -67,14 +68,38 @@ def _partitioning(ds: dict[str, Any]) -> str:
     return ", ".join(parts) if parts else "flat / unpartitioned"
 
 
+_NOT_MEASURED = "Not yet measured"
+
+
 def _freshness(ds: dict[str, Any]) -> str:
+    """'fresh (data through 2026-12-18, checked 2026-12-21)'.
+
+    The check date is always shown with a verdict: the page is a snapshot, so a
+    reader can tell how old the verdict is.
+    """
     fr = ds.get("freshness") or {}
     verdict = fr.get("verdict")
-    if verdict and verdict != "unknown":
-        watermark = fr.get("watermark") or "—"
-        cadence = fr.get("cadence") or "—"
-        return f"{verdict} (watermark {watermark}, cadence {cadence})"
-    return "Not yet measured"
+    measured = bool(verdict) and verdict != "unknown"
+    parts = []
+    if fr.get("watermark"):
+        parts.append(f"data through {fr['watermark']}")
+    if measured and fr.get("observed_at"):
+        parts.append(f"checked {str(fr['observed_at'])[:10]}")
+    if measured:
+        return f"{verdict} ({', '.join(parts)})" if parts else str(verdict)
+    return parts[0] if parts else _NOT_MEASURED
+
+
+def _rows(ds: dict[str, Any]) -> str:
+    rows = ds.get("row_count")
+    return f"{rows:,}" if isinstance(rows, int) else _NOT_MEASURED
+
+
+def _seid_coverage(ds: dict[str, Any]) -> str:
+    if not (ds.get("provenance") or {}).get("has_seid"):
+        return "— (no `seid` column)"
+    cov = ds.get("seid_coverage")
+    return f"{cov:.1%}" if isinstance(cov, (int, float)) else _NOT_MEASURED
 
 
 def _md_escape(text: str) -> str:
@@ -89,12 +114,15 @@ def render_catalog_page(catalog: dict[str, Any]) -> str:
     source = catalog.get("source", "unknown")
     versions = catalog.get("producer_versions", {})
     ver = versions.get("manifest_version") or versions.get("index_version") or "unknown"
+    pipelines = catalog.get("pipeline_count") or len({d.get("pipeline") for d in datasets})
+    sha = catalog.get("bundle_sha256")
+    with_rows = any(isinstance(d.get("row_count"), int) for d in datasets)
 
     lines: list[str] = [
         "---",
         "description: >-",
-        "  Every dataset served over the SovAI data API, generated from the frozen",
-        "  serving-manifest contract — bucket, partitioning, column count and freshness.",
+        "  Every dataset served over the SovAI data API, generated from the live serving",
+        "  manifests — bucket, partitioning, columns and freshness.",
         "icon: table-list",
         "---",
         "",
@@ -109,22 +137,34 @@ def render_catalog_page(catalog: dict[str, Any]) -> str:
         "`python scripts/gen_catalog_docs.py`.",
         "{% endhint %}",
         "",
-        f"**Source:** `{source}` · **manifest/index version:** `{ver}` · "
-        f"**{len(datasets)} served endpoints**.",
+        f"**Source:** `{source}`"
+        + (f" (snapshot `{sha[:8]}`)" if sha else "")
+        + f" · **manifest/index version:** `{ver}` · "
+        f"**{len(datasets)} served endpoints** across **{pipelines} pipelines**.",
         "",
-        "Each endpoint is read with `sov.data(\"<endpoint>\")`. `Freshness` shows "
-        "*Not yet measured* until a producer export publishes the per-bucket manifest; "
-        "it fills in automatically once the live catalog is populated.",
+        "Each endpoint is read with `sov.data(\"<endpoint>\")`. Rows, SEID coverage "
+        "and freshness are the producer's own measurements, as of the *checked* date; "
+        "they update when the catalog is rebuilt. *Not yet measured* means the "
+        "producer has no measurement for that endpoint yet.",
         "",
-        "| Endpoint | Pipeline | Serving bucket | Partitioning | Columns | Freshness | Schema |",
-        "|----------|----------|----------------|--------------|--------:|-----------|--------|",
     ]
+    if with_rows:
+        lines += [
+            "| Endpoint | Pipeline | Serving bucket | Partitioning | Columns | Rows | Freshness | Schema |",
+            "|----------|----------|----------------|--------------|--------:|-----:|-----------|--------|",
+        ]
+    else:
+        lines += [
+            "| Endpoint | Pipeline | Serving bucket | Partitioning | Columns | Freshness | Schema |",
+            "|----------|----------|----------------|--------------|--------:|-----------|--------|",
+        ]
     for ds in datasets:
         endpoint = ds["endpoint"]
         slug = _slug(endpoint)
+        rows_cell = f" {_rows(ds)} |" if with_rows else ""
         lines.append(
             f"| `{endpoint}` | `{ds.get('pipeline','')}` | `{ds.get('serving_bucket','')}` "
-            f"| {_partitioning(ds)} | {ds.get('column_count', 0)} | {_freshness(ds)} "
+            f"| {_partitioning(ds)} | {ds.get('column_count', 0)} |{rows_cell} {_freshness(ds)} "
             f"| [columns](schema/{slug}.md) |"
         )
     lines.append("")
@@ -158,7 +198,14 @@ def render_schema_page(ds: dict[str, Any]) -> str:
         f"| **Serving bucket** | `{ds.get('serving_bucket','')}` |",
         f"| **Partitioning** | {_partitioning(ds)} |",
         f"| **Columns** | {ds.get('column_count', 0)} |",
+        f"| **Rows** | {_rows(ds)} |",
+        f"| **SEID coverage** | {_seid_coverage(ds)} |",
         f"| **Freshness** | {_freshness(ds)} |",
+    ]
+    aliases = (ds.get("provenance") or {}).get("aliases") or []
+    if aliases:
+        lines.append("| **Also callable as** | " + ", ".join(f"`{a}`" for a in aliases) + " |")
+    lines += [
         "",
         "## Columns",
         "",
@@ -181,9 +228,8 @@ def render_schema_page(ds: dict[str, Any]) -> str:
     else:
         lines += [
             "{% hint style=\"warning\" %}",
-            "No column dictionary is available for this endpoint yet. It is populated "
-            "once the per-bucket manifest is published (or the producer contracts expose "
-            "a matching pandera schema).",
+            "No column dictionary is available for this endpoint yet. It fills in "
+            "once the producer's serving manifest describes its columns.",
             "{% endhint %}",
         ]
     lines.append("")

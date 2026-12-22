@@ -20,7 +20,9 @@ Generated column table for the served endpoint `spending/compensation`. Edit the
 | **Serving bucket** | `sovai-government-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 17 |
-| **Freshness** | Not yet measured |
+| **Rows** | 78,716,955 |
+| **SEID coverage** | 96.9% |
+| **Freshness** | data through 2026-11-04 |
 
 ## Columns
 

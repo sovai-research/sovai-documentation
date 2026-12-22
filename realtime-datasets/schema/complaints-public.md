@@ -20,7 +20,9 @@ Generated column table for the served endpoint `complaints/public`. Edit the cat
 | **Serving bucket** | `sovai-consumer-financial-protection-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 26 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 100.0% |
+| **Freshness** | fresh (data through 2026-12-20, checked 2026-12-21) |
 
 ## Columns
 

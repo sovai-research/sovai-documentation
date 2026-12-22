@@ -20,7 +20,9 @@ Generated column table for the served endpoint `clinical/trials`. Edit the catal
 | **Serving bucket** | `sovai-clinical-trials-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 78 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 99.2% |
+| **Freshness** | fresh (data through 2026-12-21, checked 2026-12-21) |
 
 ## Columns
 

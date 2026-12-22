@@ -20,7 +20,9 @@ Generated column table for the served endpoint `insider/trading`. Edit the catal
 | **Serving bucket** | `sovai-insider-enam` |
 | **Partitioning** | by ticker, by date |
 | **Columns** | 72 |
-| **Freshness** | Not yet measured |
+| **Rows** | Not yet measured |
+| **SEID coverage** | 99.1% |
+| **Freshness** | fresh (data through 2026-12-18, checked 2026-12-21) |
 
 ## Columns
 

@@ -6,12 +6,12 @@ name: Catalog Drift
 # generated-artifact-consistency pattern as self-cleaning-new's
 # docs/PIPELINES.md test. Stale docs become a red build, not a discovery.
 #
-# This job does NOT rebuild scripts/catalog.json: that derivation needs the
-# producer repo's Python env (self-cleaning-new) or the live
-# sovai-catalog/index.json, and is refreshed by a maintainer running
-# `python scripts/build_catalog.py`. Here we only assert the committed pages
-# match a fresh render of the committed catalog snapshot — which needs nothing
-# but the Python standard library.
+# This job does NOT rebuild scripts/catalog.json: that reads the live serving
+# catalog (sovai-catalog/index.json + every per-bucket _meta/manifest.json)
+# through the sovai SDK with a token, and is refreshed by a maintainer running
+# `SOVAI_TOKEN=... python scripts/build_catalog.py`. Here we only assert the
+# committed pages match a fresh render of the committed catalog snapshot — which
+# needs nothing but the Python standard library.
 
 on:
   push:
