@@ -22,7 +22,7 @@ Counted in the served files on 2026-12-23.
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 17,969 | 98.9% | weekly |
 | [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 5.3 M | 6,584 | 5,348 | 99.8% | trading days |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1997-12-31 | 2026-11-30 | 1.8 M | 14,464 | 14,122 | 98.9% | monthly |
-| [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 17,973 | 98.9% | weekly |
+| [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 8.6 M | 17,909 | 17,681 | 100% | weekly |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) (`institutional/trading` and 1 more) | 2016-12-31 | 2026-09-30 | 187,374 | 4,999 | 4,033 | 99.5% | twice a quarter |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 6.5 M | 13,769 | 12,257 | 99.9% | weekly |
@@ -68,7 +68,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [News Sentiment](../realtime-datasets/equity-datasets/news-sentiment.md) (`news/sentiment`) | 1 day (two exports). | Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024. |
 | [Patents Data](../realtime-datasets/equity-datasets/patents-data.md) (`patents/grants`) | 6 days after the grant (one export). | Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list. |
 | [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design. |
-| [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included. |
+| [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's. |
 | [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history. |
 | [Wikipedia Views](../realtime-datasets/equity-datasets/wikipedia-views.md) (`wikipedia/views`) | 1 to 2 days (two exports). | Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. |
 | [Asset Rotation](../realtime-datasets/economic-datasets/asset-rotation.md) (`allocation/all`) | 21 to 25 days after the month end (two exports). | No. Past weights come from models trained on the whole history, and the last 96 months are forecasts. |
@@ -96,6 +96,7 @@ is and when a row is first known. The short version:
 * **Dated on the day it became public:** prices (after the close), congressional trades (filing day), lobbying (posting day), patents (publication or grant day),
   insider trading (week of filing), short interest (15 to 21 days after settlement), news and Wikipedia views (a day or more after `date`).
 * **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (about 45 days). Each page gives the delay to add.
+* **Dated on the first Friday by which the company had filed:** corporate risk, except its score for changed numbers.
 * **Dated on the first Friday by which the company had filed:** accounting values, ratios and factor signals. They hold the numbers as first reported, and a blank where the filing says nothing. History contains filings the vendor added later: see [How stable is the history](history-stability.md).
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
@@ -103,7 +104,6 @@ is and when a row is first known. The short version:
   * bankruptcy
   * institutional flow prediction
   * over-shorted
-  * corporate risk ranks
   * asset allocation, where the last 96 months are forecasts
 
 ## Companies that left the market
