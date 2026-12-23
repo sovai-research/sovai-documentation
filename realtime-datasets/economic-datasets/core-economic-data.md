@@ -16,7 +16,7 @@ icon: apartment
 
 **Publication lag.** 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.
 
-**Point-in-time.** No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.
+**Point-in-time.** No. Gaps are filled only from values that were out by then, but the published numbers are today's revised figures, and the one-month shift is a rule, not the real release date.
 
 **Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
 
@@ -30,7 +30,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-275 US economic series, monthly and quarterly, on one monthly grid: output, jobs, prices, interest rates, credit and housing. Gaps are filled, so the table has no empty cells: about 37% of the cells are filled values, and nothing marks them. Quarterly series hold the average of the quarter.
+275 US economic series, monthly and quarterly, on one monthly grid: output, jobs, prices, interest rates, credit and housing. Gaps are filled from the past only, and months before a series begins are empty. 34% of the cells are filled; `macro/features_observed` has the published numbers alone, so you can see which. Quarterly series hold the average of the quarter.
 
 The values are the latest revised ones, not the first ones published. Look a code up at `https://fred.stlouisfed.org/series/<code>`.
 

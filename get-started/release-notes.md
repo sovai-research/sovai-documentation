@@ -1,8 +1,20 @@
 ---
-description: What changed in the sovai package.
+description: What changed in the data and in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+## Data
+
+### **Economic indicators: gaps filled from the past only**
+
+**Live since: date to be filled in on the day of publication**
+
+* **[`macro/features`](../realtime-datasets/schema/macro-features.md):** gaps are now filled from the past only. Before, a filled month was guessed from values on both sides of it. 76,819 filled cells have a new value, by 0.05 standard deviations on average.
+* **Published numbers are unchanged,** 139,972 cells. They are now exactly FRED's figures; before, rounding put them off by at most 1 in 100,000.
+* **7,059 cells before a series' first value was out are now empty.** Before, they held a filled value.
+
+## The sovai package
 
 ### **Sovai 0.3.0**
 

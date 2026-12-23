@@ -532,7 +532,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.",
+   "pointInTime": "No. Gaps are filled only from values that were out by then, but the published numbers are today's revised figures, and the one-month shift is a rule, not the real release date.",
    "pointInTimeBasis": "tested on the served files"
   },
   "government-traffic": {

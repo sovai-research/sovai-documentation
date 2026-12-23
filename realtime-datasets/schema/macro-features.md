@@ -26,21 +26,24 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ```python
 import sovai as sov
-df = sov.data("macro/features", start_date="2015-01-01")
-df[["UNRATE", "CPIAUCSL", "GS10"]].tail()
+features = sov.data("macro/features")
+observed = sov.data("macro/features_observed")  # FRED's numbers only
+
+filled = observed.isna() & features.notna()
+filled["GDPC1"].tail(6)   # True in the two months between two quarterly values
 ```
 
 ## What the date means
 
 Month end, one month after the month the data describes. The row dated 30 November holds the figures for October.
 
-**When a row is known.** Not strictly point-in-time. The one-month shift is a fixed rule, not the real release date. Most monthly series for October are published during November, but some come out later, and quarterly series later still. The values are also the latest revised ones, not the first ones published.
+**When a row is known.** Not strictly. Gaps are filled only from values that were out by the month of the row. The published numbers themselves are today's revised figures, and the one-month shift is a rule, not the real release date: most monthly series for October are published during November, but some come out later, and quarterly series later still.
 
 **Publication lag.** 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.
 
-**Point-in-time.** No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.
+**Point-in-time.** No. Gaps are filled only from values that were out by then, but the published numbers are today's revised figures, and the one-month shift is a rule, not the real release date.
 
-**Can history change?** Yes, every month. The whole history is rebuilt from the newest release of the databases, so official revisions replace the old values, and the model that fills gaps is fitted again. First-published values are not kept.
+**Can history change?** Published numbers change when FRED revises them; the first ones are not kept. A filled cell is worked out once and then kept, until FRED publishes a number for it.
 
 ## Source
 
@@ -56,10 +59,10 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Gaps are filled with knowledge of the future. A missing month is the average of the last known value carried forward and an estimate from a neural network trained on the whole history, which looks at months before and after the gap.
-* A series that starts late is filled backwards to the first row, using its first real value. Early rows of such series are not data.
+* **Gaps are filled from the past only.** A missing month is the last value that was out by then, plus the series' average change per month up to then. Nothing later than the row is used.
+* **Months before a series' first value are empty.** This concerns 159 of the 275 columns: 122 of them start in April or June 1959, the last in April 2000 (measured 2026-12-23).
 * Quarterly series (about half of the columns) hold the average of the quarter in the last month of that quarter. The other two months are filled. A monthly series that comes from the quarterly database is also a quarter average, so it differs from the monthly figure FRED shows.
-* Filled values are not marked, and 37% of all cells are filled. You cannot tell them from published ones in this table.
+* **37% of the cells are not published numbers:** 34% are filled and 3% are empty (measured 2026-12-23). To see which ones, load `macro/features_observed`, the same table with FRED's numbers only: a cell that is empty there and not here was filled.
 * Because the figures are revised, a backtest on this table uses numbers that nobody had at the time.
 
 ## Columns
