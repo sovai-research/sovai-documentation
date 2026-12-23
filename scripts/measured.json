@@ -1651,9 +1651,9 @@
    "last": "2026-12-19",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 1710597,
-   "seid_share": 0.9672,
-   "seids": 7505,
+   "rows": 1718213,
+   "seid_share": 0.9638,
+   "seids": 7546,
    "tickers": 1
   },
   "complaints/public": {
@@ -1774,10 +1774,10 @@
    "last": "2026-12-20",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 18289777,
+   "rows": 18282161,
    "seid_share": 1.0,
-   "seids": 442,
-   "tickers": 414
+   "seids": 432,
+   "tickers": 403
   },
   "congress": {
    "columns": [
@@ -1862,7 +1862,7 @@
    "last": "2026-12-17",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 103779,
+   "rows": 103122,
    "seid_share": 0.9929,
    "seids": 4299,
    "tickers": 5174
@@ -1966,10 +1966,10 @@
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 9515654,
-   "seid_share": 0.9889,
-   "seids": 17973,
-   "tickers": 21098
+   "rows": 8375536,
+   "seid_share": 1.0,
+   "seids": 17656,
+   "tickers": 17884
   },
   "corprisk/events": {
    "columns": [
@@ -2159,8 +2159,8 @@
    "measured_on": "2026-12-23",
    "read_from": "date tree",
    "rows": 2096580,
-   "seid_share": 0.9902,
-   "seids": 17461,
+   "seid_share": 0.9999,
+   "seids": 17692,
    "tickers": 17925
   },
   "corprisk/misstatements": {
@@ -2286,10 +2286,10 @@
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 8198482,
-   "seid_share": 0.9891,
-   "seids": 16577,
-   "tickers": 17012
+   "rows": 7572392,
+   "seid_share": 1.0,
+   "seids": 16173,
+   "tickers": 16375
   },
   "corprisk/risks": {
    "columns": [
@@ -2346,10 +2346,10 @@
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 9515654,
-   "seid_share": 0.9889,
-   "seids": 17973,
-   "tickers": 21098
+   "rows": 8647281,
+   "seid_share": 1.0,
+   "seids": 17681,
+   "tickers": 17909
   },
   "factors/accounting": {
    "columns": [
@@ -22484,8 +22484,8 @@
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 14672847,
-   "seid_share": 0.9915,
-   "seids": 3621,
+   "seid_share": 0.9938,
+   "seids": 3633,
    "tickers": 3689
   }
  },
