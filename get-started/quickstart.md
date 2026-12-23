@@ -1,6 +1,6 @@
 # 🚀 Quick Start
 
-**Only works for paying subscribers, purchase your API key** [<mark style="color:purple;">**`here`**</mark>](https://sov.ai/subscribe)**.**&#x20;
+You need an API key. To ask for one, see [sov.ai](https://sov.ai) or email [d.snow@sov.ai](mailto:d.snow@sov.ai).
 
 <pre class="language-python"><code class="lang-python"><strong>import sovai as sov
 </strong><strong>sov.token_auth(token="add_your_subscriber_token_here")
@@ -33,15 +33,15 @@ sov.data("bankruptcy")
 
 ## Commands
 
-Utilize various commands to interact with datasets:, [`data`](quickstart.md#download-datasets) ,[`plots`](quickstart.md#visualizing-data), and [`reports`](quickstart.md#running-reports)`.`
-
+* `sov.datasets()`: List every dataset and when it was last built.
+* `sov.schema("bankruptcy")`: List the columns of a dataset.
 * `sov.data("bankruptcy")`: Retrieve a dataset by its name.
 * `sov.plot("bankruptcy", chart_type="compare")`: Generate plots for visual analysis.
 * `sov.report("bankruptcy", report_type="ranking")`: Access reports summarizing predictions.
 
 ## Authenticate Account: <mark style="color:blue;">`token_auth()`</mark>
 
-There are two ways to authenticate your requests. Get your token [here](https://sov.ai/home).
+There are two ways to log in with the token you were given.
 
 <pre class="language-python"><code class="lang-python">import sovai as sov
 
@@ -95,3 +95,4 @@ We can also make use of pandas' built-in functions to run queries on top of the 
 gs_df.query("ticker == 'MSFT'")
 ```
 
+Go on with the [data sheet](data-sheet.md), the [dataset catalog](../realtime-datasets/dataset-catalog.md) or [SEID](seid.md), the company ID that joins the datasets.

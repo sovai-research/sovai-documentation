@@ -20,7 +20,7 @@ layout:
 
 # Statistical Investment Screening
 
-**Only works for paying subscribers, purchase your API key** [<mark style="color:purple;">**`here`**</mark>](https://sov.ai/subscribe)**.**&#x20;
+You need an API key. To ask for one, see [sov.ai](https://sov.ai) or email [d.snow@sov.ai](mailto:d.snow@sov.ai).
 
 <pre class="language-python"><code class="lang-python">import sovai as sov
 <strong>sov.token_auth(token="add_your_subscriber_token_here")
@@ -53,8 +53,10 @@ sov.data("bankruptcy")
 
 ### Provided Datasets
 
+The [data sheet](get-started/data-sheet.md) gives history, size, coverage and freshness on one page. The [dataset catalog](realtime-datasets/dataset-catalog.md) lists every dataset, and [SEID](get-started/seid.md) explains the company ID that joins them.
+
 1. [Equity Datasets](realtime-datasets/equity-datasets/) - Data on publicly traded companies.
-2. [Economic Datasets](realtime-datasets/equity-datasets/) - Data for economic forecasting.
+2. [Economic Datasets](realtime-datasets/economic-datasets/) - Data for economic forecasting.
 3. [Sectorial Datasets](realtime-datasets/sectorial-datasets/) - Sector-specific data for predictive insights.
 
 ### Get Help

@@ -10,7 +10,9 @@ usage:
 
 Run it with the Python that has `sovai[full]` installed (Python 3.11+). Each block is
 written to the output as one JSON line with ok, error, seconds and what it drew; a
-summary per page is printed at the end. MAXGB (default 9) and PAGE_TIMEOUT (default
+summary per page is printed at the end. Signatures (a `def` or `class` line without a body)
+are not run. A block with the comment `# New after 0.2.88` is skipped on a release that
+does not have it yet. MAXGB (default 9) and PAGE_TIMEOUT (default
 1800 s) set the per-page limits.
 """
 import argparse, contextlib, glob, io, json, os, re, shutil, subprocess, sys, tempfile, textwrap, threading, time, traceback, warnings
@@ -18,6 +20,22 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = re.compile(r"^\s*([!%]|pip |sov\.(token_auth|basic_auth|read_key)\()")
+
+
+NEW = "# New after 0.2.88"
+
+
+def not_an_example(block, sov):
+    """True for a bare signature, and for a call the installed release does not have yet."""
+    if NEW in block and not hasattr(sov, "seid"):
+        return True
+    if not re.match(r"\s*(@\w+[^\n]*\n\s*)*(async def|def|class)\s", block):
+        return False
+    try:
+        compile(block, "signature", "exec")
+    except SyntaxError:
+        return True
+    return False
 
 
 def run_page(page, out, env_file):
@@ -42,6 +60,8 @@ def run_page(page, out, env_file):
         sov.read_key(env_file)
     g = {"__name__": "__main__", "sov": sov}
     for i, b in enumerate(blocks):
+        if not_an_example(b, sov):
+            continue
         code = textwrap.dedent("\n".join(l for l in b.splitlines() if not SKIP.match(l)))
         r = {"page": os.path.relpath(page, ROOT), "block": i, "code": code.strip()[:300]}
         before = (state["shown"], len(state["displayed"]), state["dash"])

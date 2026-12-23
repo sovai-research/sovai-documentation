@@ -1,8 +1,35 @@
 ---
-description: This page shows release notes >= 0.0
+description: What changed in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+### **Sovai 0.2.88**
+
+**Release Date: December 22, 2026**
+
+* **Plots, reports and tools**: every documented `sov.plot`, `sov.report` and DataFrame tool works again, also with pandas 3.
+* **Memory**: a large read needs about the size of the table, where it needed 2.5 times that. Large whole-table answers are written to disk first.
+* **Patents**: the full-text `description` column is left out unless you ask for it with `columns=`.
+* **Speed**: DTW distance is exact and about five times faster. Clustering of large companies finishes in under a minute.
+* **Install**: `sovai[full]` now brings everything the SEC and feature-extraction tools need.
+
+### **Sovai 0.2.87**
+
+**Release Date: October 8, 2026**
+
+* `accounting/weekly`, `insider/trading` and `clinical/trials` read directly from object storage.
+
+### **Sovai 0.2.86**
+
+**Release Date: October 5, 2026**
+
+* **Storage**: all data is read from Cloudflare R2.
+* **Discovery**: `sov.datasets()` lists what is served, `sov.schema()` lists the columns.
+* **SEID**: government tables can be read by company ID with `by="seid"`. See [SEID](seid.md).
+* **Login**: the token is sent in a header, not in the address, and a busy server no longer gives an empty table.
+
+Every release is on [PyPI](https://pypi.org/project/sovai/#history). Releases between 0.2.6 and 0.2.86 have no notes here.
 
 ### **Sovai 0.2.6**
 

@@ -32,8 +32,6 @@ The software is built by alumni from the **Alan Turing Institute**, the Oxford-M
 
 <figure><img src="../.gitbook/assets/about_3 (2).png" alt=""><figcaption></figcaption></figure>
 
-SovAI is and will remain the most robust and most affordable subscription product on the market.
-
 <figure><img src="../.gitbook/assets/about_4 (2).png" alt=""><figcaption></figcaption></figure>
 
 Finally, we have benefited from the input of the following **four academic advisors** who have been supporting us since the birth of SovAI.
