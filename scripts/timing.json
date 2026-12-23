@@ -556,7 +556,7 @@
   "turing-risk-index": {
    "endpoint": "risks",
    "docs": "realtime-datasets/economic-datasets/turing-risk-index",
-   "publicationLag": "None: the row for a day is served on that day (two exports), filled with the last known inputs and completed by later runs.",
+   "publicationLag": "None: the row for a day is served on that day (two exports), with the newest releases public by then. The next run adds that day's own values.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 0,
@@ -572,8 +572,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "No. The whole history is rescaled on every run, so past values are not the ones that were visible at the time.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. The scale and the models use only the past, and each release enters on the day it was public. Most figures are today's revised ones, so the values are not what a reader saw on that day.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "box-office-stats": {
    "endpoint": "movies/boxoffice",

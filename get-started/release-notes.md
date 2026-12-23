@@ -1,8 +1,28 @@
 ---
-description: What changed in the sovai package.
+description: What changed in the data and in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+## Data
+
+### **Corrected history: Turing risk index**
+
+**Live since: date to be filled in on the day of publication**
+
+The values of [`risks`](../realtime-datasets/schema/risks.md), `risks/market`, `risks/business` and `risks/politics` change on every date. Column names, types and dates stay the same.
+
+* **Past data only.** Each row is placed on a scale made from the trend and range up to its own day. Before, the scale came from the whole history, so 1998 already knew 2008 and 2020. The late 1990s and the years 2001 and 2002 now score higher.
+* **Each release enters on the day it was public** and stays until the next one. Before, the days between two releases already moved towards the next one.
+* **Blank instead of filler.** A column is blank until its input has five years of its own history. Before, its first value was repeated back to 1960.
+* **Two columns have ended** because their public files stopped: `NAIIM_NEG` is blank from 2026-08-29 and `AAII_NEG` from 2026-09-19.
+* **`CAPE` was wrong.** It is now built from the number Robert Shiller publishes.
+* **`MISERY_INDEX`** now adds inflation to unemployment. Before, it added the level of prices.
+* **The publisher's own headline number** replaces an average of several columns in the Federal Reserve and European Commission surveys, bond distress and several uncertainty indexes. You can check each one at its source.
+* **`CHINA_POLICY_UNC_M` is a different index,** because the old one stopped in May 2026.
+* **The recession and GARCH models** are fitted again each January on what was known by then. Before, they were fitted once on the whole history.
+
+## The sovai package
 
 ### **Sovai 0.3.0**
 
