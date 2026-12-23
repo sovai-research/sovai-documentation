@@ -36,15 +36,15 @@ df[["average", "accountantchange", "nonreliancestatement"]].tail()
 
 The Friday that ends the week the row describes.
 
-**When a row is known.** By the end of that Friday. The unfinished week is never served. A filing counts from the day it was made; a report can come out on Friday after the close, so act on a row from the next trading day.
+**When a row is known.** After that Friday's close. The weekly run is on Saturday, and the unfinished week is never served. Fundamentals enter in the week they were filed, not at quarter end. The restatement measures are the exception: see the caveats.
 
-**Can history change?** A new week or a new filing leaves earlier rows alone. A score is a place among the companies of its week, so a row that the vendor adds or corrects later moves the others of that week a little.
+**Can history change?** Yes, all of it, every week. Each run recomputes the full history, and every score is ranked against all companies and all dates together, so a past value moves whenever new rows are added or fundamentals are restated.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
+Quarterly fundamentals, daily prices and valuation ratios, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and restatement measures, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
 
 ## Coverage
 
@@ -56,10 +56,13 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 ## Before you use it
 
-* **Every score is a place within its own week.** 0.9 is above 90% of the companies that had an event in the same week. A new week changes no earlier score.
+* Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.
+* Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.
+* A measure that cannot be computed gets the average rank. A middling value can mean "no data" rather than "average risk".
+* Sector medians use each company's sector as classified today, applied to all of its history.
 * Good-news columns are reversed: a high value means fewer of those events. Check the direction in each column's meaning.
-* No filing of a kind counts as zero, because it is known that nothing was filed. Mergers, acquisitions, spin-offs, splits and ticker changes are counted over the past 360 days.
-* The sector is the one the company has today, applied to its whole history.
+* When a company had none of an event in a week, the sector's average count for that week is used instead of zero before ranking.
+* The 360-day counts of mergers, acquisitions, spin-offs and ticker changes begin only about 360 days after a company's first corporate action, so that first action is effectively not counted.
 
 ## Columns
 
@@ -67,8 +70,8 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that ends the week the row describes. |
-| `average` | float32 | rank, 0 to 1 | Overall event risk: the mean of all event columns in this table, ranked within the week. 0 is the lowest risk, 1 the highest. |
-| `industry_adj_avg` | float32 | rank, 0 to 1 | Event risk against the sector: the average gap between the company's event columns and the median of its sector that week, ranked within the week. 1 is the riskiest relative to peers. |
+| `average` | float32 | rank, 0 to 1 | Overall event risk: the mean of all event columns in this table, ranked again. 0 is the lowest risk, 1 the highest. |
+| `industry_adj_avg` | float32 | rank, 0 to 1 | Event risk against the sector: the average gap between the company's event columns and the median of its sector that week, ranked again. 1 is the riskiest relative to peers. |
 | `accountantchange` | float32 | rank, 0 to 1 | Rank of filings that report a change of the certifying accountant (auditor), averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
 | `agreementtermination` | float32 | rank, 0 to 1 | Rank of filings that report termination of a material definitive agreement, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
 | `assetacquisitioncompletion` | float32 | rank, 0 to 1 | Rank of filings that report completion of an acquisition or disposal of assets, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
@@ -106,6 +109,6 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 | `acquisitions` | float32 | rank, 0 to 1 | Rank of the number of acquisitions made in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many. |
 | `mergers` | float32 | rank, 0 to 1 | Rank of the number of mergers in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many. |
 | `spinoffs` | float32 | rank, 0 to 1 | Rank of the number of spin-offs in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many. |
-| `split` | float32 | rank, 0 to 1 | Rank of the number of share splits in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many. |
+| `split` | float32 | rank, 0 to 1 | Rank of share splits, averaged over 180 days. Only a split dated on the Friday itself is seen, so most splits are missed. Treated as good news: a value near 1 means few, near 0 many. |
 | `tickerchange` | float32 | rank, 0 to 1 | Rank of the number of ticker changes in the past 360 days, averaged over 180 days. Treated as bad news: a value near 1 means many. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

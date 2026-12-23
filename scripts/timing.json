@@ -187,7 +187,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change, because those indexes are rescaled on every run. History contains filings the vendor added later.",
+   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.",
    "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "financial-ratios": {
@@ -428,8 +428,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. Each row uses only what was filed by that Friday and is ranked within its own week. But a number the company later reported differently counts from the filing one year later, by a rule, and the sector is today's.",
-   "pointInTimeBasis": "read from the pipeline code, not tested"
+   "pointInTime": "Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.",
+   "pointInTimeBasis": "tested on the served files"
   },
   "short-selling": {
    "endpoint": "short/over_shorted",

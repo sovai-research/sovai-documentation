@@ -58,7 +58,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 * The scores rank correlations, not betas. A high score means the stock moved with the index, not that it is riskier.
 * A score needs 36 weeks of returns in a row. Before that, or when a value of the index is missing in those 36 weeks, it is blank.
-* The risk indexes are SovAI's own. Their history is rescaled on every run, which can change past scores.
+* The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.
 
 ## Columns
 

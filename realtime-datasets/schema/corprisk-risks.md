@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: three risk scores (accounting, events, and numbers the company later reported differently), the same scores against the sector, and their averages.
+  One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, numbers that changed after they were first report
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Corporate risk scores, weekly
 
-One row per company and week: three risk scores (accounting, events, and numbers the company later reported differently), the same scores against the sector, and their averages.
+One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, numbers that changed after they were first reported, or troubling filings.
 
 | | |
 |---|---|
@@ -36,19 +36,19 @@ df[["accounting", "misstatement", "events", "risk"]].tail()
 
 The Friday that ends the week the row describes.
 
-**When a row is known.** By the end of that Friday. The unfinished week is never served. A filing counts from the day it was made; a report can come out on Friday after the close, so act on a row from the next trading day.
+**When a row is known.** After that Friday's close. The weekly run is on Saturday, and the unfinished week is never served. Fundamentals enter in the week they were filed, not at quarter end. The restatement measures are the exception: see the caveats.
 
 **Publication lag.** 3 to 5 days after the week ends (three exports).
 
-**Point-in-time.** Partly. Each row uses only what was filed by that Friday and is ranked within its own week. But a number the company later reported differently counts from the filing one year later, by a rule, and the sector is today's. (Read from the pipeline code, not tested.)
+**Point-in-time.** Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.
 
-**Can history change?** A little, through `misstatement`. That comparison uses the newest number the vendor has for the old quarter. When a company changes that number once more, the rows since the first comparison change too. A score is a place among the companies of its week, so others of that week can move with it.
+**Can history change?** Yes, all of it, every week. Each run recomputes the full history, and every score is ranked against all companies and all dates together, so a past value moves whenever new rows are added or fundamentals are restated.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
+Quarterly fundamentals, daily prices and valuation ratios, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and restatement measures, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
 
 ## Coverage
 
@@ -60,11 +60,13 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 ## Before you use it
 
-* **Every score is a place within its own week.** 0.9 is above 90% of the companies of that date. A new week changes no earlier score.
-* **Blank means unknown.** A score needs at least half of its parts, and `risk` two of its three. Nothing stands in for a missing number.
-* **The company later reported a different number. That is all this measures.** The reason can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the name of the column or table says.
-* `events` keeps its last value until the company's next event, however long that takes.
-* The sector is the one the company has today, applied to its whole history.
+* Early rows of a company are filled backward from its first later event or restatement score, and any score still missing gets the median of the whole sample. Those rows contain later information.
+* Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.
+* Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.
+* A measure that cannot be computed gets the average rank. A middling value can mean "no data" rather than "average risk".
+* Sector medians use each company's sector as classified today, applied to all of its history.
+* A different later number can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the name of the column or table says.
+* The restatement score compares first-reported figures with later restated ones and is dated just after quarter end, before either was filed. See `corprisk/misstatements`.
 
 ## Columns
 
@@ -74,10 +76,10 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 | `date` | datetime | - | Friday that ends the week the row describes. |
 | `accounting` | float32 | rank, 0 to 1 | Accounting risk: `average` from `corprisk/accounting`. 0 is the lowest risk, 1 the highest. |
 | `accounting_ind_adjs` | float32 | rank, 0 to 1 | Accounting risk against the sector: `industry_adj_avg` from `corprisk/accounting`. 1 is the riskiest relative to peers. |
-| `misstatement` | float32 | rank, 0 to 1 | How much worse the numbers look that the company later reported differently: `average` from `corprisk/misstatements`. 0 is the lowest risk, 1 the highest. |
-| `misstatement_ind_adjs` | float32 | rank, 0 to 1 | The same against the sector: `industry_adj_avg` from `corprisk/misstatements`. 1 is the riskiest relative to peers. |
-| `events` | float32 | rank, 0 to 1 | Event risk: `average` from `corprisk/events`, kept until the next event. 0 is the lowest risk, 1 the highest. |
-| `events_ind_adjs` | float32 | rank, 0 to 1 | Event risk against the sector: `industry_adj_avg` from `corprisk/events`, kept until the next event. 1 is the riskiest relative to peers. |
-| `risk` | float32 | score, 0 to 1 | Overall risk: the average of `accounting`, `misstatement` and `events`, if at least two are known. 0 is the lowest risk, 1 the highest. |
-| `risk_ind_adjs` | float32 | score, 0 to 1 | Overall risk against the sector: the average of the three sector scores, if at least two are known. 1 is the riskiest relative to peers. |
+| `misstatement` | float32 | rank, 0 to 1 | Restatement risk: `average` from `corprisk/misstatements`. 0 is the lowest risk, 1 the highest. |
+| `misstatement_ind_adjs` | float32 | rank, 0 to 1 | Restatement risk against the sector: `industry_adj_avg` from `corprisk/misstatements`. 1 is the riskiest relative to peers. |
+| `events` | float32 | rank, 0 to 1 | Event risk: `average` from `corprisk/events`, carried forward in weeks without an event. 0 is the lowest risk, 1 the highest. |
+| `events_ind_adjs` | float32 | rank, 0 to 1 | Event risk against the sector: `industry_adj_avg` from `corprisk/events`, carried forward in weeks without an event. 1 is the riskiest relative to peers. |
+| `risk` | float32 | score, 0 to 1 | Overall risk: the simple average of `accounting`, `misstatement` and `events`. 0 is the lowest risk, 1 the highest. |
+| `risk_ind_adjs` | float32 | score, 0 to 1 | Overall risk against the sector: the simple average of the three sector-adjusted scores. 1 is the riskiest relative to peers. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

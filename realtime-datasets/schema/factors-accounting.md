@@ -40,7 +40,7 @@ Friday that closes the week. Prices are the last of that week. Company figures a
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change, because those indexes are rescaled on every run. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
+**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
 
 **Can history change?** A new week or a new filing leaves earlier scores alone. A score is a place among the companies of its date, so a row that the vendor adds or corrects later moves the others of that date a little.
 
