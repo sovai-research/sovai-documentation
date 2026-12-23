@@ -110,8 +110,8 @@ is and when a row is first known. The short version:
 ## Companies that left the market
 
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading, short selling and Wikipedia views keep them too. The exceptions hold survivors only, so their history looks better than it was:
-13F holdings and government websites. Price breakout holds a company only from the time a run first scored it.
+corporate risk, bankruptcy, insider trading and short selling keep them too. The exceptions hold survivors only, so their history looks better than it was:
+13F holdings and government websites. Wikipedia views miss many companies that were bought or failed. Price breakout holds a company only from the time a run first scored it.
 
 ## Delivery
 
@@ -132,3 +132,4 @@ corporate risk, bankruptcy, insider trading, short selling and Wikipedia views k
 * **Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample.
 * **657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count.
 * **Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+* **Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table.

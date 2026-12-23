@@ -3,7 +3,7 @@ date_means = "The calendar day on which the page was viewed. Weekends and holida
 available = "Wikimedia publishes a day's views about one to two days later. This dataset is refreshed weekly, on Friday, so a day appears here between a few days and just over a week after it happened."
 revisions = "Small changes each week. Every run fetches the full history again and recomputes all days. View counts rarely change, but a past day's ranks move when companies are added or removed, or when a company's article is corrected."
 frequency = "Daily rows, refreshed once a week on Friday."
-coverage = "Companies that Wikidata records as listed on the NYSE, Nasdaq or a US over-the-counter market, with a ticker and an English Wikipedia article. Companies that have since been delisted are included. Companies without an English article are not."
+coverage = "Companies that Wikidata records as listed on the NYSE, Nasdaq or a US over-the-counter market, with a ticker and an English Wikipedia article. Some companies that have since been delisted are included, many are not. Companies without an English article are not."
 seid = "Attached from the ticker, using the dates each company held it. Where the ticker does not settle it, the company identifiers on Wikidata (such as CIK, LEI and ISIN) are used. A ticker later reused by another company is tied to the company the article is about. Empty when neither settles it."
 code = [
   "src/pipelines/wikipedia/stages/step1_fetch.py",
