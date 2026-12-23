@@ -58,7 +58,7 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 * The values explain the small LightGBM model behind `multiplier`, on its own scale, not `probability` itself. It is fitted for each year on the past alone.
 * The input behind `netincdis` has the vendor's sign: above zero is a **loss** from discontinued operations. The value in this table reads like the others: above zero raises the risk.
-* `base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.
+* `base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage. Times `multiplier` from `bankruptcy`, times 100, it is `probability`.
 
 ## Columns
 

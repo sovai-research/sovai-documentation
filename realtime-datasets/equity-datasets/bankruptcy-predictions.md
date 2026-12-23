@@ -101,19 +101,6 @@ import sovai as sov
 df_bankrupt = sov.data('bankruptcy', full_history=True)
 ```
 
-### Daily Probabilities
-
-{% hint style="warning" %}
-Daily probabilities are no longer updated: `bankruptcy/daily` ends on 2025-10-13. The monthly probabilities, `sov.data('bankruptcy')`, are current through 2026-11-30.
-{% endhint %}
-
-```python
-import sovai as sov
-df_bankrupt = sov.data('bankruptcy/daily', tickers=["MSFT","TSLA","META"])
-```
-
-The daily probabilities are experimental, and have a very short history of just a couple of months.
-
 ### Feature Importance (Shapleys)
 
 ```python
@@ -121,7 +108,7 @@ import sovai as sov
 df_importance = sov.data('bankruptcy/shapleys', tickers=["MSFT","TSLA","META"])
 ```
 
-Feature Importance (Shapley Values) calculates the contribution of each input variable (features) such as Debt, Assets, and Revenue. The values explain the small model behind `multiplier`, on its own scale, not `probability` itself.
+Feature Importance (Shapley Values) calculates the contribution of each input variable (features) such as Debt, Assets, and Revenue. The values explain the small model behind `multiplier`, on its own scale, not `probability` itself. To get from one to the other: (`base` plus the sum of the contributions) times `multiplier` times 100 is `probability`.
 
 <figure><img src="../../.gitbook/assets/bankruptcy_predictions_2 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -144,7 +131,9 @@ sov.report("bankruptcy", report_type="change")
 
 ## Plots
 
-### Bankruptcy Comparison
+The charts are drawn from the rows of `bankruptcy` and `bankruptcy/shapleys`, for one company or for 1 to 20 tickers. They call `probability` a score, "not a percentage": the order of the companies holds, the level does not.
+
+### Compare companies
 
 ```python
 import sovai as sov
@@ -153,16 +142,31 @@ sov.plot('bankruptcy', chart_type='compare')
 
 <figure><img src="../../.gitbook/assets/bankruptcy_predictions_4 (2).png" alt=""><figcaption></figcaption></figure>
 
-### Timed Feature Importance
+### Score and stock
+
+The score by month, beside what 1 dollar put into the stock has become.
 
 ```python
 import sovai as sov
-df = sov.plot("bankruptcy", chart_type="shapley", tickers=["TSLA"])
+sov.plot("bankruptcy", chart_type="line", tickers=["DDD"])
+```
+
+<figure><img src="../../.gitbook/assets/bankruptcy_predictions_7 (2).png" alt=""><figcaption></figcaption></figure>
+
+### What moves the score, by month
+
+What raises and lowers the score, by group of inputs and month.
+
+```python
+import sovai as sov
+sov.plot("bankruptcy", chart_type="shapley", tickers=["TSLA"])
 ```
 
 <figure><img src="../../.gitbook/assets/bankruptcy_predictions_5 (2).png" alt=""><figcaption></figcaption></figure>
 
-### Total Feature Importance
+### What moves the score now
+
+A map of the inputs by how much they moved the score, on average over the last three months. Red raises it, green lowers it.
 
 ```python
 import sovai as sov
@@ -171,79 +175,13 @@ sov.plot("bankruptcy", chart_type="stack", tickers=["DDD"])
 
 <figure><img src="../../.gitbook/assets/bankruptcy_predictions_6 (2).png" alt=""><figcaption></figcaption></figure>
 
-### Bankruptcy and Returns
+### Two more charts
 
 ```python
 import sovai as sov
-df= sov.plot("bankruptcy", chart_type="line", tickers=["DDD"])
+sov.plot("bankruptcy", chart_type="box", tickers=["DDD"])        # the seven inputs that raised the score most, last twelve months
+sov.plot("bankruptcy", chart_type="waterfall", tickers=["DDD"])  # how the newest score comes about
 ```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_7 (2).png" alt=""><figcaption></figcaption></figure>
-
-### **PCA Statistical Similarity**
-
-```python
-import sovai as sov
-df= sov.plot("bankruptcy", chart_type="line", tickers=["DDD"])
-```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_8 (2).png" alt=""><figcaption></figcaption></figure>
-
-### Correlation Similarity
-
-```python
-import sovai as sov
-sov.plot("bankruptcy", chart_type="similar", tickers=["DDD"])
-```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_9 (2).png" alt=""><figcaption></figcaption></figure>
-
-### Trend Similarity
-
-```python
-import sovai as sov
-sov.plot("bankruptcy", chart_type="facet", tickers=["DDD"])
-```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_10 (2).png" alt=""><figcaption></figcaption></figure>
-
-## Model Performance
-
-### **Confusion Matrix**
-
-```python
-import sovai as sov
-sov.plot("bankruptcy", chart_type="confusion_global")
-```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_11 (2).png" alt=""><figcaption></figcaption></figure>
-
-### **Threshold Plots**
-
-```python
-import sovai as sov
-sov.plot("bankruptcy", chart_type="classification_global")
-```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_12 (3).png" alt=""><figcaption></figcaption></figure>
-
-### **Lift Curve**
-
-```python
-import sovai as sov
-sov.plot("bankruptcy", chart_type="lift_global")
-```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_13 (2).png" alt=""><figcaption></figcaption></figure>
-
-### Global Explainability
-
-```python
-import sovai as sov
-sov.plot("bankruptcy", chart_type="time_global")
-```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_14 (2).png" alt=""><figcaption></figcaption></figure>
 
 ## Computations
 

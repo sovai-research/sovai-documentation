@@ -20,6 +20,7 @@ The whole history of [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md), 
 * **`probability_convolution` and `probability_encoder` are empty.** They were fitted once on all history and cannot be fitted on the past alone. `probability` is now the average of the other two models.
 * **`probability_fundamental` and `sans_market` are filled for every scored month.** Before, they ended in September 2025.
 * **The label in `bankruptcy/description` is empty while its 24 months are running.**
+* **Withdrawn, because they came from the old model:** `bankruptcy/daily`, `bankruptcy/versions` and `bankruptcy/shapleys/tickers`, and all charts except `line`, `shapley`, `stack`, `box`, `waterfall` and `compare`. A call answers with the reason (status 410). Use `bankruptcy` and `bankruptcy/shapleys`.
 * **What the ranking is worth** is now [on the page](../realtime-datasets/equity-datasets/bankruptcy-predictions.md#how-good-is-the-ranking).
 
 ### **Corrected history: corporate risk**
