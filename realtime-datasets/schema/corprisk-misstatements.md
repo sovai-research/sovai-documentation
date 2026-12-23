@@ -14,10 +14,10 @@ One row per company and week: how far 21 figures of a past quarter differ from w
 |---|---|
 | **Call** | `sov.data("corprisk/misstatements")` |
 | **History** | 1998-01-02 to 2026-12-18 |
-| **Rows** | 8,198,482 |
-| **Tickers** | 17,012 |
-| **Companies and organisations (SEIDs)** | 16,577 |
-| **Rows with a SEID** | 98.9% |
+| **Rows** | 7,572,392 |
+| **Tickers** | 16,375 |
+| **Companies and organisations (SEIDs)** | 16,173 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed once a week on Saturday. |
 | **Filter by** | ticker, date |

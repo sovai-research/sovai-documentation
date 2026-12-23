@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: corporate risk**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-23**
 
 The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. **15 columns now run the other way.** If you use one of them, turn your signal round.
 

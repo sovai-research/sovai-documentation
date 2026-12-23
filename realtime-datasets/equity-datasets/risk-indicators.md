@@ -11,10 +11,10 @@ icon: shield-cross
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`corprisk/risks`](../schema/corprisk-risks.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 98.9% |
-| [`corprisk/accounting`](../schema/corprisk-accounting.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 98.9% |
-| [`corprisk/events`](../schema/corprisk-events.md) | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,925 | 99.0% |
-| [`corprisk/misstatements`](../schema/corprisk-misstatements.md) | 1998-01-02 to 2026-12-18 | 8,198,482 | 17,012 | 98.9% |
+| [`corprisk/risks`](../schema/corprisk-risks.md) | 1998-01-02 to 2026-12-18 | 8,647,281 | 17,909 | 100% |
+| [`corprisk/accounting`](../schema/corprisk-accounting.md) | 1998-01-02 to 2026-12-18 | 8,375,536 | 17,884 | 100% |
+| [`corprisk/events`](../schema/corprisk-events.md) | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,925 | 99.9% |
+| [`corprisk/misstatements`](../schema/corprisk-misstatements.md) | 1998-01-02 to 2026-12-18 | 7,572,392 | 16,375 | 100% |
 
 **Publication lag.** 3 to 5 days after the week ends (three exports).
 
