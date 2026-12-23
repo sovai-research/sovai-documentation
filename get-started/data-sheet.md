@@ -98,9 +98,13 @@ is and when a row is first known. The short version:
 * **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (about 45 days). Each page gives the delay to add.
 * **Not known on their date:** accounting values and ratios. Between two filings they move in a straight line towards the next one.
 * **Restated:** contract awards show the latest state of each award; the risk indexes are rescaled over the whole history on every run; economic indicators are today's vintage. Do not treat their history as what was known then.
-* **Model score fitted on the past only:** the insider flow prediction. On each date the model knows only outcomes that had ended by then.
-* **Other model scores are in-sample:** breakout, bankruptcy, institutional flow predictions, over-shorted, corporate risk ranks and asset allocation were fitted or ranked on the
-  history they describe. They are not a track record. The last 96 months of the allocation tables are forecasts.
+* **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
+  * price breakout
+  * bankruptcy
+  * institutional flow prediction
+  * over-shorted
+  * corporate risk ranks
+  * asset allocation, where the last 96 months are forecasts
 
 ## Companies that left the market
 
