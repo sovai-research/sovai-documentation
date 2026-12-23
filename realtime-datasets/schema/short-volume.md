@@ -60,6 +60,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * Short sale volume is not short interest. Much of it is closed again within the day.
 * A group ratio is empty where the group had no venue yet (market maker before November 2019) or the company had no short sale that day.
 * A venue's row that reports more shares sold short than traded is left out: about 6,200 rows, mostly units and warrants on their first day.
+* The price vendor dates a few changes of symbol wrongly, so traded weeks are missing: MCF (2011 to 2020), PTIX (to April 2021, in part), IESC (to May 2016), PARR (to November 2015) and CRD.A (to September 2015).
 
 ## Columns
 

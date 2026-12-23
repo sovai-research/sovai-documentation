@@ -60,12 +60,15 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* @@SKILL@@
+* Measured skill of `over_shorted`, on years up to 2022 only: the mean weekly rank correlation with the return of the 13 weeks that follow was -0.029 (666 weeks, January 2010 to September 2022, standard deviation 0.038), and -0.011 since 2020. So stocks with a high score did slightly worse, and little of that is left in the later years. The 13-week returns overlap, so the weeks are not independent, and companies that stopped trading within the 13 weeks are not counted.
 * `short_percentage` counts all shares outstanding, not only the free float, so it is lower than figures quoted against the float.
-* `short_percentage` can be above 1. That is possible, because a share can be lent and sold short more than once (GameStop in January 2021), but in most of these rows (@@OVER@@) the position and the share count are from different days around a reverse split or an issue of shares, or the vendor's market value is rounded. Treat such rows with care.
-* Empty means unknown. Without a market value from the vendor (@@NOMV@@ of rows, mostly small, foreign and older companies) the share count, the percentage, the prediction and the score are empty, and short interest and days to cover are still given.
+* `short_percentage` can be above 1. That is possible, because a share can be lent and sold short more than once (GameStop in January 2021), but in most of these rows (900 of 1,102) the position and the share count are from different days around a reverse split or an issue of shares, or the vendor's market value is rounded. Treat such rows with care.
+* Empty means unknown. Without a market value from the vendor (6.8% of rows, mostly small, foreign and older companies) the share count, the percentage, the prediction and the score are empty, and short interest and days to cover are still given.
 * In the first quarter of the history, December 1998 to February 1999, there is no past to fit on. There each week is predicted from the weeks up to and including it, by a model that has not seen the company it predicts.
 * Which company a figure belongs to is confirmed by FINRA's own files since 29 December 2017. For the years before, it rests on symbols, CUSIP numbers and merger dates. Where these do not name one company, the company has no row.
+* Before 29 December 2017 the short interest of small companies that later failed is missing more often than that of others: the WRDS file has no figure for them. Since then the two groups are covered alike.
+* The vendor's market value does not fit the day for a few companies with many reverse splits and share issues, such as DRYS, TOPS, SHIP, ORIG and ROSGQ. Their share count and `short_percentage` can be far off before the last of these events.
+* Before October 2014 the price vendor raised the earlier volume of some companies at a spin-off or a special dividend. SovAI takes this out for 119 companies where it is proven. For 420 others, all before October 2014, it could not be tested (1.7% of rows). There `volume` can be too high and `days_to_cover` too low, typically by 1.3 times and in some cases by much more.
 * Volumes come from a source that keeps few digits after a very large reverse split. For such companies the volume of the years before the split, and days to cover with it, are approximate.
 * For companies with more than one class of shares, short interest is that of the class of the ticker, and shares outstanding come from the vendor's market value, which can cover all classes.
 
@@ -83,6 +86,6 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `short_prediction` | float32 | percentile (0 to 1) | The rank by `short_percentage` that a LightGBM model expects from the company's prices, volume, ratios and accounts. The model is fitted again each quarter on the last five years before it. |
 | `days_to_cover` | float32 | trading days | Short interest divided by the average daily volume of the last eight weeks: how many days of normal trading it would take to buy the shares back. Until December 2026 this column was upside down. |
 | `market_cap` | float32 | USD millions | Market capitalisation at the end of the week. |
-| `total_revenue` | float32 | reporting currency | @@REVENUE@@ |
+| `total_revenue` | float32 | reporting currency | Revenue in the quarter, from the company's newest filing made by that Friday, as first reported. Empty where there is none (13.5% of rows). |
 | `volume` | float32 | shares per day | Average number of shares traded per day over the week, as traded on those days, not adjusted for later splits. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

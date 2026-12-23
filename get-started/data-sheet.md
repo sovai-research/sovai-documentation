@@ -103,7 +103,6 @@ is and when a row is first known. The short version:
   * bankruptcy
   * insider flow prediction
   * institutional flow prediction
-  * over-shorted
   * corporate risk ranks
   * asset allocation, where the last 96 months are forecasts
 
