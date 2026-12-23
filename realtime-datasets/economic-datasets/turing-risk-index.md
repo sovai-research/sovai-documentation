@@ -10,10 +10,10 @@ description: >-
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`risks`](../schema/risks.md) | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
-| [`risks/market`](../schema/risks-market.md) | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
-| [`risks/business`](../schema/risks-business.md) | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
-| [`risks/politics`](../schema/risks-politics.md) | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
+| [`risks`](../schema/risks.md) | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
+| [`risks/market`](../schema/risks-market.md) | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
+| [`risks/business`](../schema/risks-business.md) | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
+| [`risks/politics`](../schema/risks-politics.md) | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 
 **History.** Most inputs start later and are filled backwards before that; the VIX is real from 1990-01-02.
 

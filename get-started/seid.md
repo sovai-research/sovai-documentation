@@ -129,7 +129,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
 | [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026, against ticker history |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.2% | 3,621 | from the ticker and date, then Wikidata identifiers | not checked |
-| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.1% | 4,267 | from the ticker | 96.7% of rows, against ticker history |
+| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.3% | 4,299 | from the ticker | 96.7% of rows, against ticker history |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |
@@ -138,7 +138,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | 97.3% (93.3 to 99.0) |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 442 | by company name | 100% in the sample (97.5 to 100) |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.7% | 7,505 | by company name | not checked |
-| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 292 | from the distributor's ticker | not checked |
+| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 293 | from the distributor's ticker | not checked |
 
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
 organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In congressional trades and

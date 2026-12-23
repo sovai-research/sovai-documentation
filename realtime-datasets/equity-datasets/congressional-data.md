@@ -10,12 +10,12 @@ icon: users-between-lines
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="warning" %}
-**Some recent trades appear twice.** The table has about 940 rows too many, a large part of them since October 2026. Keep one row per ticker, member, trade day, direction and amount before you count.
+**657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-17 | 104,722 | 5,174 | 99.1% |
+| [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-17 | 103,779 | 5,174 | 99.3% |
 
 **Publication lag.** 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
 

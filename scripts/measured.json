@@ -1862,9 +1862,9 @@
    "last": "2026-12-17",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 104722,
-   "seid_share": 0.9908,
-   "seids": 4267,
+   "rows": 103779,
+   "seid_share": 0.9929,
+   "seids": 4299,
    "tickers": 5174
   },
   "corprisk/accounting": {
@@ -17300,10 +17300,10 @@
    "empty_columns": [],
    "files": 1,
    "first": "1877-02-28",
-   "last": "2026-12-31",
+   "last": "2026-11-30",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 2040
+   "rows": 1798
   },
   "market/closeadj": {
    "columns": [
@@ -17466,7 +17466,7 @@
    "read_from": "file",
    "rows": 238362,
    "seid_share": 0.993,
-   "seids": 292,
+   "seids": 293,
    "tickers": 40
   },
   "news/activeness": {
@@ -20628,10 +20628,10 @@
    "empty_columns": [],
    "files": 1,
    "first": "1960-01-01",
-   "last": "2026-12-21",
+   "last": "2026-12-23",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 24462
+   "rows": 24464
   },
   "risks/business": {
    "columns": [
@@ -20881,10 +20881,10 @@
    "empty_columns": [],
    "files": 1,
    "first": "1960-01-01",
-   "last": "2026-12-21",
+   "last": "2026-12-23",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 24462
+   "rows": 24464
   },
   "risks/market": {
    "columns": [
@@ -21134,10 +21134,10 @@
    "empty_columns": [],
    "files": 1,
    "first": "1960-01-01",
-   "last": "2026-12-21",
+   "last": "2026-12-23",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 24462
+   "rows": 24464
   },
   "risks/politics": {
    "columns": [
@@ -21387,10 +21387,10 @@
    "empty_columns": [],
    "files": 1,
    "first": "1960-01-01",
-   "last": "2026-12-21",
+   "last": "2026-12-23",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 24462
+   "rows": 24464
   },
   "senators": {
    "columns": [

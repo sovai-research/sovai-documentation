@@ -10,15 +10,11 @@ icon: table-columns
 
 One row per month and one column per asset class: the monthly return of US bonds, equities, the dollar, commodities and real estate. It is the training target of SovAI's allocation models, not a set of investable indexes.
 
-{% hint style="warning" %}
-**Some months appear twice, and the newest row is an unfinished month.** Keep one row per calendar month and drop the newest one before you use `macro/returns`.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("macro/returns")` |
-| **History** | 1877-02-28 to 2026-12-31 |
-| **Rows** | 2,040 |
+| **History** | 1877-02-28 to 2026-11-30 |
+| **Rows** | 1,798 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-12-31, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |

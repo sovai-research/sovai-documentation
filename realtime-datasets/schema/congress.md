@@ -11,17 +11,17 @@ icon: table-columns
 One row per reported trade by a member of the US House or Senate: who traded, which stock, buy or sell, the reported amount, the trade day and the filing day.
 
 {% hint style="warning" %}
-**Some recent trades appear twice.** The table has about 940 rows too many, a large part of them since October 2026. Keep one row per ticker, member, trade day, direction and amount before you count.
+**657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count.
 {% endhint %}
 
 | | |
 |---|---|
 | **Call** | `sov.data("congress")` |
 | **History** | 2014-01-03 to 2026-12-17 |
-| **Rows** | 104,722 |
+| **Rows** | 103,779 |
 | **Tickers** | 5,174 |
-| **Companies and organisations (SEIDs)** | 4,267 |
-| **Rows with a SEID** | 99.1% |
+| **Companies and organisations (SEIDs)** | 4,299 |
+| **Rows with a SEID** | 99.3% |
 | **Data through** | 2026-12-17, fresh when checked on 2026-12-21 |
 | **Frequency** | Trades arrive as members file. Built to refresh daily. |
 | **Filter by** | one file; filter it after loading |
@@ -67,7 +67,7 @@ Attached from the ticker through SovAI's security master. It is empty when the t
 * `house` is the member's current chamber. Trades a senator made while still in the House are labelled Senate.
 * `amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.
 * Two identical trades by one member on one day, with every column equal, are kept as one row.
-* The source describes the same trade slightly differently in its history and in its latest filings. The newest trades can therefore appear twice.
+* The source has a history feed and a feed of new filings. A trade that is in both is served once.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.
 * `days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.
 

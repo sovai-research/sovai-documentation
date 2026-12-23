@@ -12,7 +12,7 @@ caveats = [
   "`house` is the member's current chamber. Trades a senator made while still in the House are labelled Senate.",
   "`amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.",
   "Two identical trades by one member on one day, with every column equal, are kept as one row.",
-  "The source describes the same trade slightly differently in its history and in its latest filings. The newest trades can therefore appear twice.",
+  "The source has a history feed and a feed of new filings. A trade that is in both is served once.",
   "Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.",
   "`days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.",
 ]

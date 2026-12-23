@@ -13,8 +13,8 @@ One row per calendar day with market risk and its 12 inputs: the VIX, value-at-r
 | | |
 |---|---|
 | **Call** | `sov.data("risks/market")` |
-| **History** | 1960-01-01 to 2026-12-21. Most inputs start later and are filled backwards before that; the VIX is real from 1990-01-02 |
-| **Rows** | 24,462 |
+| **History** | 1960-01-01 to 2026-12-23. Most inputs start later and are filled backwards before that; the VIX is real from 1990-01-02 |
+| **Rows** | 24,464 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-12-21, fresh when checked on 2026-12-21 |
 | **Frequency** | Daily rows. Designed to refresh once a day at 12:00 UTC. |

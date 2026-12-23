@@ -9,14 +9,10 @@ icon: apartment
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="warning" %}
-**Some months appear twice, and the newest row is an unfinished month.** Keep one row per calendar month and drop the newest one before you use `macro/returns`.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`macro/features`](../schema/macro-features.md) | 1959-02-28 to 2026-11-30 | 814 | - | - |
-| [`macro/returns`](../schema/macro-returns.md) | 1877-02-28 to 2026-12-31 | 2,040 | - | - |
+| [`macro/returns`](../schema/macro-returns.md) | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
 
 **Publication lag.** 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.
 

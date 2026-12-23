@@ -24,7 +24,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,268 | 99.2% |
 | [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,710,597 | 7,505 | 96.7% |
 | [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,289,777 | 442 | 100% |
-| [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-17 | 104,722 | 4,267 | 99.1% |
+| [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-17 | 103,779 | 4,299 | 99.3% |
 | [`corprisk/accounting`](schema/corprisk-accounting.md) | Accounting red flags, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 17,973 | 98.9% |
 | [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,461 | 99.0% |
 | [`corprisk/misstatements`](schema/corprisk-misstatements.md) | Restatement risk, weekly | 1998-01-02 to 2026-12-18 | 8,198,482 | 16,577 | 98.9% |
@@ -47,10 +47,10 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,385,867 | 9,487 | 99.7% |
 | [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,439 | 56,918 | 97.8% |
 | [`macro/features`](schema/macro-features.md) | US economic indicators, monthly panel | 1959-02-28 to 2026-11-30 | 814 | - | - |
-| [`macro/returns`](schema/macro-returns.md) | Asset class returns, monthly | 1877-02-28 to 2026-12-31 | 2,040 | - | - |
+| [`macro/returns`](schema/macro-returns.md) | Asset class returns, monthly | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
 | [`market/closeadj`](schema/market-closeadj.md) | Daily adjusted closing prices | 1997-12-31 to 2026-12-18 | 45,801,878 | - | - |
 | [`market/prices`](schema/market-prices.md) | Daily stock prices and volume | 1997-12-31 to 2026-12-18 | 45,801,878 | - | - |
-| [`movies/boxoffice`](schema/movies-boxoffice.md) | Box office, daily by film | 1997-07-01 to 2026-03-03 | 238,362 | 292 | 99.3% |
+| [`movies/boxoffice`](schema/movies-boxoffice.md) | Box office, daily by film | 1997-07-01 to 2026-03-03 | 238,362 | 293 | 99.3% |
 | [`news/activeness`](schema/news-activeness.md) | News activeness, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
 | [`news/article_count`](schema/news-article_count.md) | News article count, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
 | [`news/associated_companies`](schema/news-associated_companies.md) | Organisations named alongside the company (text length), daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
@@ -74,10 +74,10 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,097 | 98.6% |
 | [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 17,973 | 98.9% |
 | [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 17,973 | 98.9% |
-| [`risks`](schema/risks.md) | Turing risk index, all series | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
-| [`risks/business`](schema/risks-business.md) | Business risk | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
-| [`risks/market`](schema/risks-market.md) | Market risk | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
-| [`risks/politics`](schema/risks-politics.md) | Political risk | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
+| [`risks`](schema/risks.md) | Turing risk index, all series | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
+| [`risks/business`](schema/risks-business.md) | Business risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
+| [`risks/market`](schema/risks-market.md) | Market risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
+| [`risks/politics`](schema/risks-politics.md) | Political risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`senators`](schema/senators.md) | Senate trade filings | 2012-07-25 to 2026-12-15 | 2,444 | - | - |
 | [`senators/transactions/scanned`](schema/senators-transactions-scanned.md) | Senate paper filings | 2012-07-25 to 2026-08-31 | 605 | - | - |
 | [`short/maker`](schema/short-maker.md) | Over-shorted score, weekly (second name) | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |

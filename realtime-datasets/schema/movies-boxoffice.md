@@ -16,7 +16,7 @@ One row per film and day: ticket sales, number of theatres and days since releas
 | **History** | 1997-07-01 to 2026-03-03 |
 | **Rows** | 238,362 |
 | **Tickers** | 40 |
-| **Companies and organisations (SEIDs)** | 292 |
+| **Companies and organisations (SEIDs)** | 293 |
 | **Rows with a SEID** | 99.3% |
 | **Data through** | 2026-03-03, fresh when checked on 2026-11-25 |
 | **Frequency** | Daily rows. Not currently updated: the source has published nothing since 2026-03-03. |
