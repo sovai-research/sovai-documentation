@@ -211,14 +211,12 @@ is and when a row is first known. The short version:
 * **Dated on the day it became public:** prices (after the close), congressional trades (filing day), lobbying (posting day), patents (publication or grant day),
   insider trading (week of filing), short interest (15 to 21 days after settlement), news and Wikipedia views (a day or more after `date`).
 * **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (about 45 days). Each page gives the delay to add.
-* **Dated on the first Friday by which the company had filed:** corporate risk, except its score for changed numbers.
-* **Not known on their date:** accounting values and ratios. Between two filings they move in a straight line towards the next one.
+* **Dated on the first Friday by which the company had filed:** accounting values, ratios, factor signals and corporate risk (except its score for changed numbers). They hold the numbers as first reported, and a blank where the filing says nothing. History contains filings the vendor added later: see [How stable is the history](history-stability.md).
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
   * price breakout
   * bankruptcy
   * institutional flow prediction
-  * over-shorted
   * asset allocation, where the last 96 months are forecasts
 """
 

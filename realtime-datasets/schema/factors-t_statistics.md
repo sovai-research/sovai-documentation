@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per company and week: each loading in `factors/coefficients` divided by its figure in `factors/standard_errors`.
 
+{% hint style="danger" %}
+**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("factors/t_statistics")` |
@@ -44,7 +48,7 @@ Friday that ends the 36-week window.
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week. The t-value divides the loading by a rule-of-thumb error.
+A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week. The t-value divides the loading by a rule-of-thumb error.
 
 ## Coverage
 
@@ -58,7 +62,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 * These are not real t-statistics, because the errors are a rule of thumb. The usual cut-offs such as 2 have no meaning here. Use them only to compare loadings within one company.
 * The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `tvalue_intercept` belongs to profitability, `tvalue_profitability` to value, and so on, up to `tvalue_inflation_persistence`, which holds the intercept. Rename the columns before using them.
-* 26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
 
 ## Columns
 
