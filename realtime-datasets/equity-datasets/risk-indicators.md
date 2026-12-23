@@ -100,7 +100,7 @@ df_miss_risk = sov.data("corprisk/risks", full_history=True)
 
 ## What the scores say about failure
 
-We took 44 weeks from January 2000 to 2021 and asked which companies went bankrupt or were removed from their exchange within a year: 3,923 cases among 10,341 companies. A result of 0.50 is a coin toss, 1.00 is perfect: it is the share of pairs, one company that failed and one that did not, in which the measure puts the failed one higher. All six are compared on the same rows.
+We took 44 weeks from January 2000 to 2021 and asked which companies went bankrupt or were removed from their exchange within a year. Of 10,341 companies, 2,111 did. A company counts once in each of the weeks in which its failure lay less than a year ahead, 3,923 times in all. A result of 0.50 is a coin toss, 1.00 is perfect: it is the share of pairs, one company that failed and one that did not, in which the measure puts the failed one higher. All six are compared on the same rows.
 
 | Measure, risky side | All companies | Among companies of the same size | Same size, and the same on loss or no loss |
 |---|--:|--:|--:|
