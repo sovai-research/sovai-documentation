@@ -52,7 +52,7 @@ Quarterly fundamentals of US listed companies (Sharadar), taken from the filings
 
 ## Coverage
 
-US listed companies that file financial reports, including those that have left the market. A company's rows start with its first filing. They stop when its next report is 13 weeks overdue: 26 weeks after the last filing for a company that reports every quarter, 65 weeks for one that reports once a year.
+US listed companies that file financial reports, including those that have left the market. A company's rows start with its first filing. They stop when its next report is 13 weeks overdue: 26 weeks after the last filing for a company that reports every quarter, 65 weeks for one that reports once a year. When it files after all, the rows come back in the week of that filing. The weeks between do not exist: there are 2,167 such gaps at 1,775 companies, half of them 10 weeks or shorter, the longest 616 weeks (measured 2026-12-23).
 
 ## SEID
 
@@ -63,7 +63,10 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Blank means the filing did not state it.** Nothing is filled in from a later filing, an earlier quarter or an annual figure. Banks and insurers do not split their balance sheet into current and non-current, so about 19% of filings have those columns blank (measured 2026-12-23).
 * A 0 is a 0 at the vendor: zero, or an item the company does not list, such as research spending.
 * Income and cash flow columns cover the one quarter the filing reports. They are not annual or trailing-year totals.
-* Companies that report by half-years or once a year have their balance sheet here, and blanks for income and cash flow. For their yearly figures see `ratios/normal`.
+* **A balance sheet without income.** 648,956 rows (7.1%) have a balance sheet and blanks for revenue, net income and operating cash flow, because the filing states no figures for the quarter (measured 2026-12-23). This is normal for companies that report by half-years or once a year. For their yearly figures see `ratios/normal`.
+* **Step by date, not by row.** A late company has missing weeks (see Coverage), so 13 rows back is not always 13 weeks back.
+* **Banks:** `total_revenue` is what is left after interest expense. At most of the banks we checked, the provision for loan losses is taken off too, for example at American Express (AXP) and Webster (WBS). At Citigroup (C) it is not. Check this before you compare the revenue of banks.
+* **Mergers through a shell company:** the weeks before the merger can show the operating business and not the shell, because the merger papers hold its accounts. Examples: AVPT from 2021-05-21, and SPIR, SPWR and PIII.
 * Amounts are in the currency the company reports in, except the columns in US dollars. Do not compare or add them across companies without checking the currency.
 * When two filings fall in one week, the row shows the later one. A late paper for an older period does not replace a newer one.
 * There is no filing date column. A new filing shows as a change in the values from one week to the next.
@@ -132,7 +135,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `research_development_expenses` | float32 | reporting currency | Research and development expense in the quarter. |
 | `selling_general_admin_expenses` | float32 | reporting currency | Selling, general and administrative expense in the quarter. |
 | `tax_expenses` | float32 | reporting currency | Income tax expense in the quarter. |
-| `cash_operating_profit` | float32 | reporting currency | EBITDA plus research and development expense, minus `operating_accruals`. |
+| `cash_operating_profit` | float32 | reporting currency | Net cash flow from operations in the quarter, with income tax, interest expense, and research and development expense added back. |
 | `comprehensive_net_income` | float32 | reporting currency | Net income plus the change in `accum_other_comp_income` since the quarter before. Blank when the quarter before is missing, or when the company starts or stops listing that reserve. |
 | `consolidated_income` | float32 | reporting currency | Net income in the quarter before the share of non-controlling interests is taken out. |
 | `ebit` | float32 | reporting currency | Earnings before interest and tax in the quarter. |
@@ -147,7 +150,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `operating_income` | float32 | reporting currency | Gross profit minus operating expenses in the quarter. |
 | `revenue_usd` | float32 | USD | Revenue in the quarter, converted to US dollars. |
 | `total_operating_net_income` | float32 | reporting currency | Revenue minus cost of revenue, operating expenses and the loss from discontinued operations. |
-| `total_revenue` | float32 | reporting currency | Revenue in the quarter. |
+| `total_revenue` | float32 | reporting currency | Revenue in the quarter. At banks this is after interest expense, and at most of them also after the provision for loan losses. |
 | `tangible_assets` | float32 | reporting currency | Total assets minus intangible assets. |
 | `working_capital` | float32 | reporting currency | Current assets minus current liabilities. |
 | `free_cash_flow` | float32 | reporting currency | Operating cash flow less capital expenditure in the quarter. |

@@ -66,6 +66,8 @@ If a company that normally reports quarters leaves one quarter blank, its ratios
 
 The formula of every other column is in [`ratios/normal`](../schema/ratios-normal.md). **Blank means unknown:** the filing did not state a number the ratio needs, or the ratio divides by zero.
 
+**Check it yourself.** Adding up the last four quarters in [`accounting/weekly`](../schema/accounting-weekly.md) gives the year in the ratio within 1% for 92% of all rows: 99% of the rows that rest on a report during the year, and about two thirds of those that rest on an annual report.
+
 ## Data Access
 
 #### Latest Data

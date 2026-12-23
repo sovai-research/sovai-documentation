@@ -37,6 +37,8 @@ Balance sheet, income statement and cash flow values for US listed companies, on
 * **Blank means the filing did not state it.** We do not fill blanks. A 0 is a 0 at the vendor.
 * **Income and cash flow items cover a single quarter.** The balance sheet is the one at the end of that quarter.
 * Companies that report by half-years or once a year have a balance sheet here and blanks for income and cash flow. Their yearly figures are in [Financial Ratios](financial-ratios.md).
+* **A late company has missing weeks.** Its rows stop 13 weeks after its next report was due and come back when it files.
+* **At banks, revenue is after interest expense,** and at most of them also after the provision for loan losses.
 
 ## Data Access
 

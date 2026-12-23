@@ -48,7 +48,7 @@ Daily prices, daily valuations and quarterly fundamentals of US listed companies
 
 ## Coverage
 
-US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price. The ratios are blank before a company's first filing and when its next report is 13 weeks overdue.
+US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files.
 
 ## SEID
 
@@ -64,7 +64,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * A loss or negative equity gives a negative ratio. A negative `price_to_earnings` is not cheap: leave those rows out, or use the earnings over the price.
 * Market values are converted to the currency the company reports in before they are compared with its figures, so the ratios can be compared across countries. Per-share amounts and `rough_ffo` stay in the reporting currency, except `eps_usd`.
 * `market_cap` is in millions of US dollars. `enterprise_value` is in US dollars.
-* The share of rows you can rebuild yourself from the quarters in `accounting/weekly`: not measured yet.
+* **You can check most of it yourself.** Adding up the last four quarters in `accounting/weekly` gives the year in the ratio within 1% for 92% of all rows: 99% of the rows that rest on a report during the year, and about two thirds of those that rest on an annual report (measured 2026-12-23). In the rest, the annual figure is not the sum of the four quarters, or a quarter is not stated.
 
 ## Columns
 

@@ -1,8 +1,39 @@
 ---
-description: What changed in the sovai package.
+description: What changed in the data and in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+## Data
+
+### **Corrected history: accounting, ratios and factors**
+
+**Live since: date to be filled in on the day of publication**
+
+The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+[`accounting/weekly`](../realtime-datasets/schema/accounting-weekly.md)
+
+* **What was filed, not a straight line.** Each week shows the newest filing the company had made by that Friday. Before, the weeks between two filings already moved towards the next one, which nobody could know yet.
+* **Blank instead of 0** where the filing does not state a number.
+* **`cash_operating_profit` has a corrected formula:** operating cash flow + income tax + interest expense + research and development expense. The old one counted depreciation twice, so it was too high.
+* **`total_operating_net_income` now takes off the cost of revenue.** `net_income_excluding_discontinued`, `operating_accruals` and `comprehensive_net_income` were built on the old number and are corrected too.
+* **A late company has missing weeks:** its rows stop 13 weeks after its next report was due and come back when it files.
+
+[`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md)
+
+* **Income and cash flow cover a year.** Before, they covered one quarter: the P/E was typically 3.8 times too high and the return on equity 3.9 times too low.
+* **Blank instead of a stand-in** where a ratio cannot be calculated.
+* **Averages:** return on assets, equity and invested capital, and asset turnover, divide by the mean of the last four quarter-ends.
+
+[`factors/accounting`](../realtime-datasets/schema/factors-accounting.md), [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md) and the factor regressions
+
+* **`solvency` is turned round:** a high score now means little debt, as its description says.
+* **`dividend_yield`** now ranks dividends. Before, it was a copy of `price_volatility`.
+* **`low_depreciation_growth`, `current_liquidity` and `low_rnd`** now use their own inputs. Before, each held those of another score.
+* **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one.
+
+## The sovai package
 
 ### **Sovai 0.3.0**
 
