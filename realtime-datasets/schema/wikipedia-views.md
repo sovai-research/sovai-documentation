@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per company and day: how often its English Wikipedia article was viewed, how that ranks against other companies, and whether attention is rising or fading. Use it as a measure of public interest in a company.
 
+{% hint style="warning" %}
+**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("wikipedia/views")` |
@@ -50,7 +54,7 @@ Daily page views from the Wikimedia Pageviews API, for the English Wikipedia art
 
 ## Coverage
 
-Companies that Wikidata records as listed on the NYSE, Nasdaq or a US over-the-counter market, with a ticker and an English Wikipedia article. Companies that have since been delisted are included. Companies without an English article are not.
+Companies that Wikidata records as listed on the NYSE, Nasdaq or a US over-the-counter market, with a ticker and an English Wikipedia article. Some companies that have since been delisted are included, many are not. Companies without an English article are not.
 
 ## SEID
 
