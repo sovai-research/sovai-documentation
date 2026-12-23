@@ -16,8 +16,8 @@ One row per company and week: five scores from 1 to 100 for how closely the stoc
 | **History** | 1998-01-09 to 2026-12-18 |
 | **Rows** | 9,494,556 |
 | **Tickers** | 21,089 |
-| **Companies and organisations (SEIDs)** | 17,969 |
-| **Rows with a SEID** | 98.9% |
+| **Companies and organisations (SEIDs)** | 18,174 |
+| **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
@@ -36,19 +36,19 @@ df[["market_risk", "inflation_fluctuation"]].tail()
 
 Friday that closes the week. The correlation covers the 36 weeks that end on that Friday.
 
-**When a row is known.** After the close on `date`. Filings enter by filing date, not period end. One exception: a score that could not be calculated is filled with the company's median score over its whole history, which includes later weeks.
+**When a row is known.** By the end of that Friday. A report can come out on Friday after the close, so act on a row from the next trading day.
 
-**Can history change?** Yes, every refresh rebuilds the whole history. Scores are relative to all companies on the date, so late data or a changed company list moves everyone. Gap-filled scores change as the company's median changes.
+**Can history change?** A new week or a new filing leaves earlier scores alone. A score is a place among the companies of its date, so a row that the vendor adds or corrects later moves the others of that date a little.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Weekly prices of US listed companies (Sharadar), SovAI's own market, business and political risk indices, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE).
+Weekly prices of US listed companies (Sharadar), SovAI's own market, business and political risk indexes, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE).
 
 ## Coverage
 
-US listed companies with weekly prices and filed fundamentals.
+US listed companies with weekly prices, including those that have left the market. Scores that need a filing are blank before the first filing and when the next report is 13 weeks overdue.
 
 ## SEID
 
@@ -56,10 +56,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The scores rank correlations, not betas. A high score means the stock moved with the risk index, not that it is riskier.
-* A week without a correlation is filled with the company's median score over its whole history, which looks ahead. A company with no correlation at all stays empty.
-* The risk indices are model outputs and can be revised, which changes past scores.
-* A small random number breaks ties. Its seed is fixed, but scores can move by a point when the company list changes.
+* The scores rank correlations, not betas. A high score means the stock moved with the index, not that it is riskier.
+* A score needs 36 weeks of returns in a row. Before that, or when a value of the index is missing in those 36 weeks, it is blank. It is also blank when the price did not move in those weeks. The two inflation scores start in September 2003.
+* The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.
 
 ## Columns
 
@@ -67,9 +66,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `market_risk` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's market risk index over the last 36 weeks. |
-| `business_risk` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's business risk index over the last 36 weeks. |
-| `political_risk` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's political risk index over the last 36 weeks. |
-| `inflation_fluctuation` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in the average US breakeven inflation rate over the last 36 weeks. |
-| `inflation_persistence` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in long-dated relative to short-dated US breakeven inflation over the last 36 weeks. |
+| `market_risk` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's market risk index over the last 36 weeks. |
+| `business_risk` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's business risk index over the last 36 weeks. |
+| `political_risk` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's political risk index over the last 36 weeks. |
+| `inflation_fluctuation` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in the average US breakeven inflation rate over the last 36 weeks. |
+| `inflation_persistence` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in long-dated relative to short-dated US breakeven inflation over the last 36 weeks. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

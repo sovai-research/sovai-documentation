@@ -19,6 +19,60 @@ description: What changed in the data and in the sovai package.
 * **Other rows:** 2,271,364 rows of 6,483 companies, from 9 January 2015 to 5 June 2026. Before, there were 2,167,198 rows of 5,947 tickers, from 30 December 2016 to 17 July 2026.
 * **About half of the companies that later failed or were bought are missing,** as before. The page now says so first. Do not test a strategy on this set.
 
+### **Corrected history: short selling**
+
+**Live since: 2026-12-23**
+
+The whole history was built again. Column names stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
+
+[`short/over_shorted`](../realtime-datasets/schema/short-over_shorted.md), [`short/maker`](../realtime-datasets/schema/short-maker.md) and [`short/volume`](../realtime-datasets/schema/short-volume.md)
+
+* **`short_percentage` is now the share of all shares outstanding that is sold short:** 0.05 is 5%. Before, it held a rank from 0 to 1.
+* **`days_to_cover` is now short interest divided by daily volume.** Before, it was upside down.
+* **The short interest of the right company.** 0.48% of the rows (655 tickers) held the short interest of another company, mostly after mergers or where a symbol was used again. Corrected. Which company a figure belongs to is confirmed by FINRA's own files since 29 December 2017; before that date it is not.
+* **Units of the day.** Shares and volumes are those of the day. Before, they were restated for later splits. For 119 companies the price vendor had also raised the volume before a spin-off or a special dividend (Abbott before 2013: 2.1 times). That is taken out again.
+* **`over_shorted`, `over_shorted_chg` and `short_prediction` are empty for now.** Before, their model had seen the whole history, so old scores looked better than they could have been at the time. The new model learns from the past only. Its score comes back when it is steady.
+* **Blank means unknown.** Before, an unknown share count was written as 0.
+* **`short/volume` counts the same venues in every week since 2011:** the NYSE group and FINRA's off-exchange facilities. Before, FINRA's venues ended in June 2023 and the level fell by about 70%. Cboe's venues are left out, because its free files end there.
+* **A symbol that changed hands:** each day's volume goes to the company that held the symbol on that day.
+
+### **Corrected history: accounting, ratios and factors**
+
+**Live since: 2026-12-23**
+
+The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
+
+[`accounting/weekly`](../realtime-datasets/schema/accounting-weekly.md)
+
+* **What was filed, not a straight line.** Each week shows the newest filing the company had made by that Friday. Before, the weeks between two filings already moved towards the next one, which nobody could know yet.
+* **Blank where the filing does not state a number.** Before, the table showed 0 or a filled-in number.
+* **`cash_operating_profit` has a corrected formula:** operating cash flow + income tax + interest expense + research and development expense. The old one left out the cost of revenue and counted depreciation twice, so it was far too high: the new value is 79% lower at the median. Walmart in the week of 8 November 2024: $14.3 billion, before $147.7 billion.
+* **`total_operating_net_income` now takes off the cost of revenue.** `net_income_excluding_discontinued` and `operating_accruals` were built on the old number and are corrected too.
+* **`comprehensive_net_income` now adds the change in other comprehensive income.** Before, it was the same number as net income.
+* **`total_nonoperating_assets` is now cash and investments.** Before, it held long-term operating assets. With `total_operating_assets` it now adds up to total assets.
+* **`dividends_total`** is now in the reporting currency.
+* **A late company has missing weeks:** its rows stop 13 weeks after its next report was due and come back when it files. Before, those weeks were filled.
+* **More rows:** 9,162,270 for 17,936 tickers. Before, there were 8,529,644 for 17,121.
+
+[`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md)
+
+* **Income and cash flow cover a year.** Before, they covered one quarter: the P/E was typically 3.8 times too high and the return on equity about 4 times too low (medians, where both are positive).
+* **Dividends paid are now a positive number.** `income_dividend_payout_ratio`, `rough_dividend_payout_ratio` and `dividends_cfo_ratio` change their sign: before, a company with profits that paid dividends showed a negative ratio.
+* **Three ratios have a new meaning:** `cash_flow_reinvestment_ratio` counts capital expenditure as spending, `cash_flow_to_price_ratio` takes it off instead of adding it, and `equity_net_payout_yield` is dividends plus share buybacks minus share issues. Before, the last one was dividends minus net income.
+* **Blank instead of a stand-in** where a ratio cannot be calculated. Before, it showed 0 or a very large number.
+* **Averages:** return on assets, equity and invested capital, and asset turnover, divide by the mean of the last four quarter-ends.
+* **`ratios/relative` ranks price, volume and per-share amounts as traded on the day.** Before, it ranked them after adjusting for later splits, so a rank could simply show who split later.
+
+[`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md)
+
+* **`solvency` is turned round:** a high score now means little debt, as its description says.
+* **`illiquidity`:** a high score now means hard to trade. Before, it mixed a small spread and a small price impact, which are signs of easy trading, with low turnover.
+* **`value`:** a loss now counts as expensive. Before, it counted as cheap.
+* **`dividend_yield`** now ranks dividends. Before, it was a copy of `price_volatility`.
+* **`low_depreciation_growth`, `current_liquidity` and `low_rnd`** now use their own inputs. Before, each held those of another score.
+* **Blank where the input is unknown.** Before, the score was 50 or the company's own median over all years, later ones included.
+* **Not yet replaced, do not use:** `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics` and `factors/model_metrics` still use the old method and the old scores. In the first three the columns are one place off.
+
 ### **Corrected history: corporate risk**
 
 **Live since: 2026-12-23**

@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per company and week: how well the 25 factors explain the company's returns over the trailing 36 weeks.
 
+{% hint style="danger" %}
+**Do not use: old method, will be replaced.** The column names in `factors/model_metrics` are right, but the values come from the same old fits as the factor loadings. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("factors/model_metrics")` |
@@ -36,7 +40,7 @@ df[["rsquared", "rsquared_adj"]].tail()
 
 Friday that ends the 36-week window.
 
-**When a row is known.** The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the factor scores behind them carry the gap-filling look-ahead described in `factors/comprehensive`.
+**When a row is known.** The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the old factor scores behind them were filled with company medians that include later weeks.
 
 **Can history change?** Yes, every refresh rebuilds the whole history. Changes to scores, prices or the company list move the factor returns and with them past estimates.
 
@@ -44,7 +48,7 @@ Friday that ends the 36-week window.
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week.
+A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week.
 
 ## Coverage
 
@@ -57,7 +61,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * The fit is in-sample. Each week's residual comes from a regression that includes that week, so `rsquared` overstates how well the factors explain or predict returns.
-* 26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
 * The residuals in one window come from 36 different regressions, one per week, not from a single fit. `rsquared` can be negative.
 * `fvalue` can be infinite when the fit is almost perfect, and is 0 when `rsquared` is zero or below.
 
