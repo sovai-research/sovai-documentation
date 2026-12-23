@@ -19,7 +19,7 @@ description: >-
 
 **Publication lag.** None: the row for a day is served on that day (two exports), with the figures that have entered by then. The next run adds that day's own values.
 
-**Point-in-time.** Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day. (Built again independently from the raw series on 23 december 2026: every column equal on every day.)
+**Point-in-time.** Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day. (Built again independently from the raw series on 23 December 2026: every column equal on every day.)
 
 **Frequency.** Daily rows. Designed to refresh once a day at 12:00 UTC.
 
