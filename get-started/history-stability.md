@@ -46,8 +46,8 @@ Measured on 2026-12-23.
 * **History contains filings the vendor added later.** They carry the date on which they were filed, not the date on which
   they were added. A backtest that starts in 2010 can hold a company that this file did not have in 2010.
 * **A share split changes the adjusted price of every earlier day.** That is how adjusted prices work: 1.08%
-  changed since October, against 0.07% of the prices as traded. Returns do not change. For the price as it was on the day, use `closeunadj` in
-  [`market/prices`](../realtime-datasets/schema/market-prices.md).
+  changed since October, against 0.07% of the prices as traded. Returns stay the same, except for the rounding to 0.001 dollars, which matters for an old price of a few
+  cents. For the price as it was on the day, use `closeunadj` in [`market/prices`](../realtime-datasets/schema/market-prices.md).
 * **You can check it from October 2026.** We have kept every weekly or monthly snapshot of these files since 8 October 2026.
 
 These numbers are about the source files. Datasets that SovAI calculates from them, such as rankings and model scores, can change for
