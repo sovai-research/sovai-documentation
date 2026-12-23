@@ -14,9 +14,9 @@ One row per complaint about a company that has no listed ticker, such as private
 |---|---|
 | **Call** | `sov.data("complaints/private")` |
 | **History** | 2011-12-01 to 2026-12-19 |
-| **Rows** | 1,710,597 |
-| **Companies and organisations (SEIDs)** | 7,505 |
-| **Rows with a SEID** | 96.7% |
+| **Rows** | 1,718,213 |
+| **Companies and organisations (SEIDs)** | 7,546 |
+| **Rows with a SEID** | 96.4% |
 | **Data through** | 2026-12-19, fresh when checked on 2026-12-21 |
 | **Frequency** | Daily events. Designed to refresh once a week, on Sunday. |
 | **Filter by** | date |

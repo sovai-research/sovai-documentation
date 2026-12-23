@@ -12,11 +12,6 @@ id = "company-news-names"
 endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
 text = "**Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample."
 
-[[notice]] # delete when congressional_trading has been re-exported without the second copies of 2025
-id = "congress-twice"
-endpoints = '^congress$'
-text = "**657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count."
-
 [[notice]] # delete when wikipedia has been rebuilt with the pages of companies that no longer trade, each under its own SEID
 id = "wikipedia-gone-companies"
 endpoints = '^wikipedia/'
