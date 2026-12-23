@@ -48,7 +48,7 @@ Daily prices, valuation ratios and quarterly fundamentals of US listed companies
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, up to the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, until the month of the failure.
 
 ## SEID
 
@@ -56,7 +56,7 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The values explain a small reference LightGBM model, fitted for each year on the past alone, not `probability` itself.
+* The values explain the small LightGBM model behind `multiplier`, on its own scale, not `probability` itself. It is fitted for each year on the past alone.
 * The input behind `netincdis` has the vendor's sign: above zero is a **loss** from discontinued operations. The value in this table reads like the others: above zero raises the risk.
 * `base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.
 

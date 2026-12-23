@@ -47,7 +47,7 @@ Daily prices, valuation ratios and quarterly fundamentals of US listed companies
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, up to the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, until the month of the failure.
 
 ## SEID
 

@@ -52,7 +52,7 @@ Daily prices, valuation ratios and quarterly fundamentals of US listed companies
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, up to the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, until the month of the failure.
 
 ## SEID
 
@@ -60,6 +60,7 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
+* **What counts as a failure:** the first of two events, dated at its month end: the vendor's action "bankruptcy or liquidation" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From that month on a company has no more rows, also if it traded on or came out of bankruptcy.
 * **The horizon is 24 months.** The score is about bankruptcy or liquidation within the next 24 months.
 * **Use the order, not the percentage.** The percentage is not calibrated from year to year: in 2003 it said 6.4% on average and 3.2% failed, in 2007 it said 2.8% and 4.5% failed.
 * **Scores start in January 2001.** Earlier months are empty, because no model could know them: the first models learn from failures that were known by the end of 2000.
@@ -75,7 +76,7 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 | `date` | datetime | - | Month end the row describes. |
 | `probability_light` | float64 | percent | Score of the calibrated LightGBM model on price and fundamental features. |
 | `probability_convolution` | float64 | percent | Always empty. It held the score of a neural network that was fitted once on all history. |
-| `probability_rocket` | float64 | percent | Score of the MiniRocket time-series model with a logistic head. Empty until a company has 24 months of history. |
+| `probability_rocket` | float64 | percent | Score of the MiniRocket time-series model with a logistic head. Empty until a company has 24 months of history, and in years whose past held too few failures to fit it. |
 | `probability_encoder` | float64 | percent | Always empty. It held the score of an autoencoder model that was fitted once on all history. |
 | `probability_fundamental` | float64 | percent | Score of the model that sees only what the company filed, without market prices. Not part of the average. |
 | `probability` | float64 | percent | The score to rank by: the average of `probability_light` and `probability_rocket`, or `probability_light` alone where there is no rocket score. Not calibrated: see above. |

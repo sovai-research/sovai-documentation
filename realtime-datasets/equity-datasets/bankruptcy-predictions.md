@@ -40,6 +40,8 @@ A monthly ranking of US companies by the chance of bankruptcy or liquidation wit
 * **The boosting model** (`probability_light`): LightGBM on 143 inputs from prices and filings.
 * **The rocket model** (`probability_rocket`): it reads the last 24 months of the same inputs as a time series. It needs 24 months of history, so a young company has the boosting score alone.
 
+**What counts as a failure:** the first of two events, dated at its month end: the vendor's action "bankruptcy or liquidation" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From that month on a company has no more rows, also if it traded on or came out of bankruptcy.
+
 A third model, `probability_fundamental`, sees only what the company filed. It is not part of the average.
 
 The scores start in January 2001. Earlier months are empty, because no model could know them. `probability_convolution` and `probability_encoder` are always empty: those models were fitted once on all history and cannot be fitted on the past alone.
@@ -119,7 +121,7 @@ import sovai as sov
 df_importance = sov.data('bankruptcy/shapleys', tickers=["MSFT","TSLA","META"])
 ```
 
-Feature Importance (Shapley Values) calculates the contribution of each input variable (features) such as Debt, Assets, and Revenue to predict bankruptcy risk.
+Feature Importance (Shapley Values) calculates the contribution of each input variable (features) such as Debt, Assets, and Revenue. The values explain the small model behind `multiplier`, on its own scale, not `probability` itself.
 
 <figure><img src="../../.gitbook/assets/bankruptcy_predictions_2 (2).png" alt=""><figcaption></figcaption></figure>
 

@@ -4,9 +4,10 @@ date_means = "Month end. Every row describes the calendar month that ends on `da
 available = "After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter in the month they were filed, not the quarter they describe."
 revisions = "A little. The models of a past year are stored and never fitted again. A past score moves only when the vendor edits an old filing or price."
 frequency = "Monthly rows, refreshed once a month."
-coverage = "US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, up to the month a bankruptcy is filed."
+coverage = "US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, until the month of the failure."
 seid = "Attached from the ticker."
 caveats = [
+  "**What counts as a failure:** the first of two events, dated at its month end: the vendor's action \"bankruptcy or liquidation\" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From that month on a company has no more rows, also if it traded on or came out of bankruptcy.",
   "**The horizon is 24 months.** The score is about bankruptcy or liquidation within the next 24 months.",
   "**Use the order, not the percentage.** The percentage is not calibrated from year to year: in 2003 it said 6.4% on average and 3.2% failed, in 2007 it said 2.8% and 4.5% failed.",
   "**Scores start in January 2001.** Earlier months are empty, because no model could know them: the first models learn from failures that were known by the end of 2000.",
@@ -37,7 +38,7 @@ df["probability"].tail()
 probability = "The score to rank by: the average of `probability_light` and `probability_rocket`, or `probability_light` alone where there is no rocket score. Not calibrated: see above."
 probability_light = "Score of the calibrated LightGBM model on price and fundamental features."
 probability_convolution = "Always empty. It held the score of a neural network that was fitted once on all history."
-probability_rocket = "Score of the MiniRocket time-series model with a logistic head. Empty until a company has 24 months of history."
+probability_rocket = "Score of the MiniRocket time-series model with a logistic head. Empty until a company has 24 months of history, and in years whose past held too few failures to fit it."
 probability_encoder = "Always empty. It held the score of an autoencoder model that was fitted once on all history."
 probability_fundamental = "Score of the model that sees only what the company filed, without market prices. Not part of the average."
 sans_market = "`probability_fundamental` minus `probability_light`: what the filings alone say more, or less, than filings and prices together."
@@ -60,7 +61,7 @@ title = "Bankruptcy model explanations (SHAP), monthly"
 what = "One row per company and month: how much each of the model's 143 inputs pushed the bankruptcy probability up or down. A positive value raises the risk."
 revisions = "A little. The values of a finished year are stored and not calculated again."
 caveats = [
-  "The values explain a small reference LightGBM model, fitted for each year on the past alone, not `probability` itself.",
+  "The values explain the small LightGBM model behind `multiplier`, on its own scale, not `probability` itself. It is fitted for each year on the past alone.",
   "The input behind `netincdis` has the vendor's sign: above zero is a **loss** from discontinued operations. The value in this table reads like the others: above zero raises the risk.",
   "`base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.",
 ]
