@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: short selling**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-23**
 
 The whole history was built again. Column names stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
 
@@ -18,14 +18,14 @@ The whole history was built again. Column names stay the same. Numbers you saved
 * **`days_to_cover` is now short interest divided by daily volume.** Before, it was upside down.
 * **The short interest of the right company.** 0.48% of the rows (655 tickers) held the short interest of another company, mostly after mergers or where a symbol was used again. Corrected. Which company a figure belongs to is confirmed by FINRA's own files since 29 December 2017; before that date it is not.
 * **Units of the day.** Shares and volumes are those of the day. Before, they were restated for later splits. For 119 companies the price vendor had also raised the volume before a spin-off or a special dividend (Abbott before 2013: 2.1 times). That is taken out again.
-* **`over_shorted` is fitted on earlier weeks only.** Before, the model had seen the whole history.
+* **`over_shorted`, `over_shorted_chg` and `short_prediction` are back, fitted on earlier weeks only.** Before, the model had seen the whole history. The score says whether a company is shorted more than usual for a company like this. It does not predict returns or short squeezes.
 * **Blank means unknown.** Before, an unknown share count was written as 0.
 * **`short/volume` counts the same venues in every week since 2011:** the NYSE group and FINRA's off-exchange facilities. Before, FINRA's venues ended in June 2023 and the level fell by about 70%. Cboe's venues are left out, because its free files end there.
 * **A symbol that changed hands:** each day's volume goes to the company that held the symbol on that day.
 
 ### **Corrected history: accounting, ratios and factors**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-23**
 
 The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
 
@@ -39,6 +39,7 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **`total_nonoperating_assets` is now cash and investments.** Before, it held long-term operating assets. With `total_operating_assets` it now adds up to total assets.
 * **`dividends_total`** is now in the reporting currency.
 * **A late company has missing weeks:** its rows stop 13 weeks after its next report was due and come back when it files. Before, those weeks were filled.
+* **More rows:** 9,162,270 for 17,936 tickers. Before, there were 8,529,644 for 17,121.
 
 [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md)
 
@@ -49,7 +50,7 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **Averages:** return on assets, equity and invested capital, and asset turnover, divide by the mean of the last four quarter-ends.
 * **`ratios/relative` ranks price, volume and per-share amounts as traded on the day.** Before, it ranked them after adjusting for later splits, so a rank could simply show who split later.
 
-[`factors/accounting`](../realtime-datasets/schema/factors-accounting.md), [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md) and the factor regressions
+[`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md)
 
 * **`solvency` is turned round:** a high score now means little debt, as its description says.
 * **`illiquidity`:** a high score now means hard to trade. Before, it mixed a small spread and a small price impact, which are signs of easy trading, with low turnover.
@@ -57,8 +58,70 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **`dividend_yield`** now ranks dividends. Before, it was a copy of `price_volatility`.
 * **`low_depreciation_growth`, `current_liquidity` and `low_rnd`** now use their own inputs. Before, each held those of another score.
 * **Blank where the input is unknown.** Before, the score was 50 or the company's own median over all years, later ones included.
-* **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one. Errors and t-statistics are now those of the regression; before, they were a rule of thumb.
-* **The factor regressions now use the last 156 weeks, three years.** Before, they used 36 weeks for up to 26 numbers, which left the loadings mostly noise. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
+* **Not yet replaced, do not use:** `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics` and `factors/model_metrics` still use the old method and the old scores. In the first three the columns are one place off.
+
+### **Corrected history: corporate risk**
+
+**Live since: 2026-12-23**
+
+The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. **15 columns now run the other way.** If you use one of them, turn your signal round.
+
+* **[`corprisk/accounting`](../realtime-datasets/schema/corprisk-accounting.md), 2 columns:** `oshaughnessy_1` and `oshaughnessy_2`. High now means expensive or indebted (1) and expensive or unprofitable (2), as in `oshaughnessy_3`. Before, cheap companies scored high, and debt lowered the risk.
+* **[`corprisk/events`](../realtime-datasets/schema/corprisk-events.md), 13 columns:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. High now means many of these events, 0 means none. Before, high meant few. They still lower the overall event risk.
+
+**Old and new numbers have little in common.** Their rank correlation within a week is 0.60 on average for the accounting scores, 0.30 for the event scores and 0.42 for the overall `risk`. For `misstatement` it is 0.03: treat it as a new column. (80 Fridays from 2006 to 2025, companies in both.)
+
+Also changed:
+
+* **Every score is a place within its own week,** made from what was filed by then. Before, it was a place among all years, so new data moved old scores.
+* **Blank means unknown.** Before, a gap was filled from a later filing or with a middle value.
+* **0 in an event column means none.** Before, a company without that event got the average of its sector. Blank now means that the kind did not exist yet.
+* **A loss counts as the most expensive.** Before, a loss gave a negative P/E, which ranked next to the lowest ones.
+* **A changed number counts from the filing one year later,** when the company shows the old quarter again. Before, it counted from the old quarter itself.
+* **Fewer rows** in all tables but `corprisk/events`. Preferred shares, second share classes and other listings that file nothing themselves are out, and so are the weeks before a company's first known figure.
+* **What the scores say about failure** is now [on the page](../realtime-datasets/equity-datasets/risk-indicators.md#what-the-scores-say-about-failure), next to five simple measures.
+
+### **Corrected history: Turing risk index**
+
+**Live since: 2026-12-23**
+
+The values of [`risks`](../realtime-datasets/schema/risks.md), `risks/market`, `risks/business` and `risks/politics` change on every date. Column names, types and dates stay the same.
+
+* **The scale uses the past alone.** Each row is placed on a scale made from the trend and range up to its own day. Before, the scale came from the whole history, so 1998 already knew 2008 and 2020. The late 1990s and the years 2001 and 2002 now score higher.
+* **A figure enters on the day it came out,** where an archive has that day, otherwise on its publisher's usual day. It stays until the next one. Before, the days between two releases already moved towards the next one.
+* **Five columns hold what had been posted by each day:** `ADS_BUSINESS_NEG`, `CFNAI_FNEG`, `WEI_NEG`, `CFSEC_NEG` and `GLOBAL_POLICY_UNC_M`. Their sources work out the whole past again at every release. Before, all of it was the latest version, which already knew what came later. The [column list](../realtime-datasets/schema/risks.md#before-you-use-it) has the day from which each one holds.
+* **The other columns still show today's revised figures.** A past row is not what a reader saw on that day.
+* **Blank instead of filler.** A column is blank until its input has five years of its own history. Before, its first value was repeated back to 1960.
+* **Two columns have ended** because their public files stopped: `NAIIM_NEG` is blank from 2026-08-29 and `AAII_NEG` from 2026-09-19.
+* **`CAPE` was wrong.** It is now built from the number Robert Shiller publishes.
+* **`MISERY_INDEX`** now adds inflation to unemployment. Before, it added the level of prices.
+* **The publisher's own headline number** replaces an average of several columns in the Federal Reserve and European Commission surveys, bond distress and several uncertainty indexes. You can check each one at its source.
+* **`CHINA_POLICY_UNC_M` is a different index,** because the old one stopped in May 2026.
+* **The recession and GARCH models** are fitted again each January on what was known by then. Before, they were fitted once on the whole history.
+
+### **Small corrections: congressional trading, complaints, Wikipedia**
+
+**Live since: 2026-12-23**
+
+* [`congress`](../realtime-datasets/schema/congress.md): 657 trades reported between February and September 2025 were in the table twice. Each one is there once now.
+* [`complaints/public`](../realtime-datasets/schema/complaints-public.md): 7,616 complaints about 16 small companies stood under a listed company that is not theirs. They are now in [`complaints/private`](../realtime-datasets/schema/complaints-private.md).
+* [`wikipedia/views`](../realtime-datasets/schema/wikipedia-views.md): 263,110 rows have the SEID of the right company now. Before, they had that of another one.
+
+### **Corrected history: insider trading**
+
+**Live since: 2026-12-23**
+
+The whole history of [`insider/trading`](../realtime-datasets/schema/insider-trading.md) was built again. Column names, types and weeks stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
+
+* **Past data only.** Every number uses filings and prices up to its Friday, and `flow_prediction` is fitted only on returns that had ended by then. Before, ranks, typical trade sizes and the model were made over the whole history.
+* **Prices of the day.** A trade is compared with the closing price of its own day. Before, that price was restated for later splits.
+* **One trade counts once.** Amendments that repeat a trade, and joint filers who report the same one, are left out.
+* **No filler.** 16 columns, such as `days_to_file`, `holding_period` and `sale_to_purchase_ratio`, held 0.5 in every row. They now hold measured ranks.
+* **Blank means nothing to compare.** 60 of the 69 value columns can be blank, for example when neither side of a ratio has a trade in the last 52 weeks. Before, no column was ever blank: 0.5 stood there. Drop or fill blanks before you fit a model.
+* **Ratios have a new definition:** A / (A + B) where it was A / B, and (A - B) / (|A| + |B|) for the net ones. They are defined when one side is zero. The first one orders companies as A / B did.
+* **Weeks without news are gone.** A company without a filing in the last 52 weeks has no row. Before, its last values were repeated. 134,203 rows go and 4,761 come. No company disappears, and 488 new tickers come in.
+* **Every row has a SEID.** Before, 34,744 rows had none.
+* **Expect other ranks.** Over the rows that both have, the old and the new `flow_prediction` have a rank correlation of 0.55, `market_impact` of 0.66 and `transaction_value` of 0.39.
 
 ## The sovai package
 

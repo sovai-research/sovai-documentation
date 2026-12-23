@@ -11,8 +11,8 @@ icon: percent
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`ratios/normal`](../schema/ratios-normal.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 98.9% |
-| [`ratios/relative`](../schema/ratios-relative.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 98.9% |
+| [`ratios/normal`](../schema/ratios-normal.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 99.9% |
+| [`ratios/relative`](../schema/ratios-relative.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 99.9% |
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 

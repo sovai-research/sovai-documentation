@@ -7,8 +7,6 @@ icon: square-dashed-circle-plus
 
 # Select Features
 
-`Tutorials` are the best documentation — [<mark style="color:blue;">`Select Features Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Feature%20Selection.ipynb)
-
 ### Load the data
 
 The examples use weekly accounting values of the largest companies:

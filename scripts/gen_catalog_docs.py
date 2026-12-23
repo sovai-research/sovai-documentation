@@ -157,7 +157,7 @@ def timing_lines(data: dict[str, Any], names: list[str]) -> list[str]:
     t = timing_of(data, names)
     if not t:
         return []
-    checked = "" if t["pointInTimeBasis"].startswith("tested") else f" ({t['pointInTimeBasis'].capitalize()}.)"
+    checked = "" if t["pointInTimeBasis"].startswith("tested") else f" ({t['pointInTimeBasis'][0].upper()}{t['pointInTimeBasis'][1:]}.)"
     return [f"**Publication lag.** {t['publicationLag']}", "", f"**Point-in-time.** {t['pointInTime']}{checked}", ""]
 
 
@@ -191,7 +191,8 @@ def boxes(data: dict[str, Any], names: list[str]) -> list[str]:
     texts += [n["text"] for n in data["notices"] if any(re.search(n["endpoints"], x) for x in names)]
     out: list[str] = []
     for text in dict.fromkeys(t for t in texts if t):
-        out += ['{% hint style="warning" %}', text, "{% endhint %}", ""]
+        style = "danger" if text.startswith("**Do not use") else "warning"  # red, or orange
+        out += ['{% hint style="' + style + '" %}', text, "{% endhint %}", ""]
     return out
 
 

@@ -17,7 +17,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -31,6 +31,10 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.",
@@ -175,7 +179,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -185,10 +189,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.",
-   "pointInTimeBasis": "read from the pipeline code, not tested"
+   "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "financial-ratios": {
    "endpoint": "ratios/relative",
@@ -197,7 +205,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -3,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -211,6 +219,10 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.",
@@ -280,15 +292,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "INSIDER_CORRECTED=1 (self-cleaning-new #36)",
-    "pointInTime": "Partly. Rows are dated in the week the forms were filed and the impact uses the prices of that day, but the flow prediction is still in-sample."
-   }
+   "pointInTime": "Yes. Every number uses filings and prices dated up to its Friday, later splits change nothing, and the flow prediction is fitted only on returns that had ended by then.",
+   "pointInTimeBasis": "rebuilt with inputs cut at 2012-06-29, 2016-09-30 and 2022-07-15: no row up to those dates changed; rebuilt after a made-up later split of every company: no value changed"
   },
   "liquidity-data": {
    "endpoint": "liquidity/price_improvement",
@@ -426,10 +437,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's.",
+   "pointInTimeBasis": "tested by building the whole history again from data cut on seven days: no row before a cut changed"
   },
   "short-selling": {
    "endpoint": "short/over_shorted",
@@ -438,12 +453,16 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 3,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, since the full rebuild of December 2026. Short interest enters after its publication, shares and volume are as traded on the day, and the over-shorted score comes from a model that saw only earlier weeks.",
@@ -536,7 +555,7 @@
   "turing-risk-index": {
    "endpoint": "risks",
    "docs": "realtime-datasets/economic-datasets/turing-risk-index",
-   "publicationLag": "None: the row for a day is served on that day (two exports), filled with the last known inputs and completed by later runs.",
+   "publicationLag": "None: the row for a day is served on that day (three exports), with the figures that have entered by then. The next run adds that day's own values.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 0,
@@ -550,10 +569,14 @@
     {
      "newestRow": "2026-12-21",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-23",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "No. The whole history is rescaled on every run, so past values are not the ones that were visible at the time.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day.",
+   "pointInTimeBasis": "built again independently from the raw series on 23 December 2026: every column equal on every day"
   },
   "box-office-stats": {
    "endpoint": "movies/boxoffice",

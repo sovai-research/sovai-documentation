@@ -11,7 +11,7 @@ icon: abacus
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`accounting/weekly`](../schema/accounting-weekly.md) | 1993-12-24 to 2026-12-18 | 8,529,644 | 17,121 | 98.8% |
+| [`accounting/weekly`](../schema/accounting-weekly.md) | 1993-12-24 to 2026-12-18 | 9,162,270 | 17,936 | 99.9% |
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 

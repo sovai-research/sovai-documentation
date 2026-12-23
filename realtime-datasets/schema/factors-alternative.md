@@ -16,8 +16,8 @@ One row per company and week: five scores from 1 to 100 for how closely the stoc
 | **History** | 1998-01-09 to 2026-12-18 |
 | **Rows** | 9,494,556 |
 | **Tickers** | 21,089 |
-| **Companies and organisations (SEIDs)** | 17,969 |
-| **Rows with a SEID** | 98.9% |
+| **Companies and organisations (SEIDs)** | 18,174 |
+| **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
@@ -57,7 +57,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * The scores rank correlations, not betas. A high score means the stock moved with the index, not that it is riskier.
-* A score needs 36 weeks of returns in a row. Before that, or when a value of the index is missing in those 36 weeks, it is blank.
+* A score needs 36 weeks of returns in a row. Before that, or when a value of the index is missing in those 36 weeks, it is blank. It is also blank when the price did not move in those weeks. The two inflation scores start in September 2003.
 * The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.
 
 ## Columns

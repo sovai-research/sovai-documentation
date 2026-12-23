@@ -11,15 +11,15 @@ icon: user-ninja
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`insider/trading`](../schema/insider-trading.md) | 2008-12-26 to 2026-12-18 | 3,911,282 | 8,875 | 99.1% |
+| [`insider/trading`](../schema/insider-trading.md) | 2008-12-26 to 2026-12-18 | 3,781,840 | 9,363 | 100% |
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. In November it was 19 days, because the source was late.
 
-**Point-in-time.** Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample.
+**Point-in-time.** Yes. Every number uses filings and prices dated up to its Friday, later splits change nothing, and the flow prediction is fitted only on returns that had ended by then. (Rebuilt with inputs cut at 2012-06-29, 2016-09-30 and 2022-07-15: no row up to those dates changed; rebuilt after a made-up later split of every company: no value changed.)
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
-**Frequency.** Weekly rows, refreshed once a week on Saturday.
+**Frequency.** Weekly rows, refreshed once a week.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
@@ -31,9 +31,9 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-This dataset provides comprehensive analysis of insider trading behaviors, including metrics on transaction types, market impact, ownership dynamics, and trading patterns.
+This dataset ranks companies by what their insiders did in the last 52 weeks: how much they acquired and disposed of, how large that was against the usual trade of the company's insiders, which insiders acted, and how that changed. Every column is a percentile rank among the companies of the same week, and is empty where the number is unknown.
 
-It offers investors and regulators valuable insights into insider trading strategies, market effects, and potential signaling, enabling more informed decision-making and risk assessment in the context of insider activities.
+Use it to study insider activity company by company and over time.
 
 ## Data Access
 
@@ -61,7 +61,7 @@ df_insider = sov.data("insider/trading", full_history=True)
 
 ```python
 import sovai as sov
-df_insider = sov.data("insider/trading", start_date="2004-04-30", tickers=["MSFT"])
+df_insider = sov.data("insider/trading", start_date="2020-01-03", tickers=["MSFT"])
 ```
 
 ## Plots

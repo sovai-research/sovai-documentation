@@ -35,7 +35,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 This dataset provides comprehensive analysis of institutional investment behaviors, including metrics on fund ratios, growth, derivative usage, and portfolio dynamics.
 
-It offers investors valuable insights into market trends, risk profiles, investment strategies, and fund flows, enabling informed decision-making in institutional trading.
+Use it to study what large holders own and how it changes.
 
 ## Data Access
 

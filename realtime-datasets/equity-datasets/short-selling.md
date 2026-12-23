@@ -11,9 +11,9 @@ icon: sort-down
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`short/over_shorted`](../schema/short-over_shorted.md) | 1998-01-02 to 2026-12-18 | 6,471,644 | 13,769 | 99.9% |
-| [`short/maker`](../schema/short-maker.md) | 1998-01-02 to 2026-12-18 | 6,471,644 | 13,769 | 99.9% |
-| [`short/volume`](../schema/short-volume.md) | 2011-01-07 to 2026-12-18 | 6,561,079 | 21,405 | 99.9% |
+| [`short/over_shorted`](../schema/short-over_shorted.md) | 1998-01-02 to 2026-12-18 | 7,418,344 | 16,833 | 100% |
+| [`short/maker`](../schema/short-maker.md) | 1998-01-02 to 2026-12-18 | 7,418,344 | 16,833 | 100% |
+| [`short/volume`](../schema/short-volume.md) | 2011-01-07 to 2026-12-18 | 7,211,228 | 22,633 | 100% |
 
 **Publication lag.** 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date.
 
