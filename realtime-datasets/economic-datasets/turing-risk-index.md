@@ -17,7 +17,7 @@ description: >-
 
 **History.** A column is blank until its input has five years of its own history: `TURING_RISK` starts in 1965, `POLITICAL_RISK` in October 1990 and `VIX` in 1995.
 
-**Publication lag.** None: the row for a day is served on that day (two exports), with the figures that have entered by then. The next run adds that day's own values.
+**Publication lag.** None: the row for a day is served on that day (three exports), with the figures that have entered by then. The next run adds that day's own values.
 
 **Point-in-time.** Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day. (Built again independently from the raw series on 23 December 2026: every column equal on every day.)
 

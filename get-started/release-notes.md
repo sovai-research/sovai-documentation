@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: Turing risk index**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-23**
 
 The values of [`risks`](../realtime-datasets/schema/risks.md), `risks/market`, `risks/business` and `risks/politics` change on every date. Column names, types and dates stay the same.
 
