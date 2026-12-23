@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: short selling**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-23**
 
 The whole history was built again. Column names stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
 

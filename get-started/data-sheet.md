@@ -25,7 +25,7 @@ Counted in the served files on 2026-12-23.
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 8.6 M | 17,909 | 17,681 | 100% | weekly |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) (`institutional/trading` and 1 more) | 2016-12-31 | 2026-09-30 | 187,374 | 4,999 | 4,033 | 99.5% | twice a quarter |
-| [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 6.5 M | 13,769 | 12,257 | 99.9% | weekly |
+| [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 7.4 M | 16,833 | 14,957 | 100% | weekly |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) (`liquidity/price_improvement` and 1 more) | 2022-11-25 | 2026-12-25 (the date is the Friday after the week it covers) | 2.4 M | 18,454 | 9,487 | 99.7% | weekly |
 | [News by company](../realtime-datasets/schema/news-daily.md) (`news/daily` and 15 more) | 2017-01-01 | 2026-12-20 | 32.8 M | 39,153 | 32,781 | 87.5% | daily |
 | [News by theme](../realtime-datasets/schema/news-sentiment_score.md) (`news/sentiment_score` and 2 more) | 2016-07-01 | 2026-12-20 | 42,075 | - | - | - | daily |

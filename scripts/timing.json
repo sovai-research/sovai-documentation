@@ -453,12 +453,16 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 3,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, since the full rebuild of December 2026. Short interest enters after its publication, and shares and volume are as traded on the day. The columns of the over-shorted model are empty in this release.",

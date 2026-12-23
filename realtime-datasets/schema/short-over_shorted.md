@@ -14,10 +14,10 @@ One row per company and week: how much of the company is sold short, and how man
 |---|---|
 | **Call** | `sov.data("short/over_shorted")` |
 | **History** | 1998-01-02 to 2026-12-18 |
-| **Rows** | 6,471,644 |
-| **Tickers** | 13,769 |
-| **Companies and organisations (SEIDs)** | 12,257 |
-| **Rows with a SEID** | 99.9% |
+| **Rows** | 7,418,344 |
+| **Tickers** | 16,833 |
+| **Companies and organisations (SEIDs)** | 14,957 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
@@ -88,3 +88,5 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `total_revenue` | float32 | reporting currency | Revenue in the quarter, from the company's newest filing made by that Friday, as first reported. Empty where there is none (13.5% of rows). |
 | `volume` | float32 | shares per day | Average number of shares traded per day over the week, as traded on those days, not adjusted for later splits. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+
+Empty (checked on 42 dates spread over the history): `over_shorted`, `over_shorted_chg`, `short_prediction`.
