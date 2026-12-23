@@ -55,6 +55,8 @@ Attached by matching the company name when SovAI's entity list knows the organis
 
 * The newest days fill up slowly. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old. Leave out the last 15 days when you count.
 * **`culpability_score` ranks complaints; it is not a percentage.** The chance is stretched (raised to the power 0.2). `culpability_score ** 5` gives the chance back.
+* **`culpability_score` says nothing about relief without money.** It is made for money paid, late answers, closes without a word and admitted faults. There it tells bad endings from the others better every time we looked: 0.68 in 2013, 0.78 in 2015, 0.91 in 2020 and 0.94 in 2022, where 0.5 is guessing and 1 is perfect. For relief of any kind it was no better than guessing in 2018 (0.50) and pointed the wrong way in 2022 (0.25).
+* **Compare companies on one date, not one company over the years.** Each year has its own model, so the level of `culpability_score` and `total_risk_rating` steps on 1 January. The same kind of complaint scored 0.74 in December 2013 and 0.52 in January 2014.
 * **2011 and 2012 have no `culpability_score` and no `total_risk_rating`,** because there was no earlier year to learn from.
 * The CFPB stopped publishing the consumers' own texts between late August and mid October 2026, for the whole database. Older texts are carried over from an earlier copy that ends on 2026-04-10. Newer complaints have none.
 * `complaint_score` is blank where the complaint has no text: on 90% of the rows of `complaints/public` and 75% of those of `complaints/private`. New complaints have none.
@@ -62,7 +64,7 @@ Attached by matching the company name when SovAI's entity list knows the organis
 * **`complaint_score` measures how a text sounds. It is not a forecast.** A high score does not mean that the consumer was more likely to get money back. It is the other way round: in 2022 the fifth with the highest scores got money back in 1.0% of cases, the lowest fifth in 7.4%. Among complaints about the same product in the same year, the score says almost nothing about it.
 * `complaint_score` comes from a language model that compares the text with 30 example sentences written by us, 15 severe and 15 less severe. `grievance_score` does the same with the product and the issue named in the row. They learn nothing from complaints or from how complaints ended, so they do not look ahead.
 * The CFPB took `consumer_consent_provided` and `consumer_disputed` out of its file in 2026. We keep what it published until 9 December 2025, so complaints received after that day have neither. They are filled on 51% and 3% of the rows of `complaints/public`. Consumers were asked whether they dispute an answer only until April 2017.
-* Complaint counts follow company size and changes in how the CFPB collects complaints. Compare a company with itself or scale by its size.
+* Complaint counts follow company size and changes in how the CFPB collects complaints. Compare a company's count with its own past, or scale it by the company's size.
 
 ## Columns
 
@@ -72,7 +74,7 @@ Attached by matching the company name when SovAI's entity list knows the organis
 | `date` | datetime | - | Day the CFPB received the complaint. |
 | `company` | text | - | Company name as recorded by the CFPB, in lower case. |
 | `bloomberg_share_id` | text | - | Legacy column. It repeats the SovAI entity ID when one is known and is not a Bloomberg identifier. Use `seid`. |
-| `culpability_score` | float64 | score (0 to 1) | The chance that the complaint ends badly for the company: it pays or gives relief, answers late, closes without a word, or says in public that it made a mistake. Each year is scored by a model that saw only complaints settled before that year. Stretched to the power 0.2, so use it to rank. Higher is worse. Blank for 2011 and 2012. |
+| `culpability_score` | float64 | score (0 to 1) | The chance that the complaint ends badly for the company: it pays money, answers late, closes without a word, or says in public that it made a mistake. Each year is scored by a model that saw only complaints settled before that year. Stretched to the power 0.2, so use it to rank. Higher is worse. Blank for 2011 and 2012. |
 | `complaint_score` | float64 | score (-1 to 1) | Severity of the consumer's own text: chance of severe minus chance of less severe, from -1 to 1. Blank where the complaint has no text, never 0 for a missing one. |
 | `grievance_score` | float64 | score (-1 to 1) | Severity of the complaint's categories (product, sub-product, issue, sub-issue): chance of severe minus chance of less severe, from -1 to 1. |
 | `total_risk_rating` | float64 | score (-0.5 to 1) | Average of `culpability_score` and `grievance_score`. Higher is worse. Blank where `culpability_score` is blank. |
