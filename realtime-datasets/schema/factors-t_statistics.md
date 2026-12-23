@@ -58,7 +58,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 * A loading differs from zero at the 5% level when its t-statistic is above about 2.0 or below -2.0. With 25 factors at a time, expect one to pass by chance.
 * A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.
-* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the usual 95% interval of a loading is about 3.2 wide.
+* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the 95% interval of a loading is 3.2 wide for the median factor, and 1.9 to 2.2 for the market, business and political risk factors and the two inflation factors.
 
 ## Columns
 
