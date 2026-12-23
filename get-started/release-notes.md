@@ -15,6 +15,8 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **[`corprisk/accounting`](../realtime-datasets/schema/corprisk-accounting.md), 2 columns:** `oshaughnessy_1` and `oshaughnessy_2`. High now means expensive or indebted (1) and expensive or unprofitable (2), as in `oshaughnessy_3`. Before, cheap companies scored high, and debt lowered the risk.
 * **[`corprisk/events`](../realtime-datasets/schema/corprisk-events.md), 13 columns:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. High now means many of these events, 0 means none. Before, high meant few. They still lower the overall event risk.
 
+**Old and new numbers have little in common.** Their rank correlation within a week is 0.60 on average for the accounting scores, 0.30 for the event scores and 0.42 for the overall `risk`. For `misstatement` it is 0.03: treat it as a new column. (80 Fridays from 2006 to 2025, companies in both.)
+
 Also changed:
 
 * **Every score is a place within its own week,** made from what was filed by then. Before, it was a place among all years, so new data moved old scores.
