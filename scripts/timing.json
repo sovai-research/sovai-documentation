@@ -453,21 +453,20 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 3,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "SHORT_SELLING_OVER_SHORTED_CORRECTED=1 (self-cleaning-new #33)",
-    "pointInTime": "Partly. Short interest and `short_percentage` enter only after publication, but the over-shorted score is still fitted on the whole history."
-   }
+   "pointInTime": "Yes, since the full rebuild of December 2026. Short interest enters after its publication, and shares and volume are as traded on the day. The columns of the over-shorted model are empty in this release.",
+   "pointInTimeBasis": "rebuilt with inputs cut at 2010-06-18, 2018-12-21 and 2026-06-19: no row up to those dates changed; rebuilt after a made-up later split of every company: no value changed"
   },
   "wikipedia-views": {
    "endpoint": "wikipedia/views",

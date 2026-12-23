@@ -6,6 +6,23 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected history: short selling**
+
+**Live since: 2026-12-23**
+
+The whole history was built again. Column names stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
+
+[`short/over_shorted`](../realtime-datasets/schema/short-over_shorted.md), [`short/maker`](../realtime-datasets/schema/short-maker.md) and [`short/volume`](../realtime-datasets/schema/short-volume.md)
+
+* **`short_percentage` is now the share of all shares outstanding that is sold short:** 0.05 is 5%. Before, it held a rank from 0 to 1.
+* **`days_to_cover` is now short interest divided by daily volume.** Before, it was upside down.
+* **The short interest of the right company.** 0.48% of the rows (655 tickers) held the short interest of another company, mostly after mergers or where a symbol was used again. Corrected. Which company a figure belongs to is confirmed by FINRA's own files since 29 December 2017; before that date it is not.
+* **Units of the day.** Shares and volumes are those of the day. Before, they were restated for later splits. For 119 companies the price vendor had also raised the volume before a spin-off or a special dividend (Abbott before 2013: 2.1 times). That is taken out again.
+* **`over_shorted`, `over_shorted_chg` and `short_prediction` are empty for now.** Before, their model had seen the whole history, so old scores looked better than they could have been at the time. The new model learns from the past only. Its score comes back when it is steady.
+* **Blank means unknown.** Before, an unknown share count was written as 0.
+* **`short/volume` counts the same venues in every week since 2011:** the NYSE group and FINRA's off-exchange facilities. Before, FINRA's venues ended in June 2023 and the level fell by about 70%. Cboe's venues are left out, because its free files end there.
+* **A symbol that changed hands:** each day's volume goes to the company that held the symbol on that day.
+
 ### **Corrected history: accounting, ratios and factors**
 
 **Live since: 2026-12-23**

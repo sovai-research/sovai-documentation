@@ -25,7 +25,7 @@ Counted in the served files on 2026-12-23.
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 8.6 M | 17,909 | 17,681 | 100% | weekly |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) (`institutional/trading` and 1 more) | 2016-12-31 | 2026-09-30 | 187,374 | 4,999 | 4,033 | 99.5% | twice a quarter |
-| [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 6.5 M | 13,769 | 12,257 | 99.9% | weekly |
+| [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 7.4 M | 16,833 | 14,957 | 100% | weekly |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) (`liquidity/price_improvement` and 1 more) | 2022-11-25 | 2026-12-25 (the date is the Friday after the week it covers) | 2.4 M | 18,454 | 9,487 | 99.7% | weekly |
 | [News by company](../realtime-datasets/schema/news-daily.md) (`news/daily` and 15 more) | 2017-01-01 | 2026-12-20 | 32.8 M | 39,153 | 32,781 | 87.5% | daily |
 | [News by theme](../realtime-datasets/schema/news-sentiment_score.md) (`news/sentiment_score` and 2 more) | 2016-07-01 | 2026-12-20 | 42,075 | - | - | - | daily |
@@ -69,7 +69,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Patents Data](../realtime-datasets/equity-datasets/patents-data.md) (`patents/grants`) | 6 days after the grant (one export). | Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list. |
 | [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design. |
 | [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's. |
-| [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history. |
+| [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Yes, since the full rebuild of December 2026. Short interest enters after its publication, and shares and volume are as traded on the day. The columns of the over-shorted model are empty in this release. |
 | [Wikipedia Views](../realtime-datasets/equity-datasets/wikipedia-views.md) (`wikipedia/views`) | 1 to 2 days (two exports). | Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. |
 | [Asset Rotation](../realtime-datasets/economic-datasets/asset-rotation.md) (`allocation/all`) | 21 to 25 days after the month end (two exports). | No. Past weights come from models trained on the whole history, and the last 96 months are forecasts. |
 | [Core Economic Data](../realtime-datasets/economic-datasets/core-economic-data.md) (`macro/features`) | 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old. | No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date. |
@@ -102,7 +102,6 @@ is and when a row is first known. The short version:
   * price breakout
   * bankruptcy
   * institutional flow prediction
-  * over-shorted
   * asset allocation, where the last 96 months are forecasts
 
 ## Companies that left the market

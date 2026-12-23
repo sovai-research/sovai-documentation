@@ -21522,16 +21522,20 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [],
+   "empty_columns": [
+    "over_shorted",
+    "over_shorted_chg",
+    "short_prediction"
+   ],
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 6471644,
-   "seid_share": 0.9996,
-   "seids": 12257,
-   "tickers": 13769
+   "rows": 7418344,
+   "seid_share": 1.0,
+   "seids": 14957,
+   "tickers": 16833
   },
   "short/over_shorted": {
    "columns": [
@@ -21590,16 +21594,20 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [],
+   "empty_columns": [
+    "over_shorted",
+    "over_shorted_chg",
+    "short_prediction"
+   ],
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 6471644,
-   "seid_share": 0.9996,
-   "seids": 12257,
-   "tickers": 13769
+   "rows": 7418344,
+   "seid_share": 1.0,
+   "seids": 14957,
+   "tickers": 16833
   },
   "short/volume": {
    "columns": [
@@ -21648,10 +21656,10 @@
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 6561079,
-   "seid_share": 0.9996,
-   "seids": 13074,
-   "tickers": 21405
+   "rows": 7211228,
+   "seid_share": 1.0,
+   "seids": 13458,
+   "tickers": 22633
   },
   "spending/awards": {
    "columns": [
