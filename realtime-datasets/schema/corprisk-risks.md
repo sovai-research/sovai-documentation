@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, numbers that changed after they were first report
+  One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages.
 icon: table-columns
 ---
 
