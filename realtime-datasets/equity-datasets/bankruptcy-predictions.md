@@ -65,7 +65,7 @@ We took every month end from January 2001 to December 2020, with outcomes closed
 
 * **Most of the skill comes from well-known measures.** A plain average of the six simple ranks reaches 0.891, so the model adds 0.017. From 2001 to 2005 it adds nothing to that average (0.893 against 0.890); from 2016 to 2020 it adds 0.037.
 * **`probability_light` alone ranks a little better** (0.917) than `probability` (0.909).
-* **Among companies of the same size** it reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
+* **Among companies of the same size** `probability` reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
 * **The worst tenth of each month** holds 65% of the failing company months in the same frame.
 
 The pictures below were made before the history was built again. Your own charts show other numbers.
