@@ -10,7 +10,7 @@ caveats = [
   "**Empty means that there is nothing to compare.** A ratio is empty when neither side has a trade in the 52 weeks, and a 14-week change is empty when either end is. 60 of the 69 value columns can be empty. Those that compare owners of 10% or more with other insiders are empty most often, in up to 86% of the rows.",
   "Companies that failed within three years have a row 4.8 points less often than others of the same size and day. Their insiders had filed nothing for a year, which was public at the time.",
   "**`market_impact` is more than buying and selling.** It also counts grants, options exercised and shares given up for tax, so a high rank need not mean that insiders bought.",
-  "Measured skill of `flow_prediction`, on years up to 2022 only: the mean weekly rank correlation with the return of the 13 weeks that follow was 0.088 (666 weeks, January 2010 to September 2022, standard deviation 0.089). The 13-week returns overlap, so the weeks are not independent, and companies that stopped trading within the 13 weeks are not counted.",
+  "Measured skill of `flow_prediction`, on years up to 2022 only: the mean weekly rank correlation with the return of the 13 weeks that follow was 0.087 (666 weeks, January 2010 to September 2022, standard deviation 0.089). The 13-week returns overlap, so the weeks are not independent, and companies that stopped trading within the 13 weeks are not counted.",
   "A trade counts once, on the day it was first filed. Amendments that repeat it and joint filers who report the same market trade are left out. Filings without a trade date (holdings only) are not counted.",
   "Trades are compared with the closing price of their own day as it was traded. The stated price of an open-market trade is within 5% of that close for 92% of trades. Most of the rest are trades of another class of shares, private or block prices, or typing errors. For up to 16 companies the source's own closing price is wrong by a split, for example CRTD from 2018 to August 2020 (three times too high) and ELYS in 2015 and 2016 (half). A stated price or strike above five times the close is taken as an error, and the trade then has no value.",
   "For foreign companies with a depositary receipt (ADR) in the US, insiders report ordinary shares. Their share counts, and the dollar values made from them, are too high by the number of shares per receipt.",
@@ -30,7 +30,7 @@ date = "Friday that ends the week in which the forms were filed."
 
 [endpoints."insider/trading"]
 title = "Insider trading signals, weekly"
-what = "One row per company and week: 68 measures of insider buying, selling, grants and option use drawn from SEC insider filings, each as a percentile rank among the companies of that week, plus a model rank of expected return over the next 70 trading days. Single transactions are not served here."
+what = "One row per company and week: 68 measures of insider buying, selling, grants and option use drawn from SEC insider filings, each as a percentile rank among the companies of that week. A model rank of the expected return over the next 70 trading days comes with it. Single transactions are not served here."
 example = '''
 df = sov.data("insider/trading", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
 df[["transaction_value", "row_number", "flow_prediction"]].tail()
