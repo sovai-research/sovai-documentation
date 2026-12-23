@@ -67,8 +67,6 @@ import sovai as sov
 sov.plot("insider", chart_type="percentile", ticker="AAPL")
 ```
 
-<figure><img src="../../.gitbook/assets/insider_flow_prediction_3.png" alt=""><figcaption></figcaption></figure>
-
 ### Insider Flow Prediction
 
 ```python
@@ -76,18 +74,12 @@ import sovai as sov
 sov.plot("insider", chart_type="prediction")
 ```
 
-<figure><img src="../../.gitbook/assets/insider_flow_prediction_4.png" alt=""><figcaption></figcaption></figure>
-
 ### Grouped Plot
 
 ```python
 import sovai as sov
 sov.plot("insider", chart_type="flows")
 ```
-
-<figure><img src="../../.gitbook/assets/insider_flow_prediction_5.png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../../.gitbook/assets/insider_flow_prediction_6.png" alt=""><figcaption></figcaption></figure>
 
 ## Columns
 
