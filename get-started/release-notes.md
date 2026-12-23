@@ -33,6 +33,22 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **`low_depreciation_growth`, `current_liquidity` and `low_rnd`** now use their own inputs. Before, each held those of another score.
 * **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one.
 
+### **Corrected history: corporate risk**
+
+**Live since: date to be filled in on the day of publication**
+
+The whole history was built again. Column names and types stay the same. **15 columns now run the other way.** If you use one of them, turn your signal round.
+
+* **[`corprisk/accounting`](../realtime-datasets/schema/corprisk-accounting.md), 2 columns:** `oshaughnessy_1` and `oshaughnessy_2`. High now means expensive or indebted (1) and expensive or unprofitable (2), as in `oshaughnessy_3`. Before, cheap companies scored high, and debt lowered the risk.
+* **[`corprisk/events`](../realtime-datasets/schema/corprisk-events.md), 13 columns:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. High now means many of these events, 0 means none. Before, high meant few. They still lower the overall event risk.
+
+Also changed:
+
+* **Every score is a place within its own week.** Before, it was a place among all years, so new data moved old scores.
+* **0 in an event column means none.** Before, a company without that event got the average of its sector. Blank now means that the kind did not exist yet.
+* **A loss counts as the most expensive.** Before, a loss gave a negative P/E, which ranked next to the lowest ones.
+* **A changed number counts from the filing one year later,** when the company shows the old quarter again. Before, it counted from the old quarter itself.
+
 ## The sovai package
 
 ### **Sovai 0.3.0**

@@ -36,15 +36,15 @@ df[["average", "beneish_m_score", "altman_z_score"]].tail()
 
 The Friday that ends the week the row describes.
 
-**When a row is known.** After that Friday's close. The weekly run is on Saturday, and the unfinished week is never served. Fundamentals enter in the week they were filed, not at quarter end. The restatement measures are the exception: see the caveats.
+**When a row is known.** By the end of that Friday. The unfinished week is never served. A filing counts from the day it was made; a report can come out on Friday after the close, so act on a row from the next trading day.
 
-**Can history change?** Yes, all of it, every week. Each run recomputes the full history, and every score is ranked against all companies and all dates together, so a past value moves whenever new rows are added or fundamentals are restated.
+**Can history change?** A new week or a new filing leaves earlier rows alone. A score is a place among the companies of its week, so a row that the vendor adds or corrects later moves the others of that week a little.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Quarterly fundamentals, daily prices and valuation ratios, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and restatement measures, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
+Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
 
 ## Coverage
 
@@ -56,12 +56,14 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 ## Before you use it
 
-* Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.
-* Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.
-* A measure that cannot be computed gets the average rank. A middling value can mean "no data" rather than "average risk".
-* Sector medians use each company's sector as classified today, applied to all of its history.
-* `oshaughnessy_1` and `oshaughnessy_2` run in the opposite direction to `oshaughnessy_3` and `erp5`: cheap companies look risky in the first two and safe in the others. All of them enter `average`.
-* Changes are measured over 13 weeks, one quarter, where the published versions of the Piotroski, Beneish and Ohlson scores compare full years.
+* **Every score is a place within its own week.** 0.9 is above 90% of the companies of that date. A new week changes no earlier score.
+* **Blank means unknown.** A score needs at least half of its parts, and `risk` two of its three. Nothing stands in for a missing number.
+* Company figures are those of the newest filing, as first reported, from the day it was filed and for at most 400 days. Income and cash flow cover a year. Changes are measured against the same quarter one year earlier.
+* Per-share figures use the number of shares of that day, so a later split does not reach back.
+* **High is risky in every column.** In the value scores, `oshaughnessy_1`, `_2`, `_3` and `erp5`, an expensive, indebted or unprofitable company scores high.
+* **A loss is known, not missing.** In the value scores a loss or negative equity ranks as the most expensive, and negative equity also as the most indebted. Lower earnings, lower equity or more debt never lowers one of these scores, all else equal. There is one exception: with a profit, lower equity gives a higher return on equity, which lowers `oshaughnessy_3`. A profit on equity or capital of zero or less is left out, because that ratio means nothing.
+* `yacktman_frr` is not Yacktman's published method. In this formula a company with more book value ranks as riskier.
+* The sector is the one the company has today, applied to its whole history.
 
 ## Columns
 
@@ -69,23 +71,23 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that ends the week the row describes. |
-| `average` | float32 | rank, 0 to 1 | Overall accounting risk: the mean of the 17 flags in this table, ranked again. 0 is the lowest risk, 1 the highest. |
-| `industry_adj_avg` | float32 | rank, 0 to 1 | Accounting risk against the sector: the average gap between the company's 17 flags and the median of its sector that week, ranked again. 1 is the riskiest relative to peers. |
-| `piotroski_score` | float32 | rank, 0 to 1 | Risk rank of the Piotroski score, nine yes/no tests of profitability, leverage, liquidity and efficiency, compared with 13 weeks earlier. A weak score ranks as high risk. 0 is the lowest risk, 1 the highest. |
+| `average` | float32 | rank, 0 to 1 | Overall accounting risk: the mean of the 17 flags in this table, ranked within the week. 0 is the lowest risk, 1 the highest. |
+| `industry_adj_avg` | float32 | rank, 0 to 1 | Accounting risk against the sector: the average gap between the company's 17 flags and the median of its sector that week, ranked within the week. 1 is the riskiest relative to peers. |
+| `piotroski_score` | float32 | rank, 0 to 1 | Risk rank of the Piotroski score, nine yes/no tests of profitability, debt, liquidity and efficiency, compared with one year earlier. A weak score ranks as high risk. 0 is the lowest risk, 1 the highest. |
 | `altman_z_score` | float32 | rank, 0 to 1 | Risk rank of the Altman Z-score, a bankruptcy score from working capital, retained earnings, EBIT, market value and revenue. A low Z ranks as high risk. 0 is the lowest risk, 1 the highest. |
-| `graham_number` | float32 | rank, 0 to 1 | Risk rank of the Graham number, the square root of 22.5 x earnings per share x book value per share. A low number ranks as high risk. It is not compared with the share price. 0 is the lowest risk, 1 the highest. |
-| `lynch_fair_value` | float32 | rank, 0 to 1 | Risk rank of a Lynch-style value, earnings per share x (1 + return on invested capital). A low value ranks as high risk. 0 is the lowest risk, 1 the highest. |
-| `yacktman_frr` | float32 | rank, 0 to 1 | Risk rank of the Yacktman forward rate of return, built from dividend yield, equity to market value and return on equity. A low return ranks as high risk. 0 is the lowest risk, 1 the highest. |
-| `ortiz_liquidity` | float32 | rank, 0 to 1 | Risk rank of asset liquidity: cash, 75% of other current assets and 50% of other tangible assets, over the market value of assets 13 weeks earlier. Illiquid assets rank as high risk. 0 is the lowest risk, 1 the highest. |
+| `graham_number` | float32 | rank, 0 to 1 | Risk rank of the Graham number, the square root of 22.5 x earnings per share x book value per share. With a loss or negative equity it is a negative number instead: how far earnings and book value per share are below zero. A low number ranks as high risk. It is not compared with the share price. 0 is the lowest risk, 1 the highest. |
+| `lynch_fair_value` | float32 | rank, 0 to 1 | Risk rank of a Lynch-style value, earnings per share x (1 + EBIT over invested capital). With a loss, a weaker return makes the value lower, never higher. A low value ranks as high risk. 0 is the lowest risk, 1 the highest. |
+| `yacktman_frr` | float32 | rank, 0 to 1 | Risk rank of net income plus dividends paid minus average equity, over market value and share price. A low value ranks as high risk. It carries the name of Yacktman's forward rate of return but is not his published method: it falls as book value grows. 0 is the lowest risk, 1 the highest. |
+| `ortiz_liquidity` | float32 | rank, 0 to 1 | Risk rank of asset liquidity: cash, 75% of other current assets and 50% of other tangible assets, over the market value of assets one year earlier. Illiquid assets rank as high risk. 0 is the lowest risk, 1 the highest. |
 | `tangibility` | float32 | rank, 0 to 1 | Risk rank of asset tangibility: cash plus weighted receivables, inventory and property, over total assets. Few tangible assets rank as high risk. 0 is the lowest risk, 1 the highest. |
 | `age` | float32 | rank, 0 to 1 | Risk rank of the length of the company's price history. A short history ranks as high risk. It is time since the price record starts, not since the company was founded. 0 is the lowest risk, 1 the highest. |
-| `oshaughnessy_1` | float32 | rank, 0 to 1 | Rank of a value composite of P/E, P/B, P/S, price to earnings per share and debt to equity. Here the cheapest companies score closest to 1, the opposite of `oshaughnessy_3`. |
-| `oshaughnessy_2` | float32 | rank, 0 to 1 | Rank of a value composite of P/E, P/B, P/S, earnings yield and return on capital employed. Here the cheapest, most profitable companies score closest to 1, the opposite of `oshaughnessy_3`. |
-| `oshaughnessy_3` | float32 | rank, 0 to 1 | Rank of a value composite of P/E, P/B, P/S, return on equity and free cash flow per share. Expensive, unprofitable companies score closest to 1. |
-| `beneish_m_score` | float32 | rank, 0 to 1 | Risk rank of the Beneish M-score, a test for earnings manipulation from eight ratios compared with 13 weeks earlier. A high M ranks as high risk. 0 is the lowest risk, 1 the highest. |
+| `oshaughnessy_1` | float32 | rank, 0 to 1 | Risk rank of a composite of P/E (counted twice), P/B, P/S and debt over debt plus equity. Expensive or indebted companies rank as high risk. Needs three of its four parts. 0 is the lowest risk, 1 the highest. |
+| `oshaughnessy_2` | float32 | rank, 0 to 1 | Risk rank of a composite of P/E (counted twice), P/B, P/S and return on capital employed. Expensive, unprofitable companies rank as high risk. Needs three of its four parts. 0 is the lowest risk, 1 the highest. |
+| `oshaughnessy_3` | float32 | rank, 0 to 1 | Risk rank of a composite of P/E, P/B, P/S, return on equity and free cash flow per share. Expensive, unprofitable companies rank as high risk. Needs three of its five parts. 0 is the lowest risk, 1 the highest. |
+| `beneish_m_score` | float32 | rank, 0 to 1 | Risk rank of the Beneish M-score, a published test built from eight ratios compared with one year earlier. A high M ranks as high risk. A gross margin that fell from above zero to zero or below counts as the largest fall there is. It is a statistical score, not a finding about the company. 0 is the lowest risk, 1 the highest. |
 | `erp5` | float32 | rank, 0 to 1 | Risk rank of a composite of earnings yield, return on capital employed and price to book. Expensive, unprofitable companies rank as high risk. 0 is the lowest risk, 1 the highest. |
 | `sloan_ratio` | float32 | rank, 0 to 1 | Risk rank of the Sloan ratio: net income minus operating and investing cash flow, over assets. High accruals rank as high risk. 0 is the lowest risk, 1 the highest. |
-| `ohlson_score` | float32 | rank, 0 to 1 | Risk rank of the Ohlson O-score, a bankruptcy score. A high O ranks as high risk. 0 is the lowest risk, 1 the highest. |
-| `dechow_equity_duration` | float32 | rank, 0 to 1 | Risk rank of Dechow equity duration, how far in the future the equity's cash flows lie. Long duration ranks as high risk. 0 is the lowest risk, 1 the highest. |
+| `ohlson_score` | float32 | rank, 0 to 1 | Risk rank of the Ohlson O-score, a published bankruptcy score. A high O ranks as high risk. 0 is the lowest risk, 1 the highest. |
+| `dechow_equity_duration` | float32 | rank, 0 to 1 | Risk rank of Dechow equity duration, how far in the future the equity's cash flows lie. Long duration ranks as high risk. Blank where the formula has no meaning, for example when equity would turn negative. 0 is the lowest risk, 1 the highest. |
 | `kaplan_zingales_index` | float32 | rank, 0 to 1 | Risk rank of the Kaplan-Zingales index of financial constraint. A high index ranks as high risk. 0 is the lowest risk, 1 the highest. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
