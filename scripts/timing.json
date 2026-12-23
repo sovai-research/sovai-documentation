@@ -280,15 +280,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "INSIDER_CORRECTED=1 (self-cleaning-new #36)",
-    "pointInTime": "Partly. Rows are dated in the week the forms were filed and the impact uses the prices of that day, but the flow prediction is still in-sample."
-   }
+   "pointInTime": "Yes. Every number uses filings and prices dated up to its Friday, later splits change nothing, and the flow prediction is fitted only on returns that had ended by then.",
+   "pointInTimeBasis": "rebuilt with inputs cut at 2012-06-29, 2016-09-30 and 2022-07-15: no row up to those dates changed; rebuilt after a made-up later split of every company: no value changed"
   },
   "liquidity-data": {
    "endpoint": "liquidity/price_improvement",
