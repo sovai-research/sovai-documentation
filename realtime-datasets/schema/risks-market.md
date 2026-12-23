@@ -13,7 +13,7 @@ One row per calendar day with market risk and its 12 inputs: the VIX, value-at-r
 | | |
 |---|---|
 | **Call** | `sov.data("risks/market")` |
-| **History** | 1960-01-01 to 2026-12-23. Most inputs start later and are filled backwards before that; the VIX is real from 1990-01-02 |
+| **History** | 1960-01-01 to 2026-12-23. A column is blank until its input has five years of its own history: `TURING_RISK` starts in 1965, `POLITICAL_RISK` in October 1990 and `VIX` in 1995 |
 | **Rows** | 24,464 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-12-21, fresh when checked on 2026-12-21 |
@@ -32,11 +32,11 @@ df[["MARKET_RISK", "VIX", "RECESSION_12"]].tail()
 
 ## What the date means
 
-Calendar day, weekends and holidays included. Weekly and monthly inputs are spread over the days between their releases.
+Calendar day, weekends and holidays included. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day, and stays until the next one.
 
-**When a row is known.** A row for today appears on the day itself, but it then holds the last known inputs carried forward. The same row is filled with real values on later runs. Treat the row for a day as known on the next day at the earliest, and see the caveats: the values in the past rows are not the ones that were visible at the time.
+**When a row is known.** A row for today appears on the day itself, with the figures that have entered by then. Values that belong to that day, such as the closing VIX, are added by the next run, so treat a row as known on the next day.
 
-**Can history change?** Yes, every day. The whole history is calculated again at each run from the current version of every input, and the scale depends on the full sample, so all past values can move.
+**Can history change?** Yes, when a publisher revises its figures or a source is late. New data alone does not change the scale of past rows: each row uses only the trend and range up to its own day.
 
 ## Source
 
@@ -52,77 +52,82 @@ None. The indexes describe markets, economies and politics, so there is no compa
 
 ## Before you use it
 
-* Not suitable for a point-in-time backtest. Every column is detrended with a line fitted over the whole history and then scaled with the whole history's minimum and maximum, so each past value depends on later data.
-* Days between two releases are interpolated, so they already move towards the next release before it is published.
-* The table starts in 1960, but most of its inputs start later, and before a series starts its first value is carried backwards. The VIX starts on 1990-01-02, so every earlier VIX value is filler. More than half of the inputs start in 1984 or later. The composite risks for early years rest on few real inputs.
-* All columns are on the scale of the VIX, not in their own units. A value of 20 in a recession column is not 20%, and a spread column is not in percentage points.
+* Not what a reader saw on that day. The scale and the models of each row use the past alone. A figure enters on the day it came out, where ALFRED (the archive of the St. Louis Fed) has that day; otherwise on its publisher's usual day. Five columns show what had been posted by each day. The others show today's revised figures. Several of these indexes were first published years after their first date.
+* Five columns hold what had been posted by each day, because their sources work out the whole past again at every release: `ADS_BUSINESS_NEG` from 5 December 2008, `CFNAI_FNEG` from 5 March 2001, `WEI_NEG` from 16 April 2020, `CFSEC_NEG` from 13 January 2016 and `GLOBAL_POLICY_UNC_M` from 9 October 2019. Days before that come from the first version that was kept, so they contain later data.
+* Two more columns are worked out again by their source, and no archive of the older versions was found: `NEWS_SENT_NEG` and `WEB_SEARCH_UNC_M`. An old day of these two contains later data.
+* Ordinary revisions, such as seasonal factors and late answers. These columns hold today's figures, not the first ones: `CAPE`, the three `RECESSION` scores (through their inputs), `ATLANTA_UNC`, `MAN_PHIL_NEG`, `MAN_TEX_NEG`, `MAN_NY_NEG`, `NONMAN_OUTLOOK_NEG`, `NEW_TRUCKS`, `NEW_HOMES`, `MISERY_INDEX`, `HOUSING_AFFORD_NEG`, `BUILDING_INDEX_NEG`, `CONSUMER_INDEX_NEG`, `INDUSTRY_INDEX_NEG`, `MAIN_INDEX_NEG`, `RETAIL_INDEX_NEG`, `SERVICES_INDEX_NEG`, `US_POLICY_UNC_D`, `UK_POLICY_UNC_D`, `US_MARKET_UNC_D`, `CHINA_POLICY_UNC_M`, `US_POLICY_VOL_M`, `US_SOVEREIGN_UNC_M`, `GEO_UNC_D`, `GEO_UNC_M` and `GEO_EQUAL_M`. Where an archive allows a check, today's figure and the one known at the time are 0 to 3.5 points apart on average. Single days of `US_POLICY_UNC_D` can be much further apart, because its last weeks are still being counted.
+* The recession models use today's revised data; in real time they would have been slightly less accurate. For 1973 to 2024 (622 months) the ROC area is .903, .850 and .837 for 6, 12 and 24 months ahead on the figures as they stood at the time, against .912, .872 and .839 on today's figures. Over the whole history, on today's figures, it is .90, .84 and .73.
+* Real release days, where ALFRED has them: `TERM_SPREAD`, `US_POLICY_UNC_D`, `US_MARKET_UNC_D`, `ATLANTA_UNC`, `MAN_PHIL_NEG`, `MAN_NY_NEG`, `MAN_TEX_NEG`, `NONMAN_OUTLOOK_NEG`, `NEW_TRUCKS`, `NEW_HOMES`, the three `MICS` columns, `CHINA_POLICY_UNC_M`, `US_POLICY_VOL_M`, `US_SOVEREIGN_UNC_M`, the three `RECESSION` scores, and each input of `MISERY_INDEX` and `HOUSING_AFFORD_NEG`. A figure enters on its usual day, or on the day it came out if that was later. The archive starts on a different day for each, from 1960 for the jobless rate to 2020 for `ATLANTA_UNC`; before that the usual day counts. An example to check: the jobless rate of September 2025 came out on 20 November 2025, after the government shutdown, and enters `MISERY_INDEX` that day.
+* By the publisher's usual schedule, because no archive keeps the day: `AAII_NEG`, `NAIIM_NEG`, the two `ZEW` columns, the six European Commission surveys, `GEO_UNC_D`, `GEO_UNC_M`, `GEO_EQUAL_M`, `NEWS_SENT_NEG`, `WEB_SEARCH_UNC_M`, `THINKTANK_UNC_M`, `UK_POLICY_UNC_D`, `CORP_BOND_DISTRESS`, `CAPE` and `CREDIT_SPREAD`. A figure that came out late stands a few days too early in these.
+* All columns are on one scale, not in their own units: 9.14 is the lowest a series had been by that day and 82.69 the highest, after its trend up to then is taken out. A value of 20 in a recession column is not 20%, a spread column is not in percentage points, and `VIX` is not the VIX close.
+* High and low are judged against what had been seen by then. The same market stress gives a higher value in 1998 than it would after 2008.
+* Blank means no value: the input had less than five years of history, or its source has stopped. `NAIIM_NEG` is blank from 2026-08-29 and `AAII_NEG` from 2026-09-19.
+* Use the total from January 1992 on. The indexes are built from the inputs there are on that day, so early years rest on few of them. Before October 1990 the total has no political part, and all three parts count in full from 21 October 1991. An input gains its full weight over its first year, and loses it over a year when its next release is late.
 * Higher is meant to mean more risk. Columns ending in `_NEG` have had their sign flipped for that reason. `TERM_SPREAD`, `NEW_TRUCKS` and `NEW_HOMES` are not flipped, although a high value normally points to a healthy economy.
-* Many monthly series, such as those from the Chicago Fed, the Atlanta Fed, the European Commission and FRED, are dated on the first day of the month they describe, which is weeks before they are published. Others are dated one month later.
-* The recession models are fitted on the whole labelled history at every run and use each month's data from the end of that month, before it was published. Past recession values are in-sample.
-* Economic inputs are the latest revised figures, not the first ones published.
-* When a public source is down, its last downloaded copy is used and the last value is carried forward to today. Nothing in the table marks this.
+* When a source is late, its last value is carried forward. Nothing in the table marks this.
+* Every run builds the whole history again from its sources, so single old days can change slightly even when no source revised anything. The largest such change is in `SYSTEMIC`, which is made from a number kept to four decimals: when a downloaded price differs in its last digit, a day can move by one step of that number. Between two builds of 23 December 2026 this happened on 3 of 10,829 days, by at most 0.16 points. One step is worth at most 0.37 points in 1989 and 0.09 since 2010. Apart from `SYSTEMIC` and the two averages that contain it (`MARKET_RISK`, 0.015; `TURING_RISK`, 0.008), all columns agreed within 0.003.
 
 ## Columns
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
-| `VIX` | float64 | - | CBOE volatility index: the volatility the options market expects over the next 30 days. |
-| `HS` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, by historical simulation over the previous 240 days. Median across countries. |
-| `MA` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from the standard deviation of the previous 240 days. Median across countries. |
-| `EWMA` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from the average squared return of the previous 240 days. Despite the name, all days have equal weight. Median across countries. |
-| `GARCH` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from a GJR-GARCH volatility model fitted once on each index's whole history. Median across countries. |
-| `ENSEMBLE` | float64 | - | Average of the four value-at-risk methods, median across countries. |
-| `RECESSION_6` | float64 | - | Modelled chance of a US recession within 6 months, blended with the 24-month model. |
-| `RECESSION_12` | float64 | - | Modelled chance of a US recession within 12 months, blended with the 6 and 24-month models. |
-| `RECESSION_24` | float64 | - | Modelled chance of a US recession within 24 months, blended with the 6 and 12-month models. |
-| `TURBULENCE` | float64 | - | Financial turbulence: how unusual the day's moves in Treasury yields and bond funds are compared with their history (Mahalanobis distance), smoothed. |
-| `SYSTEMIC` | float64 | - | How strongly Treasury yields and bond funds move together over the previous 250 days, from the spread of the eigenvalues of their covariance. |
-| `CAPE` | float64 | - | Cyclically adjusted price-to-earnings ratio of the S&P 500 (Shiller), interpolated from monthly to daily. |
-| `MARKET_RISK` | float64 | - | Average of the 12 market columns, from `VIX` to `CAPE`. |
-| `SP500` | float64 | - | Logarithm of the S&P 500, with its trend removed, put on the scale of `MARKET_RISK` for comparison. It is not a price. |
-| `ADS_BUSINESS_NEG` | float64 | - | Philadelphia Fed ADS index of business conditions, sign flipped. |
-| `CREDIT_SPREAD` | float64 | - | Yield spread of US high-yield bonds minus the spread of investment-grade bonds. |
-| `TERM_SPREAD` | float64 | - | 10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value. |
-| `NEWS_SENT_NEG` | float64 | - | San Francisco Fed daily news sentiment index compared with its previous 365 observations, sign flipped. |
-| `CORP_BOND_DISTRESS` | float64 | - | New York Fed corporate bond market distress index, average of its series. |
-| `NAIIM_NEG` | float64 | - | NAAIM exposure of active managers to US stocks, sign flipped. The public file stopped in August 2026; after that the last value is carried forward. |
-| `AAII_NEG` | float64 | - | AAII survey of individual investors: bearish minus bullish share, mixed with a smoothed version fitted on the whole history. |
-| `WEI_NEG` | float64 | - | Weekly Economic Index published by the Dallas Fed, sign flipped. |
-| `ATLANTA_UNC` | float64 | - | Atlanta Fed Survey of Business Uncertainty: uncertainty about sales and jobs, minus their expected growth. |
-| `CFSEC_NEG` | float64 | - | Chicago Fed Survey of Economic Conditions, average of its indexes, sign flipped. |
-| `CFNAI_FNEG` | float64 | - | Chicago Fed National Activity Index, mostly (80%) a smoothed version fitted on the whole history, sign flipped. |
-| `BUILDING_INDEX_NEG` | float64 | - | European Commission survey of the construction sector, average of its series, sign flipped. |
-| `CONSUMER_INDEX_NEG` | float64 | - | European Commission consumer survey, average of its series, sign flipped. |
-| `INDUSTRY_INDEX_NEG` | float64 | - | European Commission survey of industry, average of its series, sign flipped. |
-| `MAIN_INDEX_NEG` | float64 | - | European Commission main survey indicators, average of the series in that file, sign flipped. |
-| `RETAIL_INDEX_NEG` | float64 | - | European Commission survey of the retail sector, average of its series, sign flipped. |
-| `SERVICES_INDEX_NEG` | float64 | - | European Commission survey of the services sector, average of its series, sign flipped. |
-| `MAN_NY_NEG` | float64 | - | New York Fed Empire State manufacturing survey, average of its indicators, sign flipped. Dated about one month too early. |
-| `MAN_PHIL_NEG` | float64 | - | Philadelphia Fed manufacturing survey, average of its indicators, sign flipped. |
-| `MICS_ICS_NEG` | float64 | - | University of Michigan index of consumer sentiment, sign flipped. |
-| `MICS_ICC_NEG` | float64 | - | University of Michigan index of current economic conditions, sign flipped. |
-| `MICS_ICE_NEG` | float64 | - | University of Michigan index of consumer expectations, sign flipped. |
-| `NEW_TRUCKS` | float64 | - | US sales of heavy trucks. Not flipped: a high value means strong sales, not high risk. |
-| `NEW_HOMES` | float64 | - | New US housing units authorised by building permits. Not flipped: a high value means strong building, not high risk. |
-| `MISERY_INDEX` | float64 | - | US unemployment rate plus the consumer price index rescaled to the same range. It uses the level of prices, not inflation, so it does not match the usual misery index. |
-| `HOUSING_AFFORD_NEG` | float64 | - | How unaffordable US housing is: median family income divided by median home price times the mortgage rate, sign flipped. |
-| `NONMAN_OUTLOOK_NEG` | float64 | - | Philadelphia Fed survey of non-manufacturing firms, average of its indicators, sign flipped. |
-| `MAN_TEX_NEG` | float64 | - | Dallas Fed Texas manufacturing survey, average of its indicators, sign flipped. |
-| `ZEW_SENT_NEG` | float64 | - | ZEW survey of financial experts, economic expectations for Germany, sign flipped. |
-| `ZEW_ACTUAL_NEG` | float64 | - | ZEW survey of financial experts, current economic situation in Germany, sign flipped. |
-| `BUSINESS_RISK` | float64 | - | Average of 30 business columns, including `WEI_NEG`. |
-| `US_POLICY_UNC_D` | float64 | - | Daily US economic policy uncertainty index, based on newspaper counts. |
-| `UK_POLICY_UNC_D` | float64 | - | Daily UK economic policy uncertainty index, based on newspaper counts. |
-| `CHINA_POLICY_UNC_M` | float64 | - | Monthly economic policy uncertainty index for China, based on newspaper counts. |
-| `US_MARKET_UNC_D` | float64 | - | Daily US equity market uncertainty index, based on newspaper counts. |
-| `US_POLICY_VOL_M` | float64 | - | Monthly newspaper-based trackers of US equity market volatility, averaged. |
-| `GLOBAL_POLICY_UNC_M` | float64 | - | Monthly economic policy uncertainty, simple average of the country indexes. |
-| `US_SOVEREIGN_UNC_M` | float64 | - | Monthly US policy uncertainty by policy area, averaged over all areas. |
-| `GEO_UNC_D` | float64 | - | Daily geopolitical risk index from newspapers: average of the overall, acts and threats indexes. |
-| `GEO_UNC_M` | float64 | - | Monthly global geopolitical risk index from newspapers. |
-| `GEO_EQUAL_M` | float64 | - | Monthly geopolitical risk, simple average of the country indexes. |
-| `WEB_SEARCH_UNC_M` | float64 | - | Monthly US economic uncertainty index based on web searches. |
-| `THINKTANK_UNC_M` | float64 | - | Monthly World Uncertainty Index, simple average over countries. |
-| `POLITICAL_RISK` | float64 | - | Eight-day average of the four daily political columns and a six-day average of six monthly ones. `GEO_UNC_M` and `THINKTANK_UNC_M` are not used in it. |
-| `TURING_RISK` | float64 | - | Total risk: 45% market risk, 40% business risk and 15% political risk, with the long-run trend of market risk taken out. |
+| `VIX` | float64 | - | CBOE volatility index: the volatility the options market expects over the next 30 days. From 1995. |
+| `HS` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, by historical simulation over the previous 240 days. Median across countries. From 1964. |
+| `MA` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from the standard deviation of the previous 240 days. Median across countries. From 1964. |
+| `EWMA` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from the average squared return of the previous 240 days. Despite the name, all days have equal weight. Median across countries. From 1964. |
+| `GARCH` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from a GJR-GARCH volatility model, fitted again each January on the years before. Median across countries. From 1964. |
+| `ENSEMBLE` | float64 | - | Average of the four value-at-risk methods, median across countries. From 1964. |
+| `RECESSION_6` | float64 | - | Model score that a US recession comes within 6 months, blended with the 24-month model. The model is fitted again each January on the outcomes known by then. From 1960. |
+| `RECESSION_12` | float64 | - | Model score that a US recession comes within 12 months, blended with the 6 and 24-month models. Fitted again each January on the outcomes known by then. From 1960. |
+| `RECESSION_24` | float64 | - | Model score that a US recession comes within 24 months, blended with the 6 and 12-month models. Fitted again each January on the outcomes known by then. From 1960. |
+| `TURBULENCE` | float64 | - | Financial turbulence: how unusual the day's moves in Treasury yields and bond funds are compared with the previous 250 days (Mahalanobis distance), smoothed. From 1988. |
+| `SYSTEMIC` | float64 | - | How strongly Treasury yields and bond funds move together over the previous 250 days, from the spread of the eigenvalues of their covariance. From 1988. |
+| `CAPE` | float64 | - | Cyclically adjusted price-to-earnings ratio of the S&P 500, as Robert Shiller publishes it. It enters 45 days after the start of its month. From 1960. |
+| `MARKET_RISK` | float64 | - | Average of the 12 market columns, from `VIX` to `CAPE`. Blank until the inputs add up to five at full weight. From 1965. |
+| `SP500` | float64 | - | Logarithm of the S&P 500, with its trend up to that day removed, put on the range `MARKET_RISK` has had by then. It is not a price. From 1965. |
+| `ADS_BUSINESS_NEG` | float64 | - | Philadelphia Fed ADS index of business conditions, sign flipped. From 5 December 2008 each day carries the newest value posted by that day; earlier days come from the version of that date. From 1965. |
+| `CREDIT_SPREAD` | float64 | - | Yield spread of US high-yield bonds minus the spread of investment-grade bonds. From 2002. |
+| `TERM_SPREAD` | float64 | - | 10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value. It enters on the next business day. From 1982. |
+| `NEWS_SENT_NEG` | float64 | - | San Francisco Fed daily news sentiment index compared with its previous 365 observations, sign flipped. The source works out its past again every week. From 1986. |
+| `CORP_BOND_DISTRESS` | float64 | - | New York Fed corporate bond market distress index, for the whole market. From 2010. |
+| `NAIIM_NEG` | float64 | - | NAAIM exposure of active managers to US stocks, sign flipped. The public file stopped in August 2026: blank from 2026-08-29. From 2011. |
+| `AAII_NEG` | float64 | - | AAII survey of individual investors: bearish minus bullish share (40%) mixed with its slow movement up to that week (60%). The public file stopped in September 2026: blank from 2026-09-19. From 1992. |
+| `WEI_NEG` | float64 | - | Weekly Economic Index published by the Dallas Fed, sign flipped. From 16 April 2020 each day carries the newest value posted by that day; earlier days come from the version of that date. From 2013. |
+| `ATLANTA_UNC` | float64 | - | Atlanta Fed Survey of Business Uncertainty: uncertainty about sales and jobs, minus their expected growth. From 2021. |
+| `CFSEC_NEG` | float64 | - | Chicago Fed Survey of Economic Conditions, activity index, sign flipped. Each day carries the newest value posted by that day. From 2018. |
+| `CFNAI_FNEG` | float64 | - | Chicago Fed National Activity Index as first released for the month (20%) mixed with its slow movement up to then (80%), sign flipped. As posted by each day from 5 March 2001; earlier days come from the version of that date. From 1972. |
+| `BUILDING_INDEX_NEG` | float64 | - | European Commission construction confidence indicator for the whole EU, sign flipped. From 1990. |
+| `CONSUMER_INDEX_NEG` | float64 | - | European Commission consumer confidence indicator for the whole EU, sign flipped. From 1990. |
+| `INDUSTRY_INDEX_NEG` | float64 | - | European Commission industrial confidence indicator for the whole EU, sign flipped. From 1990. |
+| `MAIN_INDEX_NEG` | float64 | - | European Commission Economic Sentiment Indicator for the whole EU, sign flipped. From 1990. |
+| `RETAIL_INDEX_NEG` | float64 | - | European Commission retail trade confidence indicator for the whole EU, sign flipped. From 1990. |
+| `SERVICES_INDEX_NEG` | float64 | - | European Commission services confidence indicator for the whole EU, sign flipped. From 2000. |
+| `MAN_NY_NEG` | float64 | - | New York Fed Empire State manufacturing survey, general business conditions, sign flipped. From 2006. |
+| `MAN_PHIL_NEG` | float64 | - | Philadelphia Fed manufacturing survey, current general activity, sign flipped. From 1973. |
+| `MICS_ICS_NEG` | float64 | - | University of Michigan index of consumer sentiment, sign flipped. From 1960. |
+| `MICS_ICC_NEG` | float64 | - | University of Michigan index of current economic conditions, sign flipped. From 1960. |
+| `MICS_ICE_NEG` | float64 | - | University of Michigan index of consumer expectations, sign flipped. From 1960. |
+| `NEW_TRUCKS` | float64 | - | US sales of heavy trucks. Not flipped: a high value means strong sales, not high risk. From 1972. |
+| `NEW_HOMES` | float64 | - | New US housing units authorised by building permits. Not flipped: a high value means strong building, not high risk. From 1965. |
+| `MISERY_INDEX` | float64 | - | US unemployment rate plus consumer price inflation over the last 12 months. From 1965. |
+| `HOUSING_AFFORD_NEG` | float64 | - | How unaffordable US housing is: median family income divided by median home price times the mortgage rate, sign flipped. From 1976. |
+| `NONMAN_OUTLOOK_NEG` | float64 | - | Philadelphia Fed survey of non-manufacturing firms, current general activity, sign flipped. From 2016. |
+| `MAN_TEX_NEG` | float64 | - | Dallas Fed Texas manufacturing survey, general business activity, sign flipped. From 2009. |
+| `ZEW_SENT_NEG` | float64 | - | ZEW survey of financial experts, economic expectations for Germany, sign flipped. From 1996. |
+| `ZEW_ACTUAL_NEG` | float64 | - | ZEW survey of financial experts, current economic situation in Germany, sign flipped. From 1996. |
+| `BUSINESS_RISK` | float64 | - | Average of 30 business columns, including `WEI_NEG`. Blank until the inputs add up to five at full weight. From 1965. |
+| `US_POLICY_UNC_D` | float64 | - | Daily US economic policy uncertainty index, based on newspaper counts. From 1990. |
+| `UK_POLICY_UNC_D` | float64 | - | Daily UK economic policy uncertainty index, based on newspaper counts. From 2006. |
+| `CHINA_POLICY_UNC_M` | float64 | - | Monthly economic policy uncertainty index for China, based on two mainland newspapers (Davis, Liu and Sheng). From 2005. |
+| `US_MARKET_UNC_D` | float64 | - | Daily US equity market uncertainty index, based on newspaper counts. From 1990. |
+| `US_POLICY_VOL_M` | float64 | - | Monthly newspaper-based tracker of US equity market volatility, the overall index. From 1990. |
+| `GLOBAL_POLICY_UNC_M` | float64 | - | Monthly global economic policy uncertainty index, countries weighted by GDP at current prices. From 9 October 2019 each day carries the newest value posted by that day; earlier days come from the version of that date. New months appear sooner from then on, so the column steps on that day. From 2002. |
+| `US_SOVEREIGN_UNC_M` | float64 | - | Monthly US policy uncertainty about sovereign debt and currency crises. From 1990. |
+| `GEO_UNC_D` | float64 | - | Daily geopolitical risk index from newspapers. From 1990. |
+| `GEO_UNC_M` | float64 | - | Monthly global geopolitical risk index from newspapers. From 1990. |
+| `GEO_EQUAL_M` | float64 | - | Monthly geopolitical risk, simple average of 44 country indexes. SovAI works out this average. From 1990. |
+| `WEB_SEARCH_UNC_M` | float64 | - | Monthly US economic uncertainty index based on web searches. Google rescales its past at each update. From 2009. |
+| `THINKTANK_UNC_M` | float64 | - | Monthly World Uncertainty Index, 71 countries weighted by GDP. From 2013. |
+| `POLITICAL_RISK` | float64 | - | Eight-day average of the four daily political columns and one group of six monthly ones. `GEO_UNC_M` and `THINKTANK_UNC_M` are not used in it. From 1990. |
+| `TURING_RISK` | float64 | - | Total risk: 45% market risk, 40% business risk and 15% political risk, with the trend of market risk up to that day taken out. From 1965. |
 | `Date` | datetime | - | Calendar day of the row. |
