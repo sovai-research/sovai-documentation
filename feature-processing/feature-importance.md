@@ -10,6 +10,18 @@ description: >-
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Feature Importance Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Feature%20Importance.ipynb)
 
+### Load the data
+
+The examples use weekly accounting values of the largest companies:
+
+```python
+import sovai as sov
+
+sov.token_auth(token="your_token_here")
+
+df_mega = sov.data("accounting/weekly", start_date="2024-01-01").select_stocks("mega")
+```
+
 ### Feature Importance Methods
 
 The module supports several methods for calculating feature importance:

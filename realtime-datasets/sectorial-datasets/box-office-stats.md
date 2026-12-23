@@ -7,12 +7,24 @@ icon: camera-movie
 
 # Box Office Stats
 
+<!-- BEGIN GENERATED: FACTS -->
+
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`movies/boxoffice`](../schema/movies-boxoffice.md) | 1997-07-01 to 2026-03-03 | 238,362 | 40 | 99.3% |
+
+**Publication lag.** Not measured. The source stopped on 3 March 2026, before the run history begins.
+
+**Point-in-time.** Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. (Read from the pipeline code, not tested.)
+
+**Frequency.** Daily rows. Not currently updated: the source has published nothing since 2026-03-03.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
+
 {% hint style="warning" %}
 This dataset is not currently updated: the data ends on 2026-03-03 because the source stopped publishing.
-{% endhint %}
-
-{% hint style="success" %}
-Dataset contains 100+ tickers, available from 1997-07-01 onwards.
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Box Office Movie Analysis Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Movies%20Box%20Office.ipynb)
@@ -34,25 +46,15 @@ df_movies = sov.data("movies/boxoffice")
 
 <figure><img src="../../.gitbook/assets/box_office_stats_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-### Data Dictionary
+## Columns
 
-| Column Name          | Data Type | Description                                                                | Example                                             |
-| -------------------- | --------- | -------------------------------------------------------------------------- | --------------------------------------------------- |
-| ticker               | string    | Ticker symbol of the movie producer company                                | "ZEEL"                                              |
-| date                 | date      | Date of the movie's box office performance                                 | 2022-03-18                                          |
-| title                | string    | Title of the movie                                                         | "The Kashmir Files"                                 |
-| distributor          | string    | Distributor of the movie                                                   | "Zee Studios"                                       |
-| gross                | integer   | Gross box office revenue for the movie on the specified date               | 413000                                              |
-| percent\_yd          | float     | Percentage change in gross revenue compared to the previous day            | 0.0                                                 |
-| percent\_lw          | float     | Percentage change in gross revenue compared to the previous week           | 0.2                                                 |
-| theaters             | integer   | Number of theaters screening the movie on the specified date               | 230                                                 |
-| per\_theater         | float     | Average gross revenue per theater on the specified date                    | 1796.0                                              |
-| total\_gross         | integer   | Cumulative gross box office revenue for the movie up to the specified date | 413000                                              |
-| days\_in\_release    | integer   | Number of days the movie has been in release as of the specified date      | 1                                                   |
-| parent\_company      | string    | Parent company of the movie producer                                       | "Zee Entertainment Enterprises Limited"             |
-| distributor\_address | string    | Address of the movie distributor                                           | "Laxmi Industrial Estate, Off New Link Road, An..." |
-| distributor\_website | string    | Website of the movie distributor                                           | "https://www.zee.com/"                              |
-| release\_date        | date      | Initial release date of the movie                                          | 2022-03-17                                          |
+<!-- BEGIN GENERATED: COLUMNS -->
+
+Every column with its type, unit and meaning, what the date means, and when a row is known:
+
+* [`movies/boxoffice`](../schema/movies-boxoffice.md): Box office, daily by film (16 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ### Dataset Structure
 

@@ -1,15 +1,28 @@
 ---
 description: >-
-  Developed a core economic dataset that explain more than 90% of the
-  variability in most economic outcomes. Forthcoming, December 2025
+  275 US economic series on one monthly grid, from the FRED-MD and FRED-QD
+  databases, with gaps filled.
 icon: apartment
 ---
 
 # Core Economic Data
 
-{% hint style="info" %}
-Data is updated monthly, and quarterly as data arrives after market close US-EST time.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
+
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`macro/features`](../schema/macro-features.md) | 1959-02-28 to 2026-11-30 | 814 | - | - |
+| [`macro/returns`](../schema/macro-returns.md) | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
+
+**Publication lag.** 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.
+
+**Point-in-time.** No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.
+
+**Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Core Economic Data Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Core%20Economic%20Data.ipynb)
 
@@ -17,7 +30,9 @@ Data is updated monthly, and quarterly as data arrives after market close US-EST
 
 ## Description
 
-This dataset provides a core set of economic indicators that explain over 90% of the variability in most economic outcomes. There are over 250 economic time series features. For there individual explanations, please see the FRED website.
+275 US economic series, monthly and quarterly, on one monthly grid: output, jobs, prices, interest rates, credit and housing. Gaps are filled, so the table has no empty cells: about 37% of the cells are filled values, and nothing marks them. Quarterly series hold the average of the quarter.
+
+The values are the latest revised ones, not the first ones published. Look a code up at `https://fred.stlouisfed.org/series/<code>`.
 
 ## Data Access
 
@@ -30,12 +45,14 @@ df_econ = sov.data("macro/features")
 
 <figure><img src="../../.gitbook/assets/core_economic_data_1 (3).png" alt=""><figcaption></figcaption></figure>
 
-## Data Dictionary
+## Columns
 
-Here we have isolated the data that describes 90% of the variance of most economic outcomes.
+<!-- BEGIN GENERATED: COLUMNS -->
 
-<table><thead><tr><th width="212">FRED Code</th><th width="422">Description</th><th>Granularity</th></tr></thead><tbody><tr><td>CLAIMSx</td><td>Initial Unemployment Claims</td><td>Monthly</td></tr><tr><td>S&#x26;P PE ratio</td><td>S&#x26;P 500 Price-Earnings Ratio</td><td>Monthly</td></tr><tr><td>gs1</td><td>1-Year Treasury Constant Maturity Rate</td><td>Monthly</td></tr><tr><td>TB6SMFFM</td><td>6-Month Treasury Bill Rate Minus Fed Funds Rate</td><td>Monthly</td></tr><tr><td>UMCSENTx</td><td>Consumer Confidence Index</td><td>Monthly</td></tr><tr><td>vxoclsx</td><td>CBOE S&#x26;P 500 Volatility Index: Close</td><td>Monthly</td></tr><tr><td>A014RE1Q156NBEA</td><td>GDP Share: Private Investment Change (%)</td><td>Quarterly</td></tr><tr><td>A823RL1Q225SBEA</td><td>Govt. Spending &#x26; Investment Change: Federal (%)</td><td>Quarterly</td></tr><tr><td>gs1tb3m</td><td>Spread Between 1-Year Treasury and 3-Month Treasury Bill</td><td>Monthly</td></tr><tr><td>cpf3mtb3m</td><td>3-Month Commercial Paper Minus 3-Month Treasury Bill</td><td>Monthly</td></tr><tr><td>DRIWCIL</td><td>Lending Willingness: Consumer Loans (%)</td><td>Quarterly</td></tr><tr><td>mrtggs10</td><td>10-Year Fixed Mortgage Rate</td><td>Monthly</td></tr><tr><td>UEMP5TO14</td><td>Unemployed for 5-14 Weeks (000s)</td><td>Monthly</td></tr><tr><td>EXUSEU</td><td>US Dollar to Euro Exchange Rate</td><td>Monthly</td></tr><tr><td>T10YFFM</td><td>10-Year Treasury Rate Minus Fed Funds Rate</td><td>Monthly</td></tr><tr><td>USEPUINDXM</td><td>US Economic Policy Uncertainty Index</td><td>Monthly</td></tr><tr><td>TLBSNNBBDIx</td><td>Business Sector Debt to Income Ratio (%)</td><td>Quarterly</td></tr><tr><td>CONSPI</td><td>Consumer Credit to Personal Income Ratio</td><td>Monthly</td></tr><tr><td>LNS14000025</td><td>Unemployment Rate: Men Over 20 (%)</td><td>Monthly</td></tr><tr><td>PERMIT</td><td>New Housing Building Permits Issued (000s)</td><td>Monthly</td></tr><tr><td>AWHMAN</td><td>Avg Weekly Hours: Manufacturing Workers</td><td>Monthly</td></tr><tr><td>S_P_div_yield</td><td>S&#x26;P 500 Dividend Yield</td><td>Monthly</td></tr><tr><td>CES1021000001</td><td>Employment in Mining &#x26; Logging (000s)</td><td>Monthly</td></tr><tr><td>HOUSTW</td><td>Housing Starts: West Region (000s Units)</td><td>Monthly</td></tr><tr><td>HOUSTNE</td><td>Housing Starts: Northeast Region (000s Units)</td><td>Monthly</td></tr><tr><td>EXCAUS</td><td>Canada / U.S. Foreign Exchange Rate</td><td>Monthly</td></tr><tr><td>HOUST</td><td>New Housing Starts (000s Units)</td><td>Monthly</td></tr><tr><td>S_P__indust</td><td>S&#x26;P 500 Industrial Sector Index</td><td>Monthly</td></tr><tr><td>MANEMP</td><td>Manufacturing Sector Employment (000s)</td><td>Monthly</td></tr><tr><td>LNS13023621</td><td>Unemployment Level: Job Losers (000s)</td><td>Monthly</td></tr></tbody></table>
+Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-You can add the series name like TB6SMFFM to the fred URL to obtain a more detailed explanation like: [https://fred.stlouisfed.org/series/TB6SMFFM](https://fred.stlouisfed.org/series/TB6SMFFM)
+* [`macro/features`](../schema/macro-features.md): US economic indicators, monthly panel (276 columns)
+* [`macro/returns`](../schema/macro-returns.md): Asset class returns, monthly (6 columns)
 
-***
+<!-- END GENERATED: COLUMNS -->
+

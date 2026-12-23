@@ -1,0 +1,214 @@
+source = "US economic series from the public FRED-MD (monthly) and FRED-QD (quarterly) databases. Asset returns are built from Treasury yields, the trade-weighted dollar index and the NASDAQ Composite from FRED, a listed real-estate fund and a commodity index from Yahoo Finance, and two long historical series for commodities and real estate. SovAI fills gaps, forecasts the series and fits the allocation models."
+frequency = "Monthly rows. Designed to refresh once a month, on the 20th."
+coverage = "The United States as a whole. There are no company rows."
+seid = "None. These are figures for the whole economy or for asset classes, so there is no company, ticker or `seid`."
+code = [
+  "src/pipelines/macro/sources.py",
+  "src/pipelines/macro/transforms.py",
+  "src/pipelines/macro/forecast.py",
+  "src/pipelines/macro/served.py",
+  "src/pipelines/macro/contracts/schema.py",
+  "src/pipelines/macro/stages/step1_fetch.py",
+  "src/pipelines/macro/stages/step2_features.py",
+  "src/pipelines/macro/stages/step3_forecast.py",
+  "src/pipelines/macro/stages/step4_allocate.py",
+  "src/pipelines/macro/stages/step6_export.py",
+]
+
+[columns]
+INDPRO = "Industrial production index."
+UNRATE = "Civilian unemployment rate."
+UEMP5TO14 = "People unemployed for 5 to 14 weeks."
+CLAIMSx = "Initial unemployment claims."
+PAYEMS = "Non-farm payrolls."
+CES1021000001 = "Employment in mining and logging."
+MANEMP = "Employment in manufacturing."
+AWHMAN = "Average weekly hours of manufacturing workers."
+HOUST = "New housing starts."
+HOUSTNE = "Housing starts in the Northeast region."
+HOUSTW = "Housing starts in the West region."
+PERMIT = "New housing building permits issued."
+CONSPI = "Consumer credit to personal income ratio."
+"S&P 500" = "S&P 500 stock index."
+"S&P div yield" = "S&P 500 dividend yield."
+"S&P PE ratio" = "S&P 500 price-earnings ratio."
+FEDFUNDS = "Effective federal funds rate."
+TB3MS = "3-month Treasury bill rate."
+GS1 = "1-year Treasury constant maturity rate."
+GS5 = "5-year Treasury rate."
+GS10 = "10-year Treasury rate."
+TB6SMFFM = "6-month Treasury bill rate minus the federal funds rate."
+T10YFFM = "10-year Treasury rate minus the federal funds rate."
+EXCAUSx = "Canada / US foreign exchange rate."
+CPIAUCSL = "Consumer price index, all items."
+UMCSENTx = "Consumer confidence index."
+VIXCLSx = "CBOE volatility index of the S&P 500 (VIX)."
+A014RE1Q156NBEA = "Private investment change as a share of GDP."
+A823RL1Q225SBEA = "Change in federal government spending and investment."
+LNS14000025 = "Unemployment rate of men over 20."
+LNS13023621 = "Unemployment level, job losers."
+MORTGAGE30US = "Average mortgage interest rate, 30-year."
+GS1TB3Mx = "1-year Treasury rate minus the 3-month Treasury bill rate."
+CPF3MTB3Mx = "3-month commercial paper rate minus the 3-month Treasury bill rate."
+DRIWCIL = "Willingness of banks to lend, consumer loans."
+EXUSEU = "US dollar to euro exchange rate."
+USEPUINDXM = "US economic policy uncertainty index."
+NASDAQCOM = "NASDAQ Composite index."
+TLBSNNBBDIx = "Business sector debt to income ratio."
+
+[units]
+UNRATE = "percent"
+UEMP5TO14 = "thousands"
+PAYEMS = "thousands"
+CES1021000001 = "thousands"
+MANEMP = "thousands"
+AWHMAN = "hours"
+HOUST = "thousands"
+HOUSTNE = "thousands"
+HOUSTW = "thousands"
+PERMIT = "thousands"
+CONSPI = "ratio"
+"S&P PE ratio" = "ratio"
+FEDFUNDS = "percent"
+TB3MS = "percent"
+GS1 = "percent"
+GS5 = "percent"
+GS10 = "percent"
+TB6SMFFM = "percentage points"
+T10YFFM = "percentage points"
+A014RE1Q156NBEA = "percent"
+A823RL1Q225SBEA = "percent"
+LNS14000025 = "percent"
+LNS13023621 = "thousands"
+MORTGAGE30US = "percent"
+GS1TB3Mx = "percentage points"
+CPF3MTB3Mx = "percentage points"
+DRIWCIL = "percent"
+TLBSNNBBDIx = "percent"
+
+[endpoints."macro/features"]
+glossaries = ["fred"]
+title = "US economic indicators, monthly panel"
+what = "One row per month and one column per economic series: 275 US series such as output, jobs, prices, interest rates, credit and housing. Values are levels, not growth rates. It is the input to SovAI's macro forecasts and allocations."
+date_means = "Month end, one month after the month the data describes. The row dated 30 November holds the figures for October."
+available = "Not strictly point-in-time. The one-month shift is a fixed rule, not the real release date. Most monthly series for October are published during November, but some come out later, and quarterly series later still. The values are also the latest revised ones, not the first ones published."
+revisions = "Yes, every month. The whole history is rebuilt from the newest release of the databases, so official revisions replace the old values, and the model that fills gaps is fitted again. First-published values are not kept."
+caveats = [
+  "Gaps are filled with knowledge of the future. A missing month is the average of the last known value carried forward and an estimate from a neural network trained on the whole history, which looks at months before and after the gap.",
+  "A series that starts late is filled backwards to the first row, using its first real value. Early rows of such series are not data.",
+  "Quarterly series (about half of the columns) hold the average of the quarter in the last month of that quarter. The other two months are filled. A monthly series that comes from the quarterly database is also a quarter average, so it differs from the monthly figure FRED shows.",
+  "Filled values are not marked, and 37% of all cells are filled. You cannot tell them from published ones in this table.",
+  "Because the figures are revised, a backtest on this table uses numbers that nobody had at the time.",
+]
+example = '''
+df = sov.data("macro/features", start_date="2015-01-01")
+df[["UNRATE", "CPIAUCSL", "GS10"]].tail()
+'''
+
+[endpoints."macro/features".columns]
+date = "Month end, one month after the month the figures describe."
+
+[endpoints."macro/returns"]
+title = "Asset class returns, monthly"
+what = "One row per month and one column per asset class: the monthly return of US bonds, equities, the dollar, commodities and real estate. It is the training target of SovAI's allocation models, not a set of investable indexes."
+date_means = "End of the month the return covers."
+available = "After the month has closed. Only finished months are served."
+revisions = "Yes. The whole table is rebuilt every month, and the bond and dollar columns are rescaled each time by a factor measured over the full history, so all their past values shift a little."
+caveats = [
+  "Bonds and the dollar are multiplied so that their volatility equals that of equities over the whole sample. They are not returns anyone could have earned, and the factor uses the future.",
+  "Real estate is built from the monthly change of an index multiplied by ten, averaged with a listed real-estate fund once that fund exists. Treat its level of volatility as a modelling choice.",
+  "Equities are the price change of the NASDAQ Composite, without dividends. It is not the broad US market.",
+  "Values are empty before a series starts.",
+]
+example = '''
+df = sov.data("macro/returns", start_date="2015-01-01")
+df[["bonds", "equities", "commodities"]].tail()
+'''
+
+[endpoints."macro/returns".columns]
+date = "End of the month the return covers."
+bonds = "Return of US Treasury bonds: equal-weighted total return calculated from 5, 10 and 30-year yields, rescaled to the volatility of equities."
+equities = "Price return of the NASDAQ Composite index."
+dollar = "Change of the trade-weighted US dollar index (an older index joined to its successor), rescaled to the volatility of equities."
+commodities = "Return of commodities: a long historical series averaged with the S&P GSCI index where both exist."
+real_estate = "Return of US real estate: ten times the change of a historical index, averaged with a listed real-estate fund where both exist."
+
+[endpoints."macro/returns".units]
+bonds = "fraction (0.01 = 1%)"
+equities = "fraction (0.01 = 1%)"
+dollar = "fraction (0.01 = 1%)"
+commodities = "fraction (0.01 = 1%)"
+real_estate = "fraction (0.01 = 1%)"
+
+[endpoints."allocation/all"]
+warning = "**In-sample history plus forecasts, not a track record.** The models were fitted on the same months they describe. Rows dated after the newest month in `macro/features` are forecasts, and no column marks them."
+title = "Asset allocation weights, history and forecast"
+what = "One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months."
+date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
+available = "Only the forecast rows, and only from the day of the run that made them. Past rows were not available at their date: they are the fit of the current model to history."
+revisions = "Yes. The models are fitted again on the full history at every run, and every row is replaced, past and forecast."
+caveats = [
+  "Past rows are in-sample. The models that produce them were trained on the same months, so a backtest on them shows a good fit, not skill.",
+  "Rows with a date in the future are forecasts. No column marks them.",
+  "The inputs are ranked over the whole sample, forecast months included, so past rows depend on the future in a second way.",
+  "The economic inputs are revised figures with filled gaps. See `macro/features`.",
+  "The target for a row is the return in the month that ends on its `date`, so a past row does not predict the month that follows it.",
+  "Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.",
+  "The method spreads the weights: every asset always gets some weight, and no weight can reach 1.",
+  "`allocation/past` and `allocation/future` are other names for this same table. They do not cut it at today's date.",
+]
+example = '''
+df = sov.data("allocation/all", start_date="2024-01-01")
+df[["equities", "bonds", "commodities"]].tail(12)
+'''
+
+[endpoints."allocation/all".columns]
+date = "Month end. Dates after the newest `macro/features` date are forecasts."
+dollar = "Weight of the US dollar."
+real_estate = "Weight of US real estate."
+commodities = "Weight of commodities."
+bonds = "Weight of US Treasury bonds."
+equities = "Weight of US equities."
+
+[endpoints."allocation/all".units]
+dollar = "fraction of the portfolio"
+real_estate = "fraction of the portfolio"
+commodities = "fraction of the portfolio"
+bonds = "fraction of the portfolio"
+equities = "fraction of the portfolio"
+
+[endpoints."allocation/returns"]
+warning = "**In-sample history plus forecasts, not a track record.** The models were fitted on the same months they describe. Rows dated after the newest month in `macro/features` are forecasts, and no column marks them."
+title = "Asset class return scores, history and forecast"
+what = "One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns."
+date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
+available = "Only the forecast rows, and only from the day of the run that made them. Past rows were not available at their date: they are the fit of the current model to history."
+revisions = "Yes. The models are fitted again on the full history at every run, and every row is replaced, past and forecast."
+caveats = [
+  "Past rows are in-sample. The models that produce them were trained on the same months, so a backtest on them shows a good fit, not skill.",
+  "Rows with a date in the future are forecasts. No column marks them.",
+  "The inputs are ranked over the whole sample, forecast months included, so past rows depend on the future in a second way.",
+  "The economic inputs are revised figures with filled gaps. See `macro/features`.",
+  "The target for a row is the return in the month that ends on its `date`, so a past row does not predict the month that follows it.",
+  "Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.",
+  "Scores exist for months before all five asset returns do. Those rows are the model run backwards, with no return to check it against.",
+]
+example = '''
+df = sov.data("allocation/returns", start_date="2024-01-01")
+df[["equities", "bonds", "commodities"]].tail(12)
+'''
+
+[endpoints."allocation/returns".columns]
+date = "Month end. Dates after the newest `macro/features` date are forecasts."
+dollar = "Score of the US dollar: estimated monthly return in standard deviations from its 36-month average."
+real_estate = "Score of US real estate: estimated monthly return in standard deviations from its 36-month average."
+bonds = "Score of US Treasury bonds: estimated monthly return in standard deviations from its 36-month average."
+equities = "Score of US equities: estimated monthly return in standard deviations from its 36-month average."
+commodities = "Score of commodities: estimated monthly return in standard deviations from its 36-month average."
+
+[endpoints."allocation/returns".units]
+dollar = "standard deviations"
+real_estate = "standard deviations"
+bonds = "standard deviations"
+equities = "standard deviations"
+commodities = "standard deviations"

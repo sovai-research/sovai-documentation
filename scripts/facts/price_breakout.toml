@@ -1,0 +1,53 @@
+title = "Price breakout predictions, daily"
+source = "Daily adjusted closing prices and share volume of US listed companies (Sharadar). SovAI scores them with eight sets of its own LightGBM models."
+date_means = "Trading day. The scores on a row use prices and volume up to and including that day's close."
+available = "The scores can be calculated after the close on `date`. `target` and `future_returns` are outcomes: they are known only 56 trading days later and must never be used as inputs."
+revisions = "Yes. Every refresh rescores about three and a half years of history with the same fixed models and replaces those rows. Older rows, and rows of companies that stopped trading, keep the score they had. Past scores are therefore not what was published at the time."
+frequency = "Daily rows, refreshed after each trading day."
+coverage = "US listed companies with more than 512 days of prices that were still trading when a run scored them. A company that stopped trading keeps its earlier rows."
+seid = "Attached from the ticker and date."
+caveats = [
+  "Treat the history as in-sample. The models were fitted once, on prices up to 7 April 2026, and are not retrained. Only scores after that day are out of sample.",
+  "Drop the latest 56 trading days of `target` and `future_returns` before measuring accuracy. They hold fixed placeholders (1 and 0), not results.",
+  "The level of `prediction` is too low to read as a probability. The original training code left out cases where the stock gained 5% or more over the next 56 days, so the scores rank stocks but do not say how often they rise.",
+  "`bottom_prediction` and `top_prediction` are the range of the eight models. They are not a confidence interval.",
+  "The conformal interval is for the 0 or 1 outcome, not for the return. It is wide, and its lower end is often exactly 0.",
+  "Survivorship: companies that had already stopped trading before they were ever scored are missing.",
+]
+code = [
+  "src/pipelines/price_breakout/stages/_breakout_model.py",
+  "src/pipelines/price_breakout/stages/step1_fetch.py",
+  "src/pipelines/price_breakout/stages/step4_export.py",
+  "src/pipelines/price_breakout/contracts/schema.py",
+]
+
+[columns]
+date = "Trading day the row describes."
+target = "The outcome: 1 when the stock's return over the NEXT 56 trading days was zero or higher, otherwise 0. Placeholder of 1 on the latest 56 trading days."
+future_returns = "The outcome: return over the NEXT 56 trading days, from the adjusted close. Placeholder of 0 on the latest 56 trading days."
+prediction = "Average score of the eight models that the price will be higher in 56 trading days. Use it to rank stocks, not as a literal probability."
+bottom_prediction = "Lowest score among the eight models."
+top_prediction = "Highest score among the eight models."
+standard_deviation = "Disagreement between the eight models: the standard deviation of their scores."
+bottom_conformal = "Lower end of a 50% prediction interval, averaged over the eight models and cut off at 0."
+top_conformal = "Upper end of a 50% prediction interval, averaged over the eight models and cut off at 1."
+slope = "Trend of `prediction` over the last 60 trading days: the slope of a straight line through it, times 100."
+
+[units]
+target = "1 or 0"
+future_returns = "fraction"
+prediction = "score (0 to 1)"
+bottom_prediction = "score (0 to 1)"
+top_prediction = "score (0 to 1)"
+standard_deviation = "score"
+bottom_conformal = "score (0 to 1)"
+top_conformal = "score (0 to 1)"
+slope = "percentage points per trading day"
+
+[endpoints."breakout"]
+title = "Price breakout predictions, daily"
+what = "One row per company and trading day: a model score for whether the price will be higher in 56 trading days, the spread between eight models, and the outcome once it is known."
+example = '''
+df = sov.data("breakout", tickers=["AAPL", "MSFT"], start_date="2025-01-01")
+df[["prediction", "standard_deviation", "slope"]].tail()
+'''

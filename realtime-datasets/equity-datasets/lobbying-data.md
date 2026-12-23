@@ -7,13 +7,21 @@ icon: microblog
 
 # Lobbying Data
 
-{% hint style="info" %}
-Data is updated weekly as data arrives after market close US-EST time.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 3000+ tickers, available from 2007-07-31 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`lobbying`](../schema/lobbying.md) | 2007-07-20 to 2026-12-20 | 1,536,439 | 4,382 | 97.8% |
+
+**Publication lag.** 0 to 2 days after the filing was posted (two exports).
+
+**Point-in-time.** Yes. The date is the day the filing was posted, so it was public that day; the link to a company follows today's company list.
+
+**Frequency.** Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Lobbying Data Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Lobbying%20Analysis.ipynb)
 
@@ -47,47 +55,15 @@ df_ticker_lobbying = sov.data("lobbying", tickers=["WFC", "EXPGY"])
 
 This documentation provides a clear guide on how to access the dataset, and can be easily extended or modified as needed for additional details.
 
-## Data Dictionary
+## Columns
 
-| Column Name                       | Description                                                             |
-| --------------------------------- | ----------------------------------------------------------------------- |
-| client                            | Name of the client company                                              |
-| client\_description               | Description of the client's business                                    |
-| spend                             | Amount spent on lobbying                                                |
-| transaction\_type                 | Type of transaction (e.g., lobbying\_income, direct\_lobbying\_expense) |
-| filing\_type                      | Type of filing                                                          |
-| lobby\_description                | Description of lobbying activities                                      |
-| issue\_codes                      | Codes representing the issues lobbied on                                |
-| government\_entity\_details       | Government entities involved                                            |
-| quarter                           | Quarter of the lobbying activity                                        |
-| effective\_date                   | Start date of the lobbying activity                                     |
-| termination\_date                 | End date of the lobbying activity (if applicable)                       |
-| client\_state                     | State of the client                                                     |
-| client\_country                   | Country of the client                                                   |
-| client\_id                        | Unique identifier for the client                                        |
-| government\_lobby                 | Indicator for government lobbying                                       |
-| performing\_own\_lobbying         | Indicator if the client is performing their own lobbying                |
-| registrant\_dt\_updated           | Date the registrant information was updated                             |
-| registrant\_name                  | Name of the lobbying registrant                                         |
-| registrant\_address               | Address of the lobbying registrant                                      |
-| registrant\_id                    | Unique identifier for the registrant                                    |
-| registrant\_description           | Description of the registrant                                           |
-| registrant\_contact\_name         | Contact name for the registrant                                         |
-| registrant\_house\_registrant\_id | House ID for the registrant                                             |
-| registrant\_contact\_telephone    | Contact telephone for the registrant                                    |
-| lobbyist\_full\_names             | Names of the lobbyists involved                                         |
-| lobbyist\_ids                     | Unique identifiers for the lobbyists                                    |
-| previous\_goverment\_positions    | Previous government positions held by lobbyists                         |
-| lobbyist\_new\_statuses           | New status indicators for lobbyists                                     |
-| client\_url                       | URL for client information                                              |
-| registrant\_url                   | URL for registrant information                                          |
-| filing\_url                       | URL for the filing                                                      |
-| filing\_id                        | Unique identifier for the filing                                        |
-| unique\_id                        | Unique identifier for the record                                        |
-| match                             | Matched client name                                                     |
-| date\_time                        | Date and time of the record                                             |
-| ticker                            | Stock ticker symbol of the client company                               |
-| date                              | Date of the lobbying activity                                           |
+<!-- BEGIN GENERATED: COLUMNS -->
+
+Every column with its type, unit and meaning, what the date means, and when a row is known:
+
+* [`lobbying`](../schema/lobbying.md): US federal lobbying (40 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Cases
 

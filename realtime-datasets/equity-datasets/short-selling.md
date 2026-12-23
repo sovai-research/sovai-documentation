@@ -7,13 +7,25 @@ icon: sort-down
 
 # Short Selling
 
-{% hint style="info" %}
-Data is updated weekly as data arrives after market close US-EST time.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 5981+ tickers, available from 1998-01-02 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`short/over_shorted`](../schema/short-over_shorted.md) | 1998-01-02 to 2026-12-18 | 6,471,644 | 13,769 | 99.9% |
+| [`short/maker`](../schema/short-maker.md) | 1998-01-02 to 2026-12-18 | 6,471,644 | 13,769 | 99.9% |
+| [`short/volume`](../schema/short-volume.md) | 2011-01-07 to 2026-12-18 | 6,561,079 | 21,405 | 99.9% |
+
+**Publication lag.** 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date.
+
+**Point-in-time.** Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history.
+
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
+**Frequency.** Weekly rows, refreshed weekly.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Short Selling Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Short%20Data.ipynb)
 
@@ -72,39 +84,17 @@ df_ticker_over_shorted = sov.data("short/over_shorted", tickers=["AAPL", "MSFT"]
 df_ticker_short_volume = sov.data("short/volume", tickers=["AAPL", "MSFT"])
 ```
 
-## Data Dictionary
+## Columns
 
-**Over-Shorted Dataset:**
+<!-- BEGIN GENERATED: COLUMNS -->
 
-| Column Name        | Description                             |
-| ------------------ | --------------------------------------- |
-| ticker             | Stock symbol                            |
-| date               | Date of the data point                  |
-| over\_shorted      | Measure of how over-shorted a stock is  |
-| over\_shorted\_chg | Change in the over-shorted measure      |
-| short\_interest    | Number of shares sold short             |
-| number\_of\_shares | Total number of outstanding shares      |
-| short\_percentage  | Percentage of float sold short          |
-| short\_prediction  | Predicted short interest                |
-| days\_to\_cover    | Number of days to cover short positions |
-| market\_cap        | Market capitalization of the company    |
-| total\_revenue     | Total revenue of the company            |
-| volume             | Trading volume                          |
+Every column with its type, unit and meaning, what the date means, and when a row is known:
 
+* [`short/over_shorted`](../schema/short-over_shorted.md): Over-shorted score, weekly (13 columns)
+* [`short/maker`](../schema/short-maker.md): Over-shorted score, weekly (second name) (13 columns)
+* [`short/volume`](../schema/short-volume.md): Short sale volume, weekly (9 columns)
 
-
-**Short Volume Dataset:**
-
-| Column Name                    | Description                                           |
-| ------------------------------ | ----------------------------------------------------- |
-| ticker                         | Stock symbol                                          |
-| date                           | Date of the data point                                |
-| short\_volume                  | Volume of shares sold short                           |
-| total\_volume                  | Total trading volume                                  |
-| short\_volume\_ratio\_exchange | Ratio of short volume to total volume on the exchange |
-| retail\_short\_ratio           | Ratio of short volume from retail traders             |
-| institutional\_short\_ratio    | Ratio of short volume from institutional traders      |
-| market\_maker\_short\_ratio    | Ratio of short volume from market makers              |
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Cases
 
@@ -114,7 +104,5 @@ df_ticker_short_volume = sov.data("short/volume", tickers=["AAPL", "MSFT"])
 * Trading Strategy Development: Incorporate short selling data into quantitative trading strategies.
 * Liquidity Analysis: Assess the liquidity of a stock by analyzing the days to cover metric.
 * Sector Trends: Identify trends in short selling activity across different sectors or industries.
-
-
 
 These datasets form a comprehensive toolkit for short selling analysis, enabling detailed examination of short interest, volume, and related metrics across different equities.

@@ -1,0 +1,54 @@
+title = "Box office, daily by film"
+source = "The daily box office chart of Box Office Mojo, joined to a hand-kept table that links each film distributor to a parent company and ticker."
+date_means = "The day of the box office chart: the day the tickets were sold."
+available = "Not before the day after `date`, because the figures cover the full day. The table does not record when each chart was published."
+revisions = "The film figures are stored as first collected and are not updated. The link from distributor to ticker and `seid` can change, and a change applies to all past rows."
+frequency = "Daily rows. Not currently updated: the source has published nothing since 2026-03-03."
+coverage = "Films on the daily chart whose distributor is in the distributor table. Films from other distributors are left out. Parent companies can be listed outside the United States or be private."
+seid = "Attached from the ticker. Empty for private distributors and for tickers that could not be placed."
+caveats = [
+  "The dataset is not currently updated. Use it as history only.",
+  "Today's owner is applied to all history. A film is linked to the company that owns its distributor now, not on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.",
+  "`release_date` is one day too early for most films, because it is calculated as `date` minus `days_in_release` and the first day counts as day 1.",
+  "Missing numbers are stored as 0. A 0 in `percent_yd` or `percent_lw` can mean no change or not reported.",
+  "Tickers follow the home exchange, so some are not US symbols (for example a number for a Tokyo listing).",
+  "The data does not state the currency or the territory of the ticket sales. They are the figures on Box Office Mojo's daily chart.",
+  "Long distributor names are cut short in the `distributor` column.",
+]
+code = [
+  "src/pipelines/movies/stages/step1_fetch.py",
+  "src/pipelines/movies/stages/step2_normalize.py",
+  "src/pipelines/movies/stages/step4_export.py",
+  "src/pipelines/movies/contracts/schema.py",
+]
+
+[columns]
+ticker = "Ticker of the distributor's parent company on its home exchange, or the word `Private` when the parent is not listed."
+date = "Day of the box office chart."
+title = "Title of the film."
+distributor = "Name of the film's distributor, cut after 12 characters when longer."
+gross = "Ticket sales of the film on that day."
+percent_yd = "Change in ticket sales from the day before, as a fraction (0.12 = 12% more). 0 when not reported."
+percent_lw = "Change in ticket sales from the same day one week earlier, as a fraction (0.12 = 12% more). 0 when not reported."
+theaters = "Number of theatres showing the film that day."
+per_theater = "Ticket sales per theatre on that day."
+total_gross = "Ticket sales of the film from release up to and including that day."
+days_in_release = "Number of days the film has been in theatres, counting the first day as 1."
+"parent company" = "Parent company of the distributor, as of today."
+"distributor address" = "Address of the distributor."
+distributorwebsite = "Website of the distributor."
+release_date = "Calculated start of the release: `date` minus `days_in_release`. Usually one day before the real first day."
+
+[units]
+percent_yd = "fraction"
+percent_lw = "fraction"
+theaters = "count"
+days_in_release = "days"
+
+[endpoints."movies/boxoffice"]
+title = "Box office, daily by film"
+what = "One row per film and day: ticket sales, number of theatres and days since release, linked to the listed parent of the film's distributor."
+example = '''
+df = sov.data("movies/boxoffice", start_date="2025-12-01", end_date="2025-12-31")
+df[["title", "gross", "total_gross"]].head()
+'''

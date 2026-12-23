@@ -1,18 +1,22 @@
 ---
 description: >-
-  Earnings announcements are obtained from external sources as well as estimate
-  information leading up to the actual announcement.
+  Weekly score for the next earnings surprise, with reported and expected earnings
+  per share.
 icon: users-between-lines
 ---
 
 # Earnings Surprise
 
 {% hint style="warning" %}
+**The earnings columns look ahead.** Every week before a report already holds the result of that report. In 93% of the rows, `date_pub` is later than `date`, so the reported earnings, the estimate and the surprise were not known yet (measured 2026-12-23). For a backtest, use a row's earnings columns only from `date_pub` on.
+{% endhint %}
+
+{% hint style="warning" %}
 This dataset is not currently updated. Reads by ticker end on 2026-04-10; the default read (no tickers) ends on 2026-07-17.
 {% endhint %}
 
-{% hint style="success" %}
-Dataset contains 4330+ tickers, available from 2016-12-30 onwards.
+{% hint style="info" %}
+2,167,198 rows for 5,947 tickers, from 2016-12-30 to 2026-07-17 (counted on 2026-12-23). The table has no `seid` and is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
@@ -21,9 +25,9 @@ Dataset contains 4330+ tickers, available from 2016-12-30 onwards.
 
 ## Description
 
-The **Earnings Surprise** dataset provides detailed insights into the financial performance of publicly traded companies by capturing the discrepancies between reported earnings and analysts' estimates. This dataset includes metrics such as the probability of an earnings surprise, the magnitude of earnings per share (EPS) surprises, actual earnings results, estimated earnings, and the publication dates of earnings reports.
+One row per company and week (dated on the Friday): the earnings report that comes next, with the reported and the expected earnings per share, and a model score for the surprise.
 
-By offering a granular view of earnings performance, this data serves as a vital tool for investors to assess company performance, predict stock price movements, and make informed investment decisions based on the reliability and accuracy of earnings forecasts.
+The score, `surprise_probability`, comes from two LightGBM models and compares companies within one week. Despite the name it is not a probability: it runs from about -0.51 to 0.51, and higher means that a positive surprise is more likely. The models are fitted again on the whole history at every run, so past scores are in-sample.
 
 ## Data Access
 
@@ -36,22 +40,23 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 
 ## Data Dictionary
 
-| **Name**                | **Description**                               | **Type** | **Example**           |
-| ----------------------- | --------------------------------------------- | -------- | --------------------- |
-| `ticker`                | Stock ticker symbol of the company            | object   | `AAPL`                |
-| `date`                  | Date of the earnings report                   | object   | `2016-12-30`          |
-| `surprise_probability`  | Probability of an earnings surprise occurring | float64  | `-0.496`              |
-| `eps_surprise`          | Earnings per share surprise value             | float64  | `0.040`               |
-| `actual_earning_result` | Actual reported earnings per share            | float64  | `0.840`               |
-| `estimated_earning`     | Analysts' estimated earnings per share        | float64  | `0.800`               |
-| `date_pub`              | Publication date of the earnings report       | object   | `2017-01-31T00:00:00` |
-| `market_cap`            | Market capitalization of the company (in USD) | float64  | `1.5e+12`             |
+| Column | Type | Meaning |
+|---|---|---|
+| `ticker` | text | Exchange ticker of the company. |
+| `date` | datetime | Friday that ends the week. |
+| `surprise_probability` | float64 | Score from about -0.51 to 0.51, compared with all companies in the same week. Higher means that a positive surprise is more likely. |
+| `eps_surprise` | float64 | Reported minus expected earnings per share, in the report on `date_pub`. |
+| `actual_earning_result` | float64 | Reported earnings per share, in the report on `date_pub`. |
+| `estimated_earning` | float64 | Expected earnings per share before that report. |
+| `date_pub` | text | Day of the report that the row describes. Usually later than `date`. |
+
+A few rows hold impossible values (earnings per share in the millions). Filter them out before you calculate averages.
 
 ***
 
 ## Use Cases
 
-* **Investment Signal Generation:** Utilize earnings surprise metrics to identify potential investment opportunities by spotting companies that consistently outperform or underperform earnings expectations.
+* **Ranking before a report:** compare companies by `surprise_probability` in the weeks before they report.
 * **Risk Management:** Assess the risk associated with investments by monitoring the frequency and magnitude of earnings surprises, identifying companies with unstable earnings.
 * **Event-Driven Investment Strategies:** Develop strategies around earnings report dates, capitalizing on anticipated surprises to execute buy or sell orders based on expected market reactions.
 

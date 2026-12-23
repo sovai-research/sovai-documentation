@@ -1,0 +1,100 @@
+title = "Liquidity statistics, weekly"
+source = "Public market statistics from Cboe for its four US equity exchanges (BZX, BYX, EDGX and EDGA). SovAI archives the files, adds up the exchanges and calculates the ratios."
+frequency = "Weekly rows, refreshed weekly."
+coverage = "Every symbol in the Cboe files, including funds, preferred shares and warrants. Only trading on Cboe's own exchanges is covered: other exchanges and off-exchange trading are not."
+seid = "Attached from the ticker and date."
+code = [
+  "src/pipelines/liquidity/stages/_cboe.py",
+  "src/pipelines/liquidity/stages/step1_fetch.py",
+  "src/pipelines/liquidity/stages/step2_normalize.py",
+  "src/pipelines/liquidity/stages/step3_validate.py",
+  "src/pipelines/liquidity/stages/step4_export.py",
+  "src/pipelines/liquidity/contracts/schema.py",
+]
+
+[columns]
+date = "Friday three days after the Tuesday that ends the measured week."
+
+[endpoints."liquidity/price_improvement"]
+title = "Price improvement on Cboe exchanges, weekly"
+what = "One row per symbol and week: how much better than the quoted price orders were filled on Cboe's four US equity exchanges, in total and per share."
+date_means = "A Friday, but the week it describes runs from Wednesday to Tuesday and ends three days earlier. The row dated Friday the 18th covers Wednesday the 9th to Tuesday the 15th."
+available = "Cboe publishes each day's file the next evening, so a full week is known on the Wednesday after it ends, two days before `date`. A complete row is safe to use from its `date`."
+revisions = "The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen."
+caveats = [
+  "Drop the newest week, or any row dated in the future, unless the full Wednesday-to-Tuesday week has passed.",
+  "Weeks with no improved shares have 0 in the totals and nothing in the two per-share columns.",
+  "`price_improvement_per_share` treats a quiet exchange-day like a busy one. Use `average_price_improvement` for the size-weighted figure.",
+]
+example = '''
+df = sov.data("liquidity/price_improvement", tickers=["AAPL", "MSFT"], start_date="2025-01-01")
+df[["shares", "average_price_improvement"]].tail()
+'''
+
+[endpoints."liquidity/price_improvement".columns]
+total_price_improvement = "Total price improvement over the week: money saved against the quoted price, summed over Cboe's four US equity exchanges."
+shares = "Shares that received price improvement over the week, summed over the four exchanges."
+price_improvement_per_share = "Simple average of the daily per-share figures of each exchange. Every exchange and day counts the same. Empty when no shares were improved."
+average_price_improvement = "`total_price_improvement` divided by `shares`, so weighted by size. Empty when no shares were improved."
+
+[endpoints."liquidity/price_improvement".units]
+total_price_improvement = "USD"
+shares = "shares"
+price_improvement_per_share = "USD per share"
+average_price_improvement = "USD per share"
+
+[endpoints."liquidity/market_opportunity"]
+title = "Market maker opportunity on Cboe exchanges, weekly"
+what = "One row per symbol and week: Cboe's figures for the liquidity its exchanges missed, exhausted and routed away, with SovAI's ratios on top."
+date_means = "In general a Friday, for the five-trading-day window that ended on the Tuesday before it. Some older rows carry another weekday, and some older weeks hold two rows for a symbol from overlapping windows."
+available = "Cboe publishes a rolling window that ends the previous day, so a window ending on Tuesday is known on Wednesday, two days before `date`."
+revisions = "Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly."
+caveats = [
+  "Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. The three longest gaps are 105, 35 and 21 days.",
+  "The words retail, institutional and algorithmic refer to groups of exchanges chosen by SovAI, not to who placed the orders. The groups overlap.",
+  "Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A symbol with no activity on all four exchanges shows 8, not 0.",
+  "A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks.",
+  "`average_daily_vol` covers Cboe's exchanges only. It is much smaller than the stock's total daily volume.",
+]
+example = '''
+df = sov.data("liquidity/market_opportunity", tickers=["AAPL", "MSFT"], start_date="2025-01-01")
+df[["missed_liquid_pct", "exhausted_liquid_pct"]].tail()
+'''
+
+[endpoints."liquidity/market_opportunity".columns]
+missed_liquidity = "Cboe's 'Missed Liquidity' volume for the five-day window, summed over its four US equity exchanges."
+exhausted_liquidity = "Cboe's 'Exhausted Liquidity' volume for the window, summed over the four exchanges."
+routed_liquidity = "Cboe's 'Routed Liquidity' volume for the window, summed over the four exchanges."
+volume_opportunity = "Cboe's 'Volume Opportunity' for the window, summed over the four exchanges. It equals missed plus exhausted plus routed liquidity."
+average_daily_vol = "Average daily volume traded on Cboe's four US equity exchanges. Not the volume of the whole market."
+rolling_daily_vol = "Average of `average_daily_vol` over the company's last four rows."
+buy_pressure_log = "Log of the ratio of log missed liquidity to log exhausted liquidity, scaled up for more heavily traded stocks. Above 0 when missed liquidity is larger than exhausted liquidity. Not a measure of buy orders."
+buy_pressure_pct = "Missed minus exhausted liquidity, over average daily volume plus volume opportunity. Not a measure of buy orders."
+missed_liquid_pct = "Missed liquidity over volume opportunity."
+exhausted_liquid_pct = "Exhausted liquidity over volume opportunity."
+vol_uncaptured = "A formula that stays very close to 0.5 for any actively traded stock. It does not measure the share of volume left uncaptured, despite the name."
+retail_pressure = "Average routing intensity on the EDGA and BYX exchanges: the log of 2 plus routed liquidity over average daily volume."
+institutional_pressure = "Average routing intensity on the EDGA and BZX exchanges, on the same scale as `retail_pressure`."
+algorithmic_pressure = "Average routing intensity on the EDGX and BZX exchanges, on the same scale as `retail_pressure`."
+retail_institute_ratio = "`retail_pressure` over `institutional_pressure`."
+algo_institute_ratio = "`algorithmic_pressure` over `institutional_pressure`."
+retail_algo_ratio = "`retail_pressure` over `algorithmic_pressure`."
+
+[endpoints."liquidity/market_opportunity".units]
+missed_liquidity = "shares"
+exhausted_liquidity = "shares"
+routed_liquidity = "shares"
+volume_opportunity = "shares"
+average_daily_vol = "shares per day"
+rolling_daily_vol = "shares per day"
+buy_pressure_log = "index"
+buy_pressure_pct = "fraction"
+missed_liquid_pct = "fraction"
+exhausted_liquid_pct = "fraction"
+vol_uncaptured = "index"
+retail_pressure = "index"
+institutional_pressure = "index"
+algorithmic_pressure = "index"
+retail_institute_ratio = "ratio"
+algo_institute_ratio = "ratio"
+retail_algo_ratio = "ratio"

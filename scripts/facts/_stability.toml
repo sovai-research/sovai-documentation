@@ -1,0 +1,9 @@
+# One line for the datasets that start from the vendor's files. It is shown on the dataset pages and in
+# their guides, below "Point-in-time". The first pattern that fits an endpoint wins.
+[[line]]
+endpoints = '^(market/|breakout$)'
+text = "**How stable is the history?** History contains prices the vendor added later, and a share split changes the adjusted price of every earlier day. [How much changes](../../get-started/history-stability.md)."
+
+[[line]]
+endpoints = '^(accounting/|ratios/|factors/|corprisk/|insider/|institutional/|bankruptcy|short/over_shorted$)'
+text = "**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md)."

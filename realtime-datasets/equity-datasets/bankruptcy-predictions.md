@@ -7,27 +7,37 @@ icon: seal-exclamation
 
 # Bankruptcy Predictions
 
-{% hint style="info" %}
-Monthly corporate bankruptcy predictions arrive the **2nd of every month**_._
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 4762+ tickers, available from 1998-03-31 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`bankruptcy`](../schema/bankruptcy.md) | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,464 | 98.9% |
+| [`bankruptcy/shapleys`](../schema/bankruptcy-shapleys.md) | 1997-12-31 to 2026-11-30 | 1,856,930 | 14,705 | 99.7% |
+| [`bankruptcy/description`](../schema/bankruptcy-description.md) | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,464 | 98.9% |
 
-`Tutorials` are the best documentation — [<mark style="color:blue;">`Corporate Bankruptcy Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Bankruptcy%20Prediction.ipynb)
+**Publication lag.** 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.
+
+**Point-in-time.** Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.
+
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
+**Frequency.** Monthly rows, refreshed once a month.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 <table data-view="cards" data-full-width="false"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>SEC Bankruptcies, Delistings, Market Data, Financial Statements</td></tr><tr><td><strong>Models Used</strong></td><td>CNN, LightGBM, RocketModel, AutoEncoder</td></tr><tr><td><strong>Model Outputs</strong></td><td>Calibrated Probabilities, Shapley Values</td></tr></tbody></table>
 
 ## Description
 
-The model predicts the likelihood of bankruptcies in the next 6-months for US publicly listed companies using advanced machine learning models.
+The model gives US listed companies a monthly score for the risk of bankruptcy within the following 24 months.
 
-With an accuracy of around 89% and ROC-AUC of 85%, these models represent a large improvement over traditional methods of bankruptcy prediction for equity selection.
+Treat the history as in-sample: the models were fitted on past companies in early 2026 and are not retrained. Rows added since then are forecasts. Since February 2026 the convolutional and encoder scores hold the average of the other models.
 
 Advanced modeling techniques used in this dataset:
 
-* **The Boosting Model**: Utilizes LightGBM technology, integrating both fundamental and market data for accurate predictions.
+* **The Boosting Model**: Utilizes LightGBM technology, integrating both fundamental and market data for its predictions.
 * **The Convolutional Model**: Employs a Convolutional Neural Network (CNN) for efficient pattern recognition in market trends.
 * **The Rocket Model**: Specializes in time series data, using random convolutional kernels for effective classification and forecasting.
 * **The Encoder Model**: Combines LightGBM with CNN autoencoders, enhancing feature engineering for more precise predictions.
@@ -252,13 +262,17 @@ df_bankrupt = sov.data("bankruptcy", start_date="2020-01-01", tickers=["MSFT", "
 
 **For more advanced applications, see the tutotrial.**
 
-## Data Dictionary
+## Columns
 
-<table><thead><tr><th width="293">Name</th><th width="246">Description</th><th width="89">Type</th><th>Example</th></tr></thead><tbody><tr><td><code>ticker</code></td><td>Stock ticker symbol.</td><td>TEXT</td><td>"TSLA"</td></tr><tr><td><code>date</code></td><td>Record date.</td><td>DATE</td><td>2023-09-30</td></tr><tr><td><code>probability_light</code></td><td>LightGBM Boosting Model prediction.</td><td>FLOAT</td><td>1.46636</td></tr><tr><td><code>probability_convolution</code></td><td>CNN Model prediction for bankruptcies</td><td>FLOAT</td><td>0.135975</td></tr><tr><td><code>probability_rocket</code></td><td>Rocket Model prediction for time series classification</td><td>FLOAT</td><td>0.02514</td></tr><tr><td><code>probability_encoder</code></td><td>LightGBM and CNN autoencoders Model prediction.</td><td>FLOAT</td><td>0.587817</td></tr><tr><td><code>probability_fundamental</code></td><td>Prediction using accounting data only.</td><td>FLOAT</td><td>1.26148</td></tr><tr><td><code>probability</code></td><td>Average probability across models.</td><td>FLOAT</td><td>0.553823</td></tr><tr><td><code>sans_market</code></td><td>Fundamental prediction adjusted for market predictions.</td><td>FLOAT</td><td>-0.20488</td></tr><tr><td><code>volatility</code></td><td>Variability of model predictions.</td><td>FLOAT</td><td>0.62934</td></tr><tr><td><code>multiplier</code></td><td>Coefficient for model prediction calibration.</td><td>FLOAT</td><td>1.951868</td></tr><tr><td><code>version</code></td><td>Model/data record version.</td><td>INT</td><td>20240201</td></tr></tbody></table>
+<!-- BEGIN GENERATED: COLUMNS -->
 
-{% hint style="info" %}
-When `sans_market` is <mark style="color:green;">positive</mark>, it means that the fundamentals show a larger predicted bankruptcy than what the market predicts **(stock might go down in medium term)** , when `sans_market` is <mark style="color:red;">negative</mark>, the market might have overreacted, and predict a larger probability of bankruptcy than what the fundamentals suggest **(stock might go up in medium term)**.
-{% endhint %}
+Every column with its type, unit and meaning, what the date means, and when a row is known:
+
+* [`bankruptcy`](../schema/bankruptcy.md): Bankruptcy probability, monthly (13 columns)
+* [`bankruptcy/shapleys`](../schema/bankruptcy-shapleys.md): Bankruptcy model explanations (SHAP), monthly (148 columns)
+* [`bankruptcy/description`](../schema/bankruptcy-description.md): Bankruptcy training labels, monthly (5 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Cases
 

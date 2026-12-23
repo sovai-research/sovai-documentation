@@ -1,0 +1,449 @@
+title = "News sentiment and tone, by company"
+source = "Public GDELT files: the Global Knowledge Graph (article tone, people, organisations) and the Global Entity Graph (names found in each article). Up to 2026-06-18 the names, sentiment and magnitude came from the Google natural-language version of the entity graph, which then stopped. SovAI matches the names to listed companies, adds sentiment and theme scores, and averages everything to one value per day."
+date_means = "The UTC calendar day on which GDELT recorded the articles, stored as midnight at the start of that day."
+available = "After the UTC day has ended. The pipeline is designed to run at 06:00 UTC and only scores a day that closed at least two hours earlier, so the row dated Monday can be used from Tuesday morning UTC. A UTC day ends at 19:00 or 20:00 New York time, so the row dated Monday contains news published after Monday's US market close. Trade on it from the next session, never at the same day's close."
+revisions = "Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed. `seid` can change when two entities are merged. Two dates matter: company data up to 2026-06-18 is a frozen copy from the original producer, and later days come from the current method."
+frequency = "Daily, including weekends. Designed to refresh once a day."
+coverage = "Listed companies whose name was found in the day's news. A company has a row only on days when it was matched, so a missing row means no matched news, not neutral news. Names shared by up to five companies are credited to all of them; names shared by more are dropped."
+seid = "Attached together with the ticker by matching the company names found in articles to SovAI's entity list. For older rows it is looked up from the ticker. Empty when the company could not be placed with confidence."
+caveats = [
+  "The method changed on 2026-06-18, when the natural-language feed behind the original data ended. From the next day `sentiment` is a straight-line function of `tone`, `magnitude` is estimated from word count and tone, and `relevance` and `within_article` are rescaled from a different entity list. Do not treat the series as continuous across that date.",
+  "From 2026-06-19 `sentiment` carries no information beyond `tone`. Using both as separate signals counts the same thing twice.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "`associated_people` and `associated_companies` are not counts. They are the average length, in characters, of GDELT's list of people and list of organisations.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The match is made on the name in the article, not on the ticker. Companies named after common words or places can pick up unrelated articles.",
+]
+code = [
+  "src/pipelines/news/stages/_gdelt_files.py",
+  "src/pipelines/news/stages/_gdelt.py",
+  "src/pipelines/news/stages/_names.py",
+  "src/pipelines/news/stages/_daily.py",
+  "src/pipelines/news/stages/_calibration.py",
+  "src/pipelines/news/stages/_topic_scores.py",
+  "src/pipelines/news/stages/_window.py",
+  "src/pipelines/news/stages/step1_fetch.py",
+  "src/pipelines/news/stages/step6_export.py",
+  "src/pipelines/news/contracts/endpoint_config.py",
+]
+
+
+[columns]
+date = "UTC calendar day on which the articles were recorded, at midnight."
+match_quality = "How closely the name in the article matches the company's name: a text similarity score. Only matches above 80 are kept, so values run from 80 to 100."
+within_article = "Average number of times the company is mentioned in an article. From 2026-06-19 it is rescaled from another entity list to the old range."
+relevance = "How central the company is to the articles that mention it, from 0 (passing mention) to 1 (main subject). From 2026-06-19 it is rescaled from another entity list to the old range."
+magnitude = "Strength of emotion in the articles, positive and negative together. It is never negative and grows with the length of the text. From 2026-06-19 it is estimated from word count and tone."
+sentiment = "Sentiment of the articles, from -1 (negative) to 1 (positive). From 2026-06-19 it is computed from `tone` alone."
+article_count = "Number of matched mentions behind the row: pairs of a name and an article. An article that uses two forms of the company's name counts twice."
+associated_people = "Average length, in characters, of GDELT's list of people in the articles. A longer list means more people are named, but it is not a count of people."
+associated_companies = "Average length, in characters, of GDELT's list of organisations in the articles. A longer list means more organisations are named, but it is not a count of organisations."
+tone = "GDELT's average tone: share of positive words minus share of negative words. The possible range is -100 to 100; most values lie between -10 and 10."
+positive = "Share of words in the articles with a positive tone."
+negative = "Share of words in the articles with a negative tone."
+polarity = "Share of words found in GDELT's tone dictionary, positive or negative. It shows how emotionally charged the text is, not its direction."
+activeness = "Share of words that are active words, in GDELT's measure of active language."
+pronouns = "Share of words that are self or group references (such as pronouns), as measured by GDELT."
+word_count = "Average number of words per article."
+calculation = "The statistic in this row, written as the endpoint name plus one of: mean, median, variance, skewness, kurtosis, entropy, proportions, zscore, beta, correlation, rank."
+monetary_policy = "Theme: monetary policy."
+fiscal_policy = "Theme: fiscal policy."
+economic_growth = "Theme: economic growth."
+inflation = "Theme: inflation."
+interest_rates = "Theme: interest rates."
+business_cycles = "Theme: business cycles."
+government_debt_deficit = "Theme: government debt and deficit."
+quantitative_easing = "Theme: quantitative easing."
+monetary_policy_transmission = "Theme: monetary policy transmission."
+international_trade = "Theme: international trade."
+emerging_economies = "Theme: emerging economies."
+international_monetary_system = "Theme: international monetary system."
+international_finance = "Theme: international finance."
+trade_agreements = "Theme: trade agreements."
+foreign_direct_investment = "Theme: foreign direct investment."
+migration_remittances = "Theme: migration and remittances."
+sanctions_embargoes = "Theme: sanctions and embargoes."
+foreign_exchange_markets = "Theme: foreign exchange markets."
+energy_resources = "Theme: energy resources."
+healthcare_pharma = "Theme: healthcare and pharma."
+real_estate_housing = "Theme: real estate and housing."
+consumer_spending_retail = "Theme: consumer spending and retail."
+manufacturing_industrial = "Theme: manufacturing and industrial."
+transportation_logistics = "Theme: transportation and logistics."
+telecom_internet = "Theme: telecom and internet."
+tourism_hospitality = "Theme: tourism and hospitality."
+agriculture_food = "Theme: agriculture and food."
+aerospace_defense = "Theme: aerospace and defense."
+utilities_public_services = "Theme: utilities and public services."
+mining_extraction = "Theme: mining and extraction."
+chemicals_materials = "Theme: chemicals and materials."
+forestry_paper_products = "Theme: forestry and paper products."
+fishing_aquaculture = "Theme: fishing and aquaculture."
+textiles_apparel = "Theme: textiles and apparel."
+luxury_goods_services = "Theme: luxury goods and services."
+sports_entertainment = "Theme: sports and entertainment."
+media_publishing = "Theme: media and publishing."
+education_services = "Theme: education services."
+consulting_business_services = "Theme: consulting and business services."
+legal_services_regulations = "Theme: legal services and regulations."
+waste_management_recycling = "Theme: waste management and recycling."
+artificial_intelligence = "Theme: artificial intelligence."
+robotics_automation = "Theme: robotics and automation."
+cybersecurity_data_privacy = "Theme: cybersecurity and data privacy."
+cryptocurrency_blockchain = "Theme: cryptocurrency and blockchain."
+quantum_computing_crypto = "Theme: quantum computing and crypto."
+technology_innovation = "Theme: technology and innovation."
+intellectual_property_patents = "Theme: intellectual property and patents."
+nanotech_advanced_materials = "Theme: nanotech and advanced materials."
+space_commercialization_exploration = "Theme: space commercialization and exploration."
+renewable_energy = "Theme: renewable energy."
+digital_economy = "Theme: digital economy."
+financial_technology_fintech = "Theme: financial technology (fintech)."
+robo_advisors = "Theme: robo advisors."
+high_frequency_trading = "Theme: high frequency trading."
+algorithmic_trading = "Theme: algorithmic trading."
+environmental_sustainability = "Theme: environmental sustainability."
+climate_change = "Theme: climate change."
+income_inequality = "Theme: income inequality."
+human_rights_business = "Theme: human rights and business."
+poverty_alleviation = "Theme: poverty alleviation."
+sustainable_development = "Theme: sustainable development."
+financial_inclusion = "Theme: financial inclusion."
+circular_economy = "Theme: circular economy."
+economic_inequality = "Theme: economic inequality."
+welfare_inequality = "Theme: welfare inequality."
+international_development_aid = "Theme: international development aid."
+nonprofit_charitable_orgs = "Theme: nonprofit and charitable organisations."
+labor_market = "Theme: labor market."
+labor_productivity = "Theme: labor productivity."
+education_human_capital = "Theme: education and human capital."
+demographic_shifts_aging = "Theme: demographic shifts and aging."
+sharing_economy_gig_work = "Theme: sharing economy and gig work."
+small_business_entrepreneurship = "Theme: small business and entrepreneurship."
+geopolitical_events = "Theme: geopolitical events."
+public_health_disease_control = "Theme: public health and disease control."
+urbanization_city_planning = "Theme: urbanization and city planning."
+infrastructure = "Theme: infrastructure."
+financial_markets_investing = "Theme: financial markets and investing."
+insurance_risk_management = "Theme: insurance and risk management."
+economic_forecasting_modeling = "Theme: economic forecasting and modeling."
+corporate_governance = "Theme: corporate governance."
+market_regulation = "Theme: market regulation."
+antitrust_competition_policy = "Theme: antitrust and competition policy."
+commodities_markets = "Theme: commodities markets."
+private_equity_venture_capital = "Theme: private equity and venture capital."
+sovereign_wealth_funds = "Theme: sovereign wealth funds."
+pension_funds = "Theme: pension funds."
+hedge_funds = "Theme: hedge funds."
+exchange_traded_funds = "Theme: exchange traded funds."
+mergers_acquisitions = "Theme: mergers and acquisitions."
+initial_public_offerings = "Theme: initial public offerings."
+bond_markets = "Theme: bond markets."
+derivative_markets = "Theme: derivative markets."
+yield_curve = "Theme: yield curve."
+credit_ratings = "Theme: credit ratings."
+financial_stability = "Theme: financial stability."
+systemic_risk = "Theme: systemic risk."
+short_selling = "Theme: short selling."
+leveraged_buyouts = "Theme: leveraged buyouts."
+distressed_debt = "Theme: distressed debt."
+angel_investing = "Theme: angel investing."
+crowdfunding = "Theme: crowdfunding."
+supply_chain_management = "Theme: supply chain management."
+central_bank_digital_currencies = "Theme: central bank digital currencies."
+market_sentiment = "Theme: market sentiment."
+
+[units]
+match_quality = "points (80 to 100)"
+within_article = "mentions per article"
+relevance = "score (0 to 1)"
+magnitude = "score (0 and up)"
+sentiment = "score (-1 to 1)"
+article_count = "count"
+associated_people = "characters"
+associated_companies = "characters"
+tone = "percentage points"
+positive = "percent"
+negative = "percent"
+polarity = "percent"
+activeness = "percent"
+pronouns = "percent"
+word_count = "words"
+
+[endpoints."news/daily"]
+title = "News sentiment and tone, daily by company"
+what = "One row per company and day: 15 measures of the day's news about the company, such as sentiment, tone, relevance and number of matches. Each value is an average over the articles matched to the company."
+example = '''
+df = sov.data("news/daily", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df[["sentiment", "tone", "article_count"]].tail()
+'''
+
+[endpoints."news/match_quality"]
+title = "News match quality, daily by company"
+what = "One row per company and day with a single measure: how closely the names found in the articles match the company's name. It is the `match_quality` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/match_quality", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["match_quality"].tail()
+'''
+
+[endpoints."news/within_article"]
+title = "News mentions per article, daily by company"
+what = "One row per company and day with a single measure: how often an article mentions the company, on average. It is the `within_article` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The method changed on 2026-06-18. From the next day `within_article` comes from a different entity list and is rescaled to the old range; the two versions only partly agree on which companies rank high. Do not treat the series as continuous across that date.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/within_article", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["within_article"].tail()
+'''
+
+[endpoints."news/relevance"]
+title = "News relevance, daily by company"
+what = "One row per company and day with a single measure: how central the company is to the articles that mention it. It is the `relevance` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The method changed on 2026-06-18. From the next day `relevance` comes from a different entity list and is rescaled to the old range; the two versions only partly agree on which companies rank high. Do not treat the series as continuous across that date.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/relevance", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["relevance"].tail()
+'''
+
+[endpoints."news/magnitude"]
+title = "News emotional magnitude, daily by company"
+what = "One row per company and day with a single measure: how much emotion the articles contain, whatever its direction. It is the `magnitude` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The method changed on 2026-06-18. From the next day `magnitude` is estimated from word count, positive share and negative share, not measured directly. Do not treat the series as continuous across that date.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/magnitude", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["magnitude"].tail()
+'''
+
+[endpoints."news/sentiment"]
+title = "News sentiment, daily by company"
+what = "One row per company and day with a single measure: how positive or negative the articles are, from -1 to 1. It is the `sentiment` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The method changed on 2026-06-18. From the next day `sentiment` is a straight-line function of `tone` and carries no information beyond it. Do not treat the series as continuous across that date.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/sentiment", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["sentiment"].tail()
+'''
+
+[endpoints."news/article_count"]
+title = "News article count, daily by company"
+what = "One row per company and day with a single measure: how many name-and-article matches the company had. It is the `article_count` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "This is a count of matches, not of distinct articles: an article that uses two forms of the name counts twice, and one shared by several companies counts for each.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/article_count", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["article_count"].tail()
+'''
+
+[endpoints."news/associated_people"]
+title = "People named alongside the company (text length), daily by company"
+what = "One row per company and day with a single measure: the average length, in characters, of the list of people named in the articles. It is the `associated_people` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "This is not a count. It is the average length, in characters, of GDELT's text list, so long names raise it too.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/associated_people", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["associated_people"].tail()
+'''
+
+[endpoints."news/associated_companies"]
+title = "Organisations named alongside the company (text length), daily by company"
+what = "One row per company and day with a single measure: the average length, in characters, of the list of organisations named in the articles. It is the `associated_companies` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "This is not a count. It is the average length, in characters, of GDELT's text list, so long names raise it too.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/associated_companies", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["associated_companies"].tail()
+'''
+
+[endpoints."news/tone"]
+title = "News tone, daily by company"
+what = "One row per company and day with a single measure: the share of positive words minus the share of negative words. It is the `tone` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/tone", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["tone"].tail()
+'''
+
+[endpoints."news/positive"]
+title = "News positive words, daily by company"
+what = "One row per company and day with a single measure: the share of words with a positive tone. It is the `positive` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/positive", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["positive"].tail()
+'''
+
+[endpoints."news/negative"]
+title = "News negative words, daily by company"
+what = "One row per company and day with a single measure: the share of words with a negative tone. It is the `negative` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/negative", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["negative"].tail()
+'''
+
+[endpoints."news/polarity"]
+title = "News polarity, daily by company"
+what = "One row per company and day with a single measure: the share of words that carry any tone, positive or negative. It is the `polarity` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/polarity", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["polarity"].tail()
+'''
+
+[endpoints."news/activeness"]
+title = "News activeness, daily by company"
+what = "One row per company and day with a single measure: the share of active words. It is the `activeness` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/activeness", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["activeness"].tail()
+'''
+
+[endpoints."news/pronouns"]
+title = "News self and group references, daily by company"
+what = "One row per company and day with a single measure: the share of words that are self or group references. It is the `pronouns` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/pronouns", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["pronouns"].tail()
+'''
+
+[endpoints."news/word_count"]
+title = "News word count, daily by company"
+what = "One row per company and day with a single measure: the average number of words per article. It is the `word_count` column of `news/daily`, served on its own as a long table."
+caveats = [
+  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
+  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+]
+example = '''
+df = sov.data("news/word_count", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
+df["word_count"].tail()
+'''
+
+[endpoints."news/sentiment_score"]
+title = "News sentiment by theme, daily"
+what = "One row per day and statistic, and one column for each of 106 themes. The score of a headline for a theme is its sentiment (chance of positive minus chance of negative) times the chance that it is about the theme, times 100. The statistics are taken over the day's headlines: mean, median, variance, skewness, kurtosis, entropy, share of the total (`proportions`), distance from the average theme (`zscore`), slope and correlation against the average theme (`beta`, `correlation`), and rank, where 1 is the theme with the highest mean."
+source = "Headlines derived from the web addresses of English-language articles in the public GDELT Global Knowledge Graph files. SovAI scores them with its own text models for relevance, trust in the source, sentiment and theme."
+revisions = "Rarely. A day is scored once and stored, and each run publishes the last seven days again from the stored results. Rows up to 2026-07-28 are a frozen copy from the original producer; later days come from the current pipeline, which uses the same trained models."
+coverage = "The whole English-language news flow, not single companies: up to 30,000 of the most relevant headlines a day, without duplicates."
+seid = "None. The table describes the news of the day as a whole, so there is no company, ticker or `seid`."
+caveats = [
+  "Each day has 11 rows, one per statistic. Filter on `calculation` before plotting, averaging or joining; mixing the rows is meaningless.",
+  "The text models were trained once, in 2024, on headlines written by a language model. Scores for earlier days were computed afterwards, so they were not available at the time.",
+  "Only the headline is read, and it is rebuilt from the web address. The article text is not used.",
+  "Entropy and `proportions` assume positive numbers. The scores here can be negative, so these two statistics have no clear meaning in this table.",
+  "The score is sentiment multiplied by attention. A theme near zero can be neutral or simply not in the news; compare with `news/topic_probability`.",
+]
+example = '''
+df = sov.data("news/sentiment_score", start_date="2026-09-01")
+df.query("calculation == 'sentiment_score_mean'")["inflation"].tail()
+'''
+
+[endpoints."news/polarity_score"]
+title = "News sentiment by theme, weighted by source trust, daily"
+what = "One row per day and statistic, and one column for each of 106 themes. The score of a headline for a theme is its sentiment (chance of positive minus chance of negative) times the chance that it is about the theme times the trust in its source, times 100. It is `news/sentiment_score` with less weight on weak sources. The statistics are taken over the day's headlines: mean, median, variance, skewness, kurtosis, entropy, share of the total (`proportions`), distance from the average theme (`zscore`), slope and correlation against the average theme (`beta`, `correlation`), and rank, where 1 is the theme with the highest mean."
+source = "Headlines derived from the web addresses of English-language articles in the public GDELT Global Knowledge Graph files. SovAI scores them with its own text models for relevance, trust in the source, sentiment and theme."
+revisions = "Rarely. A day is scored once and stored, and each run publishes the last seven days again from the stored results. Rows up to 2026-07-28 are a frozen copy from the original producer; later days come from the current pipeline, which uses the same trained models."
+coverage = "The whole English-language news flow, not single companies: up to 30,000 of the most relevant headlines a day, without duplicates."
+seid = "None. The table describes the news of the day as a whole, so there is no company, ticker or `seid`."
+caveats = [
+  "Each day has 11 rows, one per statistic. Filter on `calculation` before plotting, averaging or joining; mixing the rows is meaningless.",
+  "The text models were trained once, in 2024, on headlines written by a language model. Scores for earlier days were computed afterwards, so they were not available at the time.",
+  "Only the headline is read, and it is rebuilt from the web address. The article text is not used.",
+  "Entropy and `proportions` assume positive numbers. The scores here can be negative, so these two statistics have no clear meaning in this table.",
+  "The trust weight is rescaled within each day, from 0 for the least trusted headline to 1 for the most trusted. Levels are therefore not strictly comparable between days.",
+]
+example = '''
+df = sov.data("news/polarity_score", start_date="2026-09-01")
+df.query("calculation == 'polarity_score_mean'")["inflation"].tail()
+'''
+
+[endpoints."news/topic_probability"]
+title = "News attention by theme, daily"
+what = "One row per day and statistic, and one column for each of 106 themes. The score of a headline for a theme is the chance that it is about the theme times the trust in its source, times 100. It shows how much of the day's news is about each theme. The statistics are taken over the day's headlines: mean, median, variance, skewness, kurtosis, entropy, share of the total (`proportions`), distance from the average theme (`zscore`), slope and correlation against the average theme (`beta`, `correlation`), and rank, where 1 is the theme with the highest mean."
+source = "Headlines derived from the web addresses of English-language articles in the public GDELT Global Knowledge Graph files. SovAI scores them with its own text models for relevance, trust in the source, sentiment and theme."
+revisions = "Rarely. A day is scored once and stored, and each run publishes the last seven days again from the stored results. Rows up to 2026-07-28 are a frozen copy from the original producer; later days come from the current pipeline, which uses the same trained models."
+coverage = "The whole English-language news flow, not single companies: up to 30,000 of the most relevant headlines a day, without duplicates."
+seid = "None. The table describes the news of the day as a whole, so there is no company, ticker or `seid`."
+caveats = [
+  "Each day has 11 rows, one per statistic. Filter on `calculation` before plotting, averaging or joining; mixing the rows is meaningless.",
+  "The text models were trained once, in 2024, on headlines written by a language model. Scores for earlier days were computed afterwards, so they were not available at the time.",
+  "Only the headline is read, and it is rebuilt from the web address. The article text is not used.",
+  "The values are not pure probabilities: they are weighted by trust in the source, so they do not add up to 100 across themes.",
+  "The trust weight is rescaled within each day, from 0 for the least trusted headline to 1 for the most trusted. Levels are therefore not strictly comparable between days.",
+]
+example = '''
+df = sov.data("news/topic_probability", start_date="2026-09-01")
+df.query("calculation == 'topic_probability_mean'")["inflation"].tail()
+'''

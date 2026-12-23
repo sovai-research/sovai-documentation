@@ -9,11 +9,23 @@ icon: square-dashed-circle-plus
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Select Features Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Feature%20Selection.ipynb)
 
+### Load the data
+
+The examples use weekly accounting values of the largest companies:
+
+```python
+import sovai as sov
+
+sov.token_auth(token="your_token_here")
+
+df_mega = sov.data("accounting/weekly", start_date="2024-01-01").select_stocks("mega")
+```
+
 ### Feature Selection Methods
 
 The module supports several methods for feature selection, each based on different algorithms for determining feature importance. All methods use the `select_features` function with the following syntax:
 
-```python
+```
 df_mega.select_features(method, n_components=10)
 ```
 

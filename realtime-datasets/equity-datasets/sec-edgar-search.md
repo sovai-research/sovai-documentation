@@ -47,8 +47,9 @@ Each search you run with the Search button is saved as `edgar_search_results/edg
 import glob, os
 import pandas as pd
 
-latest = max(glob.glob("edgar_search_results/*.csv"), key=os.path.getmtime)
-df = pd.read_csv(latest)
+files = glob.glob("edgar_search_results/*.csv")   # empty until you press Search
+if files:
+    df = pd.read_csv(max(files, key=os.path.getmtime))
 ```
 
 #### Accessing Specific Filings

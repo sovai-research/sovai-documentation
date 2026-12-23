@@ -4,25 +4,32 @@ icon: brackets-square
 
 # Patents Data
 
+<!-- BEGIN GENERATED: FACTS -->
+
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`patents/applications`](../schema/patents-applications.md) | 2005-01-06 to 2026-12-17 | 6,224,218 | 13,221 | 98.7% |
+| [`patents/grants`](../schema/patents-grants.md) | 2005-01-04 to 2026-12-15 | 6,167,744 | 13,176 | 98.6% |
+
+**Publication lag.** 6 days after the grant (one export).
+
+**Point-in-time.** Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list.
+
+**Frequency.** The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed once a week, on Friday.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
+
 ## Patent Data
-
-{% hint style="info" %}
-Data is updated based on patent office publication schedules (e.g., weekly for USPTO). Check source for specific update frequency.
-{% endhint %}
-
-{% hint style="success" %}
-Dataset contains 3200+ tickers, available from 2006-01-12 onwards.
-{% endhint %}
 
 `Tutorials` are the best documentation — <mark style="color:blue;">`Patent Data Tutorial`</mark>&#x20;
 
-
-
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>Patent Filings (e.g., USPTO), Company Information</td></tr><tr><td><strong>Models Used</strong></td><td>Parsing, Company Name Matching/Mapping</td></tr><tr><td><strong>Model Outputs</strong></td><td>Ticker-Mapped Patent Applications and Grants</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>US patent office (USPTO) publications, Company Information</td></tr><tr><td><strong>Models Used</strong></td><td>Parsing, Company Name Matching/Mapping</td></tr><tr><td><strong>Model Outputs</strong></td><td>Ticker-Mapped Patent Applications and Grants</td></tr></tbody></table>
 
 ## Description
 
-This dataset provides detailed information on patent applications and grants filed by or assigned to publicly traded companies, mapped to their respective ticker symbols. It includes textual data like titles, abstracts, descriptions, and claims, alongside metadata such as filing/grant dates, classifications (IPC, NAICS), and application/grant IDs.
+This dataset provides detailed information on patent applications and grants published by the US patent office, matched to listed companies and to private organisations. It includes textual data like titles, abstracts, descriptions, and claims, alongside metadata such as filing/grant dates, IPC classifications, and application/grant IDs.
 
 This data enables analysis of corporate innovation, R\&D activity, technological focus, competitive intelligence, and potential intellectual property value across different companies and sectors.
 
@@ -30,8 +37,6 @@ This data enables analysis of corporate innovation, R\&D activity, technological
 
 ```python
 import sovai as sov
-# Ensure authentication is done if needed
-# sov.token_auth(token="YOUR_TOKEN")
 
 # Access Patent Applications
 df_apps = sov.data("patents/applications", tickers=["AAPL", "AMZN"]) # Example tickers
@@ -43,11 +48,11 @@ df_grants = sov.data("patents/grants", tickers=["AAPL", "AMZN"]) # Example ticke
 Always pass `tickers=`. The full-text `description` column is left out by default because it is most of the data; every other column is returned, and you get `description` by naming it in `columns=` (`ticker` and `date` are always kept):
 
 ```python
-df_grants = sov.data("patents/grants", tickers=["AAPL"],
+df_grants = sov.data("patents/grants", tickers=["AAPL"], start_date="2026-01-01",
                      columns=["title", "abstract", "claims", "description"])
 ```
 
-The full text is large: for a big filer such as AAPL, asking for `description` needs about 5 GB of memory.
+The full text is large, so ask for a short period. All years of a big filer such as AAPL need 6 GB of memory or more.
 
 #### Accessing Specific Tickers and Dates
 
@@ -65,64 +70,16 @@ df_specific_grants = sov.data("patents/grants",
                              start_date="2014-11-20") # Example from notebook
 ```
 
-#### Data Dictionaries
+## Columns
 
-**Patent Applications (`patents/applications`)**
+<!-- BEGIN GENERATED: COLUMNS -->
 
-| Column Name      | Description                                                     |
-| ---------------- | --------------------------------------------------------------- |
-| `ticker`         | Stock ticker symbol of the associated company                   |
-| `date`           | Publication date of the patent application                      |
-| `application_id` | Unique identifier for the patent application                    |
-| `org_name`       | Name of the organization listed on the application              |
-| `source`         | Source category for company mapping (e.g., 'listed')            |
-| `subsidiary`     | Specific subsidiary name identified (if applicable)             |
-| `title`          | Title of the patent application                                 |
-| `abstract`       | Abstract or summary of the patent application                   |
-| `description`    | Detailed description of the invention (only when requested with `columns=`) |
-| `claims`         | Specific claims made in the patent application                  |
-| `country`        | Country code where the patent was filed (e.g., 'US')            |
-| `location`       | Geographic location associated with the applicant (e.g., State) |
-| `ipc3`           | International Patent Classification (IPC) code (3-digit level)  |
-| `naics`          | North American Industry Classification System (NAICS) code      |
-| `app_type`       | Type of application (e.g., 'utility')                           |
-| `kind`           | Kind code indicating the stage/type of publication (e.g., 'A1') |
-| `us_series_code` | US Patent Series Code                                           |
-| `claims_num`     | Number of claims in the application                             |
-| `drawings_num`   | Number of drawings included in the application                  |
-| `publication_id` | Identifier for the specific publication document                |
-| `file_name`      | Source file path where the data was parsed from                 |
-| `file_date`      | Original filing date of the patent application                  |
+Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-_Data based on notebook output for `df_apps`_
+* [`patents/applications`](../schema/patents-applications.md): US patent applications (23 columns)
+* [`patents/grants`](../schema/patents-grants.md): US patent grants (24 columns)
 
-**Patent Grants (`patents/grants`)**
-
-| Column Name      | Description                                                       |
-| ---------------- | ----------------------------------------------------------------- |
-| `ticker`         | Stock ticker symbol of the associated company                     |
-| `date`           | Grant date of the patent                                          |
-| `grant_id`       | Unique identifier for the granted patent                          |
-| `org_name`       | Name of the organization listed on the grant (assignee)           |
-| `source`         | Source category for company mapping (e.g., 'listed')              |
-| `subsidiary`     | Specific subsidiary name identified (if applicable)               |
-| `application_id` | Original application ID corresponding to the grant                |
-| `title`          | Title of the granted patent                                       |
-| `abstract`       | Abstract or summary of the granted patent                         |
-| `description`    | Detailed description of the invention (only when requested with `columns=`) |
-| `claims`         | Specific claims allowed in the granted patent                     |
-| `country`        | Country code where the patent was granted (e.g., 'US')            |
-| `location`       | Geographic location associated with the assignee (e.g., State)    |
-| `ipc3`           | International Patent Classification (IPC) code (3-digit level)    |
-| `naics`          | North American Industry Classification System (NAICS) code        |
-| `app_type`       | Type of application that led to the grant (e.g., 'utility')       |
-| `kind`           | Kind code indicating the type of grant document (e.g., 'B1', 'A') |
-| `us_series_code` | US Patent Series Code                                             |
-| `grant_length`   | Expected term length of the patent grant (e.g., 20 years)         |
-| `claims_num`     | Number of claims allowed in the grant                             |
-| `drawings_num`   | Number of drawings included in the grant publication              |
-| `file_name`      | Source file path where the data was parsed from                   |
-| `file_date`      | Original filing date of the application leading to the grant      |
+<!-- END GENERATED: COLUMNS -->
 
 ### Use Cases
 

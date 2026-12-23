@@ -7,13 +7,22 @@ icon: star-sharp-half-stroke
 
 # CFPB Complaints
 
-{% hint style="info" %}
-Data is updated weekly as data arrives after market close US-EST time.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 1000+ tickers, available from 2011-12-01 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`complaints/public`](../schema/complaints-public.md) | 2011-12-01 to 2026-12-20 | 18,289,777 | 414 | 100% |
+| [`complaints/private`](../schema/complaints-private.md) | 2011-12-01 to 2026-12-19 | 1,710,597 | - | 96.7% |
+
+**Publication lag.** 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.
+
+**Point-in-time.** Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still.
+
+**Frequency.** Daily events. Designed to refresh once a week, on Sunday.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Consumer Financial Complaints Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Consumer%20Financial%20Complaints.ipynb)
 
@@ -37,38 +46,21 @@ df_complaints = sov.data("complaints/public")
 You can also retrieve data for specific tickers. For example:
 
 ```python
-df_ticker_complaints = sov.data("complaints/public", tickers=["WFC", "EXPGY"])
+df_ticker_complaints = sov.data("complaints/public", tickers=["WFC", "JPM"], start_date="2025-01-01")
 ```
 
-### Data Dictionary
+Large companies have many complaints. Experian alone has about 5 million rows, so give a `start_date` when you ask for one of the credit bureaus.
 
-| Column Name                     | Description                                                                |
-| ------------------------------- | -------------------------------------------------------------------------- |
-| ticker                          | Stock ticker symbol of the company                                         |
-| date                            | Date the complaint was received                                            |
-| company                         | Name of the company the complaint is against                               |
-| bloomberg\_share\_id            | Bloomberg Global Share Class Level Identifier                              |
-| culpability\_score              | Score indicating the company's culpability in the complaint                |
-| complaint\_score                | Score based on the severity of the complaint                               |
-| grievance\_score                | Score based on the grievance level of the complaint                        |
-| total\_risk\_rating             | Overall risk rating combining culpability, complaint, and grievance scores |
-| product                         | Financial product related to the complaint                                 |
-| sub\_product                    | Specific sub-category of the financial product                             |
-| issue                           | Main issue of the complaint                                                |
-| sub\_issue                      | Specific sub-category of the issue                                         |
-| consumer\_complaint\_narrative  | Narrative description of the complaint provided by the consumer            |
-| company\_public\_response       | Public response provided by the company                                    |
-| state                           | State where the complaint was filed                                        |
-| zip\_code                       | ZIP code of the consumer                                                   |
-| tags                            | Any tags associated with the complaint (e.g., "Servicemember")             |
-| consumer\_consent\_provided     | Indicates if the consumer provided consent for sharing details             |
-| submitted\_via                  | Channel through which the complaint was submitted                          |
-| date\_sent\_to\_company         | Date the complaint was sent to the company                                 |
-| company\_response\_to\_consumer | Type of response provided by the company to the consumer                   |
-| timely\_response                | Indicates if the company responded in a timely manner                      |
-| consumer\_disputed              | Indicates if the consumer disputed the company's response                  |
-| selected\_name                  | Name used for company matching                                             |
-| similarity                      | Similarity score for company name matching                                 |
+## Columns
+
+<!-- BEGIN GENERATED: COLUMNS -->
+
+Every column with its type, unit and meaning, what the date means, and when a row is known:
+
+* [`complaints/public`](../schema/complaints-public.md): Consumer complaints, listed companies (26 columns)
+* [`complaints/private`](../schema/complaints-private.md): Consumer complaints, companies without a ticker (26 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Cases
 
@@ -82,7 +74,5 @@ df_ticker_complaints = sov.data("complaints/public", tickers=["WFC", "EXPGY"])
 8. ESG Research: Incorporate complaint data into Environmental, Social, and Governance (ESG) assessments.
 9. Fraud Detection: Identify patterns that might indicate fraudulent activities.
 10. Policy Impact Assessment: Evaluate the impact of policy changes on consumer complaints over time.
-
-
 
 The resulting dataset provides a comprehensive view of consumer complaints in the financial sector, enabling detailed analysis of company performance, consumer issues, and regulatory compliance.

@@ -1,0 +1,91 @@
+title = "Consumer complaints against financial companies"
+source = "The public complaint database of the US Consumer Financial Protection Bureau (CFPB). SovAI matches the company names to listed companies and adds four risk scores from its own models."
+date_means = "The day the CFPB received the complaint."
+available = "Later than `date`. The complaint is first passed to the company (`date_sent_to_company`) and only then published, and the table does not record the publication day. Allow several weeks after `date` in a backtest. The company's response, the timely flag and the dispute flag are known later still, and the risk scores use them."
+revisions = "Yes. The complete database is downloaded again at each refresh. Responses change after filing (for example from in progress to closed), new complaints arrive for past days, company matches are redone with the current entity list, and the scores are recalculated by models fitted again on all complaints."
+frequency = "Daily events. Designed to refresh once a week, on Sunday."
+caveats = [
+  "The newest days fill up slowly. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old. Leave out the last 15 days when you count.",
+  "`culpability_score` looks ahead. It is trained on how the company responded, whether it was on time and whether the consumer disputed the answer, which are all known only after `date`. It is also scored on the same complaints it was trained on.",
+  "The CFPB stopped publishing the consumers' own texts between late August and mid October 2026, for the whole database. Older texts are carried over from an earlier copy that ends on 2026-04-10. Newer complaints have none.",
+  "A complaint without a text has a `complaint_score` of exactly 0. That is a filler, not a neutral reading, and it pulls `total_risk_rating` towards zero. Filter on `consumer_complaint_narrative` before you use either.",
+  "`grievance_score` reads only the product and issue categories, so all complaints with the same categories get the same score.",
+  "The text model behind `complaint_score` and `grievance_score` was trained on a small set of example sentences, not on labelled complaints.",
+  "`culpability_score` is scaled with the minimum and maximum of the whole database, so its level can shift between refreshes.",
+  "`consumer_consent_provided` and `consumer_disputed` are empty, because the CFPB removed both from its file.",
+  "Complaint counts follow company size and changes in how the CFPB collects complaints. Compare a company with itself or scale by its size.",
+]
+code = [
+  "src/pipelines/consumer_financial_protection/stages/step1_fetch_complaints.py",
+  "src/pipelines/consumer_financial_protection/stages/step2_score_complaints.py",
+  "src/pipelines/consumer_financial_protection/stages/scoring_real.py",
+  "src/pipelines/consumer_financial_protection/stages/scoring_corpus.py",
+  "src/pipelines/consumer_financial_protection/stages/step3_match_ticker.py",
+  "src/pipelines/consumer_financial_protection/stages/step4_consolidate.py",
+  "src/pipelines/consumer_financial_protection/stages/narrative_carry.py",
+  "src/pipelines/consumer_financial_protection/contracts/schema.py",
+  "src/pipelines/consumer_financial_protection/contracts/schema_private.py",
+]
+
+[columns]
+date = "Day the CFPB received the complaint."
+company = "Company name as recorded by the CFPB, in lower case."
+bloomberg_share_id = "Legacy column. It repeats the SovAI entity ID and is not a Bloomberg identifier. Use `seid`."
+culpability_score = "How likely the company is at fault: the modelled chance that the complaint ended with relief, a late or bare closing, a dispute or a public statement by the company, rescaled to run from 0 to 1. Higher is worse."
+complaint_score = "Severity of the consumer's own text: chance of severe minus chance of less severe, from -1 to 1. Exactly 0 when there is no text."
+grievance_score = "Severity of the complaint's categories (product, sub-product, issue, sub-issue): chance of severe minus chance of less severe, from -1 to 1."
+total_risk_rating = "Average of `culpability_score`, `complaint_score` and `grievance_score`. Higher is worse."
+product = "Financial product the complaint is about."
+sub_product = "More specific type of the product."
+issue = "Main issue in the complaint."
+sub_issue = "More specific type of the issue."
+consumer_complaint_narrative = "The consumer's own description, with personal details masked. Empty for complaints without a published text."
+company_public_response = "The company's optional public statement about the complaint."
+state = "US state of the consumer."
+zip_code = "ZIP code of the consumer, as text. It can be partly or fully masked with X."
+tags = "Consumer group the complaint is tagged with, such as Servicemember or Older American."
+consumer_consent_provided = "Whether the consumer agreed to publish the text. Empty since the CFPB removed the field."
+submitted_via = "Channel used to submit the complaint, such as Web, Phone or Referral."
+date_sent_to_company = "Day the CFPB sent the complaint to the company."
+company_response_to_consumer = "How the company responded, such as closed with explanation or closed with monetary relief."
+timely_response = "Yes when the company answered in time, otherwise No."
+consumer_disputed = "Whether the consumer disputed the company's response. Empty since the CFPB removed the field."
+selected_name = "Company name used for the match."
+similarity = "Confidence of the name match, from 0 to 1."
+
+[units]
+culpability_score = "score (0 to 1)"
+complaint_score = "score (-1 to 1)"
+grievance_score = "score (-1 to 1)"
+total_risk_rating = "score (-0.67 to 1)"
+similarity = "score (0 to 1)"
+
+[endpoints."complaints/public"]
+title = "Consumer complaints, listed companies"
+what = "One row per complaint about a listed company or one of its subsidiaries: what it was about, how the company responded, and four risk scores. A company can have many rows on the same day."
+coverage = "Complaints whose company name could be matched to a listed company. Complaints about a subsidiary are shown under the ticker of the listed parent that owned it when the complaint was received."
+seid = "Attached by matching the company name in the complaint to SovAI's entity list. Only clear matches are accepted. For a subsidiary, `ticker` is the parent's and `seid` stays the subsidiary's own, so the two can point to different entities."
+example = '''
+df = sov.data("complaints/public", tickers=["WFC", "JPM"], start_date="2025-01-01")
+df[["company", "product", "issue", "total_risk_rating"]].tail()
+'''
+
+[endpoints."complaints/public".columns]
+ticker = "Ticker of the listed company, or of the listed parent when the complaint is about a subsidiary."
+similarity = "Confidence of the name match, from 0 to 1. It is 0 when the company was linked through its parent instead of by its own name."
+
+[endpoints."complaints/private"]
+title = "Consumer complaints, companies without a ticker"
+what = "One row per complaint about a company that has no listed ticker, such as private lenders, debt collectors and credit unions: what it was about, how the company responded, and four risk scores."
+coverage = "All complaints that could not be linked to a listed company. That includes private companies and also listed ones whose name was not matched with enough confidence."
+seid = "Attached by matching the company name when SovAI's entity list knows the organisation, and empty otherwise. There is no ticker. Identify a company by `seid` where present and by the CFPB name in `company` everywhere else; one company can appear under several spellings."
+example = '''
+df = sov.data("complaints/private", start_date="2026-01-01", end_date="2026-01-31")
+df["company"].value_counts().head()
+'''
+
+[endpoints."complaints/private".columns]
+ticker = "Always the word `private`. These companies have no ticker."
+bloomberg_share_id = "Legacy column. It repeats the SovAI entity ID when one is known and is not a Bloomberg identifier. Use `seid`."
+selected_name = "Empty in this table."
+similarity = "Confidence of the name match, from 0 to 1. Usually empty in this table."

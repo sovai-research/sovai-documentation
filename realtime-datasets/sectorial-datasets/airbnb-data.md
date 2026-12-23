@@ -1,16 +1,9 @@
 ---
-description: Scraped Airbnb data (Real-time)
+description: Airbnb listings, reviews and prices, on request.
 icon: house
 ---
 
 # Airbnb Data
 
-This is a premium product available to all subscribers, due to the size of the data with over **5 million global listings**, we make the data only available by request. The data collection process has started in 2022-02-01. See below for one of the 5 million [properties](https://www.airbnb.com/rooms/58506).
-
-**Listing Example, Reviews Example, Prices Example.**
-
-Let us know if any of these datasets intrigues you in particular.
-
-{% hint style="success" %}
-Once the data extraction pipeline is built, the dataset would be made available to subscribed members.
-{% endhint %}
+This data is not served through `sov.data()`. It holds Airbnb listings, reviews and prices, collected since 2022-02-01, and is available on request only because of its size
+(over 5 million listings). To ask for it, email [d.snow@sov.ai](mailto:d.snow@sov.ai).

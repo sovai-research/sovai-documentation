@@ -7,29 +7,38 @@ icon: chart-line-up
 
 # Price Breakout
 
-{% hint style="info" %}
-Daily predictions arrive between 11 pm - 4 am before market open in the US for 13,000+ stocks.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 5400+ tickers, available from 2022-03-10 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`breakout`](../schema/breakout.md) | 2022-01-14 to 2026-12-18 | 5,282,296 | 6,584 | 99.8% |
+
+**Publication lag.** 1 day on a weekday, 3 over a weekend (three exports).
+
+**Point-in-time.** Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design.
+
+**How stable is the history?** History contains prices the vendor added later, and a share split changes the adjusted price of every earlier day. [How much changes](../../get-started/history-stability.md).
+
+**Frequency.** Daily rows, refreshed after each trading day.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Price Breakout Prediction Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Breakout%20Prediction.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>Historical Stock Prices, Trading Volumes, Technical Indicators, Order Book.</td></tr><tr><td>Models Used</td><td>Classification Algorithms, Regression Models, Conformal Predictors</td></tr><tr><td>Model Outputs</td><td>Price Movement Predictions, Probability Scores, Confidence Intervals</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>Daily adjusted closing prices and share volume</td></tr><tr><td>Models Used</td><td>Eight sets of LightGBM models</td></tr><tr><td>Model Outputs</td><td>Scores, the spread between the models, outcomes</td></tr></tbody></table>
 
 ## Description
 
-This datasets identifies potential price breakout stocks over the next 30-60 days for US Equities. This dataset provides daily predictions of upward price breakouts for over 13,000 US equities.
+One row per company and trading day: a score for whether the price will be higher in 56 trading days.
 
-The accuracy is around 65% and ROC-AUC of 68%, it is one of the most accurate breakout models on the market. It is retrained on a weekly basis.
+The score ranks stocks; its level is too low to read as a probability. Treat the history as in-sample: the models were fitted once on past prices of the same companies and are not retrained.
 
-Several machine learning models are trained using the prepared dataset:
+The columns come from:
 
-* **Calibrated Classifier**: A classification model trained on the engineered features to predict the binary target.
-* **Proprietory Regressor**: A proprietory regression model is used to predict the probability of a price increase.
-* **Conformal Regressor**: Used to provide calibrated confidence intervals around the predictions, offering an additional measure of uncertainty.
+* **Eight LightGBM models**: `prediction` is their average score, and `standard_deviation` shows how far they disagree.
+* **A conformal interval**: `bottom_conformal` and `top_conformal` give a 50% interval for the 0 or 1 outcome, not for the return.
 
 ## Data Access
 
@@ -79,7 +88,7 @@ sov.plot("breakout", chart_type="predictions", df=df_msft)
 
 ### Prediction Accuracy
 
-Assess the accuracy of breakout predictions:
+Compare the scores with what happened. Leave out the newest 56 trading days first, because their outcome is not known yet, and remember that the older history is in-sample:
 
 ```python
 sov.plot("breakout", chart_type="accuracy", df=df_msft)
@@ -87,15 +96,17 @@ sov.plot("breakout", chart_type="accuracy", df=df_msft)
 
 <figure><img src="../../.gitbook/assets/price_breakout_4 (2).png" alt=""><figcaption></figcaption></figure>
 
-## Data Dictionary
+## Columns
 
-<table><thead><tr><th width="237">Column</th><th>Description</th><th>Type</th><th>Example</th></tr></thead><tbody><tr><td><code>ticker</code></td><td>Stock ticker symbol.</td><td>object</td><td>"AAPL"</td></tr><tr><td><code>date</code></td><td>Date when the data was recorded.</td><td>datetime64[ns]</td><td>2023-09-30</td></tr><tr><td><code>target</code></td><td>Target variable for predictions.</td><td>float64</td><td>0.05</td></tr><tr><td><code>future_returns</code></td><td>Future returns of the stock.</td><td>float32</td><td>0.10</td></tr><tr><td><code>prediction</code></td><td>Predicted probability from the model.</td><td>float64</td><td>1.25</td></tr><tr><td><code>bottom_prediction</code></td><td>Lower bound of the prediction interval.</td><td>float64</td><td>1.20</td></tr><tr><td><code>top_prediction</code></td><td>Upper bound of the prediction interval.</td><td>float64</td><td>1.30</td></tr><tr><td><code>standard_deviation</code></td><td>Standard deviation of the predictions.</td><td>float64</td><td>0.02</td></tr><tr><td><code>bottom_conformal</code></td><td>Lower bound of the conformal prediction interval.</td><td>float64</td><td>1.18</td></tr><tr><td><code>top_conformal</code></td><td>Upper bound of the conformal prediction interval.</td><td>float64</td><td>1.32</td></tr><tr><td><code>slope</code></td><td>Slope derived from the rolling regression of predictions over a window.</td><td>float64</td><td>0.003</td></tr></tbody></table>
+<!-- BEGIN GENERATED: COLUMNS -->
 
-***
+Every column with its type, unit and meaning, what the date means, and when a row is known:
+
+* [`breakout`](../schema/breakout.md): Price breakout predictions, daily (12 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Case
-
-Understood. I'll focus on the use cases that would be most relevant to professional investors. Here's the refined list:
 
 • Portfolio optimization:
 

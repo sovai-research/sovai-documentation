@@ -1,0 +1,4 @@
+# Columns that mean the same thing in every dataset.
+[columns]
+ticker = "Exchange ticker of the listed company the row belongs to."
+seid = "SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence."

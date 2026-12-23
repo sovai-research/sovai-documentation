@@ -1,0 +1,124 @@
+title = "Turing risk index"
+source = "Public daily, weekly and monthly series: the VIX and national stock indexes, Treasury yields and bond funds, FRED series, Federal Reserve bank surveys, investor surveys, European Commission and ZEW surveys, University of Michigan sentiment, and newspaper-based uncertainty and geopolitical risk indexes. SovAI adds value-at-risk and recession models, puts every series on one scale and combines them into market, business, political and total risk."
+date_means = "Calendar day, weekends and holidays included. Weekly and monthly inputs are spread over the days between their releases."
+available = "A row for today appears on the day itself, but it then holds the last known inputs carried forward. The same row is filled with real values on later runs. Treat the row for a day as known on the next day at the earliest, and see the caveats: the values in the past rows are not the ones that were visible at the time."
+revisions = "Yes, every day. The whole history is calculated again at each run from the current version of every input, and the scale depends on the full sample, so all past values can move."
+frequency = "Daily rows. Designed to refresh once a day at 12:00 UTC."
+history_note = "Most inputs start later and are filled backwards before that; the VIX is real from 1990-01-02"
+coverage = "Global and US risk as a whole. There are no company rows. Most business series are for the United States; six cover the European Union and two Germany."
+seid = "None. The indexes describe markets, economies and politics, so there is no company, ticker or `seid`."
+caveats = [
+  "Not suitable for a point-in-time backtest. Every column is detrended with a line fitted over the whole history and then scaled with the whole history's minimum and maximum, so each past value depends on later data.",
+  "Days between two releases are interpolated, so they already move towards the next release before it is published.",
+  "The table starts in 1960, but most of its inputs start later, and before a series starts its first value is carried backwards. The VIX starts on 1990-01-02, so every earlier VIX value is filler. More than half of the inputs start in 1984 or later. The composite risks for early years rest on few real inputs.",
+  "All columns are on the scale of the VIX, not in their own units. A value of 20 in a recession column is not 20%, and a spread column is not in percentage points.",
+  "Higher is meant to mean more risk. Columns ending in `_NEG` have had their sign flipped for that reason. `TERM_SPREAD`, `NEW_TRUCKS` and `NEW_HOMES` are not flipped, although a high value normally points to a healthy economy.",
+  "Many monthly series, such as those from the Chicago Fed, the Atlanta Fed, the European Commission and FRED, are dated on the first day of the month they describe, which is weeks before they are published. Others are dated one month later.",
+  "The recession models are fitted on the whole labelled history at every run and use each month's data from the end of that month, before it was published. Past recession values are in-sample.",
+  "Economic inputs are the latest revised figures, not the first ones published.",
+  "When a public source is down, its last downloaded copy is used and the last value is carried forward to today. Nothing in the table marks this.",
+]
+code = [
+  "src/pipelines/risks_turing/stages/_recompute.py",
+  "src/pipelines/risks_turing/stages/_assemble.py",
+  "src/pipelines/risks_turing/stages/_recession.py",
+  "src/pipelines/risks_turing/stages/_feeds_market.py",
+  "src/pipelines/risks_turing/stages/_feeds_business.py",
+  "src/pipelines/risks_turing/stages/_feeds_politics.py",
+  "src/pipelines/risks_turing/stages/_endpoints.py",
+  "src/pipelines/risks_turing/contracts/schema.py",
+]
+
+[columns]
+Date = "Calendar day of the row."
+TURING_RISK = "Total risk: 45% market risk, 40% business risk and 15% political risk, with the long-run trend of market risk taken out."
+MARKET_RISK = "Average of the 12 market columns, from `VIX` to `CAPE`."
+BUSINESS_RISK = "Average of 30 business columns, including `WEI_NEG`."
+POLITICAL_RISK = "Eight-day average of the four daily political columns and a six-day average of six monthly ones. `GEO_UNC_M` and `THINKTANK_UNC_M` are not used in it."
+SP500 = "Logarithm of the S&P 500, with its trend removed, put on the scale of `MARKET_RISK` for comparison. It is not a price."
+VIX = "CBOE volatility index: the volatility the options market expects over the next 30 days."
+HS = "Typical one-day 5% value-at-risk of country stock indexes, by historical simulation over the previous 240 days. Median across countries."
+MA = "Typical one-day 5% value-at-risk of country stock indexes, from the standard deviation of the previous 240 days. Median across countries."
+EWMA = "Typical one-day 5% value-at-risk of country stock indexes, from the average squared return of the previous 240 days. Despite the name, all days have equal weight. Median across countries."
+GARCH = "Typical one-day 5% value-at-risk of country stock indexes, from a GJR-GARCH volatility model fitted once on each index's whole history. Median across countries."
+ENSEMBLE = "Average of the four value-at-risk methods, median across countries."
+RECESSION_6 = "Modelled chance of a US recession within 6 months, blended with the 24-month model."
+RECESSION_12 = "Modelled chance of a US recession within 12 months, blended with the 6 and 24-month models."
+RECESSION_24 = "Modelled chance of a US recession within 24 months, blended with the 6 and 12-month models."
+TURBULENCE = "Financial turbulence: how unusual the day's moves in Treasury yields and bond funds are compared with their history (Mahalanobis distance), smoothed."
+SYSTEMIC = "How strongly Treasury yields and bond funds move together over the previous 250 days, from the spread of the eigenvalues of their covariance."
+CAPE = "Cyclically adjusted price-to-earnings ratio of the S&P 500 (Shiller), interpolated from monthly to daily."
+ADS_BUSINESS_NEG = "Philadelphia Fed ADS index of business conditions, sign flipped."
+NEWS_SENT_NEG = "San Francisco Fed daily news sentiment index compared with its previous 365 observations, sign flipped."
+CREDIT_SPREAD = "Yield spread of US high-yield bonds minus the spread of investment-grade bonds."
+TERM_SPREAD = "10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value."
+WEI_NEG = "Weekly Economic Index published by the Dallas Fed, sign flipped."
+AAII_NEG = "AAII survey of individual investors: bearish minus bullish share, mixed with a smoothed version fitted on the whole history."
+NAIIM_NEG = "NAAIM exposure of active managers to US stocks, sign flipped. The public file stopped in August 2026; after that the last value is carried forward."
+CORP_BOND_DISTRESS = "New York Fed corporate bond market distress index, average of its series."
+NONMAN_OUTLOOK_NEG = "Philadelphia Fed survey of non-manufacturing firms, average of its indicators, sign flipped."
+MAN_PHIL_NEG = "Philadelphia Fed manufacturing survey, average of its indicators, sign flipped."
+MAN_TEX_NEG = "Dallas Fed Texas manufacturing survey, average of its indicators, sign flipped."
+MAN_NY_NEG = "New York Fed Empire State manufacturing survey, average of its indicators, sign flipped. Dated about one month too early."
+CFNAI_FNEG = "Chicago Fed National Activity Index, mostly (80%) a smoothed version fitted on the whole history, sign flipped."
+ZEW_SENT_NEG = "ZEW survey of financial experts, economic expectations for Germany, sign flipped."
+ZEW_ACTUAL_NEG = "ZEW survey of financial experts, current economic situation in Germany, sign flipped."
+ATLANTA_UNC = "Atlanta Fed Survey of Business Uncertainty: uncertainty about sales and jobs, minus their expected growth."
+BUILDING_INDEX_NEG = "European Commission survey of the construction sector, average of its series, sign flipped."
+CONSUMER_INDEX_NEG = "European Commission consumer survey, average of its series, sign flipped."
+INDUSTRY_INDEX_NEG = "European Commission survey of industry, average of its series, sign flipped."
+MAIN_INDEX_NEG = "European Commission main survey indicators, average of the series in that file, sign flipped."
+RETAIL_INDEX_NEG = "European Commission survey of the retail sector, average of its series, sign flipped."
+SERVICES_INDEX_NEG = "European Commission survey of the services sector, average of its series, sign flipped."
+MICS_ICS_NEG = "University of Michigan index of consumer sentiment, sign flipped."
+MICS_ICC_NEG = "University of Michigan index of current economic conditions, sign flipped."
+MICS_ICE_NEG = "University of Michigan index of consumer expectations, sign flipped."
+CFSEC_NEG = "Chicago Fed Survey of Economic Conditions, average of its indexes, sign flipped."
+NEW_TRUCKS = "US sales of heavy trucks. Not flipped: a high value means strong sales, not high risk."
+NEW_HOMES = "New US housing units authorised by building permits. Not flipped: a high value means strong building, not high risk."
+MISERY_INDEX = "US unemployment rate plus the consumer price index rescaled to the same range. It uses the level of prices, not inflation, so it does not match the usual misery index."
+HOUSING_AFFORD_NEG = "How unaffordable US housing is: median family income divided by median home price times the mortgage rate, sign flipped."
+US_POLICY_UNC_D = "Daily US economic policy uncertainty index, based on newspaper counts."
+UK_POLICY_UNC_D = "Daily UK economic policy uncertainty index, based on newspaper counts."
+CHINA_POLICY_UNC_M = "Monthly economic policy uncertainty index for China, based on newspaper counts."
+US_MARKET_UNC_D = "Daily US equity market uncertainty index, based on newspaper counts."
+US_POLICY_VOL_M = "Monthly newspaper-based trackers of US equity market volatility, averaged."
+GLOBAL_POLICY_UNC_M = "Monthly economic policy uncertainty, simple average of the country indexes."
+US_SOVEREIGN_UNC_M = "Monthly US policy uncertainty by policy area, averaged over all areas."
+GEO_UNC_D = "Daily geopolitical risk index from newspapers: average of the overall, acts and threats indexes."
+GEO_UNC_M = "Monthly global geopolitical risk index from newspapers."
+GEO_EQUAL_M = "Monthly geopolitical risk, simple average of the country indexes."
+WEB_SEARCH_UNC_M = "Monthly US economic uncertainty index based on web searches."
+THINKTANK_UNC_M = "Monthly World Uncertainty Index, simple average over countries."
+
+[endpoints."risks"]
+title = "Turing risk index, all series"
+what = "One row per calendar day with 59 risk measures: total risk, its market, business and political parts, and every series behind them. All are on the scale of the VIX, and higher means more risk unless the column says otherwise."
+example = '''
+df = sov.data("risks", start_date="2020-01-01")
+df[["TURING_RISK", "MARKET_RISK", "BUSINESS_RISK", "POLITICAL_RISK"]].tail()
+'''
+
+[endpoints."risks/market"]
+title = "Market risk"
+what = "One row per calendar day with market risk and its 12 inputs: the VIX, value-at-risk of country stock indexes, US recession chances, turbulence, co-movement and stock valuation. It is a part of the `risks` table."
+example = '''
+df = sov.data("risks/market", start_date="2020-01-01")
+df[["MARKET_RISK", "VIX", "RECESSION_12"]].tail()
+'''
+
+[endpoints."risks/business"]
+title = "Business risk"
+what = "One row per calendar day with business risk and 29 of its 30 inputs: surveys of firms, consumers and investors, credit and term spreads, housing and news sentiment. It is a part of the `risks` table; the missing input is `WEI_NEG`, which is only in `risks`."
+example = '''
+df = sov.data("risks/business", start_date="2020-01-01")
+df[["BUSINESS_RISK", "CREDIT_SPREAD", "MISERY_INDEX"]].tail()
+'''
+
+[endpoints."risks/politics"]
+title = "Political risk"
+what = "One row per calendar day with political risk and its 12 series: policy uncertainty in the US, the UK and China, market uncertainty, geopolitical risk and web-search uncertainty. It is a part of the `risks` table."
+example = '''
+df = sov.data("risks/politics", start_date="2020-01-01")
+df[["POLITICAL_RISK", "GEO_UNC_D", "US_POLICY_UNC_D"]].tail()
+'''

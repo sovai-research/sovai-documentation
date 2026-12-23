@@ -1,0 +1,26 @@
+# Share of matches that are right, per dataset, from a checked sample. Leave a dataset out
+# until it has been measured; the page then says so. When the served history has been matched
+# again, measure again: the sample below is from the files served on 2026-12-21 and 22.
+note = """
+How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
+organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In congressional trades and
+company news, the rows were compared with a dated record of ticker changes. `short/volume`, checked in the same way, is right in 96.5% of rows. "Not checked" means that no sample has been
+checked yet.
+"""
+
+[dataset."lobbying"]
+precision = "92.0% (86.5 to 95.4)"
+[dataset."spending/awards"]
+precision = "99.3% (96.3 to 99.9)"
+[dataset."patents/grants"]
+precision = "99.3% (96.3 to 99.9)"
+[dataset."visas/h1b"]
+precision = "98.0% (94.3 to 99.3)"
+[dataset."clinical/trials"]
+precision = "97.3% (93.3 to 99.0)"
+[dataset."complaints/public"]
+precision = "100% in the sample (97.5 to 100)"
+[dataset."congress"]
+precision = "96.7% of rows, against ticker history"
+[dataset."news/daily"]
+precision = "93.6% of rows to June 2026, against ticker history"

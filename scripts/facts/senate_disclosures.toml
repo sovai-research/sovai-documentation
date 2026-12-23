@@ -1,0 +1,59 @@
+title = "Senate trade disclosures"
+source = "The US Senate's electronic financial-disclosure site (eFD). SovAI reads the index of periodic transaction reports, the forms senators file after a trade, and adds party, state and member ID from the public congress-legislators data. The reports themselves are not read."
+date_means = "There is no `date` column. `date_received` is the day the Senate received the report."
+available = "From `date_received`, plus the time the Senate takes to post the report. The pipeline does not record that posting time, so allow at least one day. The trade behind a report is older, because senators have up to 45 days to report it."
+revisions = "Yes. The whole index is read again and both tables are rewritten on every run. Reports the Senate adds late or removes change the table. An amended report is a new row, and the first one stays."
+frequency = "Reports arrive as senators file. Built to refresh daily."
+seid = "None. The rows are filings by people, not companies. The trades themselves, with tickers and SEIDs, are in `congress`."
+code = [
+  "src/pipelines/senate_disclosures/stages/_efd.py",
+  "src/pipelines/senate_disclosures/stages/_legislators.py",
+  "src/pipelines/senate_disclosures/stages/step2_build.py",
+  "src/pipelines/senate_disclosures/contracts/schema.py",
+]
+
+[endpoints."senators"]
+title = "Senate trade filings"
+what = "One row per periodic transaction report filed with the Senate: who filed, when it was received, party, state and a link to the report. Despite the name it is not a list of senators, and it holds no tickers, trades or amounts."
+coverage = "Senators and former senators who filed a periodic transaction report on the eFD site, electronic and paper. Annual reports and extensions are left out."
+caveats = [
+  "`senator_id` identifies the report, not the person. Use `bioguide` to group by senator.",
+  "`party`, `bioguide` and `state` are matched by last name and term of office, not reported on the filing. They are empty when more than one senator fits.",
+  "A request returns at most 5,000 rows unless you pass `limit`.",
+  "This is a list of documents. For the trades use `congress`.",
+]
+example = '''
+df = sov.data("senators")
+df[["last_name", "party", "state", "date_received"]].head()
+'''
+
+[endpoints."senators".columns]
+senator_id = "ID of the report on the Senate's site. One per row. It does not identify the senator."
+first_name = "First name of the filer as listed by the Senate."
+last_name = "Last name of the filer as listed by the Senate."
+office = "Office of the filer as listed by the Senate."
+ptr_link = "Link to the report on the Senate's site."
+date_received = "Day the Senate received the report. The date to use in a backtest."
+party = "Party of the senator in the matching term, as a full word. Empty when no single senator matches."
+bioguide = "The senator's ID in the Biographical Directory of the US Congress. Joins to `bio_guide_id` in `congress`. Empty when no single senator matches."
+state = "State the senator represents, two letters. Empty when no single senator matches."
+
+[endpoints."senators/transactions/scanned"]
+title = "Senate paper filings"
+what = "One row per periodic transaction report filed on paper. The Senate publishes these as scanned images, so their trades cannot be read as data. The table lists them so you can see what is missing."
+coverage = "Paper reports only: the rows of `senators` whose link leads to a scanned document."
+caveats = [
+  "`id` is a running number in order of receipt. It can shift when the Senate adds or removes an older report, so do not store it as a key. Use `senator_id`.",
+  "`senator_id` identifies the report, not the person. Join it to `senators` for the name.",
+  "The trades in these reports are not extracted here.",
+]
+example = '''
+df = sov.data("senators/transactions/scanned")
+df.head()
+'''
+
+[endpoints."senators/transactions/scanned".columns]
+id = "Running number in order of receipt. Not permanent."
+senator_id = "ID of the report on the Senate's site. Joins to `senator_id` in `senators`."
+date_received = "Day the Senate received the paper report."
+ptr_link = "Link to the scanned report on the Senate's site."
