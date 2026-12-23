@@ -50,7 +50,8 @@ def toml(path: Path) -> dict[str, Any]:
 
 def load() -> dict[str, Any]:
     catalog = json.loads((SCRIPTS / "catalog.json").read_text())
-    measured = json.loads((SCRIPTS / "measured.json").read_text())["datasets"]
+    counts = json.loads((SCRIPTS / "measured.json").read_text())
+    measured = counts["datasets"]
     served = {d["endpoint"]: d for d in catalog["datasets"]}
     facts = {p.stem: toml(p) for p in sorted(FACTS.glob("*.toml")) if not p.stem.startswith("_")}
     # Served, but not in the catalog: described only by facts and measurement.
@@ -58,7 +59,7 @@ def load() -> dict[str, Any]:
         for name in doc.get("endpoints", {}):
             served.setdefault(name, {"endpoint": name, "pipeline": pipeline, "columns": [], "uncataloged": True,
                                      "provenance": {"has_ticker_path": True, "has_date_path": True}, "freshness": {}})
-    return {"served": dict(sorted(served.items())), "measured": measured, "facts": facts,
+    return {"served": dict(sorted(served.items())), "measured": measured, "seid_list": counts["seid_list"], "facts": facts,
             "status": toml(FACTS / "_status.toml"), "guides": toml(FACTS / "_guides.toml"),
             "notices": toml(FACTS / "_notices.toml").get("notice", []), "sheet": toml(FACTS / "_sheet.toml"),
             "unsettled": toml(FACTS / "_unsettled.toml").get("columns", {})}
@@ -280,6 +281,15 @@ def seid_table(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def seid_list(data: dict[str, Any]) -> str:
+    """How many organisations the list behind the SEID holds."""
+    m = data["seid_list"]
+    return (f"The list behind SEID held **{m['records']:,} records** on {m['measured_on']}, {m['named']:,} of them with a name. "
+            f"{m['own_ticker']:,} have a ticker of their own, live or delisted, and {m['listed_parent']:,} are tied to a listed parent. "
+            f"{m['with_uei']:,} are known by their government contractor ID (UEI). The rest are private companies and other organisations "
+            f"that appear in the filings. {m['retired']:,} duplicate IDs have been retired so far; each one points to the ID that replaced it.")
+
+
 def guide_facts(data: dict[str, Any], names: list[str]) -> str:
     """The measured facts of one hand-written guide."""
     lines = boxes(data, names) + ["| Dataset | History | Rows | Tickers | Rows with a SEID |", "|---|---|--:|--:|--:|"]
@@ -318,7 +328,7 @@ def plan(data: dict[str, Any]) -> tuple[dict[Path, str], list[str]]:
     files = {SCHEMA_DIR / f"{slug(n)}.md": render_dataset(ds, data, problems) for n, ds in data["served"].items()}
     files[CATALOG_PAGE] = render_catalog(data)
     files[SHEET_PAGE] = render_sheet(data, problems)
-    files[SEID_PAGE] = splice(SEID_PAGE.read_text(), "SEID COVERAGE", seid_table(data))
+    files[SEID_PAGE] = splice(splice(SEID_PAGE.read_text(), "SEID COVERAGE", seid_table(data)), "SEID LIST", seid_list(data))
     for page, names in data["guides"].items():
         body = splice((ROOT / page).read_text(), "FACTS", guide_facts(data, names))
         files[ROOT / page] = splice(body, "COLUMNS", guide_columns(data, names))

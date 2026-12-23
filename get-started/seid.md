@@ -37,7 +37,7 @@ import pandas as pd
 lobbying = sov.data("lobbying", tickers=["LMT"], start_date="2024-01-01").reset_index()
 ratios = sov.data("ratios/normal", tickers=["LMT"], start_date="2024-01-01").reset_index()
 for frame in (lobbying, ratios):
-    frame["date"] = pd.to_datetime(frame["date"]).astype("datetime64[ns]")
+    frame["date"] = pd.to_datetime(frame["date"], utc=True).dt.tz_localize(None).astype("datetime64[ns]")
 
 joined = pd.merge_asof(lobbying.dropna(subset=["seid"]).sort_values("date"), ratios.sort_values("date"),
                        on="date", by="seid", suffixes=("", "_ratios"))
@@ -60,16 +60,36 @@ apple = sov.data("spending/contracts", "SEID_EQK57WHPFGCCX3", by="seid", start_d
 
 A ticker works there too and is turned into its SEID. An ID that is not known returns an empty table.
 
+## Look one up
+
+The release after 0.2.88 turns any identifier into a SEID, reads every dataset that has a `seid` column by SEID, and lists subsidiaries. Check your
+version with `sovai.__version__`.
+
+```python
+# New after 0.2.88
+sov.seid("AAPL")                                 # 'SEID_EQK57WHPFGCCX3'
+sov.seid(["AAPL", "0000789019", "US0378331005"]) # a ticker, a CIK and an ISIN
+sov.seid("FB", date="2015-06-30")                # who used the ticker on that day
+sov.entities("facebook", limit=3)                # search by name, former names included
+
+trends = sov.data("breakout", seids=sov.seid(["AAPL", "MSFT"]), start_date="2026-01-01")
+units = sov.subsidiaries("LMT")
+```
+
+A retired ID keeps working there: it is read as the one that replaced it. See [Company Identifiers](../api-reference/identifiers.md).
+
 ## Who gets one
 
-The list behind SEID held **3,251,474 records** on 2026-12-23, 2,559,599 of them with a name. 73,210 have a ticker of their own, live or delisted, and
-549,683 are subsidiaries tied to a listed parent. The rest are private companies and other organisations that appear in the filings.
+<!-- BEGIN GENERATED: SEID LIST -->
+
+The list behind SEID held **3,251,474 records** on 2026-12-23, 2,559,599 of them with a name. 73,210 have a ticker of their own, live or delisted, and 549,683 are tied to a listed parent. 459,670 are known by their government contractor ID (UEI). The rest are private companies and other organisations that appear in the filings. 38,641 duplicate IDs have been retired so far; each one points to the ID that replaced it.
+
+<!-- END GENERATED: SEID LIST -->
 
 * **Listed companies** come from exchange listings, the SEC and corporate registers. One company has one SEID,
   whatever number of share classes or foreign listings it has.
 * **Private organisations** get a SEID when they appear in a source with something that identifies them: a government
-  identifier (UEI) for contractors, or an exact organisation name together with where it is. 459,670 contractors
-  are known by UEI.
+  identifier (UEI) for contractors, or an exact organisation name together with where it is.
 * **People do not get one.** Names that look like a person are left empty.
 
 ## How a row is matched
@@ -83,10 +103,9 @@ The list behind SEID held **3,251,474 records** on 2026-12-23, 2,559,599 of them
 ## Renames, mergers and reused tickers
 
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
-* **Reused ticker:** `FB` meant Meta until 2021-10-28 and a different issuer after that. The list keeps those dates.
-* **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own. The list names the new owner for 29,553 organisations
-  (Whole Foods points to Amazon), but not for every deal: Activision and Xilinx have none yet.
-* **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. 38,641 have been retired so far. On 2026-12-23
+* **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. The list keeps from when to when a company used a ticker.
+* **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own.
+* **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23
   no served row held a retired ID.
 
 ## Coverage today
@@ -124,9 +143,10 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 
 ## Known problems
 
+* **Some ticker dates are off.** The list ends Meta's use of `FB` at 2021-10-28, when the company changed its name, instead of June 2022. A corrected list is being prepared.
 * **Old rows under a reused ticker.** In congressional trading and company news, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-23: for tickers that changed hands, 63.5% of congressional rows and 62.8% of news rows from the earlier period name the right company, against 99% or more in
   insider trading, bankruptcy and short selling.
 * **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
 * **Lobbying clients that share a filing number.** About 48,000 of 1.5 million rows name the wrong organisation.
-* **Prices.** `market/prices` and `market/closeadj` have no SEID. Join them on `ticker` and `date`.
+* **Prices.** `market/prices` and `market/closeadj` have no SEID. Join them on `ticker` and `date`. Reading them with `seids=`, in the release after 0.2.88, adds it.

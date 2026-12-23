@@ -22481,5 +22481,15 @@
    "seids": 3621,
    "tickers": 3689
   }
+ },
+ "seid_list": {
+  "listed_parent": 549683,
+  "measured_on": "2026-12-23",
+  "named": 2559599,
+  "new_owner": 29553,
+  "own_ticker": 73210,
+  "records": 3251474,
+  "retired": 38641,
+  "with_uei": 459670
  }
 }

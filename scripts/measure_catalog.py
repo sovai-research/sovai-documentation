@@ -58,6 +58,7 @@ UNCATALOGED: dict[str, tuple[str, list[str]]] = {
     "market/closeadj": ("sharadar", ["s3://sovai-accounting/dataframes/prices_closeadj.parq"]),
 }
 SMALL_FILE = 8_000_000  # bytes; smaller files are fetched whole in one request
+SEID_LIST = "s3://sovai-master-na/security_master/latest/"
 SAMPLE = 40  # dates of a by-date tree whose column statistics are read
 PARTS = re.compile(r"_partitioned$|^(year|month|day)$")
 NOT_DATA = ("ticker", "seid", "date")
@@ -193,10 +194,31 @@ def measure(pipeline: str, bucket: str, entry: dict[str, Any]) -> dict[str, Any]
             "columns_checked_on": "the whole file" if len(sample) == 1 else f"{len(sample)} dates spread over the history" if how == "date tree" else "every file"}
 
 
+def measure_seid_list() -> dict[str, Any]:
+    """Counts of the published company list (the security master) behind every ``seid``."""
+    opts = objects._polars_storage_options()
+
+    def table(name: str) -> pl.LazyFrame:
+        return pl.scan_parquet(f"{SEID_LIST}{name}.parquet", storage_options=opts)
+
+    has = {"named": "name", "own_ticker": "primary_ticker", "listed_parent": "rollup_ticker", "new_owner": "acquirer_seid"}
+    entities = table("entity_360").select(pl.len().alias("records"), *(pl.col(c).is_not_null().sum().alias(k) for k, c in has.items()))
+    out = entities.collect(engine="streaming").row(0, named=True)
+    uei = pl.concat([table(t).filter(pl.col("anchor_type").str.to_lowercase() == "uei").select("seid")
+                     for t in ("private_anchors", "xref_anchors")])
+    out["with_uei"] = uei.select(pl.col("seid").n_unique()).collect(engine="streaming").item()
+    out["retired"] = table("merge_tombstones").select(pl.len()).collect().item()
+    return {**out, "measured_on": dt.datetime.now(dt.UTC).date().isoformat()}
+
+
 def main() -> int:
     want = sys.argv[1] if len(sys.argv) > 1 else ""
     result = json.loads(OUT.read_text()) if OUT.exists() else {"datasets": {}}
     failed = []
+    if want in ("", "seid_list"):
+        result["seid_list"] = measure_seid_list()
+        print(result["seid_list"], flush=True)
+        OUT.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
     extra = [{"pipeline": p, "serving_bucket": "", "endpoints": [{"endpoint": n}]} for n, (p, _) in UNCATALOGED.items()]
     for uri, manifest in [*sorted(bundle().items()), *(("", m) for m in extra)]:
         for entry in manifest.get("endpoints", []) if uri != INDEX else []:
