@@ -20,6 +20,10 @@ description: >-
 * Correlation and clustering analysis
 * Daily weight tracking
 
+{% hint style="warning" %}
+**Version 0.2.88 needs an older cvxpy.** A fresh install brings one that does not work with it, and the module fails to load. Install it with `pip install "sovai[full]" "pandas<3" "cvxpy-base<1.7"`. Version 0.3.0 does not need this.
+{% endhint %}
+
 ### Usage
 
 To use the Weight Optimization module, you first need to prepare your dataset. Here's an example of how to set up and run the optimization:
@@ -30,8 +34,8 @@ To use the Weight Optimization module, you first need to prepare your dataset. H
 sov.token_auth(token="your_authentication_token")
 
 # Prepare your data
-df_price = sov.data("market/closeadj")
-df_mega = df_price.select_stocks("mega").date_range("2000-01-01")
+df_price = sov.data("market/closeadj", start_date="2021-01-01")
+df_mega = df_price.select_stocks("mega")
 df_returns = df_mega.calculate_returns().dropna(axis=1, how="any")
 
 # Select the most uncorrelated stocks
@@ -41,6 +45,8 @@ df_select = df_returns[feature_importance["feature"].head(25)]
 # Run weight optimization
 <a data-footnote-ref href="#user-content-fn-1">portfolio</a> = df_select.weight_optimization()
 </code></pre>
+
+If the solver finds no solution for your stocks and dates, `weight_optimization()` prints the error and returns `None`. Try other dates or fewer stocks.
 
 ## Overall Portfolio Analysis
 
@@ -93,11 +99,11 @@ Provides a comprehensive summary of key performance metrics for all strategies, 
 
 ## Model-Specific Analysis
 
-For model-specific analysis, replace "model\_name" with the actual model name (e.g., HRP, HERC, NCO, or EQUAL).
+The examples use the model `NCO`. The others are `HRP`, `HERC` and `EQUAL`.
 
 ### **Cumulative Returns**
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-7">portfolio</a>["model_name"].backtest_plot
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-7">portfolio</a>["NCO"].backtest_plot
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_5 (2).png" alt=""><figcaption></figcaption></figure>
@@ -108,7 +114,7 @@ Displays the cumulative returns of the specific model over the backtesting perio
 
 Detailed performance statistics from the backtesting period for the specific model.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-8">portfolio</a>["model_name"].backtest_report
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-8">portfolio</a>["NCO"].backtest_report
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_6 (2).png" alt=""><figcaption></figcaption></figure>
@@ -117,7 +123,7 @@ Detailed performance statistics from the backtesting period for the specific mod
 
 Visualizes how the Sharpe ratio of the model changes over time, indicating consistency of performance.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-9">portfolio</a>["model_name"].sharpe_rolling_plot
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-9">portfolio</a>["NCO"].sharpe_rolling_plot
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_7 (2).png" alt=""><figcaption></figcaption></figure>
@@ -126,7 +132,7 @@ Visualizes how the Sharpe ratio of the model changes over time, indicating consi
 
 Illustrates the asset allocation for the specific model.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-10">portfolio</a>["model_name"].composition_plot
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-10">portfolio</a>["NCO"].composition_plot
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_8 (2).png" alt=""><figcaption></figcaption></figure>
@@ -135,7 +141,7 @@ Illustrates the asset allocation for the specific model.
 
 Shows which assets contribute most to the portfolio's drawdowns, helping identify risk sources.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-11">portfolio</a>["model_name"].drawdown_contribution_plot
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-11">portfolio</a>["NCO"].drawdown_contribution_plot
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_9 (2).png" alt=""><figcaption></figcaption></figure>
@@ -144,7 +150,7 @@ Shows which assets contribute most to the portfolio's drawdowns, helping identif
 
 Indicates which assets contribute most to the portfolio's Sharpe ratio, highlighting return drivers.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-12">portfolio</a>["model_name"].sharpe_contribution_plot
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-12">portfolio</a>["NCO"].sharpe_contribution_plot
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_10 (2).png" alt=""><figcaption></figcaption></figure>
@@ -153,7 +159,7 @@ Indicates which assets contribute most to the portfolio's Sharpe ratio, highligh
 
 Displays the correlation structure of assets used in the model (not available for EQUAL).
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-13">portfolio</a>["model_name"].heatmap_plot
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-13">portfolio</a>["NCO"].heatmap_plot
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_11 (2).png" alt=""><figcaption></figcaption></figure>
@@ -162,7 +168,7 @@ Displays the correlation structure of assets used in the model (not available fo
 
 Visualizes the hierarchical clustering of assets used in the model (not available for EQUAL).
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-14">portfolio</a>["model_name"].cluster_plot
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-14">portfolio</a>["NCO"].cluster_plot
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_12 (2).png" alt=""><figcaption></figcaption></figure>
@@ -171,7 +177,7 @@ Visualizes the hierarchical clustering of assets used in the model (not availabl
 
 Provides the model's most recent recommended asset allocation.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-15">portfolio</a>["model_name"].recommended_allocation
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-15">portfolio</a>["NCO"].recommended_allocation
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_13 (2).png" alt=""><figcaption></figcaption></figure>
@@ -180,7 +186,7 @@ Provides the model's most recent recommended asset allocation.
 
 Shows the distribution of Sharpe ratio helping to understand the consistency of risk-adjusted returns.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-16">portfolio</a>["model_name"].recommended_allocation
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-16">portfolio</a>["NCO"].recommended_allocation
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_14 (2).png" alt=""><figcaption></figcaption></figure>
@@ -189,7 +195,7 @@ Shows the distribution of Sharpe ratio helping to understand the consistency of 
 
 Shows how the model's asset allocation changes day-by-day over the backtesting period.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-17">portfolio</a>["model_name"].daily_weights
+<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-17">portfolio</a>["NCO"].daily_weights
 </code></pre>
 
 <figure><img src="../.gitbook/assets/weight_optimization_15 (2).png" alt=""><figcaption></figcaption></figure>

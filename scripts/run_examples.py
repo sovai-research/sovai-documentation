@@ -15,7 +15,7 @@ are not run. A block with the comment `# New in 0.3.0` is skipped on a release t
 does not have it yet. MAXGB (default 9) and PAGE_TIMEOUT (default
 1800 s) set the per-page limits.
 """
-import argparse, contextlib, glob, io, json, os, re, shutil, subprocess, sys, tempfile, textwrap, threading, time, traceback, warnings
+import argparse, contextlib, glob, html, io, json, os, re, shutil, subprocess, sys, tempfile, textwrap, threading, time, traceback, warnings
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +23,14 @@ SKIP = re.compile(r"^\s*([!%]|pip |sov\.(token_auth|basic_auth|read_key)\()")
 
 
 NEW = "# New in 0.3.0"
+
+
+# A fence, or the HTML that GitBook writes for a block with a footnote or a marked word.
+CODE = re.compile(r'```(?:python|py)\s*\n(.*?)```|<pre class="language-python"[^>]*><code[^>]*>(.*?)</code></pre>', re.S)
+
+
+def code_blocks(text):
+    return [fence or html.unescape(re.sub(r"<[^>]+>", "", marked)) for fence, marked in CODE.findall(text)]
 
 
 def not_an_example(block, sov):
@@ -42,7 +50,7 @@ def run_page(page, out, env_file):
     """Child process: run one page's blocks in one namespace and append a JSON line per block."""
     warnings.filterwarnings("ignore")
     os.environ["MPLBACKEND"] = "Agg"
-    blocks = re.findall(r"```(?:python|py)\s*\n(.*?)```", open(page).read(), flags=re.S)
+    blocks = code_blocks(open(page).read())
     state = {"shown": 0, "displayed": [], "dash": 0}
     import plotly.basedatatypes as bdt
     bdt.BaseFigure.show = lambda self, *a, **k: state.__setitem__("shown", state["shown"] + 1)
@@ -100,7 +108,8 @@ def main():
     if a.one:
         return run_page(a.one, out, env_file)
     pages = sorted(p for p in glob.glob(os.path.join(ROOT, "**", "*.md"), recursive=True)
-                   if a.filter in p and "```python" in (t := open(p).read()) and ("sov." in t or "import sovai" in t))
+                   if a.filter in p and CODE.search(t := open(p).read())
+                   and ("sov." in t or f"{os.sep}api-reference{os.sep}" not in p))  # most API pages hold signatures only
     timeout, maxgb, lock = int(os.environ.get("PAGE_TIMEOUT", "1800")), float(os.environ.get("MAXGB", "9")), threading.Lock()
     open(out, "w").close()
 

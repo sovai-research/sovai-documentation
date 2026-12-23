@@ -28,12 +28,14 @@ To use the Signal Evaluator, you first need to prepare your signal data. The mod
 # Authenticate
 sov.token_auth(token="your_authentication_token")
 
-# Prepare your signal data
-df_signal = sov.data("your_signal_data_source")
+# Prepare your signal data: one column, indexed by ticker and date
+df_signal = sov.data("factors/comprehensive", columns=["business_risk"], start_date="2015-01-01").select_stocks("mega")
 
 # Initialize the Signal Evaluator
 <a data-footnote-ref href="#user-content-fn-1">evaluator</a> = df_signal.signal_evaluator()
 </code></pre>
+
+Give it several years of history. With data from 2023 only, the stress plot and the drawdown table fail.
 
 ## Available Analyses and Visualizations
 
