@@ -36,6 +36,10 @@ Calendar day, weekends and holidays included. Weekly and monthly inputs are spre
 
 **When a row is known.** A row for today appears on the day itself, but it then holds the last known inputs carried forward. The same row is filled with real values on later runs. Treat the row for a day as known on the next day at the earliest, and see the caveats: the values in the past rows are not the ones that were visible at the time.
 
+**Publication lag.** None: the row for a day is served on that day (two exports), filled with the last known inputs and completed by later runs.
+
+**Point-in-time.** No. The whole history is rescaled on every run, so past values are not the ones that were visible at the time.
+
 **Can history change?** Yes, every day. The whole history is calculated again at each run from the current version of every input, and the scale depends on the full sample, so all past values can move.
 
 ## Source

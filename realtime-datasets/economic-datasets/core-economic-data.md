@@ -18,6 +18,10 @@ icon: apartment
 | [`macro/features`](../schema/macro-features.md) | 1959-02-28 to 2026-11-30 | 814 | - | - |
 | [`macro/returns`](../schema/macro-returns.md) | 1877-02-28 to 2026-12-31 | 2,040 | - | - |
 
+**Publication lag.** 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.
+
+**Point-in-time.** No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.
+
 **Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

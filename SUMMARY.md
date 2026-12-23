@@ -21,6 +21,8 @@
   * [Employee Visa](realtime-datasets/equity-datasets/employee-visa.md)
   * [Earnings Surprise](realtime-datasets/equity-datasets/earnings-surprise.md)
   * [Congressional Data](realtime-datasets/equity-datasets/congressional-data.md)
+  * [House Disclosures](realtime-datasets/equity-datasets/house-disclosures.md)
+  * [Senate Disclosures](realtime-datasets/equity-datasets/senate-disclosures.md)
   * [Factor Signals](realtime-datasets/equity-datasets/factor-signals.md)
   * [Financial Ratios](realtime-datasets/equity-datasets/financial-ratios.md)
   * [Government Contracts](realtime-datasets/equity-datasets/government-contracts.md)
@@ -46,7 +48,7 @@
   * [Airbnb Data](realtime-datasets/sectorial-datasets/airbnb-data.md)
   * [Box Office Stats](realtime-datasets/sectorial-datasets/box-office-stats.md)
   * [CFPB Complaints](realtime-datasets/sectorial-datasets/cfpb-complaints.md)
-  * [Pharma Clinical Trials](realtime-datasets/sectorial-datasets/phrama-clinical-trials.md)
+  * [Pharma Clinical Trials](realtime-datasets/sectorial-datasets/pharma-clinical-trials.md)
   * [Request Datasets](realtime-datasets/sectorial-datasets/request-datasets.md)
 
 <!-- BEGIN GENERATED: DATA CATALOG -->

@@ -40,6 +40,10 @@ Month end. The table holds past months and forecast months: rows run 96 months b
 
 **When a row is known.** Only the forecast rows, and only from the day of the run that made them. Past rows were not available at their date: they are the fit of the current model to history.
 
+**Publication lag.** 21 to 25 days after the month end (two exports).
+
+**Point-in-time.** No. Past weights come from models trained on the whole history, and the last 96 months are forecasts.
+
 **Can history change?** Yes. The models are fitted again on the full history at every run, and every row is replaced, past and forecast.
 
 ## Source

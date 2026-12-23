@@ -36,6 +36,10 @@ Month end, one month after the month the data describes. The row dated 30 Novemb
 
 **When a row is known.** Not strictly point-in-time. The one-month shift is a fixed rule, not the real release date. Most monthly series for October are published during November, but some come out later, and quarterly series later still. The values are also the latest revised ones, not the first ones published.
 
+**Publication lag.** 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.
+
+**Point-in-time.** No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.
+
 **Can history change?** Yes, every month. The whole history is rebuilt from the newest release of the databases, so official revisions replace the old values, and the model that fills gaps is fitted again. First-published values are not kept.
 
 ## Source

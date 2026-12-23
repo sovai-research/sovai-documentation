@@ -38,6 +38,10 @@ Friday that closes the week. Short interest is not the position on that Friday. 
 
 **When a row is known.** Short interest is safe: each settlement enters on a Friday 15 to 21 days after its settlement date, which allows for publication. `short_prediction`, `over_shorted` and `over_shorted_chg` are not point-in-time, because the model is fitted on the whole history at once, later weeks included.
 
+**Publication lag.** 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date.
+
+**Point-in-time.** Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history.
+
 **Can history change?** Yes, every refresh. The model is fitted again on all rows, so every past `short_prediction` and `over_shorted` value changes, at times clearly. `short_percentage` and `short_interest` change only when their inputs do.
 
 ## Source

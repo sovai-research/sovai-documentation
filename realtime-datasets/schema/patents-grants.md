@@ -38,6 +38,10 @@ The date the USPTO granted the patent. The filing date is in `file_date`.
 
 **When a row is known.** Public on `date`, a Tuesday. It is added here in the Friday run of the same week.
 
+**Publication lag.** 6 days after the grant (one export).
+
+**Point-in-time.** Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list.
+
 **Can history change?** Document text does not change once published, except when the USPTO re-issues a weekly file. Then the whole week is replaced, and withdrawn documents drop out. Company links (`ticker`, `source`, `subsidiary`, `seid`) can change for any past row when the company list is updated.
 
 ## Source

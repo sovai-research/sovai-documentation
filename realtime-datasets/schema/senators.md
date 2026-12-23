@@ -13,6 +13,7 @@ One row per periodic transaction report filed with the Senate: who filed, when i
 | | |
 |---|---|
 | **Call** | `sov.data("senators")` |
+| **History** | 2012-07-25 to 2026-12-15 |
 | **Rows** | 2,444 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-12-15, fresh when checked on 2026-12-21 |
@@ -34,6 +35,10 @@ df[["last_name", "party", "state", "date_received"]].head()
 There is no `date` column. `date_received` is the day the Senate received the report.
 
 **When a row is known.** From `date_received`, plus the time the Senate takes to post the report. The pipeline does not record that posting time, so allow at least one day. The trade behind a report is older, because senators have up to 45 days to report it.
+
+**Publication lag.** 1 to 6 days after the Senate received the report (two exports).
+
+**Point-in-time.** Partly. Rows are dated on the day the Senate received the report, and the day it was posted is not stored. (Read from the pipeline code, not tested.)
 
 **Can history change?** Yes. The whole index is read again and both tables are rewritten on every run. Reports the Senate adds late or removes change the table. An amended report is a new row, and the first one stays.
 

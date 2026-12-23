@@ -13,6 +13,10 @@ icon: microblog
 |---|---|--:|--:|--:|
 | [`lobbying`](../schema/lobbying.md) | 2007-07-20 to 2026-12-20 | 1,536,439 | 4,382 | 97.8% |
 
+**Publication lag.** 0 to 2 days after the filing was posted (two exports).
+
+**Point-in-time.** Yes. The date is the day the filing was posted, so it was public that day; the link to a company follows today's company list.
+
 **Frequency.** Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

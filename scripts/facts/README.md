@@ -31,6 +31,13 @@ Fields. Top-level values apply to every endpoint of the pipeline; the same key u
 `[units]` works the same way for units. `[patterns]` maps a regular expression to a meaning
 with `{1}`, `{2}` for the groups, for families of columns.
 
+`scripts/timing.json` is separate, because the website reads it too: publication lag and point-in-time
+verdict of each dataset, keyed by the website's dataset name. `fields` in that file explains every key.
+Its lag comes from the newest date in the served table on the day an export finished; add the new pair
+to `exports` after an export and update the text. Where `ifCorrected` is set, a correction exists that is
+not in the served data yet: when it ships, move its text to `pointInTime` and delete the block. The
+generator stops when a day count, a page or a verdict does not hold together.
+
 Files that start with `_` are shared:
 
 | File | What it holds |

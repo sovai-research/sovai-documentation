@@ -13,6 +13,7 @@ One row per periodic transaction report filed on paper. The Senate publishes the
 | | |
 |---|---|
 | **Call** | `sov.data("senators/transactions/scanned")` |
+| **History** | 2012-07-25 to 2026-08-31 |
 | **Rows** | 605 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-08-31, fresh when checked on 2026-12-21 |

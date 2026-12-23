@@ -38,6 +38,10 @@ The day the CFPB received the complaint.
 
 **When a row is known.** Later than `date`. The complaint is first passed to the company (`date_sent_to_company`) and only then published, and the table does not record the publication day. Allow several weeks after `date` in a backtest. The company's response, the timely flag and the dispute flag are known later still, and the risk scores use them.
 
+**Publication lag.** 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.
+
+**Point-in-time.** Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still.
+
 **Can history change?** Yes. The complete database is downloaded again at each refresh. Responses change after filing (for example from in progress to closed), new complaints arrive for past days, company matches are redone with the current entity list, and the scores are recalculated by models fitted again on all complaints.
 
 ## Source

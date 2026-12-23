@@ -14,6 +14,10 @@ icon: traffic-light-slow
 | [`government/traffic/agencies`](../schema/government-traffic-agencies.md) | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`government/traffic/domains`](../schema/government-traffic-domains.md) | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 
+**Publication lag.** 3 days (one export).
+
+**Point-in-time.** Partly. Each value averages only the last 7 days, but sites that stop reporting lose their whole history.
+
 **Frequency.** Daily rows. The refresh is started by hand, not on a schedule.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

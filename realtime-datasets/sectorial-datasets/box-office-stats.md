@@ -13,6 +13,10 @@ icon: camera-movie
 |---|---|--:|--:|--:|
 | [`movies/boxoffice`](../schema/movies-boxoffice.md) | 1997-07-01 to 2026-03-03 | 238,362 | 40 | 99.3% |
 
+**Publication lag.** Not measured. The source stopped on 3 March 2026, before the run history begins.
+
+**Point-in-time.** Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. (Read from the pipeline code, not tested.)
+
 **Frequency.** Daily rows. Not currently updated: the source has published nothing since 2026-03-03.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

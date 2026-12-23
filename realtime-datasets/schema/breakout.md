@@ -38,6 +38,10 @@ Trading day. The scores on a row use prices and volume up to and including that 
 
 **When a row is known.** The scores can be calculated after the close on `date`. `target` and `future_returns` are outcomes: they are known only 56 trading days later and must never be used as inputs.
 
+**Publication lag.** 1 day on a weekday, 3 over a weekend (three exports).
+
+**Point-in-time.** Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design.
+
 **Can history change?** Yes. Every refresh rescores about three and a half years of history with the same fixed models and replaces those rows. Older rows, and rows of companies that stopped trading, keep the score they had. Past scores are therefore not what was published at the time.
 
 ## Source

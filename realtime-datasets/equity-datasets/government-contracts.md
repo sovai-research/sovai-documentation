@@ -17,9 +17,13 @@ icon: file-signature
 | [`spending/contracts`](../schema/spending-contracts.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
 | [`spending/product`](../schema/spending-product.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
 | [`spending/entities`](../schema/spending-entities.md) | no date | 2,747,965 | 7,506 | 90.5% |
-| [`spending/location`](../schema/spending-location.md) | no date | 78,701,394 | 7,508 | 96.9% |
+| [`spending/location`](../schema/spending-location.md) | 2007-10-01 to 2026-11-04 | 78,701,394 | 7,508 | 96.9% |
 | [`spending/competition`](../schema/spending-competition.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
 | [`spending/compensation`](../schema/spending-compensation.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
+
+**Publication lag.** Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026.
+
+**Point-in-time.** Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.
 
 **Frequency.** Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little.
 

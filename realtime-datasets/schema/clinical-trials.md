@@ -38,6 +38,10 @@ The day the study was first submitted to the registry. It is not the trial start
 
 **When a row is known.** A study becomes public on `first_posted_date`, usually some days after `date`. The other fields hold the registry's latest version as of the last weekly run, so they were not known on `date`. A backtest can safely use only that the study exists, from `first_posted_date`.
 
+**Publication lag.** Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export.
+
+**Point-in-time.** Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.
+
 **Can history change?** Yes, all of it, every week. Each run replaces every row with the current registry record, retrains the models and rescores every trial. Earlier versions of a record are not kept. `last_update_posted_date` shows when the registry record last changed.
 
 ## Source

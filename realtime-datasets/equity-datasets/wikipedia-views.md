@@ -13,6 +13,10 @@ icon: wikipedia-w
 |---|---|--:|--:|--:|
 | [`wikipedia/views`](../schema/wikipedia-views.md) | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,689 | 99.2% |
 
+**Publication lag.** 1 to 2 days (two exports).
+
+**Point-in-time.** Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. (Read from the pipeline code, not tested.)
+
 **Frequency.** Daily rows, refreshed once a week on Friday.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

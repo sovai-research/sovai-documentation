@@ -15,6 +15,10 @@ icon: piano-keyboard
 | [`institutional/trading`](../schema/institutional-trading.md) | 2016-12-31 to 2026-09-30 | 187,374 | 4,999 | 99.5% |
 | [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md) | 2016-12-31 to 2026-09-30 | 187,374 | 4,999 | 99.5% |
 
+**Publication lag.** 56 days after the quarter end (one export). Funds have 45 days to file.
+
+**Point-in-time.** No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.
+
 **Frequency.** Quarterly rows. Refreshed twice a quarter: on the 20th of the month in which filings are due (February, May, August, November) and again on the 20th of the next month to pick up late filings.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

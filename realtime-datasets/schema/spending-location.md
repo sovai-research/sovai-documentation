@@ -13,6 +13,7 @@ At most one row per award and fiscal year: where the recipient is based and wher
 | | |
 |---|---|
 | **Call** | `sov.data("spending/location")` |
+| **History** | 2007-10-01 to 2026-11-04 |
 | **Rows** | 78,701,394 |
 | **Tickers** | 7,508 |
 | **Companies and organisations (SEIDs)** | 466,858 |

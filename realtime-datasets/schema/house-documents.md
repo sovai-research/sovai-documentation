@@ -13,6 +13,7 @@ One row per periodic transaction report filed with the House Clerk: who filed, w
 | | |
 |---|---|
 | **Call** | `sov.data("house/documents")` |
+| **History** | 2014-01-02 to 2026-12-17 |
 | **Rows** | 8,510 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-12-17, fresh when checked on 2026-12-21 |
@@ -34,6 +35,10 @@ df[["hon_id", "filing_date", "district", "source_ptr_link"]].head()
 There is no `date` column. `filing_date` is the day the report was filed with the Clerk.
 
 **When a row is known.** The day after `filing_date`: the Clerk's index lists filings up to the previous day. The trade behind a filing is older, because members have up to 45 days to report it. `filing_date` is the date to use in a backtest.
+
+**Publication lag.** 1 to 4 days after the report was filed (two exports).
+
+**Point-in-time.** Partly. Rows are dated on the filing day, but when the Clerk corrects a date only the corrected one is kept. (Read from the pipeline code, not tested.)
 
 **Can history change?** Yes. Both tables are rebuilt from all yearly index files on every run. The Clerk sometimes corrects a filing date or a district, and the corrected value replaces the old one. Filings the Clerk later removes from its index are kept.
 
@@ -63,6 +68,7 @@ None. The rows are filings and people, not companies. The trades themselves, wit
 | `document_id` | text | - | The Clerk's number for the document. One per row. |
 | `hon_id` | text | - | The filer: prefix, first name and last name as filed. A missing prefix is written as the word None. Joins to `id` in `house/hon`. |
 | `filing_date` | date | - | Day the report was filed with the Clerk. |
+| `year` | int64 | - | Year of the Clerk's index the filing is listed under. |
 | `district` | text | - | State and district of the filer, for example AR02. |
 | `source_ptr_link` | text | - | Link to the filed report (PDF) on the Clerk's site. |
 | `not_processed` | true/false | - | Always empty. Once marked documents that could not be read; documents are no longer read here. |

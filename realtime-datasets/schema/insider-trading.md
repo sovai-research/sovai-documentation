@@ -38,6 +38,10 @@ The Friday that ends the week in which the forms were filed. It is not the date 
 
 **When a row is known.** After that Friday. The weekly run is on Saturday. Dating by filing keeps the trades themselves point-in-time, but see `revisions` for the model score.
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. In November it was 19 days, because the source was late.
+
+**Point-in-time.** Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample.
+
 **Can history change?** Yes, all of it, every week. The features are rebuilt over the full history. The model is retrained in each run on every week whose 70-day return is known, with no hold-out, and then rescores all of history. Past `flow_prediction` values are therefore in-sample. Only about the latest 70 trading days were scored without their own outcome in the training data.
 
 ## Source

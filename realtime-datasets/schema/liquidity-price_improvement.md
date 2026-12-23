@@ -38,6 +38,10 @@ A Friday, but the week it describes runs from Wednesday to Tuesday and ends thre
 
 **When a row is known.** Cboe publishes each day's file the next evening, so a full week is known on the Wednesday after it ends, two days before `date`. A complete row is safe to use from its `date`.
 
+**Publication lag.** None after the date in the row: it is the Friday after the week it covers (Wednesday to Tuesday), and rows were served 2 to 4 days before it.
+
+**Point-in-time.** Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.
+
 **Can history change?** The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen.
 
 ## Source

@@ -38,6 +38,10 @@ Friday that closes the week. Prices are the last of that week. Fundamentals are 
 
 **When a row is known.** After the close on `date`. Filings enter by filing date, not period end. One exception: a score that could not be calculated is filled with the company's median score over its whole history, which includes later weeks.
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
+
+**Point-in-time.** Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.
+
 **Can history change?** Yes, every refresh rebuilds the whole history. Scores are relative to all companies on the date, so late data or a changed company list moves everyone. Gap-filled scores change as the company's median changes.
 
 ## Source

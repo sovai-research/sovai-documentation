@@ -11,6 +11,10 @@ icon: brackets-square
 | [`patents/applications`](../schema/patents-applications.md) | 2005-01-06 to 2026-12-17 | 6,224,218 | 13,221 | 98.7% |
 | [`patents/grants`](../schema/patents-grants.md) | 2005-01-04 to 2026-12-15 | 6,167,744 | 13,176 | 98.6% |
 
+**Publication lag.** 6 days after the grant (one export).
+
+**Point-in-time.** Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list.
+
 **Frequency.** The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed once a week, on Friday.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

@@ -38,6 +38,10 @@ The day of the box office chart: the day the tickets were sold.
 
 **When a row is known.** Not before the day after `date`, because the figures cover the full day. The table does not record when each chart was published.
 
+**Publication lag.** Not measured. The source stopped on 3 March 2026, before the run history begins.
+
+**Point-in-time.** Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. (Read from the pipeline code, not tested.)
+
 **Can history change?** The film figures are stored as first collected and are not updated. The link from distributor to ticker and `seid` can change, and a change applies to all past rows.
 
 ## Source

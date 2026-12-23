@@ -13,6 +13,10 @@ icon: users-between-lines
 |---|---|--:|--:|--:|
 | [`visas/h1b`](../schema/visas-h1b.md) | 2007-09-26 to 2026-09-30 | 9,701,162 | 9,112 | 98.6% |
 
+**Publication lag.** About 4 months. For the newest file (decisions of July to September 2026) half of the applications were served within 115 days of being received and 1 in 10 only after 154 days; the newest took 57.
+
+**Point-in-time.** Partly. The date is the day the Labor Department received the application, not the day it was published, and the publication day is not stored.
+
 **Frequency.** The department publishes quarterly. Built to refresh once a month.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

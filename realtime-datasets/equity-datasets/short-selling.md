@@ -15,6 +15,10 @@ icon: sort-down
 | [`short/maker`](../schema/short-maker.md) | 1998-01-02 to 2026-12-18 | 6,471,644 | 13,769 | 99.9% |
 | [`short/volume`](../schema/short-volume.md) | 2011-01-07 to 2026-12-18 | 6,561,079 | 21,405 | 99.9% |
 
+**Publication lag.** 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date.
+
+**Point-in-time.** Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history.
+
 **Frequency.** Weekly rows, refreshed weekly.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

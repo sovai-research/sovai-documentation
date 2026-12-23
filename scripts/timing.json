@@ -1,0 +1,636 @@
+{
+ "measuredOn": "2026-12-23",
+ "note": "There is no automatic refresh at the moment. Every lag was measured at exports started by hand between 8 October and 23 December 2026, so it shows what has happened, not a promise. In every dataset the ticker and SEID follow today's company list.",
+ "fields": {
+  "publicationLag": "Text to show: days from the date in the row to the day the row was served. Starts with 'Not measured' when it could not be measured.",
+  "lagDays": "Smallest and largest number of days in `exports`. Negative: the row was served before its date.",
+  "exports": "Newest date in the served table and the day that export finished (UTC).",
+  "sourceDelay": "Delay measured row by row, for tables whose date is an event that becomes public later.",
+  "pointInTime": "Text to show: Yes, No or Partly, then why.",
+  "ifCorrected": "Only where a correction exists but is not in the served data. When it ships, its `pointInTime` replaces the one above and this block is deleted."
+ },
+ "datasets": {
+  "accounting-data": {
+   "endpoint": "accounting/weekly",
+   "docs": "realtime-datasets/equity-datasets/accounting-data",
+   "publicationLag": "3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": -2,
+    "max": 3
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-09",
+     "served": "2026-10-08"
+    },
+    {
+     "newestRow": "2026-11-27",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
+   "pointInTimeBasis": "tested on the served files",
+   "ifCorrected": {
+    "status": "undecided",
+    "change": "ACCOUNTING_VALUES_AS_OF=1 (self-cleaning-new #23)",
+    "pointInTime": "Partly, until it is checked on the rebuilt files. Each row holds the newest filing made by its Friday, but later corrections in the source still flow back."
+   }
+  },
+  "bankruptcy-predictions": {
+   "endpoint": "bankruptcy",
+   "docs": "realtime-datasets/equity-datasets/bankruptcy-predictions",
+   "publicationLag": "21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 21,
+    "max": 25
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-31",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "employee-visa": {
+   "endpoint": "visas/h1b",
+   "docs": "realtime-datasets/equity-datasets/employee-visa",
+   "publicationLag": "About 4 months. For the newest file (decisions of July to September 2026) half of the applications were served within 115 days of being received and 1 in 10 only after 154 days; the newest took 57.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 57,
+    "max": 57
+   },
+   "exports": [
+    {
+     "newestRow": "2026-09-30",
+     "served": "2026-11-26"
+    }
+   ],
+   "sourceDelay": {
+    "from": "application received",
+    "to": "served on 2026-11-26",
+    "medianDays": 115,
+    "p90Days": 154,
+    "rows": "119,207 decisions of July to September 2026"
+   },
+   "pointInTime": "Partly. The date is the day the Labor Department received the application, not the day it was published, and the publication day is not stored.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "earnings-surprise": {
+   "endpoint": "earnings/surprise",
+   "docs": "realtime-datasets/equity-datasets/earnings-surprise",
+   "publicationLag": "Not measured. The served table has not been refreshed since the run history begins; its newest row is 17 July 2026.",
+   "publicationLagMeasured": false,
+   "pointInTime": "No. In 93% of the rows the reported earnings came out after the date in the row, and the past scores are in-sample.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "congressional-data": {
+   "endpoint": "congress",
+   "docs": "realtime-datasets/equity-datasets/congressional-data",
+   "publicationLag": "1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 6
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-07",
+     "served": "2026-10-13"
+    },
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-17",
+     "served": "2026-12-21"
+    }
+   ],
+   "sourceDelay": {
+    "from": "trade",
+    "to": "report",
+    "medianDays": 28,
+    "p90Days": 52,
+    "rows": "104,722 trades"
+   },
+   "pointInTime": "Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "house-disclosures": {
+   "endpoint": "house/documents",
+   "docs": "realtime-datasets/equity-datasets/house-disclosures",
+   "publicationLag": "1 to 4 days after the report was filed (two exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 4
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-17",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Rows are dated on the filing day, but when the Clerk corrects a date only the corrected one is kept.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
+  },
+  "senate-disclosures": {
+   "endpoint": "senators",
+   "docs": "realtime-datasets/equity-datasets/senate-disclosures",
+   "publicationLag": "1 to 6 days after the Senate received the report (two exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 6
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-15",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Rows are dated on the day the Senate received the report, and the day it was posted is not stored.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
+  },
+  "factor-signals": {
+   "endpoint": "factors/accounting",
+   "docs": "realtime-datasets/equity-datasets/factor-signals",
+   "publicationLag": "3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": -2,
+    "max": 3
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-27",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.",
+   "pointInTimeBasis": "tested on the served files",
+   "ifCorrected": {
+    "status": "undecided",
+    "change": "FACTOR_MODELS_CORRECTED=1 (self-cleaning-new #32)",
+    "pointInTime": "Partly. Filings enter in the week they were made and illiquidity uses the dollars traded that day, but gaps are still filled with later values."
+   }
+  },
+  "financial-ratios": {
+   "endpoint": "ratios/relative",
+   "docs": "realtime-datasets/equity-datasets/financial-ratios",
+   "publicationLag": "3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": -3,
+    "max": 3
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-16",
+     "served": "2026-10-13"
+    },
+    {
+     "newestRow": "2026-11-27",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
+   "pointInTimeBasis": "tested on the served files",
+   "ifCorrected": {
+    "status": "undecided",
+    "change": "RATIOS_AS_OF=1 (self-cleaning-new #23)",
+    "pointInTime": "Partly, until it is checked on the rebuilt files. Each row uses the newest filing made by its Friday, but later corrections in the source still flow back."
+   }
+  },
+  "government-contracts": {
+   "endpoint": "spending/contracts",
+   "docs": "realtime-datasets/equity-datasets/government-contracts",
+   "publicationLag": "Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 22,
+    "max": 22
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-04",
+     "served": "2026-11-26"
+    }
+   ],
+   "sourceDelay": {
+    "from": "contract action",
+    "to": "first reported",
+    "medianDays": 20,
+    "p90Days": 92,
+    "rows": "official archive"
+   },
+   "pointInTime": "Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "institutional-trading": {
+   "endpoint": "institutional/trading",
+   "docs": "realtime-datasets/equity-datasets/institutional-trading",
+   "publicationLag": "56 days after the quarter end (one export). Funds have 45 days to file.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 56,
+    "max": 56
+   },
+   "exports": [
+    {
+     "newestRow": "2026-09-30",
+     "served": "2026-11-25"
+    }
+   ],
+   "pointInTime": "No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "insider-flow-prediction": {
+   "endpoint": "insider/trading",
+   "docs": "realtime-datasets/equity-datasets/insider-flow-prediction",
+   "publicationLag": "3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. In November it was 19 days, because the source was late.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": -1,
+    "max": 19
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-09",
+     "served": "2026-10-08"
+    },
+    {
+     "newestRow": "2026-11-06",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample.",
+   "pointInTimeBasis": "tested on the served files",
+   "ifCorrected": {
+    "status": "undecided",
+    "change": "INSIDER_CORRECTED=1 (self-cleaning-new #36)",
+    "pointInTime": "Partly. Rows are dated in the week the forms were filed and the impact uses the prices of that day, but the flow prediction is still in-sample."
+   }
+  },
+  "liquidity-data": {
+   "endpoint": "liquidity/price_improvement",
+   "docs": "realtime-datasets/equity-datasets/liquidity-data",
+   "publicationLag": "None after the date in the row: it is the Friday after the week it covers (Wednesday to Tuesday), and rows were served 2 to 4 days before it.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": -4,
+    "max": -2
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-27",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-25",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.",
+   "pointInTimeBasis": "tested on the served files",
+   "ifCorrected": {
+    "status": "merged, waits for the next export",
+    "change": "self-cleaning-new #18",
+    "pointInTime": "Yes. Each row uses only exchange files that were public before its date."
+   }
+  },
+  "lobbying-data": {
+   "endpoint": "lobbying",
+   "docs": "realtime-datasets/equity-datasets/lobbying-data",
+   "publicationLag": "0 to 2 days after the filing was posted (two exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 0,
+    "max": 2
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-25",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-19",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Yes. The date is the day the filing was posted, so it was public that day; the link to a company follows today's company list.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "news-sentiment": {
+   "endpoint": "news/sentiment",
+   "docs": "realtime-datasets/equity-datasets/news-sentiment",
+   "publicationLag": "1 day (two exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 1
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-20",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
+  },
+  "patents": {
+   "endpoint": "patents/grants",
+   "docs": "realtime-datasets/equity-datasets/patents-data",
+   "publicationLag": "6 days after the grant (one export).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 6,
+    "max": 6
+   },
+   "exports": [
+    {
+     "newestRow": "2026-12-15",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "price-breakout": {
+   "endpoint": "breakout",
+   "docs": "realtime-datasets/equity-datasets/price-breakout",
+   "publicationLag": "1 day on a weekday, 3 over a weekend (three exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 3
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-12",
+     "served": "2026-10-13"
+    },
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "risk-indicators": {
+   "endpoint": "corprisk/risks",
+   "docs": "realtime-datasets/equity-datasets/risk-indicators",
+   "publicationLag": "3 to 5 days after the week ends (three exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 3,
+    "max": 5
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-09",
+     "served": "2026-10-13"
+    },
+    {
+     "newestRow": "2026-11-20",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "short-selling": {
+   "endpoint": "short/over_shorted",
+   "docs": "realtime-datasets/equity-datasets/short-selling",
+   "publicationLag": "3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 3,
+    "max": 3
+   },
+   "exports": [
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history.",
+   "pointInTimeBasis": "tested on the served files",
+   "ifCorrected": {
+    "status": "undecided",
+    "change": "SHORT_SELLING_OVER_SHORTED_CORRECTED=1 (self-cleaning-new #33)",
+    "pointInTime": "Partly. Short interest and `short_percentage` enter only after publication, but the over-shorted score is still fitted on the whole history."
+   }
+  },
+  "wikipedia-views": {
+   "endpoint": "wikipedia/views",
+   "docs": "realtime-datasets/equity-datasets/wikipedia-views",
+   "publicationLag": "1 to 2 days (two exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 2
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-19",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
+  },
+  "asset-rotation": {
+   "endpoint": "allocation/all",
+   "docs": "realtime-datasets/economic-datasets/asset-rotation",
+   "publicationLag": "21 to 25 days after the month end (two exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 21,
+    "max": 25
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-31",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "No. Past weights come from models trained on the whole history, and the last 96 months are forecasts.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "core-economic-data": {
+   "endpoint": "macro/features",
+   "docs": "realtime-datasets/economic-datasets/core-economic-data",
+   "publicationLag": "21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 21,
+    "max": 25
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-31",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "government-traffic": {
+   "endpoint": "government/traffic/agencies",
+   "docs": "realtime-datasets/economic-datasets/government-traffic",
+   "publicationLag": "3 days (one export).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 3,
+    "max": 3
+   },
+   "exports": [
+    {
+     "newestRow": "2026-12-20",
+     "served": "2026-12-23"
+    }
+   ],
+   "pointInTime": "Partly. Each value averages only the last 7 days, but sites that stop reporting lose their whole history.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "turing-risk-index": {
+   "endpoint": "risks",
+   "docs": "realtime-datasets/economic-datasets/turing-risk-index",
+   "publicationLag": "None: the row for a day is served on that day (two exports), filled with the last known inputs and completed by later runs.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 0,
+    "max": 0
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-25",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-21",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "No. The whole history is rescaled on every run, so past values are not the ones that were visible at the time.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "box-office-stats": {
+   "endpoint": "movies/boxoffice",
+   "docs": "realtime-datasets/sectorial-datasets/box-office-stats",
+   "publicationLag": "Not measured. The source stopped on 3 March 2026, before the run history begins.",
+   "publicationLagMeasured": false,
+   "pointInTime": "Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
+  },
+  "cfpb-complaints": {
+   "endpoint": "complaints/public",
+   "docs": "realtime-datasets/sectorial-datasets/cfpb-complaints",
+   "publicationLag": "1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 1
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-20",
+     "served": "2026-12-21"
+    }
+   ],
+   "sourceDelay": {
+    "from": "complaint received",
+    "to": "in the served table",
+    "shareByAgeDays": {
+     "0-3": 0.39,
+     "4-7": 0.68,
+     "8-14": 0.92,
+     "15-90": 1.0
+    },
+    "rows": "copy of 2026-11-25 against the copy of 2026-12-21; some older complaints are removed again later"
+   },
+   "pointInTime": "Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still.",
+   "pointInTimeBasis": "tested on the served files"
+  },
+  "pharma-clinical-trials": {
+   "endpoint": "clinical/trials",
+   "docs": "realtime-datasets/sectorial-datasets/pharma-clinical-trials",
+   "publicationLag": "Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export.",
+   "publicationLagMeasured": true,
+   "sourceDelay": {
+    "from": "submitted to the registry",
+    "to": "first posted",
+    "medianDays": 7,
+    "p90Days": 44,
+    "p99Days": 668,
+    "rows": "672,669 rows"
+   },
+   "pointInTime": "Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.",
+   "pointInTimeBasis": "tested on the served files"
+  }
+ }
+}

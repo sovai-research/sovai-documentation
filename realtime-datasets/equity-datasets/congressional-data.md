@@ -12,10 +12,10 @@ icon: users-between-lines
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-17 | 104,722 | 5,174 | 99.1% |
-| [`house/documents`](../schema/house-documents.md) | no date | 8,510 | - | - |
-| [`house/hon`](../schema/house-hon.md) | no date | 531 | - | - |
-| [`senators`](../schema/senators.md) | no date | 2,444 | - | - |
-| [`senators/transactions/scanned`](../schema/senators-transactions-scanned.md) | no date | 605 | - | - |
+
+**Publication lag.** 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
+
+**Point-in-time.** Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices.
 
 **Frequency.** Trades arrive as members file. Built to refresh daily.
 
@@ -51,10 +51,6 @@ df_congress = sov.data("congress")
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
 * [`congress`](../schema/congress.md): Congressional trading (18 columns)
-* [`house/documents`](../schema/house-documents.md): House trade filings (6 columns)
-* [`house/hon`](../schema/house-hon.md): House filers (5 columns)
-* [`senators`](../schema/senators.md): Senate trade filings (9 columns)
-* [`senators/transactions/scanned`](../schema/senators-transactions-scanned.md): Senate paper filings (4 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

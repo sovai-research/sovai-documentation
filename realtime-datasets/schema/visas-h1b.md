@@ -38,6 +38,10 @@ The day the Department of Labor received the application. `decision_date` is the
 
 **When a row is known.** Months after `date`. The department publishes decided cases in one file per quarter, some weeks to a few months after the quarter of `decision_date` ends. The release day is not stored. For a backtest, treat a row as known about three months after the end of the quarter that holds `decision_date`; that lag is our estimate from recent releases. Using `date` or `decision_date` directly looks ahead.
 
+**Publication lag.** About 4 months. For the newest file (decisions of July to September 2026) half of the applications were served within 115 days of being received and 1 in 10 only after 154 days; the newest took 57.
+
+**Point-in-time.** Partly. The date is the day the Labor Department received the application, not the day it was published, and the publication day is not stored.
+
 **Can history change?** Yes. The files are fetched again when the department changes them, and each case shows only its latest record. A case certified in one quarter and withdrawn later shows only the withdrawal. The company links, and with them `ticker` and `seid`, can change for old rows too.
 
 ## Source

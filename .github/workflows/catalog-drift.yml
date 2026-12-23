@@ -3,7 +3,8 @@ name: Catalog Drift
 # Fails the build if a generated page (dataset catalog, one page per dataset, data
 # sheet) or a generated block (SUMMARY.md, the SEID page, the dataset guides) has
 # drifted from a fresh render of the committed inputs: scripts/catalog.json (what is
-# served), scripts/measured.json (what was counted) and scripts/facts/ (what it means).
+# served), scripts/measured.json (what was counted), scripts/timing.json (publication lag
+# and point-in-time) and scripts/facts/ (what it means).
 # It also fails when a served dataset has no facts, or a served column no meaning.
 #
 # This job does NOT rebuild scripts/catalog.json: that reads the live serving
@@ -19,6 +20,7 @@ on:
     paths:
       - 'scripts/catalog.json'
       - 'scripts/measured.json'
+      - 'scripts/timing.json'
       - 'scripts/facts/**'
       - 'scripts/gen_catalog_docs.py'
       - 'realtime-datasets/**'
@@ -30,6 +32,7 @@ on:
     paths:
       - 'scripts/catalog.json'
       - 'scripts/measured.json'
+      - 'scripts/timing.json'
       - 'scripts/facts/**'
       - 'scripts/gen_catalog_docs.py'
       - 'realtime-datasets/**'

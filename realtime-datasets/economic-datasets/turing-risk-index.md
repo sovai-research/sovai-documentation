@@ -17,6 +17,10 @@ description: >-
 
 **History.** Most inputs start later and are filled backwards before that; the VIX is real from 1990-01-02.
 
+**Publication lag.** None: the row for a day is served on that day (two exports), filled with the last known inputs and completed by later runs.
+
+**Point-in-time.** No. The whole history is rescaled on every run, so past values are not the ones that were visible at the time.
+
 **Frequency.** Daily rows. Designed to refresh once a day at 12:00 UTC.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

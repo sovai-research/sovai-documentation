@@ -38,6 +38,10 @@ Month end. Every row describes the calendar month that ends on `date`.
 
 **When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter on the month they were filed, not the quarter they describe.
 
+**Publication lag.** 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.
+
+**Point-in-time.** Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.
+
 **Can history change?** Yes. The whole history is rescored by one fixed set of trained models, and those models were fitted on data that includes earlier months. Past probabilities are therefore in-sample, not what the model said at the time. The CNN, encoder and fundamental members are carried from earlier runs and are not rescored.
 
 ## Source

@@ -16,6 +16,10 @@ icon: shield-cross
 | [`corprisk/events`](../schema/corprisk-events.md) | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,925 | 99.0% |
 | [`corprisk/misstatements`](../schema/corprisk-misstatements.md) | 1998-01-02 to 2026-12-18 | 8,198,482 | 17,012 | 98.9% |
 
+**Publication lag.** 3 to 5 days after the week ends (three exports).
+
+**Point-in-time.** Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.
+
 **Frequency.** Weekly rows, refreshed once a week on Saturday.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

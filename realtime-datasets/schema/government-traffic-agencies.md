@@ -36,6 +36,10 @@ Calendar day. The value on a day is the average of that day and the six days bef
 
 **When a row is known.** Two to three days after `date`. Agencies report a day at different speeds, so the newest days are held back until nearly all the usual agencies are in.
 
+**Publication lag.** 3 days (one export).
+
+**Point-in-time.** Partly. Each value averages only the last 7 days, but sites that stop reporting lose their whole history.
+
 **Can history change?** Yes, from 2026-02-01 on. The last seven days are fetched again on each refresh and every later value is calculated again. Earlier dates keep their values.
 
 ## Source

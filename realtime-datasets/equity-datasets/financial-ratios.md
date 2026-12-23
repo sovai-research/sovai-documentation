@@ -18,6 +18,10 @@ icon: percent
 | [`ratios/normal`](../schema/ratios-normal.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 98.9% |
 | [`ratios/relative`](../schema/ratios-relative.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 98.9% |
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
+
+**Point-in-time.** No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+
 **Frequency.** Weekly rows, refreshed weekly. The fundamentals behind them change once a quarter.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

@@ -61,7 +61,9 @@ SMALL_FILE = 8_000_000  # bytes; smaller files are fetched whole in one request
 SEID_LIST = "s3://sovai-master-na/security_master/latest/"
 SAMPLE = 40  # dates of a by-date tree whose column statistics are read
 PARTS = re.compile(r"_partitioned$|^(year|month|day)$")
+REAL_YEAR = ("house/documents",)  # here `year` is data, not a leftover of the partition path
 NOT_DATA = ("ticker", "seid", "date")
+OWN_DATE = ("filing_date", "date_received", "action_date")  # the date of tables that have no `date` column
 
 
 def bundle() -> dict[str, Any]:
@@ -132,14 +134,14 @@ def _tree(uris: list[str], names: list[str]) -> dict[str, Any]:
 def _flat(uris: list[str], names: list[str]) -> dict[str, Any]:
     opts = objects._polars_storage_options()
     aggs = [pl.len().alias("rows")]
-    if day := next((c for c in names if c.lower() == "date"), None):
+    if day := next((c for c in names if c.lower() == "date"), None) or next((c for c in OWN_DATE if c in names), None):
         aggs += [pl.col(day).min().cast(pl.String).alias("first"), pl.col(day).max().cast(pl.String).alias("last")]
     if "ticker" in names:
         aggs.append(pl.col("ticker").drop_nulls().n_unique().alias("tickers"))
     if "seid" in names:
         aggs += [pl.col("seid").drop_nulls().n_unique().alias("seids"),
                  (pl.col("seid").is_not_null() & (pl.col("seid") != "")).mean().alias("seid_share")]
-    keep = [c for c in ("date", "Date", "ticker", "seid") if c in names]
+    keep = [c for c in ("date", "Date", *OWN_DATE, "ticker", "seid") if c in names]
     lf = pl.concat([pl.scan_parquet(u, storage_options=opts, hive_partitioning=False).select(keep or names[:1]) for u in uris])
     got = lf.select(aggs).collect(engine="streaming").row(0, named=True)
     return {k: v[:10] if k in ("first", "last") and v else v for k, v in got.items()}
@@ -183,7 +185,7 @@ def measure(pipeline: str, bucket: str, entry: dict[str, Any]) -> dict[str, Any]
     name = entry["endpoint"]
     how, uris = ("file", UNCATALOGED[name][1]) if name in UNCATALOGED else locate(pipeline, bucket, entry)
     schema = pl.scan_parquet(uris[-1], storage_options=objects._polars_storage_options(), hive_partitioning=False).collect_schema()
-    names = [c for c in schema.names() if not PARTS.search(c)]
+    names = [c for c in schema.names() if not PARTS.search(c) or (c == "year" and name in REAL_YEAR)]
     got = _tree(uris, names) if how == "date tree" else _flat(uris, names)
     if got.get("seid_share") is not None:
         got["seid_share"] = round(got["seid_share"], 4)

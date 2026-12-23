@@ -38,7 +38,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`factors/t_statistics`](schema/factors-t_statistics.md) | Approximate t-values of the factor loadings, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
 | [`government/traffic/agencies`](schema/government-traffic-agencies.md) | Government website traffic, by agency | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`government/traffic/domains`](schema/government-traffic-domains.md) | Government website traffic, by website | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
-| [`house/documents`](schema/house-documents.md) | House trade filings | no date | 8,510 | - | - |
+| [`house/documents`](schema/house-documents.md) | House trade filings | 2014-01-02 to 2026-12-17 | 8,510 | - | - |
 | [`house/hon`](schema/house-hon.md) | House filers | no date | 531 | - | - |
 | [`insider/trading`](schema/insider-trading.md) | Insider trading signals, weekly | 2008-12-26 to 2026-12-18 | 3,911,282 | 8,711 | 99.1% |
 | [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 187,374 | 4,033 | 99.5% |
@@ -78,8 +78,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`risks/business`](schema/risks-business.md) | Business risk | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
 | [`risks/market`](schema/risks-market.md) | Market risk | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
 | [`risks/politics`](schema/risks-politics.md) | Political risk | 1960-01-01 to 2026-12-21 | 24,462 | - | - |
-| [`senators`](schema/senators.md) | Senate trade filings | no date | 2,444 | - | - |
-| [`senators/transactions/scanned`](schema/senators-transactions-scanned.md) | Senate paper filings | no date | 605 | - | - |
+| [`senators`](schema/senators.md) | Senate trade filings | 2012-07-25 to 2026-12-15 | 2,444 | - | - |
+| [`senators/transactions/scanned`](schema/senators-transactions-scanned.md) | Senate paper filings | 2012-07-25 to 2026-08-31 | 605 | - | - |
 | [`short/maker`](schema/short-maker.md) | Over-shorted score, weekly (second name) | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
 | [`short/over_shorted`](schema/short-over_shorted.md) | Over-shorted score, weekly | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
 | [`short/volume`](schema/short-volume.md) | Short sale volume, weekly | 2011-01-07 to 2026-12-18 | 6,561,079 | 13,074 | 99.9% |
@@ -88,7 +88,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`spending/competition`](schema/spending-competition.md) | Government contract competition | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/contracts`](schema/spending-contracts.md) | Government contract terms | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/entities`](schema/spending-entities.md) | Government contract recipients | no date | 2,747,965 | 466,840 | 90.5% |
-| [`spending/location`](schema/spending-location.md) | Government contract locations | no date | 78,701,394 | 466,858 | 96.9% |
+| [`spending/location`](schema/spending-location.md) | Government contract locations | 2007-10-01 to 2026-11-04 | 78,701,394 | 466,858 | 96.9% |
 | [`spending/product`](schema/spending-product.md) | Government contract products | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/transactions`](schema/spending-transactions.md) | Government contract actions | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`visas/h1b`](schema/visas-h1b.md) | Work visa applications (H-1B, H-1B1, E-3) | 2007-09-26 to 2026-09-30 | 9,701,162 | 421,351 | 98.6% |

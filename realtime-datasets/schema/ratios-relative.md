@@ -42,6 +42,10 @@ Friday that closes the week. Prices are the last of the week. A filing enters on
 
 **When a row is known.** The ranks use only companies present on the same date, but they rank the values of `ratios/normal`. They inherit its look-ahead between filings.
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
+
+**Point-in-time.** No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+
 **Can history change?** Yes, every refresh rebuilds the whole history. A new filing changes the ratios of all weeks since the previous one. Adjusted prices change after later splits and dividends.
 
 ## Source

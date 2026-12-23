@@ -18,6 +18,10 @@ icon: rotate
 | [`allocation/all`](../schema/allocation-all.md) | 1959-11-30 to 2034-11-30 | 901 | - | - |
 | [`allocation/returns`](../schema/allocation-returns.md) | 1959-06-30 to 2034-11-30 | 906 | - | - |
 
+**Publication lag.** 21 to 25 days after the month end (two exports).
+
+**Point-in-time.** No. Past weights come from models trained on the whole history, and the last 96 months are forecasts.
+
 **Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

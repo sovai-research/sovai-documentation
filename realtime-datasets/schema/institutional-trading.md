@@ -38,6 +38,10 @@ The calendar quarter end that the holdings describe. It is not the filing date.
 
 **When a row is known.** About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served.
 
+**Publication lag.** 56 days after the quarter end (one export). Funds have 45 days to file.
+
+**Point-in-time.** No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.
+
 **Can history change?** Yes, all of it, on every run. Late and amended filings change past quarters, and all ranks, gap filling and factor scores are recomputed over the full history.
 
 ## Source

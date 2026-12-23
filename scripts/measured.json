@@ -14955,6 +14955,10 @@
      "Date"
     ],
     [
+     "year",
+     "Int64"
+    ],
+    [
      "district",
      "String"
     ],
@@ -14973,6 +14977,8 @@
     "not_processed"
    ],
    "files": 1,
+   "first": "2014-01-02",
+   "last": "2026-12-17",
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 8510
@@ -21429,6 +21435,8 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
+   "first": "2012-07-25",
+   "last": "2026-12-15",
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 2444
@@ -21456,6 +21464,8 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
+   "first": "2012-07-25",
+   "last": "2026-08-31",
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 605
@@ -22102,6 +22112,8 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
+   "first": "2007-10-01",
+   "last": "2026-11-04",
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 78701394,

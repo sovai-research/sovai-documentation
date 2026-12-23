@@ -42,6 +42,10 @@ The UTC calendar day on which GDELT recorded the articles, stored as midnight at
 
 **When a row is known.** After the UTC day has ended. The pipeline is designed to run at 06:00 UTC and only scores a day that closed at least two hours earlier, so the row dated Monday can be used from Tuesday morning UTC. A UTC day ends at 19:00 or 20:00 New York time, so the row dated Monday contains news published after Monday's US market close. Trade on it from the next session, never at the same day's close.
 
+**Publication lag.** 1 day (two exports).
+
+**Point-in-time.** Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024. (Read from the pipeline code, not tested.)
+
 **Can history change?** Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed. `seid` can change when two entities are merged. Two dates matter: company data up to 2026-06-18 is a frozen copy from the original producer, and later days come from the current method.
 
 ## Source

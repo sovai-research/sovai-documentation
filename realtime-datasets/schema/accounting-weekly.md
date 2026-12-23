@@ -42,6 +42,10 @@ A Friday. A filing enters on the first Friday on or after the day it was filed, 
 
 **When a row is known.** Only the rows on a filing week are point-in-time: those values are known by the row's Friday. A row between two filings already leans towards the next filing, which was not public yet. The rows after a company's newest filing hold that filing's values and are safe until the next one arrives.
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
+
+**Point-in-time.** No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+
 **Can history change?** Yes, every refresh rebuilds the whole history. When a company files, all weeks since its previous filing change from a flat line to a slope towards the new values. Changes in the source data also flow back.
 
 ## Source

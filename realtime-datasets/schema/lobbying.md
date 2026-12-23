@@ -38,6 +38,10 @@ The day the filing was posted on the Senate's site. It is not the period the lob
 
 **When a row is known.** On `date`. The filing is public from the moment it is posted, so `date` is safe for a backtest. The work it describes is older: quarterly reports are due 20 days after the quarter ends. `quarter` and `effective_date` lie before the row was known, so do not trade on them.
 
+**Publication lag.** 0 to 2 days after the filing was posted (two exports).
+
+**Point-in-time.** Yes. The date is the day the filing was posted, so it was public that day; the link to a company follows today's company list.
+
 **Can history change?** Yes. Each run fetches the current and the previous filing year again and keeps the newest version of each filing. A filing that is posted again moves to its new date, and a filing withdrawn from the public service is removed. Older years stay as they are, except that the ticker and SEID of any row can change when the company match improves.
 
 ## Source

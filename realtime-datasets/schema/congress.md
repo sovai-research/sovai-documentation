@@ -38,6 +38,10 @@ The report date: the day the member's disclosure was filed. The day of the trade
 
 **When a row is known.** From `date`, the filing day, once the source has collected the filing. Use `date` in a backtest, never `transaction_date`: members have up to 45 days to report a trade and some report much later, so on `transaction_date` nobody outside knew. `days_to_report` gives the gap. The return columns are not point-in-time at all (see caveats).
 
+**Publication lag.** 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
+
+**Point-in-time.** Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices.
+
 **Can history change?** Yes. The whole table is fetched and written again on every run, so anything the source corrects, adds or removes changes past rows. `ExcessReturn`, `PriceChange` and `SPYChange` are recalculated by the source as prices move.
 
 ## Source

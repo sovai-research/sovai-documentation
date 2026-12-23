@@ -17,6 +17,10 @@ icon: abacus
 |---|---|--:|--:|--:|
 | [`accounting/weekly`](../schema/accounting-weekly.md) | 1993-12-24 to 2026-12-18 | 8,529,644 | 17,121 | 98.8% |
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
+
+**Point-in-time.** No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+
 **Frequency.** Weekly rows from quarterly filings, refreshed weekly.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

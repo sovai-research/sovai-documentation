@@ -19,6 +19,10 @@ icon: wave-square
 | [`factors/t_statistics`](../schema/factors-t_statistics.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
 | [`factors/model_metrics`](../schema/factors-model_metrics.md) | 1999-05-14 to 2026-12-18 | 8,079,542 | 18,740 | 98.9% |
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
+
+**Point-in-time.** Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.
+
 **Frequency.** Weekly rows, refreshed weekly.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

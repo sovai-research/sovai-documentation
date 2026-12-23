@@ -38,6 +38,10 @@ The Friday that ends the week the row describes.
 
 **When a row is known.** After that Friday's close. The weekly run is on Saturday, and the unfinished week is never served. Fundamentals enter in the week they were filed, not at quarter end. The restatement measures are the exception: see the caveats.
 
+**Publication lag.** 3 to 5 days after the week ends (three exports).
+
+**Point-in-time.** Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.
+
 **Can history change?** Yes, all of it, every week. Each run recomputes the full history, and every score is ranked against all companies and all dates together, so a past value moves whenever new rows are added or fundamentals are restated.
 
 ## Source

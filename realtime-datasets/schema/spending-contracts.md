@@ -38,6 +38,10 @@ The action date: the day the agency signed the contract action, either the award
 
 **When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
+**Publication lag.** Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026.
+
+**Point-in-time.** Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.
+
 **Can history change?** Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links.
 
 ## Source

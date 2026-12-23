@@ -1,0 +1,5 @@
+# Read by GitBook only when the sync is on. Keeps old page addresses working.
+root: ./
+
+redirects:
+  realtime-datasets/sectorial-datasets/phrama-clinical-trials: realtime-datasets/sectorial-datasets/pharma-clinical-trials.md

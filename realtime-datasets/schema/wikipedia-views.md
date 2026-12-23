@@ -38,6 +38,10 @@ The calendar day on which the page was viewed. Weekends and holidays are include
 
 **When a row is known.** Wikimedia publishes a day's views about one to two days later. This dataset is refreshed weekly, on Friday, so a day appears here between a few days and just over a week after it happened.
 
+**Publication lag.** 1 to 2 days (two exports).
+
+**Point-in-time.** Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. (Read from the pipeline code, not tested.)
+
 **Can history change?** Small changes each week. Every run fetches the full history again and recomputes all days. View counts rarely change, but a past day's ranks move when companies are added or removed, or when a company's article is corrected.
 
 ## Source

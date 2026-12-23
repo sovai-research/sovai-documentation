@@ -14,6 +14,10 @@ icon: star-sharp-half-stroke
 | [`complaints/public`](../schema/complaints-public.md) | 2011-12-01 to 2026-12-20 | 18,289,777 | 414 | 100% |
 | [`complaints/private`](../schema/complaints-private.md) | 2011-12-01 to 2026-12-19 | 1,710,597 | - | 96.7% |
 
+**Publication lag.** 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.
+
+**Point-in-time.** Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still.
+
 **Frequency.** Daily events. Designed to refresh once a week, on Sunday.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

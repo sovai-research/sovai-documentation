@@ -35,6 +35,10 @@ icon: newspaper
 | [`news/polarity_score`](../schema/news-polarity_score.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 | [`news/topic_probability`](../schema/news-topic_probability.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 
+**Publication lag.** 1 day (two exports).
+
+**Point-in-time.** Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024. (Read from the pipeline code, not tested.)
+
 **Frequency.** Daily, including weekends. Designed to refresh once a day.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

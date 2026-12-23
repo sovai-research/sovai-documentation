@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Write the dataset pages from three inputs, so no fact is kept in two places.
+"""Write the dataset pages from four inputs, so no fact is kept in two places.
 
 * ``scripts/catalog.json``   what is served, from the live manifests (``build_catalog.py``)
 * ``scripts/measured.json``  rows, history, entities, coverage, counted in the served files
                              (``measure_catalog.py``)
 * ``scripts/facts/*.toml``   meaning: source, what ``date`` is, when a row is known, columns
+* ``scripts/timing.json``    publication lag and point-in-time verdict per dataset; the website
+                             reads the same file
 
 Written, never edited by hand:
 
@@ -23,6 +25,7 @@ not listed in ``facts/_unsettled.toml`` stops the run. Output has no clock in it
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -62,7 +65,8 @@ def load() -> dict[str, Any]:
     return {"served": dict(sorted(served.items())), "measured": measured, "seid_list": counts["seid_list"], "facts": facts,
             "status": toml(FACTS / "_status.toml"), "guides": toml(FACTS / "_guides.toml"),
             "notices": toml(FACTS / "_notices.toml").get("notice", []), "sheet": toml(FACTS / "_sheet.toml"),
-            "unsettled": toml(FACTS / "_unsettled.toml").get("columns", {})}
+            "unsettled": toml(FACTS / "_unsettled.toml").get("columns", {}),
+            "timing": json.loads((SCRIPTS / "timing.json").read_text())}
 
 
 def fact(doc: dict[str, Any], endpoint: str, key: str) -> Any:
@@ -134,6 +138,37 @@ def columns_of(ds: dict[str, Any], got: dict[str, Any]) -> list[tuple[str, str]]
     return [(c["name"], dtype(c.get("dtype") or "")) for c in ds["columns"]]
 
 
+def timing_of(data: dict[str, Any], names: list[str]) -> dict[str, Any]:
+    """The timing entry whose endpoint is one of these, or nothing."""
+    return next((t for t in data["timing"]["datasets"].values() if t["endpoint"] in names), {})
+
+
+def timing_lines(data: dict[str, Any], names: list[str]) -> list[str]:
+    t = timing_of(data, names)
+    if not t:
+        return []
+    checked = "" if t["pointInTimeBasis"].startswith("tested") else f" ({t['pointInTimeBasis'].capitalize()}.)"
+    return [f"**Publication lag.** {t['publicationLag']}", "", f"**Point-in-time.** {t['pointInTime']}{checked}", ""]
+
+
+def check_timing(data: dict[str, Any], problems: list[str]) -> None:
+    """The file is written by hand, so its numbers and links are checked here."""
+    entries = data["timing"]["datasets"]
+    pages = {t["docs"] + ".md" for t in entries.values()}
+    problems += [f"timing: {p} has no entry" for p in data["guides"] if p not in pages]
+    for name, t in entries.items():
+        if not (ROOT / (t["docs"] + ".md")).exists():
+            problems.append(f"timing: {name}: no page {t['docs']}.md")
+        for text in (t["pointInTime"], t.get("ifCorrected", {}).get("pointInTime", "No.")):
+            if not re.match(r"(Yes|No|Partly)[.,] ?", text):
+                problems.append(f"timing: {name}: pointInTime must start with Yes, No or Partly")
+        if t["publicationLagMeasured"] == t["publicationLag"].startswith("Not measured"):
+            problems.append(f"timing: {name}: publicationLagMeasured disagrees with the text")
+        days = [(dt.date.fromisoformat(e["served"]) - dt.date.fromisoformat(e["newestRow"])).days for e in t.get("exports", [])]
+        if t.get("lagDays") != ({"min": min(days), "max": max(days)} if days else None):
+            problems.append(f"timing: {name}: lagDays does not match exports")
+
+
 def boxes(data: dict[str, Any], names: list[str]) -> list[str]:
     """Warning boxes for these endpoints: lasting ones from the facts, temporary ones from the notices."""
     texts = [fact(data["facts"][data["served"][n]["pipeline"]], n, "warning") for n in names]
@@ -184,7 +219,7 @@ def render_dataset(ds: dict[str, Any], data: dict[str, Any], problems: list[str]
         lines += ["", f"Counted in the served files on {got['measured_on']}. {status.get('refresh', '')}".strip()]
     lines += ["", "## Example", "", "```python", "import sovai as sov", *str(f["example"]).strip().splitlines(), "```", "",
               "## What the date means", "", str(f["date_means"]), "",
-              f"**When a row is known.** {f['available']}", ""]
+              f"**When a row is known.** {f['available']}", "", *timing_lines(data, [name])]
     if f["revisions"]:
         lines += [f"**Can history change?** {f['revisions']}", ""]
     lines += ["## Source", "", str(f["source"]), "", "## Coverage", "", str(f["coverage"]), "",
@@ -258,6 +293,13 @@ def render_sheet(data: dict[str, Any], problems: list[str]) -> str:
         problems.append(f"data sheet: endpoints in no row: {missing}")
     if unknown := sorted(listed - set(served)):
         problems.append(f"data sheet: not served: {unknown}")
+    notes = data["timing"]
+    lines += ["", "## Publication lag and point-in-time", "", "The two questions to ask first: how many days after its date can a row be read, and does the history show "
+              f"only what was known then? Measured on {notes['measuredOn']}. {notes['note']}", "",
+              "| Dataset | Publication lag | Point-in-time |", "|---|---|---|"]
+    for t in notes["datasets"].values():
+        title = re.search(r"^# (.+)$", (ROOT / (t["docs"] + ".md")).read_text(), re.M).group(1)
+        lines.append(f"| [{title}](../{t['docs']}.md) (`{t['endpoint']}`) | {cell(t['publicationLag'])} | {cell(t['pointInTime'])} |")
     for section in sheet["section"]:
         lines += ["", f"## {section['title']}", "", section["text"].strip()]
         if section["title"] == "Known limits":
@@ -301,6 +343,8 @@ def guide_facts(data: dict[str, Any], names: list[str]) -> str:
     first = data["facts"][data["served"][names[0]]["pipeline"]]
     if note := fact(first, names[0], "history_note"):
         lines += ["", f"**History.** {note}."]
+    if timing := timing_lines(data, names):
+        lines += ["", *timing[:-1]]
     days = sorted({data["measured"][n]["measured_on"] for n in names if n in data["measured"]})
     return "\n".join(lines + ["", f"**Frequency.** {fact(first, names[0], 'frequency')}", "",
                               f"Counted in the served files on {days[-1] if days else '(not measured)'}. {data['status'].get('refresh', '')}".strip()])
@@ -325,6 +369,9 @@ def splice(text: str, name: str, block: str) -> str:
 
 def plan(data: dict[str, Any]) -> tuple[dict[Path, str], list[str]]:
     problems: list[str] = []
+    check_timing(data, problems)
+    if problems:
+        return {}, problems
     files = {SCHEMA_DIR / f"{slug(n)}.md": render_dataset(ds, data, problems) for n, ds in data["served"].items()}
     files[CATALOG_PAGE] = render_catalog(data)
     files[SHEET_PAGE] = render_sheet(data, problems)

@@ -15,6 +15,10 @@ icon: seal-exclamation
 | [`bankruptcy/shapleys`](../schema/bankruptcy-shapleys.md) | 1997-12-31 to 2026-11-30 | 1,856,930 | 14,705 | 99.7% |
 | [`bankruptcy/description`](../schema/bankruptcy-description.md) | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,464 | 98.9% |
 
+**Publication lag.** 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.
+
+**Point-in-time.** Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.
+
 **Frequency.** Monthly rows, refreshed once a month.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

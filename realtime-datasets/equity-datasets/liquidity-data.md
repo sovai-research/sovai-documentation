@@ -14,6 +14,10 @@ icon: water
 | [`liquidity/price_improvement`](../schema/liquidity-price_improvement.md) | 2022-11-25 to 2026-12-25 | 2,385,867 | 18,454 | 99.7% |
 | [`liquidity/market_opportunity`](../schema/liquidity-market_opportunity.md) | 2023-11-27 to 2026-12-25 | 1,532,711 | 16,575 | 99.9% |
 
+**Publication lag.** None after the date in the row: it is the Friday after the week it covers (Wednesday to Tuesday), and rows were served 2 to 4 days before it.
+
+**Point-in-time.** Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.
+
 **Frequency.** Weekly rows, refreshed weekly.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

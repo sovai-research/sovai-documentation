@@ -13,6 +13,10 @@ icon: user-ninja
 |---|---|--:|--:|--:|
 | [`insider/trading`](../schema/insider-trading.md) | 2008-12-26 to 2026-12-18 | 3,911,282 | 8,875 | 99.1% |
 
+**Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. In November it was 19 days, because the source was late.
+
+**Point-in-time.** Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample.
+
 **Frequency.** Weekly rows, refreshed once a week on Saturday.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
