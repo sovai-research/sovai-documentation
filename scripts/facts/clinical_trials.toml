@@ -3,7 +3,7 @@ date_means = "The day the study was first submitted to the registry. It is not t
 available = "A study becomes public on `first_posted_date`, usually some days after `date`. The other fields hold the registry's latest version as of the last weekly run, so they were not known on `date`. A backtest can safely use only that the study exists, from `first_posted_date`."
 revisions = "Yes, all of it, every week. Each run replaces every row with the current registry record, retrains the models and rescores every trial. Earlier versions of a record are not kept. `last_update_posted_date` shows when the registry record last changed."
 frequency = "New and changed studies are picked up once a week, on Friday."
-coverage = "Studies registered on ClinicalTrials.gov, worldwide, from companies, universities, hospitals and governments. Each study has one row for its lead sponsor and one more for each company that collaborates on it. When a matched company has several listings, the row is repeated under each ticker, so count distinct `trial_id` values, not rows."
+coverage = "Studies registered on ClinicalTrials.gov, worldwide, from companies, universities, hospitals and governments. Each study has one row for its lead sponsor and one more for each company that collaborates on it. Count distinct `trial_id` values, not rows."
 seid = "Attached by matching the sponsor's name to SovAI's list of companies, by exact name, known alias or subsidiary, or a close spelling with no rival. Where that gives no answer, matches found by text similarity and confirmed by language models are used. A subsidiary's trials are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Private companies can have a `seid`. Universities, hospitals and public bodies normally have none."
 
 [columns]
@@ -13,6 +13,7 @@ date = "Day the study was first submitted to the registry."
 title = "Clinical trials"
 what = "One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker, with SovAI's scores for success, market effect and duration."
 caveats = [
+  "**A read of the whole dataset (`full_history=True`) gives the listed companies only:** 110,553 of the 672,669 rows. A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=[\"PRIVATE\"]` gives the private companies and `tickers=[\"GOV\"]` universities, hospitals and governments (measured 2026-12-23).",
   "Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.",
   "The scores are in-sample. The models are retrained every week on all labelled trials and then score the same trials. Their inputs include the trial's current status and whether results were posted.",
   "`success_prediction` is a relative score, not a probability. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.",
