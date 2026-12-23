@@ -36,7 +36,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 Published cells are FRED's latest revised figures, not the figures as they stood in that month. A figure for 2009 is what FRED says today about 2009. We do not serve the figures of the day. The St. Louis Fed keeps the monthly vintages of FRED-MD and FRED-QD, the two databases this panel is built from; use those when a test needs what was known on the day.
 
-**15% of the published cells came out after the date of their row:** 20,689 cells, in 173 of the 275 series. The one-month shift is not enough for them. In a test of a strategy, move each series back by its own release delay.
+**16% of the published cells came out after the date of their row:** 22,758 cells, in 216 of the 275 series. The one-month shift is not enough for them. In a test of a strategy, move each series back by its own release delay.
 
 ### How gaps are filled
 
