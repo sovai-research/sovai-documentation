@@ -6,6 +6,22 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected history: bankruptcy**
+
+**Live since: date to be filled in on the day of publication**
+
+The whole history of [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md), [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md) and [`bankruptcy/description`](../realtime-datasets/schema/bankruptcy-description.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each year is scored by models fitted only on failures and survivals that were known before it. Before, models fitted on all history scored it, so they had seen the failures they were scored on.
+* **Months before 2001 have no score,** because no model could know them.
+* **More companies:** 1,871,339 rows and 17,058 names, against 1,840,715 and 14,464. A company no longer needs 24 months of history to be in.
+* **Later splits are out.** Prices, volumes and share counts are those of the month. Before, they were adjusted for splits that came later.
+* **Blank stays blank.** Before, gaps in the filings were filled, about half of them with a later number.
+* **`probability_convolution` and `probability_encoder` are empty.** They were fitted once on all history and cannot be fitted on the past alone. `probability` is now the average of the other two models.
+* **`probability_fundamental` and `sans_market` are filled for every scored month.** Before, they ended in September 2025.
+* **The label in `bankruptcy/description` is empty while its 24 months are running.**
+* **What the ranking is worth** is now [on the page](../realtime-datasets/equity-datasets/bankruptcy-predictions.md#how-good-is-the-ranking).
+
 ### **Corrected history: corporate risk**
 
 **Live since: 2026-12-23**

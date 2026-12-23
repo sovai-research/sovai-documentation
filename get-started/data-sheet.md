@@ -52,7 +52,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | Dataset | Publication lag | Point-in-time |
 |---|---|---|
 | [Accounting Data](../realtime-datasets/equity-datasets/accounting-data.md) (`accounting/weekly`) | 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday. | No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet. |
-| [Bankruptcy Predictions](../realtime-datasets/equity-datasets/bankruptcy-predictions.md) (`bankruptcy`) | 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured. | Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history. |
+| [Bankruptcy Predictions](../realtime-datasets/equity-datasets/bankruptcy-predictions.md) (`bankruptcy`) | 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured. | Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view. |
 | [Employee Visa](../realtime-datasets/equity-datasets/employee-visa.md) (`visas/h1b`) | About 4 months. For the newest file (decisions of July to September 2026) half of the applications were served within 115 days of being received and 1 in 10 only after 154 days; the newest took 57. | Partly. The date is the day the Labor Department received the application, not the day it was published, and the publication day is not stored. |
 | [Earnings Surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) | Not measured. The served table has not been refreshed since the run history begins; its newest row is 17 July 2026. | No. In 93% of the rows the reported earnings came out after the date in the row, and the past scores are in-sample. |
 | [Congressional Data](../realtime-datasets/equity-datasets/congressional-data.md) (`congress`) | 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days. | Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices. |
@@ -101,7 +101,6 @@ is and when a row is first known. The short version:
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
   * price breakout
-  * bankruptcy
   * institutional flow prediction
   * over-shorted
   * asset allocation, where the last 96 months are forecasts

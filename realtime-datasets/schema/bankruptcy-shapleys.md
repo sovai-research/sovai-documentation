@@ -36,19 +36,19 @@ df.drop(columns=["seid"]).iloc[-1].astype(float).nlargest(5)
 
 Month end. Every row describes the calendar month that ends on `date`.
 
-**When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter on the month they were filed, not the quarter they describe.
+**When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter in the month they were filed, not the quarter they describe.
 
-**Can history change?** Rows up to 2025-09-30 are the original producer's frozen values. Later months are computed once, on the small reference LightGBM model, against a fixed random background of 100 rows.
+**Can history change?** A little. The values of a finished year are stored and not calculated again.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models.
+Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models, one set for each calendar year.
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals: more than 25 daily prices and more than 23 months of history. Rows stop at the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, up to the month a bankruptcy is filed.
 
 ## SEID
 
@@ -56,7 +56,8 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The values explain the small reference LightGBM model, not the full ensemble.
+* The values explain a small reference LightGBM model, fitted for each year on the past alone, not `probability` itself.
+* The input behind `netincdis` has the vendor's sign: above zero is a **loss** from discontinued operations. The value in this table reads like the others: above zero raises the risk.
 * `base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.
 
 ## Columns

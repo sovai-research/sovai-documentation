@@ -1,7 +1,7 @@
 ---
 description: >-
-  Chapter 7 and Chapter 11 bankruptcy predictions made easy for over 5,000 US
-  publicly traded stocks.
+  A monthly ranking of US companies by the chance of bankruptcy or liquidation
+  within the next 24 months.
 icon: seal-exclamation
 ---
 
@@ -17,7 +17,7 @@ icon: seal-exclamation
 
 **Publication lag.** 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.
 
-**Point-in-time.** Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.
+**Point-in-time.** Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -27,21 +27,43 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 <!-- END GENERATED: FACTS -->
 
-<table data-view="cards" data-full-width="false"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>SEC Bankruptcies, Delistings, Market Data, Financial Statements</td></tr><tr><td><strong>Models Used</strong></td><td>CNN, LightGBM, RocketModel, AutoEncoder</td></tr><tr><td><strong>Model Outputs</strong></td><td>Calibrated Probabilities, Shapley Values</td></tr></tbody></table>
+<table data-view="cards" data-full-width="false"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>SEC Bankruptcies, Delistings, Market Data, Financial Statements</td></tr><tr><td><strong>Models Used</strong></td><td>LightGBM, MiniRocket</td></tr><tr><td><strong>Model Outputs</strong></td><td>Monthly Ranking, Shapley Values</td></tr></tbody></table>
 
 ## Description
 
-The model gives US listed companies a monthly score for the risk of bankruptcy within the following 24 months.
+A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year.
 
-Treat the history as in-sample: the models were fitted on past companies in early 2026 and are not retrained. Rows added since then are forecasts. Since February 2026 the convolutional and encoder scores hold the average of the other models.
+**Use the order, not the percentage.** The percentage is not calibrated from year to year: in 2003 it said 6.4% on average and 3.2% failed, in 2007 it said 2.8% and 4.5% failed.
 
-Advanced modeling techniques used in this dataset:
+`probability` is the average of two models:
 
-* **The Boosting Model**: Utilizes LightGBM technology, integrating both fundamental and market data for its predictions.
-* **The Convolutional Model**: Employs a Convolutional Neural Network (CNN) for efficient pattern recognition in market trends.
-* **The Rocket Model**: Specializes in time series data, using random convolutional kernels for effective classification and forecasting.
-* **The Encoder Model**: Combines LightGBM with CNN autoencoders, enhancing feature engineering for more precise predictions.
-* **The Fundamental Model**: Focuses solely on fundamental data via LightGBM, without extra architectural layers, for straightforward financial analysis.
+* **The boosting model** (`probability_light`): LightGBM on 143 inputs from prices and filings.
+* **The rocket model** (`probability_rocket`): it reads the last 24 months of the same inputs as a time series. It needs 24 months of history, so a young company has the boosting score alone.
+
+A third model, `probability_fundamental`, sees only what the company filed. It is not part of the average.
+
+The scores start in January 2001. Earlier months are empty, because no model could know them. `probability_convolution` and `probability_encoder` are always empty: those models were fitted once on all history and cannot be fitted on the past alone.
+
+### How good is the ranking?
+
+We took every month end from January 2001 to December 2020, with outcomes closed by the end of 2022, and asked which companies failed within the next 24 months: 866,536 company months of 9,032 companies, of which 1,651 failed. A result of 0.50 is a coin toss, 1.00 is perfect: it is the share of pairs, one company that failed and one that did not, in which the measure puts the failed one higher in the same month. All are compared on the same rows.
+
+| Measure | Result, month ends 2001 to 2020 |
+|---|--:|
+| **`probability`** | **0.909** (95% interval 0.903 to 0.913) |
+| Plain average of the six ranks below | 0.891 |
+| Volatility of the last 63 days, high is risky | 0.838 |
+| Market value, low is risky | 0.829 |
+| Return of the last year, low is risky | 0.812 |
+| Altman's z | 0.807 |
+| Made a loss in the last year | 0.726 |
+| Debt to assets, high is risky | 0.677 |
+
+* **Most of the skill comes from well-known measures.** A plain average of the six simple ranks reaches 0.891, so the model adds 0.017. From 2001 to 2005 it adds nothing to that average (0.893 against 0.890); from 2016 to 2020 it adds 0.037.
+* **Among companies of the same size** it reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
+* **The worst tenth of each month** holds 65% of the failing company months in the same frame.
+
+The pictures below were made before the history was built again. Your own charts show other numbers.
 
 ## Data Access
 

@@ -37,17 +37,17 @@ Month end. Every row describes the calendar month that ends on `date`.
 
 **When a row is known.** Not point-in-time. The label looks up to 24 months ahead, so it must never be used as a signal.
 
-**Can history change?** Yes. A new bankruptcy changes the label of the 24 months before it.
+**Can history change?** Yes. The label of a month is empty until its 24 months have passed, unless the company has failed already.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models.
+Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models, one set for each calendar year.
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals: more than 25 daily prices and more than 23 months of history. Rows stop at the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, up to the month a bankruptcy is filed.
 
 ## SEID
 
@@ -63,6 +63,6 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Month end the row describes. |
-| `target` | float64 | - | 1 when a bankruptcy was filed within the 24 months after `date`, otherwise 0. |
+| `target` | float64 | - | 1 when the company went bankrupt or was liquidated within the 24 months after `date`, 0 when it did not, empty while the 24 months are still running. |
 | `id` | text | - | Row key: ticker and date joined by an underscore. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and month: the modelled probability of bankruptcy from an ensemble of four models, with each model's own score.
+  A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year. Use the order, not the percentage.
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Bankruptcy probability, monthly
 
-One row per company and month: the modelled probability of bankruptcy from an ensemble of four models, with each model's own score.
+A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year. Use the order, not the percentage.
 
 | | |
 |---|---|
@@ -36,23 +36,23 @@ df["probability"].tail()
 
 Month end. Every row describes the calendar month that ends on `date`.
 
-**When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter on the month they were filed, not the quarter they describe.
+**When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter in the month they were filed, not the quarter they describe.
 
 **Publication lag.** 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.
 
-**Point-in-time.** Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.
+**Point-in-time.** Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.
 
-**Can history change?** Yes. The whole history is rescored by one fixed set of trained models, and those models were fitted on data that includes earlier months. Past probabilities are therefore in-sample, not what the model said at the time. The CNN, encoder and fundamental members are carried from earlier runs and are not rescored.
+**Can history change?** A little. The models of a past year are stored and never fitted again. A past score moves only when the vendor edits an old filing or price.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models.
+Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models, one set for each calendar year.
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals: more than 25 daily prices and more than 23 months of history. Rows stop at the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, up to the month a bankruptcy is filed.
 
 ## SEID
 
@@ -60,11 +60,12 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Treat the history before 2025 as in-sample: the models were trained on it. It is not a track record.
-* A company needs about 24 months of history, so new listings enter late: 21 new names in 2025 and none so far in 2026.
-* The models are not retrained. They are the last fits of the original producer, from early 2026.
-* The CNN and encoder scores were last produced for 2026-01-31. After that both columns hold the average of the other members (the CNN one halved), so they carry no information of their own.
-* `probability_fundamental` and `sans_market` were last produced for 2025-09-30 and are empty afterwards.
+* **The horizon is 24 months.** The score is about bankruptcy or liquidation within the next 24 months.
+* **Use the order, not the percentage.** The percentage is not calibrated from year to year: in 2003 it said 6.4% on average and 3.2% failed, in 2007 it said 2.8% and 4.5% failed.
+* **Scores start in January 2001.** Earlier months are empty, because no model could know them: the first models learn from failures that were known by the end of 2000.
+* `probability_convolution` and `probability_encoder` are always empty. Those two models were fitted once on all history and cannot be fitted on the past alone.
+* The settings of the models were chosen years ago, with later years in view. The fits themselves use only the past.
+* For 34 companies with extreme reverse splits later, the vendor's restated share count is 0 on 2,618 rows (0.14%). That moves 493 scores by more than one percentage point.
 
 ## Columns
 
@@ -73,13 +74,13 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Month end the row describes. |
 | `probability_light` | float64 | percent | Score of the calibrated LightGBM model on price and fundamental features. |
-| `probability_convolution` | float64 | percent | Score of the convolutional neural network, halved before it enters the average. Not rescored after 2026-01-31. |
-| `probability_rocket` | float64 | percent | Score of the MiniRocket time-series model with a logistic head. |
-| `probability_encoder` | float64 | percent | Score of the autoencoder-plus-LightGBM model, calibrated. Not rescored after 2026-01-31. |
-| `probability_fundamental` | float64 | percent | Score of the model that sees only fundamentals. Not part of the average. Empty after 2025-09-30. |
-| `probability` | float64 | percent | Ensemble probability of bankruptcy: the average of the light, convolution, rocket and encoder scores. |
-| `sans_market` | float64 | percent | Companion score of the fundamentals-only model, without market data. Empty after 2025-09-30. |
-| `volatility` | float64 | percentage points | Disagreement between the four models: the standard deviation of their scores. |
+| `probability_convolution` | float64 | percent | Always empty. It held the score of a neural network that was fitted once on all history. |
+| `probability_rocket` | float64 | percent | Score of the MiniRocket time-series model with a logistic head. Empty until a company has 24 months of history. |
+| `probability_encoder` | float64 | percent | Always empty. It held the score of an autoencoder model that was fitted once on all history. |
+| `probability_fundamental` | float64 | percent | Score of the model that sees only what the company filed, without market prices. Not part of the average. |
+| `probability` | float64 | percent | The score to rank by: the average of `probability_light` and `probability_rocket`, or `probability_light` alone where there is no rocket score. Not calibrated: see above. |
+| `sans_market` | float64 | percentage points | `probability_fundamental` minus `probability_light`: what the filings alone say more, or less, than filings and prices together. |
+| `volatility` | float64 | percentage points | Disagreement between the two models: the standard deviation of `probability_light` and `probability_rocket`. It is not the volatility of the share price. |
 | `multiplier` | float64 | ratio | `probability` divided by the score of a small reference LightGBM model. |
 | `version` | int64 | - | Date of the model run that produced the row, as the number YYYYMMDD. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

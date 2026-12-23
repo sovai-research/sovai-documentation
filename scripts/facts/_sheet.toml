@@ -216,7 +216,6 @@ is and when a row is first known. The short version:
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
   * price breakout
-  * bankruptcy
   * institutional flow prediction
   * over-shorted
   * asset allocation, where the last 96 months are forecasts
