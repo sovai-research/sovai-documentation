@@ -1,8 +1,26 @@
 ---
-description: What changed in the sovai package.
+description: What changed in the data and in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+## Data
+
+### **Corrected history: insider trading**
+
+**Live since: date to be filled in on the day of publication**
+
+The whole history of [`insider/trading`](../realtime-datasets/schema/insider-trading.md) was built again. Column names stay the same. Numbers you saved before this date will differ.
+
+* **Past data only.** Every number uses filings and prices up to its Friday, and `flow_prediction` is fitted only on returns that had ended by then. Before, ranks, typical trade sizes and the model were made over the whole history.
+* **Prices of the day.** A trade is compared with the closing price of its own day. Before, that price was restated for later splits.
+* **One trade counts once.** Amendments that repeat a trade, and joint filers who report the same one, are left out.
+* **No filler.** 16 columns held one value in every row, 15 of them a rank of 0.5. They now hold measured ranks.
+* **Blank means unknown.** 60 of the 69 value columns can be blank, for example when neither side of a ratio has a trade in the last 52 weeks. Drop or fill blanks before you fit a model.
+* **Ratios have a new definition:** A / (A + B) where it was A / B, and (A - B) / (|A| + |B|) for the net ones. They are defined when one side is zero. The first one orders companies as A / B did.
+* **Weeks without news are gone.** A company without a filing in the last 52 weeks has no row. Before, its last values were repeated.
+
+## The sovai package
 
 ### **Sovai 0.3.0**
 
