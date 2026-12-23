@@ -64,6 +64,8 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.
 * Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.
 * Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.
+* **Set a lower limit for price or size before you form portfolios.** Shares without a real market are in the table. Some are quoted at 0.001 in one week and 0.98 in the next.
+* **Do not count these as separate factors:** `momentum`, `momentum_long_term` and `momentum_medium_term` are nearly the same score (correlation 0.97 to 0.99), and so are `cash_flow` and `profitability` (0.97).
 
 ## Columns
 

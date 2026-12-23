@@ -9,6 +9,10 @@ icon: wikipedia-w
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`wikipedia/views`](../schema/wikipedia-views.md) | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,689 | 99.2% |

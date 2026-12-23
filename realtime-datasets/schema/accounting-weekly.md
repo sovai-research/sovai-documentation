@@ -40,7 +40,7 @@ A Friday. The row holds the numbers of the company's newest filing made by that 
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
+**Point-in-time.** Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.
 
 **Can history change?** Not when a company files again: a new filing starts new rows and leaves the old ones alone, and an amended report counts from its own filing date. Only a change in the vendor's own record of the past changes a row.
 
@@ -64,10 +64,12 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * A 0 is a 0 at the vendor: zero, or an item the company does not list, such as research spending.
 * Income and cash flow columns cover the one quarter the filing reports. They are not annual or trailing-year totals.
 * **A balance sheet without income.** 648,956 rows (7.1%) have a balance sheet and blanks for revenue, net income and operating cash flow, because the filing states no figures for the quarter (measured 2026-12-23). This is normal for companies that report by half-years or once a year. For their yearly figures see `ratios/normal`.
+* **Rows can go on for up to about half a year after a company stops trading.** Join to `ratios/normal` or to `market/prices` to keep only names that trade.
 * **Step by date, not by row.** A late company has missing weeks (see Coverage), so 13 rows back is not always 13 weeks back.
 * **Banks:** `total_revenue` is what is left after interest expense. At most of the banks we checked, the provision for loan losses is taken off too, for example at American Express (AXP) and Webster (WBS). At Citigroup (C) it is not. Check this before you compare the revenue of banks.
 * **Mergers through a shell company:** the weeks before the merger can show the operating business and not the shell, because the merger papers hold its accounts. Examples: AVPT from 2021-05-21, and SPIR, SPWR and PIII.
 * **Discontinued operations:** the vendor gives the sign of this result. Since 2010, the years the SEC data can check, it is the wrong way round in about 0.3% of the filings with such a result, and now and then a small one is missing. This affects `net_income_excluding_discontinued`, `total_operating_net_income` and `operating_accruals`, but not `cash_operating_profit`.
+* **`dividends_total` is rough for some companies that split later.** The vendor rounds a dividend per share to a tenth of a cent after adjusting it for later splits. Where that made it smaller than one cent (1,653 of 170,210 quarters with a dividend), 34% are more than 10% away from the cash paid, against 20% elsewhere (measured 2026-12-23). `net_cash_flow_dividends` is the cash paid.
 * Amounts are in the currency the company reports in, except the columns in US dollars. Do not compare or add them across companies without checking the currency.
 * When two filings fall in one week, the row shows the later one. A late paper for an older period does not replace a newer one.
 * There is no filing date column. A new filing shows as a change in the values from one week to the next.
@@ -129,7 +131,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `stock_based_compensation` | float32 | reporting currency | Share-based compensation in the quarter, a non-cash expense. |
 | `total_accruals` | float32 | reporting currency | Net income minus operating cash flow in the quarter. |
 | `cost_of_revenue` | float32 | reporting currency | Direct cost of the goods and services sold in the quarter. |
-| `dividends_total` | float32 | reporting currency | Dividends declared per share in the quarter times the shares outstanding. |
+| `dividends_total` | float32 | reporting currency | Dividends declared per share in the quarter times the shares outstanding. Rough where later splits made the dividend per share smaller than one cent: use `net_cash_flow_dividends` there. |
 | `interest_expense` | float32 | reporting currency | Interest expense in the quarter. |
 | `operating_expenses` | float32 | reporting currency | Operating expenses in the quarter, not including cost of revenue. |
 | `preferred_dividends` | float32 | reporting currency | Preferred dividends charged against net income in the quarter. |

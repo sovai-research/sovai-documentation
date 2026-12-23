@@ -38,7 +38,7 @@ Friday that closes the week. Prices and market values are the last of that week.
 
 **When a row is known.** By the end of that Friday. Prices, volume and market value are known at the close. A report can come out on Friday after the close, so act on a row from the next trading day.
 
-**Can history change?** Not when a company files again: the new filing counts from its own week. `closeadj` and the per-share amounts are adjusted for every later split, `closeadj` also for later dividends. The ratios do not change with a split.
+**Can history change?** Not when a company files again: the new filing counts from its own week. `closeadj`, `volume` and the per-share amounts are adjusted for every later split, `closeadj` also for later dividends. The ratios do not change with a split, apart from the vendor's rounding (see below).
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -48,7 +48,7 @@ Daily prices, daily valuations and quarterly fundamentals of US listed companies
 
 ## Coverage
 
-US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files.
+US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price, so a company's rows end with its last week of trading. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files.
 
 ## SEID
 
@@ -64,6 +64,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * A loss or negative equity gives a negative ratio. A negative `price_to_earnings` is not cheap: leave those rows out, or use the earnings over the price.
 * Market values are converted to the currency the company reports in before they are compared with its figures, so the ratios can be compared across countries. Per-share amounts and `rough_ffo` stay in the reporting currency, except `eps_usd`.
 * `market_cap` is in millions of US dollars. `enterprise_value` is in US dollars.
+* **Do not compare companies, or build a signal, on the level of `closeadj`, `volume`, `earnings_per_share`, `eps_usd`, `eps_diluted` or `free_cashflow_ps`.** These six are adjusted for every later split, so that one company's history runs through. A low price or amount per share, or a high volume, can simply mean that the company split later. [`ratios/relative`](ratios-relative.md) ranks them as traded on the day.
+* **Rough where the amount per share is very small.** The vendor rounds amounts per share to a tenth of a cent after adjusting them for later splits. Where the adjusted amount is under two cents, `dividend_yield`, `dividend_payout_ratio`, `retention_ratio` and the earnings per share are rough: 21,474 rows with a dividend (0.7% of them, NVIDIA from 2013 to 2024 among them) and 60,586 rows with earnings (measured 2026-12-23). `equity_payout_yield` uses the dollars paid and has no such rounding.
+* **Seven pairs say the same thing in another form. Count each once:** `price_to_book` = `market_to_book_ratio`; `days_inventory_outstanding` = 365 / `inventory_turnover`; `debt_to_capital` = x / (1 + x), where x is `debt_equity_ratio`; `cash_flow_to_debt_ratio` = 1 / `debt_cfo_ratio`; `interest_to_cfo_plus_interest_coverage` = 1 / (1 + `cash_flow_coverage_ratio`); `retention_ratio` = 1 - `dividend_payout_ratio`; `greenblatt_earnings_yield` = 1 / `enterprise_value_to_ebit`.
 * **You can check most of it yourself.** Adding up the last four quarters in `accounting/weekly` gives the year in the ratio within 1% for 92% of all rows: 99% of the rows that rest on a report during the year, and about two thirds of those that rest on an annual report (measured 2026-12-23). In the rest, the annual figure is not the sum of the four quarters, or a quarter is not stated.
 
 ## Columns
@@ -73,7 +76,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
 | `closeadj` | float32 | USD | Last closing price of the week, adjusted for splits, dividends and spin-offs. It is adjusted again after later ones. |
-| `volume` | float32 | shares per day | Average daily share volume over the week. |
+| `volume` | float32 | shares per day | Average daily share volume over the week, adjusted for later splits. |
 | `market_cap` | float32 | USD millions | Market capitalisation on the last trading day of the week. |
 | `evebit_ttm` | float32 | ratio | Enterprise value over EBIT of the last twelve months, as the vendor calculates it each day. |
 | `evebitda_ttm` | float32 | ratio | Enterprise value over EBITDA of the last twelve months, as the vendor calculates it each day. |
@@ -84,9 +87,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `net_working_capital_ratio` | float32 | ratio | Current assets minus current liabilities, over total assets. |
 | `acid_test_ratio` | float32 | ratio | Current assets without inventory, over debt due within a year. The usual acid test divides by all current liabilities: see `quick_ratio`. |
 | `excess_cash_margin_ratio` | float32 | fraction | Operating cash flow minus operating income, over revenue. |
-| `earnings_per_share` | float32 | reporting currency per share | Basic earnings per share of the year. |
-| `eps_usd` | float32 | USD per share | Basic earnings per share of the year, in US dollars. |
-| `eps_diluted` | float32 | reporting currency per share | Diluted earnings per share of the year. |
+| `earnings_per_share` | float32 | reporting currency per share | Basic earnings per share of the year. Adjusted for later splits. |
+| `eps_usd` | float32 | USD per share | Basic earnings per share of the year, in US dollars. Adjusted for later splits. |
+| `eps_diluted` | float32 | reporting currency per share | Diluted earnings per share of the year. Adjusted for later splits. |
 | `gross_profit_margin` | float32 | fraction | Gross profit over revenue. |
 | `operating_profit_margin` | float32 | fraction | Operating income over revenue. |
 | `ebitda_margin` | float32 | fraction | EBITDA over revenue. |
@@ -136,7 +139,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `dividends_cfo_ratio` | float32 | fraction | Cash dividends paid over operating cash flow. |
 | `preferred_cfo_ratio` | float32 | fraction | Preferred dividends over operating cash flow. |
 | `cash_flow_reinvestment_ratio` | float32 | ratio | Capital expenditure plus the change in working capital since one year earlier, over operating cash flow of the year. |
-| `free_cashflow_ps` | float32 | reporting currency per share | Free cash flow of the year per share, on the weighted average number of shares. |
+| `free_cashflow_ps` | float32 | reporting currency per share | Free cash flow of the year per share, on the weighted average number of shares. Adjusted for later splits. |
 | `enterprise_value` | float32 | USD | Enterprise value on the last trading day of the week. |
 | `price_to_earnings` | float32 | ratio | P/E. Market capitalisation over net income to common shareholders of the year. Negative when the company made a loss. |
 | `price_to_book` | float32 | ratio | P/B. Market capitalisation over shareholders' equity. The same number as `market_to_book_ratio`. |

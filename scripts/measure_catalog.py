@@ -12,6 +12,8 @@ It reads R2 through the pipeline repo, so run it with that repo's Python and set
     .venv/bin/python <docs repo>/scripts/measure_catalog.py             # all datasets
     .venv/bin/python <docs repo>/scripts/measure_catalog.py ratios      # only names containing "ratios"
 
+Two folders are not named here, because this repository is public: set ``SOVAI_DOCS_PRICES``
+(the price files) and ``SOVAI_DOCS_SEID_LIST`` (the company list), each ending in a slash.
 ``SOVAI_MANIFEST_BUNDLE`` may point at a saved manifest bundle; otherwise the live
 manifests are read.
 """
@@ -54,11 +56,11 @@ FILES: dict[str, list[str]] = {
 }
 # Served by the API but not in any manifest.
 UNCATALOGED: dict[str, tuple[str, list[str]]] = {
-    "market/prices": ("sharadar", ["s3://sovai-accounting/dataframes/prices.parq"]),
-    "market/closeadj": ("sharadar", ["s3://sovai-accounting/dataframes/prices_closeadj.parq"]),
+    "market/prices": ("sharadar", [os.environ["SOVAI_DOCS_PRICES"] + "prices.parq"]),
+    "market/closeadj": ("sharadar", [os.environ["SOVAI_DOCS_PRICES"] + "prices_closeadj.parq"]),
 }
 SMALL_FILE = 8_000_000  # bytes; smaller files are fetched whole in one request
-SEID_LIST = "s3://sovai-master-na/security_master/latest/"
+SEID_LIST = os.environ["SOVAI_DOCS_SEID_LIST"]
 SAMPLE = 40  # dates of a by-date tree whose column statistics are read
 PARTS = re.compile(r"_partitioned$|^(year|month|day)$")
 REAL_YEAR = ("house/documents",)  # here `year` is data, not a leftover of the partition path

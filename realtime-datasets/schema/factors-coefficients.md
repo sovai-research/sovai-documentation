@@ -60,6 +60,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * A company needs 36 weekly returns in a row.
 * A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.
 * Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* **A loading is not a lasting trait of the company.** Loadings of the same company, fitted on two separate periods of three years, hardly agree.
 * The factor returns are of the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.
 
 ## Columns

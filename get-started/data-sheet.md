@@ -16,7 +16,7 @@ Counted in the served files on 2026-12-23.
 
 | Dataset | History starts | Data through | Rows | Tickers | SEIDs | Rows with a SEID | Refresh design |
 |---|---|---|--:|--:|--:|--:|---|
-| [Daily stock prices](../realtime-datasets/schema/market-prices.md) (`market/prices` and 1 more) | 1997-12-31 | 2026-12-18 | 45.8 M | 21,098 | - | - | trading days |
+| [Daily stock prices](../realtime-datasets/schema/market-prices.md) (`market/prices` and 1 more) | 1997-12-31 | 2026-12-18 | 45.8 M | 21,098 | 18,177 | 99.9% | trading days |
 | [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 8.5 M | 17,121 | 16,690 | 98.8% | weekly |
 | [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 17,973 | 98.9% | weekly |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 17,969 | 98.9% | weekly |
@@ -69,7 +69,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Patents Data](../realtime-datasets/equity-datasets/patents-data.md) (`patents/grants`) | 6 days after the grant (one export). | Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list. |
 | [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design. |
 | [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included. |
-| [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history. |
+| [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Yes, since the full rebuild of December 2026. Short interest enters after its publication, shares and volume are as traded on the day, and the over-shorted score comes from a model that saw only earlier weeks. |
 | [Wikipedia Views](../realtime-datasets/equity-datasets/wikipedia-views.md) (`wikipedia/views`) | 1 to 2 days (two exports). | Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. |
 | [Asset Rotation](../realtime-datasets/economic-datasets/asset-rotation.md) (`allocation/all`) | 21 to 25 days after the month end (two exports). | No. Past weights come from models trained on the whole history, and the last 96 months are forecasts. |
 | [Core Economic Data](../realtime-datasets/economic-datasets/core-economic-data.md) (`macro/features`) | 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old. | No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date. |
@@ -78,14 +78,15 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Box Office Stats](../realtime-datasets/sectorial-datasets/box-office-stats.md) (`movies/boxoffice`) | Not measured. The source stopped on 3 March 2026, before the run history begins. | Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. |
 | [CFPB Complaints](../realtime-datasets/sectorial-datasets/cfpb-complaints.md) (`complaints/public`) | 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old. | Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still. |
 | [Pharma Clinical Trials](../realtime-datasets/sectorial-datasets/pharma-clinical-trials.md) (`clinical/trials`) | Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export. | Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day. |
+| [Daily stock prices and volume](../realtime-datasets/schema/market-prices.md) (`market/prices`) | 1 day on a weekday, 3 over a weekend (five exports). | Partly. `closeunadj` is the price as traded on the day, and later splits and dividends do not change it. All other prices and `volume` are adjusted again for the whole history after every split, and `closeadj` after every cash dividend and spinoff too. On a sample of trading days, 1.08% of the split-adjusted rows changed by more than 1% between 8 October and 21 December 2026, and 0.07% of the rows as traded. |
 
 ## How it joins together
 
 Every table about companies or organisations carries `seid`, a permanent ID for one legal organisation,
-listed or private. Checked on 2026-12-23 in all 60 tables that have it: every ID is in the company list. A new list published that
+listed or private. Checked on 2026-12-23 in all 62 tables that have it: every ID is in the company list. A new list published that
 day retired 65 IDs as duplicates; at most 17 of them are still in any one table until its next export. Large companies (Apple, Meta, Lockheed Martin, JPMorgan and others) have the same ID in every table they
-appear in. A blank `seid` means the organisation could not be named with confidence. `market/prices` and
-`market/closeadj` are keyed on ticker only. See [SEID](seid.md).
+appear in. A blank `seid` means the organisation could not be named with confidence. In `market/prices` one
+company can have several rows a day, one per class of shares. See [SEID](seid.md).
 
 ## Point in time
 
@@ -97,14 +98,20 @@ is and when a row is first known. The short version:
 * **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (about 45 days). Each page gives the delay to add.
 * **Dated on the first Friday by which the company had filed:** accounting values, ratios and factor signals. They hold the numbers as first reported, and a blank where the filing says nothing. History contains filings the vendor added later: see [How stable is the history](history-stability.md).
 * **Restated:** contract awards show the latest state of each award; the risk indexes are rescaled over the whole history on every run; economic indicators are today's vintage. Do not treat their history as what was known then.
-* **Model scores are in-sample:** breakout, bankruptcy, insider and institutional flow predictions, over-shorted, corporate risk ranks and asset allocation were fitted or ranked on the
-  history they describe. They are not a track record. The last 96 months of the allocation tables are forecasts.
+* **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
+  * price breakout
+  * bankruptcy
+  * insider flow prediction
+  * institutional flow prediction
+  * over-shorted
+  * corporate risk ranks
+  * asset allocation, where the last 96 months are forecasts
 
 ## Companies that left the market
 
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading, short selling and Wikipedia views keep them too. The exceptions hold survivors only, so their history looks better than it was:
-13F holdings and government websites. Price breakout holds a company only from the time a run first scored it.
+corporate risk, bankruptcy, insider trading and short selling keep them too. The exceptions hold survivors only, so their history looks better than it was:
+13F holdings and government websites. Wikipedia views miss many companies that were bought or failed. Price breakout holds a company only from the time a run first scored it.
 
 ## Delivery
 
@@ -125,3 +132,4 @@ corporate risk, bankruptcy, insider trading, short selling and Wikipedia views k
 * **Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample.
 * **657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count.
 * **Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+* **Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table.
