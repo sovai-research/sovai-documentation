@@ -17,9 +17,9 @@ Counted in the served files on 2026-12-23.
 | Dataset | History starts | Data through | Rows | Tickers | SEIDs | Rows with a SEID | Refresh design |
 |---|---|---|--:|--:|--:|--:|---|
 | [Daily stock prices](../realtime-datasets/schema/market-prices.md) (`market/prices` and 1 more) | 1997-12-31 | 2026-12-18 | 45.8 M | 21,098 | 18,177 | 99.9% | trading days |
-| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 8.5 M | 17,121 | 16,690 | 98.8% | weekly |
-| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 17,973 | 98.9% | weekly |
-| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 17,969 | 98.9% | weekly |
+| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 9.2 M | 17,936 | 17,711 | 99.9% | weekly |
+| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 18,177 | 99.9% | weekly |
+| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 18,174 | 99.9% | weekly |
 | [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 5.3 M | 6,584 | 5,348 | 99.8% | trading days |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1997-12-31 | 2026-11-30 | 1.8 M | 14,464 | 14,122 | 98.9% | monthly |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 8.6 M | 17,909 | 17,681 | 100% | weekly |

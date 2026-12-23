@@ -347,10 +347,10 @@
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "date tree",
-   "rows": 8529644,
-   "seid_share": 0.9882,
-   "seids": 16690,
-   "tickers": 17121
+   "rows": 9162270,
+   "seid_share": 0.9999,
+   "seids": 17711,
+   "tickers": 17936
   },
   "allocation/all": {
    "columns": [
@@ -2455,8 +2455,8 @@
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 9494556,
-   "seid_share": 0.989,
-   "seids": 17969,
+   "seid_share": 0.9999,
+   "seids": 18174,
    "tickers": 21089
   },
   "factors/alternative": {
@@ -2503,8 +2503,8 @@
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 9494556,
-   "seid_share": 0.989,
-   "seids": 17969,
+   "seid_share": 0.9999,
+   "seids": 18174,
    "tickers": 21089
   },
   "factors/coefficients": {
@@ -2767,8 +2767,8 @@
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 9494556,
-   "seid_share": 0.989,
-   "seids": 17969,
+   "seid_share": 0.9999,
+   "seids": 18174,
    "tickers": 21089
   },
   "factors/model_metrics": {
@@ -19979,8 +19979,8 @@
    "measured_on": "2026-12-23",
    "read_from": "date tree",
    "rows": 9515654,
-   "seid_share": 0.9889,
-   "seids": 17973,
+   "seid_share": 0.9999,
+   "seids": 18177,
    "tickers": 21098
   },
   "ratios/relative": {
@@ -20371,8 +20371,8 @@
    "measured_on": "2026-12-23",
    "read_from": "date tree",
    "rows": 9515654,
-   "seid_share": 0.9889,
-   "seids": 17973,
+   "seid_share": 0.9999,
+   "seids": 18177,
    "tickers": 21098
   },
   "risks": {

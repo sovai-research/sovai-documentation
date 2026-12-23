@@ -118,9 +118,9 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | Dataset | Rows with a SEID | Different SEIDs | How it is matched | Share of matches that are right |
 |---|--:|--:|---|---|
 | [Daily stock prices](../realtime-datasets/schema/market-prices.md) | 99.9% | 18,177 | from the ticker and date | not checked |
-| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 98.8% | 16,690 | from the ticker and date | not checked |
-| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 98.9% | 17,973 | from the ticker and date | not checked |
-| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 98.9% | 17,969 | from the ticker and date | not checked |
+| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 99.9% | 17,711 | from the ticker and date | not checked |
+| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 99.9% | 18,177 | from the ticker and date | not checked |
+| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 99.9% | 18,174 | from the ticker and date | not checked |
 | [Price breakout](../realtime-datasets/schema/breakout.md) | 99.8% | 5,348 | from the ticker and date | not checked |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 98.9% | 14,122 | from the ticker | not checked |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 100% | 17,681 | from the ticker and date | not checked |

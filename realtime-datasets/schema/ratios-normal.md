@@ -16,8 +16,8 @@ One row per company and week: price, volume, market capitalisation and 88 ratios
 | **History** | 1998-01-02 to 2026-12-18 |
 | **Rows** | 9,515,654 |
 | **Tickers** | 21,098 |
-| **Companies and organisations (SEIDs)** | 17,973 |
-| **Rows with a SEID** | 98.9% |
+| **Companies and organisations (SEIDs)** | 18,177 |
+| **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |

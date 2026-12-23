@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: accounting, ratios and factors**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-23**
 
 The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
 
@@ -22,6 +22,7 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **`total_nonoperating_assets` is now cash and investments.** Before, it held long-term operating assets. With `total_operating_assets` it now adds up to total assets.
 * **`dividends_total`** is now in the reporting currency.
 * **A late company has missing weeks:** its rows stop 13 weeks after its next report was due and come back when it files. Before, those weeks were filled.
+* **More rows:** 9,162,270 for 17,936 tickers. Before, there were 8,529,644 for 17,121.
 
 [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md)
 

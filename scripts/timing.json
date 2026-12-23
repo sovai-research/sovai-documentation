@@ -17,7 +17,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -31,6 +31,10 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.",
@@ -175,7 +179,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -185,6 +189,10 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.",
@@ -197,7 +205,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -3,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -211,6 +219,10 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.",
