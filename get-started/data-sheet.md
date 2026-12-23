@@ -29,16 +29,16 @@ Counted in the served files on 2026-12-23.
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) (`liquidity/price_improvement` and 1 more) | 2022-11-25 | 2026-12-25 (the date is the Friday after the week it covers) | 2.4 M | 18,454 | 9,487 | 99.7% | weekly |
 | [News by company](../realtime-datasets/schema/news-daily.md) (`news/daily` and 15 more) | 2017-01-01 | 2026-12-20 | 32.8 M | 39,153 | 32,781 | 87.5% | daily |
 | [News by theme](../realtime-datasets/schema/news-sentiment_score.md) (`news/sentiment_score` and 2 more) | 2016-07-01 | 2026-12-20 | 42,075 | - | - | - | daily |
-| [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) (`wikipedia/views`) | 2015-07-31 | 2026-12-19 | 14.7 M | 3,689 | 3,621 | 99.2% | weekly |
-| [Congressional trading](../realtime-datasets/schema/congress.md) (`congress` and 4 more) | 2014-01-03 | 2026-12-17 | 103,779 | 5,174 | 4,299 | 99.3% | daily |
+| [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) (`wikipedia/views`) | 2015-07-31 | 2026-12-19 | 14.7 M | 3,689 | 3,633 | 99.4% | weekly |
+| [Congressional trading](../realtime-datasets/schema/congress.md) (`congress` and 4 more) | 2014-01-03 | 2026-12-17 | 103,122 | 5,174 | 4,299 | 99.3% | daily |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) (`spending/awards` and 7 more) | 2007-10-01 | 2026-11-04 | 71.2 M | 7,506 | 466,221 | 97.1% | weekly |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) (`lobbying`) | 2007-07-20 | 2026-12-20 | 1.5 M | 4,382 | 56,918 | 97.8% | daily |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) (`patents/grants`) | 2005-01-04 | 2026-12-15 | 6.2 M | 13,176 | 376,097 | 98.6% | weekly |
 | [Patent applications](../realtime-datasets/schema/patents-applications.md) (`patents/applications`) | 2005-01-06 | 2026-12-17 | 6.2 M | 13,221 | 388,884 | 98.7% | weekly |
 | [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) (`visas/h1b`) | 2007-09-26 | 2026-09-30 | 9.7 M | 9,112 | 421,351 | 98.6% | monthly |
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) (`clinical/trials`) | 1999-09-17 | 2026-12-18 | 672,669 | 2,849 | 34,268 | 99.2% | weekly |
-| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) (`complaints/public`) | 2011-12-01 | 2026-12-20 | 18.3 M | 414 | 442 | 100% | weekly |
-| [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) (`complaints/private`) | 2011-12-01 | 2026-12-19 | 1.7 M | - | 7,505 | 96.7% | weekly |
+| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) (`complaints/public`) | 2011-12-01 | 2026-12-20 | 18.3 M | 403 | 432 | 100% | weekly |
+| [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) (`complaints/private`) | 2011-12-01 | 2026-12-19 | 1.7 M | - | 7,546 | 96.4% | weekly |
 | [Box office](../realtime-datasets/schema/movies-boxoffice.md) (`movies/boxoffice`) | 1997-07-01 | 2026-03-03 | 238,362 | 40 | 293 | 99.3% | stopped, the source has published nothing since 2026-03-03 |
 | [Turing risk index](../realtime-datasets/schema/risks.md) (`risks` and 3 more) | 1960-01-01 (each column is blank until it starts; the total starts in 1965) | 2026-12-23 | 24,464 | - | - | - | daily |
 | [US economic indicators](../realtime-datasets/schema/macro-features.md) (`macro/features` and 1 more) | 1959-02-28 | 2026-11-30 | 814 | - | - | - | monthly |
@@ -129,6 +129,5 @@ corporate risk, bankruptcy, insider trading and short selling keep them too. The
 * Column descriptions on these pages come from the pipeline code. Where the code does not settle a meaning, the page says so.
 * **Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates.
 * **Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample.
-* **657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count.
 * **Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
 * **Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table.
