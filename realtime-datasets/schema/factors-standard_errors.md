@@ -11,7 +11,7 @@ icon: table-columns
 One row per company and week: a rough error figure for each loading in `factors/coefficients`.
 
 {% hint style="warning" %}
-**Old method, will be replaced.** The four regression tables still rest on the old factor scores and on 36 weeks for 26 numbers, and in the first three the column names are shifted by one place. The scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive` are corrected; these tables follow. Do not combine the two.
+**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`.
 {% endhint %}
 
 | | |
@@ -48,7 +48,7 @@ Friday that ends the 36-week window.
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week. The error is a rule of thumb, not a statistical standard error.
+A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week. The error is a rule of thumb, not a statistical standard error.
 
 ## Coverage
 

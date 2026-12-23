@@ -40,7 +40,7 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **`dividend_yield`** now ranks dividends. Before, it was a copy of `price_volatility`.
 * **`low_depreciation_growth`, `current_liquidity` and `low_rnd`** now use their own inputs. Before, each held those of another score.
 * **Blank where the input is unknown.** Before, the score was 50 or the company's own median over all years, later ones included.
-* **Not yet replaced:** `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics` and `factors/model_metrics` still use the old method and the old scores.
+* **Not yet replaced, do not use:** `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics` and `factors/model_metrics` still use the old method and the old scores. In the first three the columns are one place off.
 
 ### **Corrected history: Turing risk index**
 

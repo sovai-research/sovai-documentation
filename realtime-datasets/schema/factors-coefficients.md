@@ -11,7 +11,7 @@ icon: table-columns
 One row per company and week: the company's loading on each of 25 factors, from a regression over the trailing 36 weeks.
 
 {% hint style="warning" %}
-**Old method, will be replaced.** The four regression tables still rest on the old factor scores and on 36 weeks for 26 numbers, and in the first three the column names are shifted by one place. The scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive` are corrected; these tables follow. Do not combine the two.
+**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`.
 {% endhint %}
 
 | | |
@@ -48,7 +48,7 @@ Friday that ends the 36-week window.
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week.
+A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week.
 
 ## Coverage
 
@@ -61,7 +61,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `coef_intercept` belongs to profitability, `coef_profitability` to value, and so on, up to `coef_inflation_persistence`, which holds the intercept. Rename the columns before using them.
-* In the old scores `dividend_yield` was a copy of `price_volatility`, so their loading is split evenly between the two. It sits in `coef_price_volatility` and `coef_short_term_reversal`.
+* In the old scores `dividend_yield` was a copy of `price_volatility`, so one loading is split between the two by chance. It sits in `coef_price_volatility` and `coef_short_term_reversal`.
 * 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
 * In the old scores `solvency` was high for much debt, and `low_depreciation_growth`, `current_liquidity` and `low_rnd` each held the inputs of another score.
 * The factor returns are measured in the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.

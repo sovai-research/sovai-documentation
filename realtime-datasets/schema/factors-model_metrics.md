@@ -11,7 +11,7 @@ icon: table-columns
 One row per company and week: how well the 25 factors explain the company's returns over the trailing 36 weeks.
 
 {% hint style="warning" %}
-**Old method, will be replaced.** The four regression tables still rest on the old factor scores and on 36 weeks for 26 numbers, and in the first three the column names are shifted by one place. The scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive` are corrected; these tables follow. Do not combine the two.
+**Do not use: old method, will be replaced.** The column names in `factors/model_metrics` are right, but the values come from the same old fits as the factor loadings. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical.
 {% endhint %}
 
 | | |
@@ -48,7 +48,7 @@ Friday that ends the 36-week window.
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week.
+A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week.
 
 ## Coverage
 
