@@ -79,6 +79,8 @@ caveats = [
   "A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.",
   "Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.",
   "Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.",
+  "**Set a lower limit for price or size before you form portfolios.** Shares without a real market are in the table. Some are quoted at 0.001 in one week and 0.98 in the next.",
+  "**Do not count these as separate factors:** `momentum`, `momentum_long_term` and `momentum_medium_term` are nearly the same score (correlation 0.97 to 0.99), and so are `cash_flow` and `profitability` (0.97).",
 ]
 example = '''
 df = sov.data("factors/accounting", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -109,6 +111,8 @@ caveats = [
   "`returns` is the return of the same week as the scores, not of the week after. Shift it forward by one week per company before testing a score.",
   "Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.",
   "Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.",
+  "**Set a lower limit for price or size before you form portfolios.** Shares without a real market are in the table. Some are quoted at 0.001 in one week and 0.98 in the next.",
+  "**Do not count these as separate factors:** `momentum`, `momentum_long_term` and `momentum_medium_term` are nearly the same score (correlation 0.97 to 0.99), and so are `cash_flow` and `profitability` (0.97).",
   "The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.",
 ]
 example = '''
@@ -133,6 +137,7 @@ caveats = [
   "A company needs 36 weekly returns in a row.",
   "A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.",
   "Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
+  "**A loading is not a lasting trait of the company.** Loadings of the same company, fitted on two separate periods of three years, hardly agree.",
   "The factor returns are of the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.",
 ]
 example = '''
