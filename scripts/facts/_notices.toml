@@ -11,3 +11,18 @@ text = "**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical 
 id = "macro-returns-months"
 endpoints = '^macro/returns$'
 text = "**Some months appear twice, and the newest row is an unfinished month.** Keep one row per calendar month and drop the newest one before you use `macro/returns`."
+
+[[notice]] # delete when the news matching has been changed to strict names and re-exported
+id = "company-news-names"
+endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
+text = "**Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample."
+
+[[notice]] # delete when congressional_trading has been re-exported with one row per trade
+id = "congress-twice"
+endpoints = '^congress$'
+text = "**Some recent trades appear twice.** The table has about 940 rows too many, a large part of them since October 2026. Keep one row per ticker, member, trade day, direction and amount before you count."
+
+[[notice]] # delete when the spending history has been rebuilt with every transaction
+id = "spending-incomplete"
+endpoints = '^spending/'
+text = "**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending."

@@ -58,7 +58,8 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* For a backtest, treat the history as in-sample. Only rows added after the models were fitted are true forecasts.
+* Treat the history before 2025 as in-sample. Checked on 2026-12-23, the score ranked 2025 and 2026 bankruptcies almost as well as the years the models had seen (AUC 0.90 to 0.91, against 0.93 to 0.98).
+* A company needs about 24 months of history, so new listings enter late: 21 new names in 2025 and none so far in 2026.
 * The models are not retrained. They are the last fits of the original producer, from early 2026.
 * The CNN and encoder scores were last produced for 2026-01-31. After that both columns hold the average of the other members (the CNN one halved), so they carry no information of their own.
 * `probability_fundamental` and `sans_market` were last produced for 2025-09-30 and are empty afterwards.

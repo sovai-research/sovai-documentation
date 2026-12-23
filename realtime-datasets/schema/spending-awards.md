@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per contract award in its latest known state: the most it can be worth, when the work runs, and who won it.
 
+{% hint style="warning" %}
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("spending/awards")` |

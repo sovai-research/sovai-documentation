@@ -73,7 +73,7 @@ The data is stored in a newer layout than this version of the SDK can read. Upgr
 class DataReadError(Exception)
 ```
 
-In the release after 0.2.88. The data exists but could not be downloaded, because of a network or storage failure. An empty DataFrame therefore always
+From version 0.3.0. The data exists but could not be downloaded, because of a network or storage failure. An empty DataFrame therefore always
 means that no rows match.
 
 ***
@@ -84,10 +84,10 @@ means that no rows match.
 class SovaiDataWarning(UserWarning)
 ```
 
-In the release after 0.2.88. The read was answered, but not exactly as asked: a ticker is unknown, has no rows, or was found under another ticker. To turn these into errors:
+From version 0.3.0. The read was answered, but not exactly as asked: a ticker is unknown, has no rows, or was found under another ticker. To turn these into errors:
 
 ```python
-# New after 0.2.88
+# New in 0.3.0
 import warnings
 import sovai
 

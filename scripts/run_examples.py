@@ -11,7 +11,7 @@ usage:
 Run it with the Python that has `sovai[full]` installed (Python 3.11+). Each block is
 written to the output as one JSON line with ok, error, seconds and what it drew; a
 summary per page is printed at the end. Signatures (a `def` or `class` line without a body)
-are not run. A block with the comment `# New after 0.2.88` is skipped on a release that
+are not run. A block with the comment `# New in 0.3.0` is skipped on a release that
 does not have it yet. MAXGB (default 9) and PAGE_TIMEOUT (default
 1800 s) set the per-page limits.
 """
@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = re.compile(r"^\s*([!%]|pip |sov\.(token_auth|basic_auth|read_key)\()")
 
 
-NEW = "# New after 0.2.88"
+NEW = "# New in 0.3.0"
 
 
 def not_an_example(block, sov):

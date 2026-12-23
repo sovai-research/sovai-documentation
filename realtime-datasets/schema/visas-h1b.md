@@ -62,7 +62,7 @@ Matched by name, because the files carry no company ID. The employer name is cle
 * `case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.
 * Missing numbers are stored as 0 and missing text as an empty string. A 0 in a wage, in `prevailing_wage`, in `naics_code` or in a worker count can mean not reported. Drop zeros before you average.
 * `predicted_pay` is not a prediction. It is the middle of the offered pay range.
-* Pay is in the unit named by `wage_unit_of_pay` and is not turned into yearly pay. Filers' mistakes, such as a yearly wage marked as hourly, are kept.
+* Pay is in the unit named by `wage_unit_of_pay` and is not turned into yearly pay. Filers' mistakes, such as a yearly wage marked as hourly, are kept: 114 rows show pay above 10 million dollars.
 * `subsidiary_name` is one company name of the matched group. It can be a different subsidiary from the one that applied. Use `employer_name` for the applicant.
 * `similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.
 * Company links use today's names and today's knowledge of who owns whom, also for old applications.

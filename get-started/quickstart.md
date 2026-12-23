@@ -11,7 +11,7 @@ You need an API key. To ask for one, see [sov.ai](https://sov.ai) or email [d.sn
 To use Sovai's python module you can install `sovai`.
 
 ```
-pip install sovai[full]
+pip install "sovai[full]"
 ```
 
 {% hint style="success" %}

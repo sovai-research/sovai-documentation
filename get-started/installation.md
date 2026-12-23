@@ -8,7 +8,7 @@
 
 ### Full package
 
-<pre><code><strong>pip install sovai[full]
+<pre><code><strong>pip install "sovai[full]"
 </strong></code></pre>
 
 {% hint style="success" %}
@@ -30,7 +30,7 @@ sov.data("bankruptcy")
 
 ## Environment
 
-* Python 3.10 or later (`pip install sovai[full]` needs Python 3.11 or later for the time-series feature extraction and SEC filing tools)
+* Python 3.10 or later (`pip install "sovai[full]"` needs Python 3.11 or later for the time-series feature extraction and SEC filing tools)
 * A 64-bit version of Linux, macOS or Windows
 
 In order to avoid potential conflicts with other packages, it is strongly recommended to use a virtual environment, e.g. [python3 virtualenv](https://docs.python.org/3/tutorial/venv.html).
@@ -53,3 +53,5 @@ python -m ipykernel install --user --name yourenvname --display-name "display-na
 ## Dependencies
 
 `pip` installs everything that is needed. The full list is on [PyPI](https://pypi.org/project/sovai/).
+
+From version 0.3.0, `pip install sovai` brings only what is needed to read data, 15 packages instead of 135. Plots, reports and the analysis methods need `sovai[full]`.

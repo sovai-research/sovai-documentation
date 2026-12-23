@@ -1,5 +1,10 @@
 # Overall Explainers
 
+{% hint style="info" %}
+The explanations come from Google Gemini. In 0.2.88 they no longer work, because the service that handed out access is gone. From version 0.3.0 they use your own key: set the environment variable `GEMINI_API_KEY`. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
+{% endhint %}
+
+
 Overall Explainers Module
 
 **Module:** `sovai.extensions.overall_explainers`

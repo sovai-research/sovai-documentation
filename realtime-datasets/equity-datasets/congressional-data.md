@@ -9,6 +9,10 @@ icon: users-between-lines
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Some recent trades appear twice.** The table has about 940 rows too many, a large part of them since October 2026. Keep one row per ticker, member, trade day, direction and amount before you count.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-17 | 104,722 | 5,174 | 99.1% |

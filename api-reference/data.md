@@ -18,7 +18,7 @@ month = sov.data("breakout", start_date="2026-11-01", end_date="2026-11-30")
 ```
 
 {% hint style="info" %}
-Lines marked **new** are in the release after 0.2.88. Check yours with `sovai.__version__`.
+Lines marked **new** come with version 0.3.0. Check yours with `sovai.__version__`.
 {% endhint %}
 
 ## `data()`

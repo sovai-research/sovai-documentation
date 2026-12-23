@@ -54,6 +54,7 @@ Attached by matching the organisation name printed on the document to SovAI's li
 
 ## Before you use it
 
+* Early years are partial. The table holds 29% of the applications the USPTO published in 2006, 57% in 2010, 84% in 2014 and 95% in 2025. Use it from 2014.
 * Only one organisation is linked per document: the first assignee with an organisation name, or the first applicant when there is none. Co-owners are not shown.
 * Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.
 * Patents sold or reassigned after publication stay with the organisation printed on the document.

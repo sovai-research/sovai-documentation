@@ -6,7 +6,7 @@ description: >-
 # Company Identifiers
 
 {% hint style="info" %}
-These functions are in the release after 0.2.88. Check yours with `sovai.__version__`.
+These functions come with version 0.3.0. Check yours with `sovai.__version__`.
 {% endhint %}
 
 [SEID](../get-started/seid.md) is SovAI's permanent ID for one organisation. These functions turn any identifier into a SEID, look an
@@ -23,7 +23,7 @@ The SEID of a ticker, company name, CIK, LEI, ISIN, CUSIP or FIGI. One identifie
 Series indexed by what you asked for.
 
 ```python
-# New after 0.2.88
+# New in 0.3.0
 import sovai as sov
 
 sov.seid("AAPL")                                      # 'SEID_EQK57WHPFGCCX3'
@@ -47,7 +47,7 @@ One row per company with `seid`, `name`, `ticker`, `cik`, `lei`, `isin`, `figi`,
 A single name is searched for, former names included. In a list, names must match exactly.
 
 ```python
-# New after 0.2.88
+# New in 0.3.0
 sov.entities("facebook", limit=3)                     # Meta Platforms, found under its former name
 sov.entities(["AAPL", "SEID_KPP7ADCQZKVZZ0"])
 ```
@@ -68,7 +68,7 @@ One row per link: `seid`, `name`, `ticker`, `country`, `valid_from` and `valid_t
 (why the link is there, such as `listed_in_latest_filing`). `include_ended=True` adds links that have ended.
 
 ```python
-# New after 0.2.88
+# New in 0.3.0
 units = sov.subsidiaries("LMT")
 owner = sov.parent(units["seid"].iloc[0])             # Lockheed Martin
 ```

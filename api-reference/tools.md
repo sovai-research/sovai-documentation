@@ -32,6 +32,8 @@ def code(prompt = 'get bankruptcy data for Tesla', verbose = False, run = False)
 
 ### `sec_graph()`
 
+Uses OpenAI with your own key: set the environment variable `OPENAI_API_KEY`.
+
 ```python
 def sec_graph(
     ticker: str = 'AAPL',

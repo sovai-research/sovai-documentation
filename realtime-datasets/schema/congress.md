@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per reported trade by a member of the US House or Senate: who traded, which stock, buy or sell, the reported amount, the trade day and the filing day.
 
+{% hint style="warning" %}
+**Some recent trades appear twice.** The table has about 940 rows too many, a large part of them since October 2026. Keep one row per ticker, member, trade day, direction and amount before you count.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("congress")` |

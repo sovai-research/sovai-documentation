@@ -62,11 +62,11 @@ A ticker works there too and is turned into its SEID. An ID that is not known re
 
 ## Look one up
 
-The release after 0.2.88 turns any identifier into a SEID, reads every dataset that has a `seid` column by SEID, and lists subsidiaries. Check your
+Version 0.3.0 turns any identifier into a SEID, reads every dataset that has a `seid` column by SEID, and lists subsidiaries. Check your
 version with `sovai.__version__`.
 
 ```python
-# New after 0.2.88
+# New in 0.3.0
 sov.seid("AAPL")                                 # 'SEID_EQK57WHPFGCCX3'
 sov.seid(["AAPL", "0000789019", "US0378331005"]) # a ticker, a CIK and an ISIN
 sov.seid("FB", date="2015-06-30")                # who used the ticker on that day
@@ -82,7 +82,7 @@ A retired ID keeps working there: it is read as the one that replaced it. See [C
 
 <!-- BEGIN GENERATED: SEID LIST -->
 
-The list behind SEID held **3,251,474 records** on 2026-12-23, 2,559,599 of them with a name. 73,210 have a ticker of their own, live or delisted, and 549,683 are tied to a listed parent. 459,670 are known by their government contractor ID (UEI). The rest are private companies and other organisations that appear in the filings. 38,641 duplicate IDs have been retired so far; each one points to the ID that replaced it.
+The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them with a name. 73,199 have a ticker of their own, live or delisted, and 549,683 are tied to a listed parent. 461,884 are known by their government contractor ID (UEI). The rest are private companies and other organisations that appear in the filings. 38,706 duplicate IDs have been retired so far; each one points to the ID that replaced it.
 
 <!-- END GENERATED: SEID LIST -->
 
@@ -116,37 +116,42 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 
 | Dataset | Rows with a SEID | Different SEIDs | How it is matched | Share of matches that are right |
 |---|--:|--:|---|---|
-| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 98.8% | 16,690 | from the ticker and date | not measured yet |
-| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 98.9% | 17,973 | from the ticker and date | not measured yet |
-| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 98.9% | 17,969 | from the ticker and date | not measured yet |
-| [Price breakout](../realtime-datasets/schema/breakout.md) | 99.8% | 5,348 | from the ticker and date | not measured yet |
-| [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 98.9% | 14,122 | from the ticker | not measured yet |
-| [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 98.9% | 17,973 | from the ticker and date | not measured yet |
-| [Insider trading](../realtime-datasets/schema/insider-trading.md) | 99.1% | 8,711 | from the ticker and date | not measured yet |
-| [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 99.5% | 4,033 | from the ticker and date | not measured yet |
-| [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 99.9% | 12,257 | from the ticker and date | not measured yet |
-| [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not measured yet |
-| [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | not measured yet |
-| [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.2% | 3,621 | from the ticker and date, then Wikidata identifiers | not measured yet |
-| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.1% | 4,267 | from the ticker | not measured yet |
-| [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | not measured yet |
-| [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | not measured yet |
-| [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | not measured yet |
-| [Patent applications](../realtime-datasets/schema/patents-applications.md) | 98.7% | 388,884 | by organisation name | not measured yet |
-| [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.6% | 421,351 | by employer name | not measured yet |
-| [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | not measured yet |
-| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 442 | by company name | not measured yet |
-| [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.7% | 7,505 | by company name | not measured yet |
-| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 292 | from the distributor's ticker | not measured yet |
+| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 98.8% | 16,690 | from the ticker and date | not checked |
+| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 98.9% | 17,973 | from the ticker and date | not checked |
+| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 98.9% | 17,969 | from the ticker and date | not checked |
+| [Price breakout](../realtime-datasets/schema/breakout.md) | 99.8% | 5,348 | from the ticker and date | not checked |
+| [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 98.9% | 14,122 | from the ticker | not checked |
+| [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 98.9% | 17,973 | from the ticker and date | not checked |
+| [Insider trading](../realtime-datasets/schema/insider-trading.md) | 99.1% | 8,711 | from the ticker and date | not checked |
+| [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 99.5% | 4,033 | from the ticker and date | not checked |
+| [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 99.9% | 12,257 | from the ticker and date | not checked |
+| [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
+| [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026, against ticker history |
+| [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.2% | 3,621 | from the ticker and date, then Wikidata identifiers | not checked |
+| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.1% | 4,267 | from the ticker | 96.7% of rows, against ticker history |
+| [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
+| [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
+| [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |
+| [Patent applications](../realtime-datasets/schema/patents-applications.md) | 98.7% | 388,884 | by organisation name | not checked |
+| [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.6% | 421,351 | by employer name | 98.0% (94.3 to 99.3) |
+| [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | 97.3% (93.3 to 99.0) |
+| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 442 | by company name | 100% in the sample (97.5 to 100) |
+| [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.7% | 7,505 | by company name | not checked |
+| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 292 | from the distributor's ticker | not checked |
+
+How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
+organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In congressional trades and
+company news, the rows were compared with a dated record of ticker changes. `short/volume`, checked in the same way, is right in 96.5% of rows. "Not checked" means that no sample has been
+checked yet.
 
 <!-- END GENERATED: SEID COVERAGE -->
 
 ## Known problems
 
-* **Some ticker dates are off.** The list ends Meta's use of `FB` at 2021-10-28, when the company changed its name, instead of June 2022. A corrected list is being prepared.
+* **Some ticker dates are off.** Asked for a day between 2021-10-28 and June 2022, `sov.seid("FB", date=...)` names the wrong company instead of Meta. The company list has the right dates since 2026-12-23; the look-up does not use them yet.
 * **Old rows under a reused ticker.** In congressional trading and company news, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-23: for tickers that changed hands, 63.5% of congressional rows and 62.8% of news rows from the earlier period name the right company, against 99% or more in
   insider trading, bankruptcy and short selling.
 * **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
-* **Lobbying clients that share a filing number.** About 48,000 of 1.5 million rows name the wrong organisation.
-* **Prices.** `market/prices` and `market/closeadj` have no SEID. Join them on `ticker` and `date`. Reading them with `seids=`, in the release after 0.2.88, adds it.
+* **Lobbying clients that share a client number.** 48,347 rows, about 3%, name the wrong organisation. The cause is fixed; the served rows change at the next export.
+* **Prices.** `market/prices` and `market/closeadj` have no SEID. Join them on `ticker` and `date`. Reading them with `seids=`, from version 0.3.0, adds it.

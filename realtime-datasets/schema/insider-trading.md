@@ -58,6 +58,7 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 ## Before you use it
 
+* The market impact columns are wrong for companies that split their shares later: the shares and price of the day are compared with a price adjusted for splits that had not happened yet. This touches 17% of the trades behind them. Counts of trades are not affected.
 * Do not backtest `flow_prediction` on served history. The model has already seen those outcomes. Record new weeks as they arrive instead.
 * Many ratio columns are 0.5 for almost every row. Some need a filing in each of 52 consecutive weeks, and any column with little variation is replaced by the neutral value 0.5. Check the spread of a column before you use it.
 * 0.5 also stands for missing data.

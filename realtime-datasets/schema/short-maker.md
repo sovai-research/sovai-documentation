@@ -36,7 +36,7 @@ df[["short_interest", "short_percentage", "over_shorted"]].tail()
 
 Friday that closes the week. Short interest is not the position on that Friday. It is the latest settlement figure that is at least 15 days old, carried forward until the next one.
 
-**When a row is known.** Short interest is safe: each settlement enters on a Friday 15 to 21 days after its settlement date, which allows for publication. `short_prediction`, `over_shorted` and `over_shorted_chg` are not point-in-time, because the model is fitted on the whole history at once, later weeks included.
+**When a row is known.** `short_interest` is safe: each settlement enters on a Friday 15 to 21 days after its settlement date, which allows for publication. `short_percentage` is not, for companies that split later: 17% of rows compare the count of that day with a share count adjusted for splits that had not happened yet. `short_prediction`, `over_shorted` and `over_shorted_chg` are not point-in-time, because the model is fitted on the whole history at once, later weeks included.
 
 **Can history change?** Yes, every refresh. The model is fitted again on all rows, so every past `short_prediction` and `over_shorted` value changes, at times clearly. `short_percentage` and `short_interest` change only when their inputs do.
 

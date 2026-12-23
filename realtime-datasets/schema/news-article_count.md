@@ -14,6 +14,10 @@ One row per company and day with a single measure: how many name-and-article mat
 **Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates.
 {% endhint %}
 
+{% hint style="warning" %}
+**Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("news/article_count")` |

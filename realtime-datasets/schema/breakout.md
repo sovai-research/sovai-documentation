@@ -58,7 +58,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Treat the history as in-sample. The models were fitted once on past prices of the same companies and are not retrained. The code does not record the fit date, so the start of the true out-of-sample period is unknown.
+* Treat the history as in-sample. The models were fitted once, on prices up to 7 April 2026, and are not retrained. Only scores after that day are out of sample.
 * Drop the latest 56 trading days of `target` and `future_returns` before measuring accuracy. They hold fixed placeholders (1 and 0), not results.
 * The level of `prediction` is too low to read as a probability. The original training code left out cases where the stock gained 5% or more over the next 56 days, so the scores rank stocks but do not say how often they rise.
 * `bottom_prediction` and `top_prediction` are the range of the eight models. They are not a confidence interval.

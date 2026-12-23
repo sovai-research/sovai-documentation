@@ -317,7 +317,7 @@ def seid_table(data: dict[str, Any]) -> str:
             continue
         q = quality.get("dataset", {}).get(item["main"], {})
         lines.append(f"| [{item['name']}](../realtime-datasets/schema/{slug(item['main'])}.md) | {share(m['seid_share'])} | {num(m['seids'])} "
-                     f"| {item['match']} | {cell(q.get('precision', 'not measured yet'))} |")
+                     f"| {item['match']} | {cell(q.get('precision', 'not checked'))} |")
     if quality.get("note"):
         lines += ["", quality["note"].strip()]
     return "\n".join(lines)

@@ -22497,11 +22497,11 @@
  "seid_list": {
   "listed_parent": 549683,
   "measured_on": "2026-12-23",
-  "named": 2559599,
+  "named": 2571062,
   "new_owner": 29553,
-  "own_ticker": 73210,
-  "records": 3251474,
-  "retired": 38641,
-  "with_uei": 459670
+  "own_ticker": 73199,
+  "records": 3262857,
+  "retired": 38706,
+  "with_uei": 461884
  }
 }

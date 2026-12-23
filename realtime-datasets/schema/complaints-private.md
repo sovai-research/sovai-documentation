@@ -53,6 +53,7 @@ Attached by matching the company name when SovAI's entity list knows the organis
 
 ## Before you use it
 
+* The newest days fill up slowly. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old. Leave out the last 15 days when you count.
 * `culpability_score` looks ahead. It is trained on how the company responded, whether it was on time and whether the consumer disputed the answer, which are all known only after `date`. It is also scored on the same complaints it was trained on.
 * The CFPB stopped publishing the consumers' own texts between late August and mid October 2026, for the whole database. Older texts are carried over from an earlier copy that ends on 2026-04-10. Newer complaints have none.
 * A complaint without a text has a `complaint_score` of exactly 0. That is a filler, not a neutral reading, and it pulls `total_risk_rating` towards zero. Filter on `consumer_complaint_narrative` before you use either.

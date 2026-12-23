@@ -38,6 +38,14 @@ us_series_code = "First two digits of the application number."
 file_name = "Name of the USPTO weekly file the row was read from."
 
 [endpoints."patents/applications"]
+caveats = [
+  "Early years are partial. The table holds 29% of the applications the USPTO published in 2006, 57% in 2010, 84% in 2014 and 95% in 2025. Use it from 2014.",
+  "Only one organisation is linked per document: the first assignee with an organisation name, or the first applicant when there is none. Co-owners are not shown.",
+  "Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.",
+  "Patents sold or reassigned after publication stay with the organisation printed on the document.",
+  "`country` is the country of the filing office, so it does not tell you where the company is based. `naics` is not in the source files and is empty in rows built by the current pipeline.",
+  "Always pass `tickers=`. The full text makes the table very large.",
+]
 title = "US patent applications"
 what = "One row per published US patent application: its title, abstract, claims and full text, with the company that filed it. Use it to follow what companies are working on before a patent is granted."
 date_means = "The date the USPTO published the application. The application was filed earlier, often more than a year before, on `file_date`."

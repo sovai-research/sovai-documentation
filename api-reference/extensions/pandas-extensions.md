@@ -23,23 +23,33 @@ class CustomDataFrame(pd.DataFrame)
 ```python
 def filter(
     self,
-    conditions: Union[str, List[str]],
+    conditions=None,
     verbose: bool = False,
+    *,
+    items=None,
+    like=None,
+    regex=None,
+    axis=None,
 ) -> CustomDataFrame
 ```
 
-Filter the DataFrame based on given conditions.
+Keep the companies whose newest figures meet every condition. This works from version 0.3.0; in 0.2.88 the file behind it is no longer available.
+
+```python
+# New in 0.3.0
+import sovai as sov
+
+breakout = sov.data("breakout")
+large_low_debt = breakout.filter(["market_cap > 10b", "debt_ratio < 0.5"])
+```
 
 **Parameters**
 
-| Parameter    | Type                    | Description                                                      |
-| ------------ | ----------------------- | ---------------------------------------------------------------- |
-| `conditions` | `Union[str, List[str]]` | A string or list of strings describing the filtering conditions. |
-| `verbose`    | `bool`                  | If True, print detailed information about the filtering process. |
-
-**Returns**
-
-: A filtered CustomDataFrame.
+| Parameter | What it does |
+|---|---|
+| `conditions` | A condition such as `"market_cap > 10b"`, several joined by `and`, or a list. The figures are the columns of `accounting/weekly` and `ratios/normal`; your table does not need them. `k`, `m`, `b` and `%` are understood. `market_cap` is in millions of dollars. |
+| `verbose` | Print how many companies each condition leaves. |
+| `items`, `like`, `regex`, `axis` | As in `pandas.DataFrame.filter`, which selects columns by name. |
 
 ***
 
@@ -49,17 +59,8 @@ Filter the DataFrame based on given conditions.
 def merge_data(self, column: str) -> CustomDataFrame
 ```
 
-Merge the current DataFrame with the combined DataFrame based on ticker and a specified column.
-
-**Parameters**
-
-| Parameter | Type  | Description                                      |
-| --------- | ----- | ------------------------------------------------ |
-| `column`  | `str` | The column from the combined DataFrame to merge. |
-
-**Returns**
-
-: A new CustomDataFrame with the merged data.
+Add one column: each company's newest figure from `accounting/weekly` or `ratios/normal`, for example `"market_cap"`. This works from version 0.3.0; in 0.2.88
+the file behind it is no longer available. The figure is today's, so do not use it to select companies in a backtest.
 
 ***
 

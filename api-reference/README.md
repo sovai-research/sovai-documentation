@@ -12,7 +12,7 @@ Every public function, class, and module is documented with its signature, param
 | --------------------------------------------------------------- | --------------------------------------- |
 | [`sov.data()`](data.md)       | Read any of the served datasets         |
 | [`sov.datasets()`, `sov.schema()`](sovai.md) | List the datasets and their columns |
-| [`sov.seid()`, `sov.entities()`](identifiers.md) | Look companies up (after 0.2.88) |
+| [`sov.seid()`, `sov.entities()`](identifiers.md) | Look companies up (from 0.3.0) |
 | [`sov.plot()`](plots.md)      | Generate pre-built visualizations       |
 | [`sov.report()`](reports.md)  | Generate analytical reports             |
 | [`sov.compute()`](compute.md) | Run computations on data                |

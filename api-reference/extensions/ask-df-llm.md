@@ -1,5 +1,10 @@
 # Ask Df Llm
 
+{% hint style="warning" %}
+Removed in version 0.3.0. In 0.2.88 the module is still there, but the online service behind it no longer answers.
+{% endhint %}
+
+
 API reference for sovai.extensions.ask\_df\_llm
 
 **Module:** `sovai.extensions.ask_df_llm`

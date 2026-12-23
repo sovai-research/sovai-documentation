@@ -10,6 +10,10 @@ icon: file-signature
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`spending/awards`](../schema/spending-awards.md) | 2007-10-01 to 2026-11-04 | 71,246,514 | 7,506 | 97.1% |
