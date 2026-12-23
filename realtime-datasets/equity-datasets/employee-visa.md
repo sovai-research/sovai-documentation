@@ -46,7 +46,7 @@ df_visa = sov.data("visas/h1b", start_date="2010-01-01", tickers=["MSFT","TSLA"]
 
 This dataset encompasses detailed records from labor condition applications, which are indicative of employment patterns within companies that hire foreign workers under various temporary visa categories in the United States. It provides a comprehensive view of job positions, wages, and employment periods.
 
-Pay is in the unit that the filer named in `wage_unit_of_pay`, from an hour to a year. Bring it to one unit before you compare or average.
+To compare or average pay, use `yearly_pay`. The other pay columns are in the unit that the filer named, from an hour to a year.
 
 ## Columns
 
@@ -54,7 +54,7 @@ Pay is in the unit that the filer named in `wage_unit_of_pay`, from an hour to a
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`visas/h1b`](../schema/visas-h1b.md): Work visa applications (H-1B, H-1B1, E-3) (44 columns)
+* [`visas/h1b`](../schema/visas-h1b.md): Work visa applications (H-1B, H-1B1, E-3) (45 columns)
 
 <!-- END GENERATED: COLUMNS -->
 
