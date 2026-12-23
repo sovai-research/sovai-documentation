@@ -151,7 +151,6 @@ checked yet.
 
 ## Known problems
 
-* **Some ticker dates are off.** Asked for a day between 2021-10-28 and June 2022, `sov.seid("FB", date=...)` names the wrong company instead of Meta. The company list has the right dates since 2026-12-23; the look-up does not use them yet.
 * **Old rows under a reused ticker.** In congressional trading and company news, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-23: for tickers that changed hands, 63.5% of congressional rows and 62.8% of news rows from the earlier period name the right company, against 99% or more in
   insider trading, bankruptcy and short selling.
