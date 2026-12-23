@@ -7,27 +7,29 @@ icon: traffic-light-slow
 
 # Government Traffic
 
-{% hint style="warning" %}
-This dataset is not currently updated: the data ends on 2026-03-02. Updates resume when its new pipeline is switched on.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 2600+ government domains, available from 2017-04-25 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`government/traffic/agencies`](../schema/government-traffic-agencies.md) | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
+| [`government/traffic/domains`](../schema/government-traffic-domains.md) | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 
-`Tutorials` are the best documentation — [<mark style="color:blue;">`Government Traffic Analysis Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Government%20Internet.ipynb)
+**Frequency.** Daily rows. The refresh is started by hand, not on a schedule.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 ## Description
 
-This dataset provides web traffic data for U.S. government agencies and domains, offering insights into public engagement with government websites.
+Visits to US government websites, by website and by agency. Every value is a **7-day average**, not the visits of that day, and the website table holds **surviving sites only**: a site that stops reporting loses its whole history. Studies of past traffic see only the survivors.
 
-It enables analysis of traffic trends, inter-agency comparisons, and patterns of citizen interaction with government online resources.
+Use it to follow demand for public services such as tax filing, benefits, weather or travel.
 
 ## Data Access
 
 ```python
 import sovai as sov
-sov.token_auth(token="your_token_here")
 
 # Agency-level traffic data
 df_agencies = sov.data("government/traffic/agencies")
@@ -37,6 +39,17 @@ df_domains = sov.data("government/traffic/domains")
 ```
 
 <figure><img src="../../.gitbook/assets/government_traffic_1 (2).png" alt=""><figcaption></figcaption></figure>
+
+## Columns
+
+<!-- BEGIN GENERATED: COLUMNS -->
+
+Every column with its type, unit and meaning, what the date means, and when a row is known:
+
+* [`government/traffic/agencies`](../schema/government-traffic-agencies.md): Government website traffic, by agency (76 columns)
+* [`government/traffic/domains`](../schema/government-traffic-domains.md): Government website traffic, by website (2879 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ### Dataset Contents
 

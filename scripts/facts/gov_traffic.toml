@@ -1,0 +1,51 @@
+title = "US government website traffic"
+source = "Daily visits to US government websites from the Digital Analytics Program of the General Services Administration, the data behind analytics.usa.gov. SovAI adds up the visits, fills gaps and smooths them. Dates before 2026-02-01 come from an earlier build of the same dataset and are frozen."
+date_means = "Calendar day. The value on a day is the average of that day and the six days before it."
+available = "Two to three days after `date`. Agencies report a day at different speeds, so the newest days are held back until nearly all the usual agencies are in."
+revisions = "Yes, from 2026-02-01 on. The last seven days are fetched again on each refresh and every later value is calculated again. Earlier dates keep their values."
+frequency = "Daily rows. The refresh is started by hand, not on a schedule."
+seid = "None. The columns are websites and agencies, not companies, so there is no ticker either."
+code = [
+  "src/pipelines/gov_traffic/stages/_dap.py",
+  "src/pipelines/gov_traffic/stages/_transform.py",
+  "src/pipelines/gov_traffic/stages/step2_build.py",
+  "src/pipelines/gov_traffic/contracts/schema.py",
+]
+
+[columns]
+date = "Calendar day the seven-day average ends on."
+
+[endpoints."government/traffic/domains"]
+title = "Government website traffic, by website"
+what = "One row per day and one column per government website: average daily visits over the last seven days (a 7-day average, not the visits of the day), for surviving sites only. Useful for watching demand for public services, such as tax filing, benefits or travel."
+coverage = "Websites of agencies in the Digital Analytics Program that still had visits on the newest days. A website that takes part but has closed or stopped reporting is not shown."
+caveats = [
+  "The website list looks ahead. Only sites with visits on one of the two newest days are kept, and a site that drops out loses its whole history. Studies of past traffic see only the survivors.",
+  "The set of columns and their order change between refreshes. Select columns by name.",
+  "Missing days inside a series are filled with a straight line between the days around them, so a filled day uses a later value. A gap at the end repeats the last value.",
+  "When several agencies report the same website, their visits are added together.",
+  "The column `(not set)`, where present, holds visits the source could not tie to a website.",
+]
+example = '''
+df = sov.data("government/traffic/domains")
+df[[c for c in df.columns if c.endswith("irs.gov")]].tail()
+'''
+
+[endpoints."government/traffic/domains".patterns]
+'^(?!date$).+$' = "Average daily visits, over the seven days ending on `date`, to the website named by the column."
+
+[endpoints."government/traffic/agencies"]
+title = "Government website traffic, by agency"
+what = "One row per day and one column per US government agency: average daily visits over the last seven days (a 7-day average, not the visits of the day), added up over all of the agency's websites."
+coverage = "US agencies in the Digital Analytics Program. An agency stays in the table once it has appeared."
+caveats = [
+  "Missing days inside a series are filled with a straight line between the days around them, so a filled day uses a later value. A gap at the end repeats the last value.",
+  "The sum covers only the websites an agency has enrolled. A jump can mean a website was added or removed, not that visits changed.",
+]
+example = '''
+df = sov.data("government/traffic/agencies")
+df["veterans-affairs"].tail()
+'''
+
+[endpoints."government/traffic/agencies".patterns]
+'^(?!date$).+$' = "Average daily visits, over the seven days ending on `date`, to all websites of the agency named by the column."

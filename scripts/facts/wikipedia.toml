@@ -1,0 +1,54 @@
+source = "Daily page views from the Wikimedia Pageviews API, for the English Wikipedia article of each company. Companies, tickers and articles are linked through Wikidata. SovAI ranks the views across companies and measures short and long changes in attention. No trained model is used."
+date_means = "The calendar day on which the page was viewed. Weekends and holidays are included."
+available = "Wikimedia publishes a day's views about one to two days later. This dataset is refreshed weekly, on Friday, so a day appears here between a few days and just over a week after it happened."
+revisions = "Small changes each week. Every run fetches the full history again and recomputes all days. View counts rarely change, but a past day's ranks move when companies are added or removed, or when a company's article is corrected."
+frequency = "Daily rows, refreshed once a week on Friday."
+coverage = "Companies that Wikidata records as listed on the NYSE, Nasdaq or a US over-the-counter market, with a ticker and an English Wikipedia article. Companies that have since been delisted are included. Companies without an English article are not."
+seid = "Attached from the ticker, using the dates each company held it. Where the ticker does not settle it, the company identifiers on Wikidata (such as CIK, LEI and ISIN) are used. A ticker later reused by another company is tied to the company the article is about. Empty when neither settles it."
+code = [
+  "src/pipelines/wikipedia/stages/step1_fetch.py",
+  "src/pipelines/wikipedia/stages/step2_normalize.py",
+  "src/pipelines/wikipedia/stages/step3_consolidate.py",
+  "src/pipelines/wikipedia/stages/step4_export.py",
+]
+
+[columns]
+date = "Day on which the page was viewed."
+
+[endpoints."wikipedia/views"]
+title = "Wikipedia attention, daily"
+what = "One row per company and day: how often its English Wikipedia article was viewed, how that ranks against other companies, and whether attention is rising or fading. Use it as a measure of public interest in a company."
+caveats = [
+  "Views include automated traffic. The count covers all agents, so crawlers and bots are in it, on desktop and mobile together.",
+  "The alpha and beta columns are measures of attention. They have nothing to do with market alpha or beta.",
+  "A company's current or last ticker is applied to its whole history. An early row can carry a ticker the company did not have on that day.",
+  "The list of companies is taken from Wikidata as it stands on the day of the run. A company added to Wikidata later appears with its full history, and past ranks shift.",
+  "The first 30 days of each company are left out while the averages settle. Changes count available rows, so a day missing at the source is skipped rather than filled.",
+  "When a page was renamed, views under the older title are added for the days it was in use. Views of redirects and related pages are not counted.",
+]
+example = '''
+df = sov.data("wikipedia/views", tickers=["AAPL", "TSLA"], start_date="2024-01-01")
+df[["views", "relative_views", "search_pressure"]].tail()
+'''
+
+[endpoints."wikipedia/views".columns]
+views = "Number of views of the company's English Wikipedia article that day."
+relative_views = "Percentile rank of `views` among all companies that day. 1 is the most viewed."
+alpha_short = "Short-term momentum in attention: the change over 7 days in the 7-day exponential moving average of `relative_views`, ranked across companies that day."
+beta_short = "Short-term surprise in attention: `relative_views` minus its 7-day exponential moving average, ranked across companies that day."
+alpha_long = "Long-term momentum in attention: the change over 30 days in the 30-day exponential moving average of `relative_views`, ranked across companies that day."
+beta_long = "Long-term surprise in attention: `relative_views` minus its 30-day exponential moving average, ranked across companies that day."
+long_short_alpha = "`alpha_long` minus `alpha_short`. Positive when long-term momentum ranks above short-term momentum."
+long_short_beta = "`beta_long` minus `beta_short`. Positive when the long-term surprise ranks above the short-term one."
+search_pressure = "Overall change in attention: the average of `alpha_short`, `beta_short`, `alpha_long` and `beta_long`, ranked across companies that day. 1 is the strongest rise."
+
+[endpoints."wikipedia/views".units]
+views = "page views per day"
+relative_views = "percentile, 0 to 1"
+alpha_short = "percentile, 0 to 1"
+beta_short = "percentile, 0 to 1"
+alpha_long = "percentile, 0 to 1"
+beta_long = "percentile, 0 to 1"
+search_pressure = "percentile, 0 to 1"
+long_short_alpha = "difference, -1 to 1"
+long_short_beta = "difference, -1 to 1"

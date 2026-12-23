@@ -1,0 +1,87 @@
+title = "Bankruptcy predictions"
+source = "Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models."
+date_means = "Month end. Every row describes the calendar month that ends on `date`."
+available = "After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter on the month they were filed, not the quarter they describe."
+revisions = "Yes. The whole history is rescored by one fixed set of trained models, and those models were fitted on data that includes earlier months. Past probabilities are therefore in-sample, not what the model said at the time. The CNN, encoder and fundamental members are carried from earlier runs and are not rescored."
+frequency = "Monthly rows, refreshed once a month."
+coverage = "US listed companies with prices and filed fundamentals: more than 25 daily prices and more than 23 months of history. Rows stop at the month a bankruptcy is filed."
+seid = "Attached from the ticker."
+caveats = [
+  "For a backtest, treat the history as in-sample. Only rows added after the models were fitted are true forecasts.",
+  "The models are not retrained. They are the last fits of the original producer, from early 2026.",
+  "The CNN and encoder scores were last produced for 2026-01-31. After that both columns hold the average of the other members (the CNN one halved), so they carry no information of their own.",
+  "`probability_fundamental` and `sans_market` were last produced for 2025-09-30 and are empty afterwards.",
+]
+code = [
+  "src/pipelines/vertex_bankruptcy/_sources.py",
+  "src/pipelines/vertex_bankruptcy/stages/_features.py",
+  "src/pipelines/vertex_bankruptcy/stages/step1_features.py",
+  "src/pipelines/vertex_bankruptcy/stages/step2_score.py",
+]
+
+[columns]
+date = "Month end the row describes."
+version = "Date of the model run that produced the row, as the number YYYYMMDD."
+
+[endpoints."bankruptcy"]
+title = "Bankruptcy probability, monthly"
+what = "One row per company and month: the modelled probability of bankruptcy from an ensemble of four models, with each model's own score."
+example = '''
+df = sov.data("bankruptcy", tickers=["MSFT", "TSLA"], start_date="2024-01-01")
+df["probability"].tail()
+'''
+
+[endpoints."bankruptcy".columns]
+probability = "Ensemble probability of bankruptcy: the average of the light, convolution, rocket and encoder scores."
+probability_light = "Score of the calibrated LightGBM model on price and fundamental features."
+probability_convolution = "Score of the convolutional neural network, halved before it enters the average. Not rescored after 2026-01-31."
+probability_rocket = "Score of the MiniRocket time-series model with a logistic head."
+probability_encoder = "Score of the autoencoder-plus-LightGBM model, calibrated. Not rescored after 2026-01-31."
+probability_fundamental = "Score of the model that sees only fundamentals. Not part of the average. Empty after 2025-09-30."
+sans_market = "Companion score of the fundamentals-only model, without market data. Empty after 2025-09-30."
+volatility = "Disagreement between the four models: the standard deviation of their scores."
+multiplier = "`probability` divided by the score of a small reference LightGBM model."
+
+[endpoints."bankruptcy".units]
+probability = "percent"
+probability_light = "percent"
+probability_convolution = "percent"
+probability_rocket = "percent"
+probability_encoder = "percent"
+probability_fundamental = "percent"
+sans_market = "percent"
+volatility = "percentage points"
+multiplier = "ratio"
+
+[endpoints."bankruptcy/shapleys"]
+title = "Bankruptcy model explanations (SHAP), monthly"
+what = "One row per company and month: how much each of the model's 143 inputs pushed the bankruptcy probability up or down. A positive value raises the risk."
+revisions = "Rows up to 2025-09-30 are the original producer's frozen values. Later months are computed once, on the small reference LightGBM model, against a fixed random background of 100 rows."
+caveats = [
+  "The values explain the small reference LightGBM model, not the full ensemble.",
+  "`base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.",
+]
+glossaries = ["sharadar"]
+glossary_prefix = "SHAP contribution of: "
+example = '''
+df = sov.data("bankruptcy/shapleys", tickers=["MSFT"], start_date="2025-01-01")
+df.drop(columns=["seid"]).iloc[-1].astype(float).nlargest(5)
+'''
+
+[endpoints."bankruptcy/shapleys".columns]
+base = "Expected probability before any input is known. Add the SHAP values to it to get the model's probability."
+delay = "SHAP contribution of the filing delay: the days from the end of the fiscal period to the date the report was filed."
+
+[endpoints."bankruptcy/description"]
+title = "Bankruptcy training labels, monthly"
+what = "One row per company and month with the label the models learn from: whether the company went bankrupt within the following 24 months."
+available = "Not point-in-time. The label looks up to 24 months ahead, so it must never be used as a signal."
+revisions = "Yes. A new bankruptcy changes the label of the 24 months before it."
+caveats = ["This is the training target. Using it as a feature in a backtest leaks the future."]
+example = '''
+df = sov.data("bankruptcy/description", tickers=["MSFT"])
+'''
+
+[endpoints."bankruptcy/description".columns]
+target = "1 when a bankruptcy was filed within the 24 months after `date`, otherwise 0."
+id = "Row key: ticker and date joined by an underscore."

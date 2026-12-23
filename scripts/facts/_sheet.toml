@@ -1,0 +1,235 @@
+# The due-diligence sheet: which endpoints make one product row, and the text around the table.
+intro = """
+SovAI serves US company, government and economy data as tables you read from Python or straight from
+object storage. This page is the short version: what there is, how far back it goes, how much of it
+there is, how fresh it is, and how it joins together. Each name links to its full page.
+"""
+
+[[dataset]]
+name = "Daily stock prices"
+main = "market/prices"
+also = ["market/closeadj"]
+refresh = "trading days"
+match = "none"
+
+[[dataset]]
+name = "Accounting values"
+main = "accounting/weekly"
+refresh = "weekly"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Financial ratios"
+main = "ratios/normal"
+also = ["ratios/relative"]
+refresh = "weekly"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Factor signals"
+main = "factors/comprehensive"
+also = ["factors/accounting", "factors/alternative", "factors/coefficients", "factors/standard_errors", "factors/t_statistics", "factors/model_metrics"]
+refresh = "weekly"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Price breakout"
+main = "breakout"
+refresh = "trading days"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Bankruptcy"
+main = "bankruptcy"
+also = ["bankruptcy/description", "bankruptcy/shapleys"]
+refresh = "monthly"
+match = "from the ticker"
+
+[[dataset]]
+name = "Corporate risk"
+main = "corprisk/risks"
+also = ["corprisk/accounting", "corprisk/events", "corprisk/misstatements"]
+refresh = "weekly"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Insider trading"
+main = "insider/trading"
+refresh = "weekly"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Institutional trading (13F)"
+main = "institutional/trading"
+also = ["institutional/flow_prediction"]
+refresh = "twice a quarter"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Short selling"
+main = "short/over_shorted"
+also = ["short/maker", "short/volume"]
+refresh = "weekly"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "Liquidity"
+main = "liquidity/price_improvement"
+ends_note = " (the date is the Friday after the week it covers)"
+also = ["liquidity/market_opportunity"]
+refresh = "weekly"
+match = "from the ticker and date"
+
+[[dataset]]
+name = "News by company"
+main = "news/daily"
+also = ["news/activeness", "news/article_count", "news/associated_companies", "news/associated_people", "news/magnitude", "news/match_quality", "news/negative", "news/polarity", "news/positive", "news/pronouns", "news/relevance", "news/sentiment", "news/tone", "news/within_article", "news/word_count"]
+refresh = "daily"
+match = "by company name, older rows from the ticker"
+
+[[dataset]]
+name = "News by theme"
+main = "news/sentiment_score"
+also = ["news/polarity_score", "news/topic_probability"]
+refresh = "daily"
+match = "none"
+
+[[dataset]]
+name = "Wikipedia attention"
+main = "wikipedia/views"
+refresh = "weekly"
+match = "from the ticker and date, then Wikidata identifiers"
+
+[[dataset]]
+name = "Congressional trading"
+main = "congress"
+also = ["house/documents", "house/hon", "senators", "senators/transactions/scanned"]
+refresh = "daily"
+match = "from the ticker"
+
+[[dataset]]
+name = "Government contracts"
+main = "spending/awards"
+also = ["spending/compensation", "spending/competition", "spending/contracts", "spending/entities", "spending/location", "spending/product", "spending/transactions"]
+refresh = "weekly"
+match = "by organisation name and government identifier (UEI)"
+
+[[dataset]]
+name = "Lobbying"
+main = "lobbying"
+refresh = "daily"
+match = "by client name"
+
+[[dataset]]
+name = "Patent grants"
+main = "patents/grants"
+refresh = "weekly"
+match = "by organisation name"
+
+[[dataset]]
+name = "Patent applications"
+main = "patents/applications"
+refresh = "weekly"
+match = "by organisation name"
+
+[[dataset]]
+name = "Work visas (H-1B)"
+main = "visas/h1b"
+refresh = "monthly"
+match = "by employer name"
+
+[[dataset]]
+name = "Clinical trials"
+main = "clinical/trials"
+refresh = "weekly"
+match = "by sponsor name"
+
+[[dataset]]
+name = "Consumer complaints, listed companies"
+main = "complaints/public"
+refresh = "weekly"
+match = "by company name"
+
+[[dataset]]
+name = "Consumer complaints, unlisted companies"
+main = "complaints/private"
+refresh = "weekly"
+match = "by company name"
+
+[[dataset]]
+name = "Box office"
+main = "movies/boxoffice"
+refresh = "stopped, the source has published nothing since 2026-03-03"
+match = "from the distributor's ticker"
+
+[[dataset]]
+name = "Turing risk index"
+main = "risks"
+starts_note = " (most inputs start later; VIX in 1990)"
+also = ["risks/business", "risks/market", "risks/politics"]
+refresh = "daily"
+match = "none"
+
+[[dataset]]
+name = "US economic indicators"
+main = "macro/features"
+also = ["macro/returns"]
+refresh = "monthly"
+match = "none"
+
+[[dataset]]
+name = "Asset allocation"
+main = "allocation/all"
+ends_note = " (the last 96 months are forecasts)"
+also = ["allocation/returns"]
+refresh = "monthly"
+match = "none"
+
+[[dataset]]
+name = "Government website traffic"
+main = "government/traffic/domains"
+also = ["government/traffic/agencies"]
+refresh = "daily"
+match = "none"
+
+[[section]]
+title = "How it joins together"
+text = """
+Every table about companies or organisations carries `seid`, a permanent ID for one legal organisation,
+listed or private. Checked on 2026-12-23 in all 60 tables that have it: no row holds a retired or unknown
+ID, and large companies (Apple, Meta, Lockheed Martin, JPMorgan and others) have the same ID in every table they
+appear in. A blank `seid` means the organisation could not be named with confidence. `market/prices` and
+`market/closeadj` are keyed on ticker only. See [SEID](seid.md).
+"""
+
+[[section]]
+title = "Point in time"
+text = """
+Read the date before you backtest: it is not the same thing in every table. Each page says what its `date`
+is and when a row is first known. The short version:
+
+* **Usable as dated, with the delay the page gives:** prices, short volume, news from 2026-06-19, wikipedia views.
+* **Dated on the event, known later:** congressional trades, lobbying, contracts, complaints, visas, trials, patents. Use the filing or publication column, or add the delay.
+* **Not known on their date:** accounting values and ratios. Between two filings they move in a straight line towards the next one.
+* **Restated:** contract awards show the latest state of each award; the risk indexes are rescaled over the whole history on every run; economic indicators are today's vintage. Do not treat their history as what was known then.
+* **Model outputs:** the allocation history is in-sample, so it is not a track record, and its last 96 months are forecasts.
+"""
+
+[[section]]
+title = "Delivery"
+text = """
+* **Python:** `pip install sovai`, then `sov.data("<name>")`. Returns pandas or polars.
+* **Files:** Parquet on Cloudflare R2, split by ticker, by date and, where a table has one, by SEID.
+* **Describe:** `sov.datasets()` lists what is served and when it was last built; `sov.schema("<name>")` lists the columns.
+"""
+
+[[section]]
+title = "Known limits"
+text = """
+* Nothing refreshes by itself at the moment (since 2026-12-23): runs are started by hand.
+* 12.5% of company-news rows, all before 2026-06-19, have no `seid`.
+* Rows under a ticker that later moved to another company can name the wrong company in congressional trading and news.
+* Box office stopped in March 2026 with its source.
+* [Earnings surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) is served but not counted above: it stopped at 2026-07-17, has no `seid`, and its earnings columns hold results that were not yet published.
+* Column descriptions on these pages come from the pipeline code. Where the code does not settle a meaning, the page says so.
+"""

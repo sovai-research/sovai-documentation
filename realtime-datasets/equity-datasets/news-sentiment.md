@@ -1,31 +1,55 @@
 ---
 description: >-
-  Two types of news datasets have been developed, one is ticker-matched, and the
-  next is theme-matched.
+  Daily news measures per company since 2017, and news sentiment for 106 themes
+  since 2016.
 icon: newspaper
 ---
 
 # News Sentiment
 
-{% hint style="info" %}
-Data is updated quarterly as data arrives after market close US-EST time.
+<!-- BEGIN GENERATED: FACTS -->
+
+{% hint style="warning" %}
+**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates.
 {% endhint %}
 
-{% hint style="success" %}
-* Dataset contains 2000+ tickers, available from 2017-01-01 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`news/daily`](../schema/news-daily.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/sentiment`](../schema/news-sentiment.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/tone`](../schema/news-tone.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/positive`](../schema/news-positive.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/negative`](../schema/news-negative.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/polarity`](../schema/news-polarity.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/activeness`](../schema/news-activeness.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/magnitude`](../schema/news-magnitude.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/pronouns`](../schema/news-pronouns.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/article_count`](../schema/news-article_count.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/word_count`](../schema/news-word_count.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/match_quality`](../schema/news-match_quality.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/within_article`](../schema/news-within_article.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/relevance`](../schema/news-relevance.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/associated_people`](../schema/news-associated_people.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/associated_companies`](../schema/news-associated_companies.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/sentiment_score`](../schema/news-sentiment_score.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
+| [`news/polarity_score`](../schema/news-polarity_score.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
+| [`news/topic_probability`](../schema/news-topic_probability.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 
-`Tutorials` are the best documentation — [<mark style="color:blue;">`News Sentiment Analaysis Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/News.ipynb)
+**Frequency.** Daily, including weekends. Designed to refresh once a day.
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>News Scrapers, Public Event Data</td></tr><tr><td><strong>Models Used</strong></td><td>Fuzzy Matching</td></tr><tr><td><strong>Model Outputs</strong></td><td>Sentiment Scores</td></tr></tbody></table>
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
+<!-- END GENERATED: FACTS -->
 
+`Tutorials` are the best documentation — [<mark style="color:blue;">`News Sentiment Analysis Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/News.ipynb)
+
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>News Scrapers, Public Event Data</td></tr><tr><td><strong>Models Used</strong></td><td>Company-name matching</td></tr><tr><td><strong>Model Outputs</strong></td><td>Sentiment Scores</td></tr></tbody></table>
 
 ## Description
 
 This dataset provides comprehensive news sentiment analysis, offering ticker-matched and theme-matched data on various aspects of news coverage.
 
-It includes metrics on sentiment, tone, polarity, and article count, enabling investors and analysts to gauge public perception and potential market impacts of news.
+It covers sentiment, tone, polarity, relevance and article count. Values for a company are averages over the articles matched to it that day.
 
 ## Data Access
 
@@ -59,52 +83,52 @@ import sovai as sov
 
 # Sentiment Dataset
 df_sentiment = sov.data("news/sentiment")
-# Provides sentiment scores for news articles, helping gauge the overall emotional tone of news coverage.
+# How positive or negative the articles are, from -1 to 1.
 
 # Tone Dataset
 df_tone = sov.data("news/tone")
-# Offers insights into the overall tone of news articles, differentiating between neutral, positive, or negative coverage.
+# Share of positive words minus share of negative words.
 
 # Positive Sentiment Dataset
 df_positive = sov.data("news/positive")
-# Focuses specifically on positive sentiments expressed in news articles.
+# Share of words with a positive tone.
 
 # Negative Sentiment Dataset
 df_negative = sov.data("news/negative")
-# Provides information on negative sentiments in news articles, valuable for risk assessment.
+# Share of words with a negative tone.
 
 # Polarity Dataset
 df_polarity = sov.data("news/polarity")
-# Measures how polarizing news coverage is, indicating how divisive or controversial certain topics or entities are.
+# Share of words that carry any tone. How charged the text is, not its direction.
 
 # Match Quality Dataset
 df_match = sov.data("news/match_quality")
-# Assesses the quality of matches between news articles and specific entities or topics.
+# How closely the name in the article matches the company's name (80 to 100).
 
 # Pronouns Dataset
 df_pronouns = sov.data("news/pronouns")
-# Analyzes the use of pronouns in news articles.
+# Share of words that are self or group references.
 
 # Activeness Dataset
 df_activeness = sov.data("news/activeness")
-# Measures the level of activity or dynamism in news coverage.
+# Share of active words.
 
 # Associated People Dataset
 df_associated_people = sov.data("news/associated_people")
-# Tracks individuals mentioned in association with specific entities or topics.
+# Average length, in characters, of the list of people named. Not a count.
 
 # Article Count Dataset
 df_article_count = sov.data("news/article_count")
-# Provides data on the volume of articles related to specific topics or entities.
+# Number of matched mentions of the company.
 
 # Associated Companies Dataset
 df_associated_companies = sov.data("news/associated_companies")
-# Tracks companies mentioned in association with specific entities or topics in news articles.
+# Average length, in characters, of the list of organisations named. Not a count.
 ```
 
 ### Themed Sentiment
 
-**df\_sentiment\_score** = `sov.data("news/sentiment_score")` Measures **emotional tone** of news articles. **Positive scores**: favorable news; **Negative scores**: unfavorable news.
+**df\_sentiment\_score** = `sov.data("news/sentiment_score")` The day's **sentiment per theme**. Above zero: favorable news about the theme; below zero: unfavorable.
 
 ```python
 import sovai as sov
@@ -113,14 +137,14 @@ df_sentiment_score = sov.data("news/sentiment_score")
 
 <figure><img src="../../.gitbook/assets/news_sentiment_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-**df\_polarity\_score** = `sov.data("news/polarity_score")` Gauges **opinion intensity** in news. **Higher scores**: stronger opinions; **Lower scores**: more neutral reporting.
+**df\_polarity\_score** = `sov.data("news/polarity_score")` Sentiment **weighted by trust in the source**: the same score as above with less weight on weak sources. It does not measure how strong an opinion is.
 
 ```python
 import sovai as sov
 df_polarity_score = sov.data("news/polarity_score")
 ```
 
-**df\_topic** = `sov.data("news/topic_probability")` Indicates **topic prevalence** in news. **Higher values**: more frequently discussed topics.
+**df\_topic** = `sov.data("news/topic_probability")` How much of the day's news is about each theme, **weighted by trust in the source**. Despite the name it is not a probability, and the themes do not add up to 100.
 
 All use various statistical measures (mean, median, etc.) across financial/economic topics over time.
 
@@ -159,9 +183,33 @@ sov.plot("news", chart_type="analysis")
 
 <figure><img src="../../.gitbook/assets/news_sentiment_4 (2).png" alt=""><figcaption></figcaption></figure>
 
-## Data Dictionary
+## Columns
 
-<table><thead><tr><th width="170">Feature Name</th><th width="364">Description</th><th width="100">Type</th><th>Example</th></tr></thead><tbody><tr><td>match_quality</td><td>Quality score of the match between the article and the entity, indicating the relevance and accuracy of the match.</td><td>float</td><td>99.75</td></tr><tr><td>within_article</td><td>Number of mentions of the entity within the article, indicating the focus on the entity in the article's content.</td><td>int</td><td>2</td></tr><tr><td>relevance</td><td>The average salience of the entity across the articles, indicating the importance or prominence of the entity.</td><td>float</td><td>0.022049</td></tr><tr><td>magnitude</td><td>A measure of the intensity or strength of the sentiment expressed in the article.</td><td>float</td><td>18.203125</td></tr><tr><td>sentiment</td><td>A score representing the overall sentiment (positive or negative) of the article.</td><td>float</td><td>0.054504</td></tr><tr><td>article_count</td><td>The total number of articles associated with the entity, indicating the level of media attention or coverage.</td><td>int</td><td>1666</td></tr><tr><td>associated_people</td><td>Count of unique people mentioned in the context of the entity, reflecting its association with various individuals.</td><td>int</td><td>143</td></tr><tr><td>associated_companies</td><td>Count of unique companies mentioned in relation to the entity, indicating its business connections.</td><td>int</td><td>287</td></tr><tr><td>tone</td><td>The overall tone of the article, derived from a textual analysis of its content.</td><td>float</td><td>0.237061</td></tr><tr><td>positive</td><td>The score quantifying the positive sentiments expressed in the article.</td><td>float</td><td>2.828125</td></tr><tr><td>negative</td><td>The score quantifying the negative sentiments expressed in the article.</td><td>float</td><td>2.591797</td></tr><tr><td>polarity</td><td>The degree of polarity in the sentiment, indicating the extent of opinionated content.</td><td>float</td><td>5.421875</td></tr><tr><td>activeness</td><td>A measure of the dynamism in the language used, possibly indicating the urgency of the article.</td><td>float</td><td>22.031250</td></tr><tr><td>pronouns</td><td>The count of pronouns used in the article, indicative of the narrative style or subject focus.</td><td>float</td><td>0.995117</td></tr><tr><td>word_count</td><td>The total number of words in the article, giving an indication of its length or detail.</td><td>int</td><td>1084</td></tr></tbody></table>
+<!-- BEGIN GENERATED: COLUMNS -->
+
+Every column with its type, unit and meaning, what the date means, and when a row is known:
+
+* [`news/daily`](../schema/news-daily.md): News sentiment and tone, daily by company (18 columns)
+* [`news/sentiment`](../schema/news-sentiment.md): News sentiment, daily by company (4 columns)
+* [`news/tone`](../schema/news-tone.md): News tone, daily by company (4 columns)
+* [`news/positive`](../schema/news-positive.md): News positive words, daily by company (4 columns)
+* [`news/negative`](../schema/news-negative.md): News negative words, daily by company (4 columns)
+* [`news/polarity`](../schema/news-polarity.md): News polarity, daily by company (4 columns)
+* [`news/activeness`](../schema/news-activeness.md): News activeness, daily by company (4 columns)
+* [`news/magnitude`](../schema/news-magnitude.md): News emotional magnitude, daily by company (4 columns)
+* [`news/pronouns`](../schema/news-pronouns.md): News self and group references, daily by company (4 columns)
+* [`news/article_count`](../schema/news-article_count.md): News article count, daily by company (4 columns)
+* [`news/word_count`](../schema/news-word_count.md): News word count, daily by company (4 columns)
+* [`news/match_quality`](../schema/news-match_quality.md): News match quality, daily by company (4 columns)
+* [`news/within_article`](../schema/news-within_article.md): News mentions per article, daily by company (4 columns)
+* [`news/relevance`](../schema/news-relevance.md): News relevance, daily by company (4 columns)
+* [`news/associated_people`](../schema/news-associated_people.md): People named alongside the company (text length), daily by company (4 columns)
+* [`news/associated_companies`](../schema/news-associated_companies.md): Organisations named alongside the company (text length), daily by company (4 columns)
+* [`news/sentiment_score`](../schema/news-sentiment_score.md): News sentiment by theme, daily (108 columns)
+* [`news/polarity_score`](../schema/news-polarity_score.md): News sentiment by theme, weighted by source trust, daily (108 columns)
+* [`news/topic_probability`](../schema/news-topic_probability.md): News attention by theme, daily (108 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Case
 

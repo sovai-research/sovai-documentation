@@ -1,0 +1,80 @@
+title = "US federal lobbying"
+source = "Lobbying reports filed with the US Senate under the Lobbying Disclosure Act, read from the public LDA filings service. SovAI flattens each filing into one row, drops registrations and links the client to a company with name embeddings, language models and its security master."
+date_means = "The day the filing was posted on the Senate's site. It is not the period the lobbying covers; that is `quarter`."
+available = "On `date`. The filing is public from the moment it is posted, so `date` is safe for a backtest. The work it describes is older: quarterly reports are due 20 days after the quarter ends. `quarter` and `effective_date` lie before the row was known, so do not trade on them."
+revisions = "Yes. Each run fetches the current and the previous filing year again and keeps the newest version of each filing. A filing that is posted again moves to its new date, and a filing withdrawn from the public service is removed. Older years stay as they are, except that the ticker and SEID of any row can change when the company match improves."
+frequency = "Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily."
+coverage = "All lobbying activity and termination reports in the LDA service, for listed companies, private companies, associations and public bodies. Registrations and changes to registrations are left out."
+seid = "Matched by name, because filings carry no company ID. The client name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A client that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none."
+caveats = [
+  "A filing that reports no amount is given a `spend` of 5,000 dollars. A `spend` of exactly 5,000 can therefore be a fill-in, not a reported figure.",
+  "Adding up `spend` can count the same money twice. A company that lobbies through an outside firm can report the cost as its own expense while the firm reports it as income. Use `transaction_type` to keep one side.",
+  "An amendment is a row of its own next to the report it corrects. Adding both counts the quarter twice. Keep the newest filing per client, registrant and quarter.",
+  "`similarity` is 1.0 on rows with no match. Look at `ticker` and `source` first: 1.0 next to `PRIVATE` does not mean a certain match.",
+  "Company links use today's names and today's knowledge of who owns whom, also for old filings.",
+  "Details of the client and the registrant are as they stood when the filing was fetched, not when it was filed.",
+  "Without `tickers`, a request returns only filings linked to a listed company. Pass `source=\"private\"` for filings with no listed company.",
+]
+code = [
+  "src/pipelines/lobbying/stages/step1_fetch_lobbying.py",
+  "src/pipelines/lobbying/stages/step2_embedding_match.py",
+  "src/pipelines/lobbying/stages/step3_openai_verify.py",
+  "src/pipelines/lobbying/stages/step4_gemini_verify.py",
+  "src/pipelines/lobbying/stages/step5_consolidate.py",
+  "src/pipelines/lobbying/stages/step6_export.py",
+]
+
+[columns]
+ticker = "Ticker of the listed company the client belongs to, or PRIVATE when the client is not linked to one."
+date = "Day the filing was posted and became public."
+date_time = "Date and time the filing was posted."
+subsidiary = "Name of the company or subsidiary the client was matched to. The client's own name when there is no match."
+similarity = "How close the client name is to the matched name, from 0 to 1. Filled with 1.0 when there is no match."
+source = "Which list the match came from: listed, delisted, foreign, or private when there is no listed company."
+filing_id = "The LDA service's ID of the filing. One per row."
+unique_id = "Row key: filing ID, registrant ID and client ID joined by underscores."
+client = "Name of the client the lobbying was done for, as filed."
+client_description = "What the client does, in the filer's words."
+client_id = "The LDA service's number for the client."
+client_state = "State of the client, two letters."
+client_country = "Country of the client."
+client_url = "Link to the client's record in the LDA service."
+spend = "Amount reported for the period: the lobbying firm's income from the client or, if none is given, the filer's own lobbying expenses. Set to 5,000 when the filing gives no amount."
+transaction_type = "What `spend` is. lobbying_income: fees a firm received, also used when the filing names no expense method. direct_lobbying_expense, ngo_lobbying_expense and indirect_lobbying_expense: the filer's own expenses under LDA reporting methods A, B and C."
+filing_type = "Type of report as the LDA service labels it, for example an amendment or a termination."
+quarter = "Quarter the report covers, for example 2024-Q1. Empty for the half-year reports of the older rules."
+effective_date = "The client's effective date as given by the LDA service. Not the day of the filing."
+termination_date = "Termination date given in the filing, when the lobbying for the client has ended."
+lobby_description = "List: what was lobbied on, one text per activity."
+issue_codes = "List: the issue areas lobbied on, each as code and name."
+government_entity_details = "List: the government bodies contacted, each as ID and name."
+government_lobby = "True when the client is itself a government body."
+performing_own_lobbying = "True when the client lobbies for itself instead of hiring a firm."
+registrant_name = "Name of the registrant: the lobbying firm, or the organisation itself when it lobbies on its own behalf."
+registrant_id = "The LDA service's number for the registrant."
+registrant_house_registrant_id = "The registrant's number at the US House."
+registrant_description = "What the registrant does, in its own words."
+registrant_address = "Address of the registrant."
+registrant_contact_name = "Contact person the registrant names in the filing."
+registrant_contact_telephone = "Telephone number of the registrant's contact."
+registrant_dt_updated = "Time the registrant's record was last updated in the LDA service."
+registrant_url = "Link to the registrant's record in the LDA service."
+lobbyist_full_names = "List: the lobbyists named in the filing, with any earlier government post in brackets. A lobbyist active on several issues appears more than once."
+lobbyist_ids = "List: the LDA service's numbers of the lobbyists, in the same order as `lobbyist_full_names`."
+lobbyist_new_statuses = "List: true for each lobbyist who is new on this filing, in the same order as `lobbyist_full_names`."
+previous_goverment_positions = "List: the earlier government post of each lobbyist, in the same order as `lobbyist_full_names`; empty where none. The misspelling is part of the column name."
+filing_url = "Link to the filed document."
+ticker_partitioned = "Copy of `ticker` used to store the data. Ignore it."
+date_partitioned = "Copy of `date` used to store the data. Ignore it."
+
+[units]
+spend = "US dollars"
+similarity = "0 to 1"
+
+[endpoints."lobbying"]
+title = "US federal lobbying"
+what = "One row per lobbying report: who paid, which firm did the work, how much, on which issues, before which government bodies and by which lobbyists."
+example = '''
+df = sov.data("lobbying", tickers=["WFC", "MSFT"], start_date="2023-01-01")
+df[["client", "registrant_name", "quarter", "spend"]].head()
+'''

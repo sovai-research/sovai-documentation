@@ -1,0 +1,294 @@
+source = "Quarterly fundamentals, daily prices and valuation ratios, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and restatement measures, and ranks each one. No trained model is used: every value is a rank or an average of ranks."
+date_means = "The Friday that ends the week the row describes."
+available = "After that Friday's close. The weekly run is on Saturday, and the unfinished week is never served. Fundamentals enter in the week they were filed, not at quarter end. The restatement measures are the exception: see the caveats."
+revisions = "Yes, all of it, every week. Each run recomputes the full history, and every score is ranked against all companies and all dates together, so a past value moves whenever new rows are added or fundamentals are restated."
+frequency = "Weekly rows, refreshed once a week on Saturday."
+coverage = "US listed companies with daily prices and filed fundamentals, including companies that have since been delisted."
+seid = "Attached from the ticker, using the dates each company held it. Empty when the ticker cannot be tied to one company."
+caveats = [
+  "Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.",
+  "Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.",
+  "A measure that cannot be computed gets the average rank. A middling value can mean \"no data\" rather than \"average risk\".",
+  "Sector medians use each company's sector as classified today, applied to all of its history.",
+]
+code = [
+  "src/pipelines/corporate_risk_fraud_red_flags/stages/recompute/_assembly.py",
+  "src/pipelines/corporate_risk_fraud_red_flags/stages/recompute/_funds.py",
+  "src/pipelines/corporate_risk_fraud_red_flags/stages/recompute/_actions.py",
+  "src/pipelines/corporate_risk_fraud_red_flags/stages/step3_consolidate.py",
+  "src/pipelines/corporate_risk_fraud_red_flags/stages/step4_export.py",
+  "src/pipelines/sharadar/transforms.py",
+]
+
+[columns]
+date = "Friday that ends the week the row describes."
+
+[endpoints."corprisk/risks"]
+title = "Corporate risk scores, weekly"
+what = "One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, frequent restatements or troubling filings."
+caveats = [
+  "Early rows of a company are filled backward from its first later event or restatement score, and any score still missing gets the median of the whole sample. Those rows contain later information.",
+  "Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.",
+  "Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.",
+  "A measure that cannot be computed gets the average rank. A middling value can mean \"no data\" rather than \"average risk\".",
+  "Sector medians use each company's sector as classified today, applied to all of its history.",
+  "The restatement score compares first-reported figures with later restated ones and is dated just after quarter end, before either was filed. See `corprisk/misstatements`.",
+]
+example = '''
+df = sov.data("corprisk/risks", tickers=["AAPL", "TSLA"], start_date="2024-01-01")
+df[["accounting", "misstatement", "events", "risk"]].tail()
+'''
+
+[endpoints."corprisk/risks".columns]
+accounting = "Accounting risk: `average` from `corprisk/accounting`. 0 is the lowest risk, 1 the highest."
+accounting_ind_adjs = "Accounting risk against the sector: `industry_adj_avg` from `corprisk/accounting`. 1 is the riskiest relative to peers."
+misstatement = "Restatement risk: `average` from `corprisk/misstatements`. 0 is the lowest risk, 1 the highest."
+misstatement_ind_adjs = "Restatement risk against the sector: `industry_adj_avg` from `corprisk/misstatements`. 1 is the riskiest relative to peers."
+events = "Event risk: `average` from `corprisk/events`, carried forward in weeks without an event. 0 is the lowest risk, 1 the highest."
+events_ind_adjs = "Event risk against the sector: `industry_adj_avg` from `corprisk/events`, carried forward in weeks without an event. 1 is the riskiest relative to peers."
+risk = "Overall risk: the simple average of `accounting`, `misstatement` and `events`. 0 is the lowest risk, 1 the highest."
+risk_ind_adjs = "Overall risk against the sector: the simple average of the three sector-adjusted scores. 1 is the riskiest relative to peers."
+
+[endpoints."corprisk/risks".units]
+accounting = "rank, 0 to 1"
+accounting_ind_adjs = "rank, 0 to 1"
+misstatement = "rank, 0 to 1"
+misstatement_ind_adjs = "rank, 0 to 1"
+events = "rank, 0 to 1"
+events_ind_adjs = "rank, 0 to 1"
+risk = "score, 0 to 1"
+risk_ind_adjs = "score, 0 to 1"
+
+[endpoints."corprisk/accounting"]
+title = "Accounting red flags, weekly"
+what = "One row per company and week: 17 well-known accounting and valuation scores, each turned into a risk rank from 0 to 1, with their average. The raw scores are not served."
+caveats = [
+  "Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.",
+  "Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.",
+  "A measure that cannot be computed gets the average rank. A middling value can mean \"no data\" rather than \"average risk\".",
+  "Sector medians use each company's sector as classified today, applied to all of its history.",
+  "`oshaughnessy_1` and `oshaughnessy_2` run in the opposite direction to `oshaughnessy_3` and `erp5`: cheap companies look risky in the first two and safe in the others. All of them enter `average`.",
+  "Changes are measured over 13 weeks, one quarter, where the published versions of the Piotroski, Beneish and Ohlson scores compare full years.",
+]
+example = '''
+df = sov.data("corprisk/accounting", tickers=["AAPL", "TSLA"], start_date="2024-01-01")
+df[["average", "beneish_m_score", "altman_z_score"]].tail()
+'''
+
+[endpoints."corprisk/accounting".columns]
+average = "Overall accounting risk: the mean of the 17 flags in this table, ranked again. 0 is the lowest risk, 1 the highest."
+industry_adj_avg = "Accounting risk against the sector: the average gap between the company's 17 flags and the median of its sector that week, ranked again. 1 is the riskiest relative to peers."
+piotroski_score = "Risk rank of the Piotroski score, nine yes/no tests of profitability, leverage, liquidity and efficiency, compared with 13 weeks earlier. A weak score ranks as high risk. 0 is the lowest risk, 1 the highest."
+altman_z_score = "Risk rank of the Altman Z-score, a bankruptcy score from working capital, retained earnings, EBIT, market value and revenue. A low Z ranks as high risk. 0 is the lowest risk, 1 the highest."
+graham_number = "Risk rank of the Graham number, the square root of 22.5 x earnings per share x book value per share. A low number ranks as high risk. It is not compared with the share price. 0 is the lowest risk, 1 the highest."
+lynch_fair_value = "Risk rank of a Lynch-style value, earnings per share x (1 + return on invested capital). A low value ranks as high risk. 0 is the lowest risk, 1 the highest."
+yacktman_frr = "Risk rank of the Yacktman forward rate of return, built from dividend yield, equity to market value and return on equity. A low return ranks as high risk. 0 is the lowest risk, 1 the highest."
+ortiz_liquidity = "Risk rank of asset liquidity: cash, 75% of other current assets and 50% of other tangible assets, over the market value of assets 13 weeks earlier. Illiquid assets rank as high risk. 0 is the lowest risk, 1 the highest."
+tangibility = "Risk rank of asset tangibility: cash plus weighted receivables, inventory and property, over total assets. Few tangible assets rank as high risk. 0 is the lowest risk, 1 the highest."
+age = "Risk rank of the length of the company's price history. A short history ranks as high risk. It is time since the price record starts, not since the company was founded. 0 is the lowest risk, 1 the highest."
+oshaughnessy_1 = "Rank of a value composite of P/E, P/B, P/S, price to earnings per share and debt to equity. Here the cheapest companies score closest to 1, the opposite of `oshaughnessy_3`."
+oshaughnessy_2 = "Rank of a value composite of P/E, P/B, P/S, earnings yield and return on capital employed. Here the cheapest, most profitable companies score closest to 1, the opposite of `oshaughnessy_3`."
+oshaughnessy_3 = "Rank of a value composite of P/E, P/B, P/S, return on equity and free cash flow per share. Expensive, unprofitable companies score closest to 1."
+beneish_m_score = "Risk rank of the Beneish M-score, a test for earnings manipulation from eight ratios compared with 13 weeks earlier. A high M ranks as high risk. 0 is the lowest risk, 1 the highest."
+erp5 = "Risk rank of a composite of earnings yield, return on capital employed and price to book. Expensive, unprofitable companies rank as high risk. 0 is the lowest risk, 1 the highest."
+sloan_ratio = "Risk rank of the Sloan ratio: net income minus operating and investing cash flow, over assets. High accruals rank as high risk. 0 is the lowest risk, 1 the highest."
+ohlson_score = "Risk rank of the Ohlson O-score, a bankruptcy score. A high O ranks as high risk. 0 is the lowest risk, 1 the highest."
+dechow_equity_duration = "Risk rank of Dechow equity duration, how far in the future the equity's cash flows lie. Long duration ranks as high risk. 0 is the lowest risk, 1 the highest."
+kaplan_zingales_index = "Risk rank of the Kaplan-Zingales index of financial constraint. A high index ranks as high risk. 0 is the lowest risk, 1 the highest."
+
+[endpoints."corprisk/accounting".units]
+average = "rank, 0 to 1"
+industry_adj_avg = "rank, 0 to 1"
+piotroski_score = "rank, 0 to 1"
+altman_z_score = "rank, 0 to 1"
+graham_number = "rank, 0 to 1"
+lynch_fair_value = "rank, 0 to 1"
+yacktman_frr = "rank, 0 to 1"
+ortiz_liquidity = "rank, 0 to 1"
+tangibility = "rank, 0 to 1"
+age = "rank, 0 to 1"
+oshaughnessy_1 = "rank, 0 to 1"
+oshaughnessy_2 = "rank, 0 to 1"
+oshaughnessy_3 = "rank, 0 to 1"
+beneish_m_score = "rank, 0 to 1"
+erp5 = "rank, 0 to 1"
+sloan_ratio = "rank, 0 to 1"
+ohlson_score = "rank, 0 to 1"
+dechow_equity_duration = "rank, 0 to 1"
+kaplan_zingales_index = "rank, 0 to 1"
+
+[endpoints."corprisk/events"]
+title = "Corporate event risk, weekly"
+what = "One row per company and week in which the company had at least one reported event: how its 8-K type filings and corporate actions over recent months rank against all other companies. Weeks without an event have no row."
+caveats = [
+  "Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.",
+  "Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.",
+  "A measure that cannot be computed gets the average rank. A middling value can mean \"no data\" rather than \"average risk\".",
+  "Sector medians use each company's sector as classified today, applied to all of its history.",
+  "Good-news columns are reversed: a high value means fewer of those events. Check the direction in each column's meaning.",
+  "When a company had none of an event in a week, the sector's average count for that week is used instead of zero before ranking.",
+  "The 360-day counts of mergers, acquisitions, spin-offs and ticker changes begin only about 360 days after a company's first corporate action, so that first action is effectively not counted.",
+]
+example = '''
+df = sov.data("corprisk/events", tickers=["AAPL", "TSLA"], start_date="2024-01-01")
+df[["average", "accountantchange", "nonreliancestatement"]].tail()
+'''
+
+[endpoints."corprisk/events".columns]
+average = "Overall event risk: the mean of all event columns in this table, ranked again. 0 is the lowest risk, 1 the highest."
+industry_adj_avg = "Event risk against the sector: the average gap between the company's event columns and the median of its sector that week, ranked again. 1 is the riskiest relative to peers."
+accountantchange = "Rank of filings that report a change of the certifying accountant (auditor), averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+agreementtermination = "Rank of filings that report termination of a material definitive agreement, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+assetacquisitioncompletion = "Rank of filings that report completion of an acquisition or disposal of assets, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+attorneynoticereceipt = "Rank of filings that report receipt of an attorney's written notice under 17 CFR 205.3(d), averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+bankruptcy = "Rank of filings that report bankruptcy or receivership, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+controlchanges = "Rank of filings that report a change in control of the company, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+creditenhancementchange = "Rank of filings that report a change in credit enhancement or other external support, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+definitiveagreement = "Rank of filings that report entry into a material definitive agreement, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+delistingnotice = "Rank of filings that report a delisting notice, failure of a listing rule, or transfer of listing, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+directorofficerchanges = "Rank of filings that report departure, election or appointment of directors or officers, or their pay arrangements, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+distributionfailure = "Rank of filings that report failure to make a required distribution, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+ethicsamendments = "Rank of filings that report an amendment to, or waiver of, the code of ethics, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+exitcosts = "Rank of filings that report costs of exit or disposal activities, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+financialexhibits = "Rank of filings that report financial statements and exhibits, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+financialobligationcreation = "Rank of filings that report creation of a direct financial or off-balance-sheet obligation, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+impairments = "Rank of filings that report material impairments, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+incorporationamendments = "Rank of filings that report amendments to the articles or bylaws, or a change of fiscal year, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+minesafetyreports = "Rank of filings that report mine safety shutdowns and patterns of violations, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+nonreliancestatement = "Rank of filings that report notice that earlier financial statements or audit reports should no longer be relied on, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+obligationtriggerevents = "Rank of filings that report events that accelerate or increase a financial obligation, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+operationsresults = "Rank of filings that report results of operations and financial condition, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+otherevents = "Rank of filings that report other events, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+regfddisclosure = "Rank of filings that report Regulation FD disclosure, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+schedule13dfiling = "Rank of filings that report a Schedule 13D filing (holder of more than 5% with possible intent to influence), averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+schedule13gfiling = "Rank of filings that report a Schedule 13G filing (passive holder of more than 5%), averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+securitiesactupdate = "Rank of filings that report Securities Act updating disclosure, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+securityholdermodifications = "Rank of filings that report material modifications to the rights of security holders, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+servicertrusteechange = "Rank of filings that report a change of servicer or trustee, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+shareholdernominations = "Rank of filings that report shareholder nominations of directors under Rule 14a-11, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many."
+shellstatuschange = "Rank of filings that report a change in shell company status, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+tenderofferstatement = "Rank of filings that report a tender offer statement, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+tradingsuspension = "Rank of filings that report a temporary suspension of trading under employee benefit plans, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+unregisteredequitysales = "Rank of filings that report unregistered sales of equity securities, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+votesubmission = "Rank of filings that report matters put to a vote of security holders, averaged over 180 days. Treated as bad news: a value near 1 means many such events."
+acquisitions = "Rank of the number of acquisitions made in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many."
+mergers = "Rank of the number of mergers in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many."
+spinoffs = "Rank of the number of spin-offs in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many."
+split = "Rank of share splits, averaged over 180 days. Only a split dated on the Friday itself is seen, so most splits are missed. Treated as good news: a value near 1 means few, near 0 many."
+tickerchange = "Rank of the number of ticker changes in the past 360 days, averaged over 180 days. Treated as bad news: a value near 1 means many."
+
+[endpoints."corprisk/events".units]
+average = "rank, 0 to 1"
+industry_adj_avg = "rank, 0 to 1"
+accountantchange = "rank, 0 to 1"
+agreementtermination = "rank, 0 to 1"
+assetacquisitioncompletion = "rank, 0 to 1"
+attorneynoticereceipt = "rank, 0 to 1"
+bankruptcy = "rank, 0 to 1"
+controlchanges = "rank, 0 to 1"
+creditenhancementchange = "rank, 0 to 1"
+definitiveagreement = "rank, 0 to 1"
+delistingnotice = "rank, 0 to 1"
+directorofficerchanges = "rank, 0 to 1"
+distributionfailure = "rank, 0 to 1"
+ethicsamendments = "rank, 0 to 1"
+exitcosts = "rank, 0 to 1"
+financialexhibits = "rank, 0 to 1"
+financialobligationcreation = "rank, 0 to 1"
+impairments = "rank, 0 to 1"
+incorporationamendments = "rank, 0 to 1"
+minesafetyreports = "rank, 0 to 1"
+nonreliancestatement = "rank, 0 to 1"
+obligationtriggerevents = "rank, 0 to 1"
+operationsresults = "rank, 0 to 1"
+otherevents = "rank, 0 to 1"
+regfddisclosure = "rank, 0 to 1"
+schedule13dfiling = "rank, 0 to 1"
+schedule13gfiling = "rank, 0 to 1"
+securitiesactupdate = "rank, 0 to 1"
+securityholdermodifications = "rank, 0 to 1"
+servicertrusteechange = "rank, 0 to 1"
+shareholdernominations = "rank, 0 to 1"
+shellstatuschange = "rank, 0 to 1"
+tenderofferstatement = "rank, 0 to 1"
+tradingsuspension = "rank, 0 to 1"
+unregisteredequitysales = "rank, 0 to 1"
+votesubmission = "rank, 0 to 1"
+acquisitions = "rank, 0 to 1"
+mergers = "rank, 0 to 1"
+spinoffs = "rank, 0 to 1"
+split = "rank, 0 to 1"
+tickerchange = "rank, 0 to 1"
+
+[endpoints."corprisk/misstatements"]
+title = "Restatement risk, weekly"
+what = "One row per company and week: how far 21 reported figures were later restated, each turned into a rank. The last known restatement is carried forward and averaged over 180 days."
+date_means = "The Friday that ends the week. A quarter's restatement enters on the first Friday after that quarter ended."
+available = "Not point-in-time. The measure compares the first reported figure with the latest restated one, and enters the week after quarter end, before the original report was even filed. The size of a restatement was usually not known until months or years later."
+revisions = "Yes, all of it, every week. A new restatement changes the rows of the quarter it corrects, and all ranks are recomputed over the full history."
+caveats = [
+  "Do not use as a trading signal in a backtest: each row contains restatements made after its date.",
+  "Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.",
+  "Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.",
+  "A measure that cannot be computed gets the average rank. A middling value can mean \"no data\" rather than \"average risk\".",
+  "Sector medians use each company's sector as classified today, applied to all of its history.",
+  "The change is divided by the first reported figure without taking its absolute value. When that figure is negative, such as a net loss, the sign flips and a worse restatement is scored as an improvement. This affects income, cash flow and retained earnings items of loss-making companies.",
+]
+example = '''
+df = sov.data("corprisk/misstatements", tickers=["AAPL", "TSLA"], start_date="2024-01-01")
+df[["average", "revenue", "netinc"]].tail()
+'''
+
+[endpoints."corprisk/misstatements".columns]
+average = "Overall restatement risk: the mean of the 21 item ranks, averaged over 180 days and ranked again. 0 is the lowest risk, 1 the highest."
+industry_adj_avg = "Restatement risk against the sector: the average gap between the company's 21 items and the median of its sector that week, ranked again. 1 is the riskiest relative to peers."
+misstatmentper_neg = "Rank of the share of the 21 items that were restated for the worse. 1 is the most items made worse."
+misstatmentper_pos = "Rank of the share of the 21 items that were restated for the better. 1 is the most items improved, so here a high value is good."
+cashneq = "Risk rank of the restatement of cash and equivalents: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+ppnenet = "Risk rank of the restatement of net property, plant and equipment: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+sbcomp = "Risk rank of the restatement of share-based compensation: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+revenue = "Risk rank of the restatement of revenue: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+retearn = "Risk rank of the restatement of retained earnings: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+payables = "Risk rank of the restatement of trade payables: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+opinc = "Risk rank of the restatement of operating income: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+opex = "Risk rank of the restatement of operating expenses: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+netinc = "Risk rank of the restatement of net income: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+ncfo = "Risk rank of the restatement of operating cash flow: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+ncfi = "Risk rank of the restatement of investing cash flow: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+liabilitiesnc = "Risk rank of the restatement of non-current liabilities: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+liabilitiesc = "Risk rank of the restatement of current liabilities: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+intexp = "Risk rank of the restatement of interest expense: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+intangibles = "Risk rank of the restatement of intangible assets: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+fcf = "Risk rank of the restatement of free cash flow: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+ebitda = "Risk rank of the restatement of EBITDA: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+depamor = "Risk rank of the restatement of depreciation and amortisation: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+deferredrev = "Risk rank of the restatement of deferred revenue: the later figure against the one first reported, averaged over 180 days. A higher restated figure ranks closer to 1."
+assetsnc = "Risk rank of the restatement of non-current assets: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+assetsc = "Risk rank of the restatement of current assets: the later figure against the one first reported, averaged over 180 days. A lower restated figure ranks closer to 1."
+
+[endpoints."corprisk/misstatements".units]
+average = "rank, 0 to 1"
+industry_adj_avg = "rank, 0 to 1"
+misstatmentper_neg = "rank, 0 to 1"
+misstatmentper_pos = "rank, 0 to 1"
+cashneq = "rank, 0 to 1"
+ppnenet = "rank, 0 to 1"
+sbcomp = "rank, 0 to 1"
+revenue = "rank, 0 to 1"
+retearn = "rank, 0 to 1"
+payables = "rank, 0 to 1"
+opinc = "rank, 0 to 1"
+opex = "rank, 0 to 1"
+netinc = "rank, 0 to 1"
+ncfo = "rank, 0 to 1"
+ncfi = "rank, 0 to 1"
+liabilitiesnc = "rank, 0 to 1"
+liabilitiesc = "rank, 0 to 1"
+intexp = "rank, 0 to 1"
+intangibles = "rank, 0 to 1"
+fcf = "rank, 0 to 1"
+ebitda = "rank, 0 to 1"
+depamor = "rank, 0 to 1"
+deferredrev = "rank, 0 to 1"
+assetsnc = "rank, 0 to 1"
+assetsc = "rank, 0 to 1"

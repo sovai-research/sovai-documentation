@@ -1,0 +1,62 @@
+title = "Daily stock prices"
+source = "Sharadar daily equity prices. SovAI publishes the provider's figures unchanged, apart from sorting and number formats."
+date_means = "The trading day of the prices."
+available = "After the market close. The provider delivers the day's prices early the next morning UTC, and the pipeline is designed to run at 10:30 UTC, so Monday's prices can be used from Tuesday before the US open."
+revisions = "Yes. The complete price history is replaced at every refresh. A new split, stock dividend, cash dividend or spinoff changes the adjusted prices of all earlier days for that stock. `closeunadj` is not affected by later corporate actions."
+frequency = "One row per stock and trading day. Designed to refresh from Tuesday to Saturday, after each US trading day."
+coverage = "Stocks in Sharadar's US equity price table. When you ask for tickers, stocks with fewer than 30 price rows are left out."
+seid = "None. The table is published as the provider delivers it, keyed on the ticker only. Join on `ticker` and `date`, and take care with tickers that were renamed or used again by another company."
+caveats = [
+  "Adjusted prices are not the prices seen at the time. Do not use the level of `close` or `closeadj` in a rule such as a minimum price; use `closeunadj` for that. Returns calculated from `closeadj` are not affected.",
+  "Stocks with many reverse splits show extremely large adjusted prices in their early years. They are correct, but they distort averages.",
+  "Without tickers and without dates you get only the latest day. Give a `start_date` or tickers to get history.",
+  "A ticker that disappears from the provider's file keeps its last published prices in ticker requests, and those are then no longer adjusted for new events.",
+]
+code = [
+  "src/pipelines/sharadar/tables.py",
+  "src/pipelines/sharadar/transforms.py",
+  "src/pipelines/sharadar/contracts/legacy.py",
+  "src/pipelines/sharadar/stages/step2_build.py",
+  "src/pipelines/sharadar/stages/step3_publish.py",
+]
+
+[columns]
+date = "Trading day."
+closeadj = "Closing price adjusted for splits, stock dividends, cash dividends and spinoffs. Use it for total returns."
+
+[units]
+closeadj = "US dollars"
+
+[endpoints."market/prices"]
+title = "Daily stock prices and volume"
+what = "One row per stock and trading day: open, high, low, close and volume, with the closing price also shown fully adjusted and unadjusted."
+example = '''
+df = sov.data("market/prices", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
+df[["close", "closeadj", "volume"]].tail()
+'''
+
+[endpoints."market/prices".columns]
+open = "Opening price, adjusted for splits and stock dividends, not for cash dividends or spinoffs."
+high = "Highest price of the day, adjusted for splits and stock dividends, not for cash dividends or spinoffs."
+low = "Lowest price of the day, adjusted for splits and stock dividends, not for cash dividends or spinoffs."
+close = "Closing price, adjusted for splits and stock dividends, not for cash dividends or spinoffs."
+volume = "Shares traded, adjusted for splits and stock dividends."
+closeunadj = "Closing price as traded on the day, without any adjustment."
+lastupdated = "Day the provider last changed the row. Present only in requests without tickers."
+__index_level_0__ = "Row number left over from storage. It has no meaning; ignore it."
+
+[endpoints."market/prices".units]
+open = "US dollars"
+high = "US dollars"
+low = "US dollars"
+close = "US dollars"
+volume = "shares"
+closeunadj = "US dollars"
+
+[endpoints."market/closeadj"]
+title = "Daily adjusted closing prices"
+what = "One row per stock and trading day with a single value: the closing price adjusted for splits, dividends and spinoffs. It is the `closeadj` column of `market/prices`, for work that needs only total returns."
+example = '''
+df = sov.data("market/closeadj", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
+df["closeadj"].tail()
+'''

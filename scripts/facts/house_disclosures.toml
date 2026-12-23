@@ -1,0 +1,59 @@
+title = "House trade disclosures"
+source = "The yearly financial-disclosure index published by the Clerk of the US House of Representatives. SovAI keeps only the periodic transaction reports, the forms members file after a trade, and builds the link to each document. The documents themselves are not read."
+revisions = "Yes. Both tables are rebuilt from all yearly index files on every run. The Clerk sometimes corrects a filing date or a district, and the corrected value replaces the old one. Filings the Clerk later removes from its index are kept."
+frequency = "Filings arrive as members file. Built to refresh daily."
+seid = "None. The rows are filings and people, not companies. The trades themselves, with tickers and SEIDs, are in `congress`."
+code = [
+  "src/pipelines/house_disclosures/stages/_clerk.py",
+  "src/pipelines/house_disclosures/stages/step1_fetch.py",
+  "src/pipelines/house_disclosures/stages/step2_build.py",
+  "src/pipelines/house_disclosures/contracts/schema.py",
+]
+
+[endpoints."house/documents"]
+title = "House trade filings"
+what = "One row per periodic transaction report filed with the House Clerk: who filed, when, for which district, and a link to the document. It is an index of filings. It holds no tickers, trades or amounts."
+date_means = "There is no `date` column. `filing_date` is the day the report was filed with the Clerk."
+available = "The day after `filing_date`: the Clerk's index lists filings up to the previous day. The trade behind a filing is older, because members have up to 45 days to report it. `filing_date` is the date to use in a backtest."
+coverage = "Everyone who filed a periodic transaction report with the House Clerk. Reports filed in 2013 and 2014 are missing, because the Clerk's index files for those years, as served in the US, do not list them. Annual reports, extensions and candidate filings are left out."
+caveats = [
+  "This is a list of documents. For the trades use `congress`.",
+  "`not_processed` is always empty. It is kept only so that older code still runs.",
+  "One member can appear under several spellings of `hon_id`, because the name is taken as filed.",
+  "The Clerk can correct `filing_date` after the fact, and the first value is not kept.",
+]
+example = '''
+df = sov.data("house/documents")
+df[["hon_id", "filing_date", "district", "source_ptr_link"]].head()
+'''
+
+[endpoints."house/documents".columns]
+document_id = "The Clerk's number for the document. One per row."
+hon_id = "The filer: prefix, first name and last name as filed. A missing prefix is written as the word None. Joins to `id` in `house/hon`."
+filing_date = "Day the report was filed with the Clerk."
+year = "Year of the Clerk's index the filing is listed under."
+district = "State and district of the filer, for example AR02."
+source_ptr_link = "Link to the filed report (PDF) on the Clerk's site."
+not_processed = "Always empty. Once marked documents that could not be read; documents are no longer read here."
+
+[endpoints."house/hon"]
+title = "House filers"
+what = "One row per filer name in `house/documents`: the name split into first name, last name, prefix and suffix."
+date_means = "There is no date. It is a lookup table for `house/documents`."
+available = "Not dated. A name is added when its first report appears. Take the timing from `filing_date` in `house/documents`."
+coverage = "Everyone with at least one periodic transaction report in `house/documents`."
+caveats = [
+  "One row is one spelling of a name, not one person. A member who files as Bob and as Robert has two rows.",
+  "There is no official member ID here. To join on a person, use `bio_guide_id` in `congress`.",
+]
+example = '''
+df = sov.data("house/hon")
+df.head()
+'''
+
+[endpoints."house/hon".columns]
+id = "Prefix, first name and last name joined by spaces. Joins to `hon_id` in `house/documents`. A missing prefix is written as the word None."
+first_name = "First name as filed."
+last_name = "Last name as filed."
+prefix = "Form of address as filed, for example Hon."
+suffix = "Name suffix as filed. Empty when there is none."

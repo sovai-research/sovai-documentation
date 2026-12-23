@@ -1,0 +1,127 @@
+source = "Study records from the ClinicalTrials.gov registry. SovAI flattens the records, links each sponsor to a company, and scores every trial with its own LightGBM models."
+date_means = "The day the study was first submitted to the registry. It is not the trial start, the result date, or the date of the values in the row."
+available = "A study becomes public on `first_posted_date`, usually some days after `date`. The other fields hold the registry's latest version as of the last weekly run, so they were not known on `date`. A backtest can safely use only that the study exists, from `first_posted_date`."
+revisions = "Yes, all of it, every week. Each run replaces every row with the current registry record, retrains the models and rescores every trial. Earlier versions of a record are not kept. `last_update_posted_date` shows when the registry record last changed."
+frequency = "New and changed studies are picked up once a week, on Friday."
+coverage = "Studies registered on ClinicalTrials.gov, worldwide, from companies, universities, hospitals and governments. Each study has one row for its lead sponsor and one more for each company that collaborates on it. When a matched company has several listings, the row is repeated under each ticker, so count distinct `trial_id` values, not rows."
+seid = "Attached by matching the sponsor's name to SovAI's list of companies, by exact name, known alias or subsidiary, or a close spelling with no rival. Where that gives no answer, matches found by text similarity and confirmed by language models are used. A subsidiary's trials are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Private companies can have a `seid`. Universities, hospitals and public bodies normally have none."
+
+[columns]
+date = "Day the study was first submitted to the registry."
+
+[endpoints."clinical/trials"]
+title = "Clinical trials"
+what = "One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker, with SovAI's scores for success, market effect and duration."
+caveats = [
+  "Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.",
+  "The scores are in-sample. The models are retrained every week on all labelled trials and then score the same trials. Their inputs include the trial's current status and whether results were posted.",
+  "`success_prediction` is a relative score, not a probability. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.",
+  "`duration_prediction` learns from the registry's own start and completion dates and also sees that same duration as an input. For most trials it repeats `study_duration_days` and adds little.",
+  "`GOV` covers every unmatched sponsor that is not a company, including universities and hospitals, not only governments.",
+  "Dates given only as a month are set to the first of that month. Completion dates of unfinished trials are plans.",
+  "Some missing text values appear as the word `nan`.",
+]
+example = '''
+df = sov.data("clinical/trials", tickers=["PFE", "LLY"], start_date="2024-01-01")
+df[["trial_id", "brief_title", "phase_category", "overall_status"]].tail()
+'''
+code = [
+  "src/pipelines/clinical_trials/stages/step1_fetch_trials.py",
+  "src/pipelines/clinical_trials/stages/_ctg_flatten.py",
+  "src/pipelines/clinical_trials/stages/_features_build.py",
+  "src/pipelines/clinical_trials/stages/step2_features_predict.py",
+  "src/pipelines/clinical_trials/stages/step3_embedding_match.py",
+  "src/pipelines/clinical_trials/stages/step6_consolidate.py",
+  "src/pipelines/clinical_trials/stages/step7_export.py",
+]
+
+[endpoints."clinical/trials".columns]
+ticker = "Ticker of the company the sponsor belongs to. `PRIVATE` for a company sponsor linked to no listed company, `GOV` for any other unmatched sponsor."
+seid = "SovAI entity ID (SEID) of the sponsor. For a subsidiary it is the subsidiary's own ID, not the parent's. Empty when no match was accepted."
+source = "How the sponsor was linked: `listed`, `delisted` or `foreign` for a matched company, `private` for an unmatched company, `government` for every other unmatched sponsor."
+subsidiary = "Name of the company or subsidiary the match was made on. It repeats `sponsor` when there is no separate name."
+sponsor = "Name of the sponsor this row is about: the lead sponsor or a collaborating company."
+trial_id = "ClinicalTrials.gov study number (NCT number)."
+official_title = "Official title of the study."
+sponsor_study_id = "The sponsor's own ID for the study."
+brief_title = "Short title of the study."
+lead_sponsor = "Organisation that registered the study."
+lead_sponsor_name = "Lead sponsor named in the registry."
+sponsor_type = "Registry class of the organisation that registered the study, such as INDUSTRY, NIH or OTHER."
+lead_sponsor_type = "Registry class of the lead sponsor, such as INDUSTRY, NIH or OTHER."
+phase_category = "Highest phase declared: `early_phase_1`, `phase_1` to `phase_4`, `not_specified`, or `other`. A Phase 1/2 trial is `phase_2`."
+study_type = "Type of study, such as interventional or observational."
+enrollment_count = "Number of participants, planned or actual. See `enrollment_type`."
+number_of_locations = "Number of study sites listed."
+healthy_volunteers = "Whether healthy volunteers are accepted."
+enrollment_type = "Whether `enrollment_count` is ACTUAL or ESTIMATED."
+study_size_category = "Size band from `enrollment_count`: Small (up to 100), Medium (101 to 500), Large (501 to 1,000), Very Large (over 1,000)."
+condition_keywords = "Keywords given by the sponsor."
+primary_condition = "First condition listed for the study."
+intervention_type = "Types of treatment, such as drug, biological or device, separated by semicolons."
+primary_intervention = "Name of the first treatment listed."
+intervention_name = "Names of all treatments, separated by semicolons."
+intervention_arm_group_labels = "Study arms in which each treatment is used, separated by semicolons."
+intervention_description = "Descriptions of the treatments, separated by semicolons."
+has_data_monitoring_committee = "Whether an independent committee monitors the trial's data."
+responsible_party_investigator_affiliation = "Organisation of the investigator responsible for the study, when the registry names one."
+responsible_party_investigator_title = "Job title of the responsible investigator."
+responsible_party_investigator_name = "Name of the responsible investigator."
+first_posted_date = "Date the study first became public on the registry."
+last_update_posted_date = "Date the latest update of the record became public."
+start_date = "Start of the study, planned or actual."
+study_completion_date = "Date of the last participant's last visit, planned or actual."
+primary_completion_date = "Date the data for the main outcome are complete, planned or actual."
+study_locations_city = "Cities of the study sites, separated by semicolons, in the same order as the other location columns."
+study_locations_country = "Countries of the study sites, separated by semicolons."
+study_locations_geopoint = "Latitude and longitude of the study sites, separated by semicolons."
+study_locations_facility = "Names of the study sites, separated by semicolons."
+study_locations_zip = "Postal codes of the study sites, separated by semicolons."
+study_locations_state = "States or regions of the study sites, separated by semicolons."
+standard_age_groups = "Age groups that can take part: child, adult, older adult."
+sex = "Sex of participants who can take part."
+minimum_age = "Youngest age that can take part, in whole years. Ages given in months, weeks or days are converted, so an age under one year shows as 0."
+maximum_age = "Oldest age that can take part, in whole years. Ages given in months, weeks or days are converted."
+overall_status = "Latest recruitment status in the registry, such as RECRUITING, COMPLETED or TERMINATED."
+status_category = "Status in four groups: `active` (recruiting, about to recruit or by invitation), `completed`, `stopped` (terminated, withdrawn or suspended) and `other`, which includes trials that are active but no longer recruiting."
+status_verified_date = "Month the sponsor last confirmed the record. Stored as text."
+primary_outcomes_measures = "Main outcomes measured, separated by semicolons."
+primary_outcomes_timeframes = "When each main outcome is measured, separated by semicolons."
+primary_outcomes_descriptions = "Descriptions of the main outcomes, separated by semicolons."
+secondary_outcomes_measures = "Secondary outcomes measured, separated by semicolons."
+secondary_outcomes_timeframes = "When each secondary outcome is measured, separated by semicolons."
+secondary_outcomes_descriptions = "Descriptions of the secondary outcomes, separated by semicolons."
+has_results = "Whether results have been posted on the registry as of the latest run."
+conditions = "All conditions studied, separated by semicolons."
+brief_summary = "Short summary of the study."
+detailed_description = "Full description of the study."
+masking = "Who is kept unaware of the treatment given (blinding), as coded by the registry."
+allocation = "Whether participants are assigned at random, as coded by the registry."
+intervention_model = "Design of the treatment groups, such as parallel or crossover, as coded by the registry."
+primary_purpose = "Main purpose, such as treatment or prevention, as coded by the registry."
+has_expanded_access = "Whether the treatment is available outside the trial through expanded access."
+study_duration_days = "Days from `start_date` to `study_completion_date`. Planned length when the trial is not finished."
+trial_duration = "The same figure as `study_duration_days`, stored as a decimal number."
+references_type = "Types of the publications cited, separated by semicolons."
+references_citation = "Publications cited, separated by semicolons."
+references_pmid = "PubMed IDs of the publications cited, separated by semicolons."
+collaborators_name = "Names of the collaborators, separated by semicolons."
+collaborators_class = "Registry class of each collaborator, separated by semicolons."
+ipd_sharing = "Whether the sponsor plans to share participant-level data: YES, NO or UNDECIDED."
+success_prediction = "Relative score for trial success, compared with all trials in the run. 1 is the highest. Not a probability, and in-sample."
+economic_effect = "Relative score for the effect on the sponsor's share price, compared with all trials in the run. 1 is the highest. Not a dollar amount or a return, and in-sample."
+duration_prediction = "Modelled length of the trial from start to completion. For most trials it repeats the registry's own dates. See the caveats."
+success_composite = "Combined score: 50% `success_prediction`, 30% `economic_effect`, 10% short predicted duration and 10% phase, where later phases score higher. Scaled over all trials in the run."
+class = "Registry class of the sponsor in this row, such as INDUSTRY, OTHER or NIH. Always INDUSTRY for a collaborating company."
+
+[endpoints."clinical/trials".units]
+enrollment_count = "people"
+number_of_locations = "count"
+minimum_age = "years"
+maximum_age = "years"
+study_duration_days = "days"
+trial_duration = "days"
+duration_prediction = "days"
+success_prediction = "score, 0 to 1"
+economic_effect = "score, 0 to 1"
+success_composite = "score, 0 to 1"

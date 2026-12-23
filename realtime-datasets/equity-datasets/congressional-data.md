@@ -1,19 +1,27 @@
 ---
 description: >-
-  From filings we collect and match trades in the Senate and House and make them
-  available within a day of processing.
+  Stock trades that members of the US House and Senate report under the STOCK Act,
+  with the trade day and the filing day.
 icon: users-between-lines
 ---
 
 # Congressional Data
 
-{% hint style="info" %}
-Data arrives daily or as new trades are being made triggering the processing of the data.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 4000+ tickers, available from 2014-03-01 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-17 | 104,722 | 5,174 | 99.1% |
+| [`house/documents`](../schema/house-documents.md) | no date | 8,510 | - | - |
+| [`house/hon`](../schema/house-hon.md) | no date | 531 | - | - |
+| [`senators`](../schema/senators.md) | no date | 2,444 | - | - |
+| [`senators/transactions/scanned`](../schema/senators-transactions-scanned.md) | no date | 605 | - | - |
+
+**Frequency.** Trades arrive as members file. Built to refresh daily.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Congressional Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Congressional%20Trading.ipynb)
 
@@ -27,7 +35,7 @@ By providing transparency into the investment activities of elected officials, t
 
 ## Data Access
 
-The easiest is to just download the dump and to filter data from there, this is updated on a daily basis.
+The whole table is small, so load it once and filter it.
 
 ```python
 import sovai as sov
@@ -36,26 +44,19 @@ df_congress = sov.data("congress")
 
 <figure><img src="../../.gitbook/assets/congressional_data_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-## Data Dictionary
+## Columns
 
-| **Name**           | **Description**                                   | **Type** | **Example**                                        |
-| ------------------ | ------------------------------------------------- | -------- | -------------------------------------------------- |
-| `ticker`           | Stock ticker symbol traded by the representative  | object   | `AAPL`                                             |
-| `date`             | Date the transaction was reported                 | object   | `2024-09-16`                                       |
-| `representative`   | Name of the congressional representative          | object   | `A. Mitchell Jr. McConnell`                        |
-| `bio_guide_id`     | Biographical identifier for the representative    | object   | `M000355`                                          |
-| `transaction_date` | Date when the transaction occurred                | object   | `2024-09-01`                                       |
-| `transaction`      | Type of transaction (e.g., Purchase, Sale)        | object   | `Purchase`                                         |
-| `house`            | Congressional house affiliation (Senate or House) | object   | `Senate`                                           |
-| `amount`           | Amount of the transaction in USD                  | float64  | `1001.0`                                           |
-| `party`            | Political party affiliation of the representative | object   | `R` (Republican)                                   |
-| `last_modified`    | Date the record was last updated                  | object   | `2024-09-16`                                       |
-| `days_to_report`   | Number of days taken to report the transaction    | int64    | `15`                                               |
-| `bio_guide_url`    | URL to the representative's biographical page     | object   | `https://bioguide.congress.gov/search/bio/M000355` |
+<!-- BEGIN GENERATED: COLUMNS -->
 
-***
+Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-***
+* [`congress`](../schema/congress.md): Congressional trading (18 columns)
+* [`house/documents`](../schema/house-documents.md): House trade filings (6 columns)
+* [`house/hon`](../schema/house-hon.md): House filers (5 columns)
+* [`senators`](../schema/senators.md): Senate trade filings (9 columns)
+* [`senators/transactions/scanned`](../schema/senators-transactions-scanned.md): Senate paper filings (4 columns)
+
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Cases
 

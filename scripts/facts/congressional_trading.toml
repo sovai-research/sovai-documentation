@@ -1,0 +1,58 @@
+title = "Congressional trading"
+source = "Stock trades that members of the US House and Senate report under the STOCK Act, collected by QuiverQuant. SovAI takes QuiverQuant's full history and its latest filings, puts both into one layout, drops exact repeats and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset."
+date_means = "The report date: the day the member's disclosure was filed. The day of the trade itself is `transaction_date`."
+available = "From `date`, the filing day, once the source has collected the filing. Use `date` in a backtest, never `transaction_date`: members have up to 45 days to report a trade and some report much later, so on `transaction_date` nobody outside knew. `days_to_report` gives the gap. The return columns are not point-in-time at all (see caveats)."
+revisions = "Yes. The whole table is fetched and written again on every run, so anything the source corrects, adds or removes changes past rows. `ExcessReturn`, `PriceChange` and `SPYChange` are recalculated by the source as prices move."
+frequency = "Trades arrive as members file. Built to refresh daily."
+coverage = "Trades by members of the House and the Senate that the source ties to a ticker. Trades without a ticker, such as most municipal bonds, are not here, and some House trades are missing at the source."
+seid = "Attached from the ticker through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them."
+caveats = [
+  "`ExcessReturn`, `PriceChange` and `SPYChange` look ahead. They measure the return from the trade to the day the source calculated it, which is after the filing. Never use them as a signal or a filter in a backtest.",
+  "`transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.",
+  "`house` is the member's current chamber. Trades a senator made while still in the House are labelled Senate.",
+  "`amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.",
+  "Two identical trades by one member on one day, with every column equal, are kept as one row.",
+  "The source describes the same trade slightly differently in its history and in its latest filings. The newest trades can therefore appear twice.",
+  "Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.",
+  "`days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.",
+]
+code = [
+  "src/pipelines/congressional_trading/stages/step1_fetch.py",
+  "src/pipelines/congressional_trading/stages/step2_normalize.py",
+  "src/pipelines/congressional_trading/stages/step4_export.py",
+  "src/pipelines/congressional_trading/contracts/schema.py",
+]
+
+[columns]
+ticker = "Ticker of the traded security as the source gives it, not cleaned."
+date = "Day the disclosure was filed. The date to use in a backtest."
+representative = "Name of the member of Congress, House or Senate."
+bio_guide_id = "The member's ID in the Biographical Directory of the US Congress. Joins to `bioguide` in `senators`."
+transaction_date = "Day the trade was made. Not public until `date`."
+transaction = "Kind of trade: Purchase, Sale, Sale (Full), Sale (Partial) or Exchange."
+house = "Chamber the member sits in now: Representatives or Senate. Not the chamber at the time of the trade."
+amount = "Size of the trade, stored as text. Usually the lower end of the reported range (1001.0 stands for $1,001 to $15,000), sometimes an exact amount or the filer's own words."
+party = "Party of the member: D, R or I (I also stands for other parties)."
+last_modified = "Day the source last changed the record."
+TickerType = "Type of asset as the source gives it, for example ST or Stock. Empty on many rows."
+Description = "Free-text note from the disclosure. Mostly empty."
+ExcessReturn = "`PriceChange` minus `SPYChange`: how far the stock beat or trailed the S&P 500 ETF (SPY) since the trade. Looks ahead."
+PriceChange = "Change in the stock's price from `transaction_date` to the day the source calculated it. Looks ahead. Empty on many rows."
+SPYChange = "Change in the price of the S&P 500 ETF (SPY) over the same days as `PriceChange`. Looks ahead. Empty on many rows."
+days_to_report = "Days from the trade to the filing: `date` minus `transaction_date`."
+bio_guide_url = "Link to the member's page in the Biographical Directory of the US Congress."
+
+[units]
+amount = "US dollars"
+ExcessReturn = "percentage points"
+PriceChange = "percent"
+SPYChange = "percent"
+days_to_report = "days"
+
+[endpoints."congress"]
+title = "Congressional trading"
+what = "One row per reported trade by a member of the US House or Senate: who traded, which stock, buy or sell, the reported amount, the trade day and the filing day."
+example = '''
+df = sov.data("congress", tickers=["MSFT", "NVDA"], start_date="2024-01-01")
+df[["representative", "transaction", "amount", "days_to_report"]].head()
+'''

@@ -1,0 +1,86 @@
+source = "Weekly bulk files of the United States Patent and Trademark Office (USPTO), full text included. SovAI parses the files and links the organisation named on each document to a company."
+frequency = "The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed once a week, on Friday."
+coverage = "US filings only: documents published by the USPTO, whatever country the company is from. A document that names no organisation, such as one filed by an individual inventor, is left out. Documents whose organisation could not be linked to a listed company are kept under the ticker `PRIVATE`."
+seid = "Attached by matching the organisation name printed on the document to SovAI's list of companies, by exact name, known alias, or a close spelling with no rival. Names that this does not settle are compared by text similarity with listed, delisted and foreign companies and their subsidiaries, and a pair is accepted only when a language model confirmed it. A private organisation can have a `seid` with the ticker `PRIVATE`. A subsidiary's patents are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Empty when no match was accepted."
+caveats = [
+  "Only one organisation is linked per document: the first assignee with an organisation name, or the first applicant when there is none. Co-owners are not shown.",
+  "Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.",
+  "Patents sold or reassigned after publication stay with the organisation printed on the document.",
+  "`country` is the country of the filing office, so it does not tell you where the company is based. `naics` is not in the source files and is empty in rows built by the current pipeline.",
+  "Always pass `tickers=`. The full text makes the table very large.",
+]
+code = [
+  "src/pipelines/patents/stages/step1_parse_xml.py",
+  "src/pipelines/patents/stages/step2_embedding_match.py",
+  "src/pipelines/patents/stages/step3_openai_verify.py",
+  "src/pipelines/patents/stages/step4_gemini_crossval.py",
+  "src/pipelines/patents/stages/step6_consolidate.py",
+  "src/pipelines/patents/stages/step7_export.py",
+]
+
+[columns]
+ticker = "Primary ticker of the company the document is linked to, or of its listed parent. `PRIVATE` when it is linked to no listed company."
+seid = "SovAI entity ID (SEID) of the organisation named on the document. For a subsidiary it is the subsidiary's own ID, not the parent's. Empty when no match was accepted."
+application_id = "USPTO application number."
+org_name = "Organisation as printed on the document: the first assignee with an organisation name, or else the first applicant with one."
+source = "Type of company the document is linked to: `listed`, `delisted`, `foreign`, or `private` when it is linked to no listed company."
+subsidiary = "Name the match was made on, such as the subsidiary that filed. It repeats `org_name` when there is no separate name."
+title = "Title of the invention, cut at 500 characters."
+abstract = "Abstract of the document."
+description = "Full description text. Left out by default because of its size: name it in `columns=` to get it."
+claims = "Full text of the claims."
+country = "Country code of the office the application was filed with. This is the US office, not the country of the company."
+location = "Location of the organisation as printed: the state when one is given, otherwise the city."
+ipc3 = "First three characters of the first international patent class (IPC), for example `H01` for electric elements. Empty when the document has no IPC class."
+naics = "NAICS industry code. Not in the source files, and empty in rows built by the current pipeline."
+app_type = "USPTO application type, such as utility, design, plant or reissue."
+us_series_code = "First two digits of the application number."
+file_name = "Name of the USPTO weekly file the row was read from."
+
+[endpoints."patents/applications"]
+title = "US patent applications"
+what = "One row per published US patent application: its title, abstract, claims and full text, with the company that filed it. Use it to follow what companies are working on before a patent is granted."
+date_means = "The date the USPTO published the application. The application was filed earlier, often more than a year before, on `file_date`."
+available = "Public on `date`, a Thursday. It is added here in the Friday run of the same week."
+revisions = "Document text does not change once published, except when the USPTO re-issues a weekly file. Then the whole week is replaced, and withdrawn documents drop out. Company links (`ticker`, `source`, `subsidiary`, `seid`) can change for any past row when the company list is updated."
+example = '''
+df = sov.data("patents/applications", tickers=["AAPL"], start_date="2025-01-01")
+df[["org_name", "title", "ipc3", "file_date"]].tail()
+'''
+
+[endpoints."patents/applications".columns]
+date = "Date the USPTO published the application."
+kind = "USPTO kind code of the document, for example `A1` for a first published application."
+publication_id = "USPTO publication number of the application."
+file_date = "Date the application was filed with the USPTO. The publication date is used when the file gives none."
+claims_num = "Number of claims."
+drawings_num = "Number of drawings (figures)."
+
+[endpoints."patents/applications".units]
+claims_num = "count"
+drawings_num = "count"
+
+[endpoints."patents/grants"]
+title = "US patent grants"
+what = "One row per patent granted in the US: its title, abstract, claims and full text, with the company it was granted to."
+date_means = "The date the USPTO granted the patent. The filing date is in `file_date`."
+available = "Public on `date`, a Tuesday. It is added here in the Friday run of the same week."
+revisions = "Document text does not change once published, except when the USPTO re-issues a weekly file. Then the whole week is replaced, and withdrawn documents drop out. Company links (`ticker`, `source`, `subsidiary`, `seid`) can change for any past row when the company list is updated."
+example = '''
+df = sov.data("patents/grants", tickers=["AAPL"], start_date="2025-01-01")
+df[["org_name", "title", "ipc3", "file_date"]].tail()
+'''
+
+[endpoints."patents/grants".columns]
+date = "Date the USPTO granted the patent."
+grant_id = "USPTO patent number."
+kind = "USPTO kind code of the document, for example `B1` or `B2` for a granted utility patent."
+file_date = "Date the application was filed with the USPTO. The grant date is used when the file gives none."
+claims_num = "Number of claims. Stored as text here: convert it before doing arithmetic."
+drawings_num = "Number of drawings (figures). Stored as text here: convert it before doing arithmetic."
+grant_length = "Term of the patent as stated on the document. 20 is filled in when it states none, so it is not a reliable expiry measure. Extensions are not included."
+
+[endpoints."patents/grants".units]
+claims_num = "count"
+drawings_num = "count"
+grant_length = "years"

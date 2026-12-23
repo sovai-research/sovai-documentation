@@ -7,13 +7,18 @@ icon: water
 
 # Liquidity Data
 
-{% hint style="info" %}
-Data is updated weekly as data arrives after market close US-EST time.
-{% endhint %}
+<!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="success" %}
-Dataset contains 10,800+ tickers, available from 2022-11-25 onwards.
-{% endhint %}
+| Dataset | History | Rows | Tickers | Rows with a SEID |
+|---|---|--:|--:|--:|
+| [`liquidity/price_improvement`](../schema/liquidity-price_improvement.md) | 2022-11-25 to 2026-12-25 | 2,385,867 | 18,454 | 99.7% |
+| [`liquidity/market_opportunity`](../schema/liquidity-market_opportunity.md) | 2023-11-27 to 2026-12-25 | 1,532,711 | 16,575 | 99.9% |
+
+**Frequency.** Weekly rows, refreshed weekly.
+
+Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+
+<!-- END GENERATED: FACTS -->
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Liquidity Data Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Liquidity%20Data.ipynb)
 
@@ -67,42 +72,16 @@ df_ticker_imp = sov.data("liquidity/price_improvement", tickers=["AAPL", "MSFT"]
 df_ticker_opp = sov.data("liquidity/market_opportunity", tickers=["AAPL", "MSFT"])
 ```
 
-## Data Dictionary
+## Columns
 
-#### Price Improvement Dataset
+<!-- BEGIN GENERATED: COLUMNS -->
 
-| Column Name                    | Description                         |
-| ------------------------------ | ----------------------------------- |
-| ticker                         | Stock symbol                        |
-| date                           | Date of the data point              |
-| total\_price\_improvement      | Total price improvement amount      |
-| shares                         | Number of shares traded             |
-| price\_improvement\_per\_share | Average price improvement per share |
-| average\_price\_improvement    | Average price improvement           |
+Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-#### Market Opportunity Dataset
+* [`liquidity/price_improvement`](../schema/liquidity-price_improvement.md): Price improvement on Cboe exchanges, weekly (7 columns)
+* [`liquidity/market_opportunity`](../schema/liquidity-market_opportunity.md): Market maker opportunity on Cboe exchanges, weekly (20 columns)
 
-| Column Name              | Description                                    |
-| ------------------------ | ---------------------------------------------- |
-| ticker                   | Stock symbol                                   |
-| date                     | Date of the data point                         |
-| missed\_liquidity        | Volume of missed liquidity opportunities       |
-| exhausted\_liquidity     | Volume of exhausted liquidity                  |
-| routed\_liquidity        | Volume of routed liquidity                     |
-| volume\_opportunity      | Total volume opportunity                       |
-| average\_daily\_vol      | Average daily trading volume                   |
-| rolling\_daily\_vol      | Rolling average of daily trading volume        |
-| buy\_pressure\_log       | Logarithmic measure of buying pressure         |
-| buy\_pressure\_pct       | Percentage measure of buying pressure          |
-| missed\_liquid\_pct      | Percentage of missed liquidity                 |
-| exhausted\_liquid\_pct   | Percentage of exhausted liquidity              |
-| vol\_uncaptured          | Percentage of uncaptured volume                |
-| retail\_pressure         | Measure of retail trading pressure             |
-| institutional\_pressure  | Measure of institutional trading pressure      |
-| algorithmic\_pressure    | Measure of algorithmic trading pressure        |
-| retail\_institute\_ratio | Ratio of retail to institutional pressure      |
-| algo\_institute\_ratio   | Ratio of algorithmic to institutional pressure |
-| retail\_algo\_ratio      | Ratio of retail to algorithmic pressure        |
+<!-- END GENERATED: COLUMNS -->
 
 ## Use Cases
 

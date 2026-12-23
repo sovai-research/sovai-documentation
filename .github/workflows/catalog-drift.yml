@@ -1,34 +1,40 @@
 name: Catalog Drift
 
-# Fails the build if the generated dataset-catalog pages, the per-dataset schema
-# pages, or the SUMMARY.md "Data Catalog" block have drifted from a fresh render
-# of the committed served catalog (scripts/catalog.json) — the same
-# generated-artifact-consistency pattern as self-cleaning-new's
-# docs/PIPELINES.md test. Stale docs become a red build, not a discovery.
+# Fails the build if a generated page (dataset catalog, one page per dataset, data
+# sheet) or a generated block (SUMMARY.md, the SEID page, the dataset guides) has
+# drifted from a fresh render of the committed inputs: scripts/catalog.json (what is
+# served), scripts/measured.json (what was counted) and scripts/facts/ (what it means).
+# It also fails when a served dataset has no facts, or a served column no meaning.
 #
 # This job does NOT rebuild scripts/catalog.json: that reads the live serving
 # catalog (sovai-catalog/index.json + every per-bucket _meta/manifest.json)
 # through the sovai SDK with a token, and is refreshed by a maintainer running
-# `SOVAI_TOKEN=... python scripts/build_catalog.py`. Here we only assert the
-# committed pages match a fresh render of the committed catalog snapshot — which
-# needs nothing but the Python standard library.
+# `SOVAI_TOKEN=... python scripts/build_catalog.py`, then scripts/measure_catalog.py.
+# Here we only render the committed snapshot, which needs nothing but the Python
+# standard library.
 
 on:
   push:
     branches: [main]
     paths:
       - 'scripts/catalog.json'
+      - 'scripts/measured.json'
+      - 'scripts/facts/**'
       - 'scripts/gen_catalog_docs.py'
-      - 'realtime-datasets/dataset-catalog.md'
-      - 'realtime-datasets/schema/**'
+      - 'realtime-datasets/**'
+      - 'get-started/data-sheet.md'
+      - 'get-started/seid.md'
       - 'SUMMARY.md'
       - '.github/workflows/catalog-drift.yml'
   pull_request:
     paths:
       - 'scripts/catalog.json'
+      - 'scripts/measured.json'
+      - 'scripts/facts/**'
       - 'scripts/gen_catalog_docs.py'
-      - 'realtime-datasets/dataset-catalog.md'
-      - 'realtime-datasets/schema/**'
+      - 'realtime-datasets/**'
+      - 'get-started/data-sheet.md'
+      - 'get-started/seid.md'
       - 'SUMMARY.md'
       - '.github/workflows/catalog-drift.yml'
 

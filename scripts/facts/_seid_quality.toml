@@ -1,0 +1,4 @@
+# Share of matches that are right, per dataset, from a checked sample. Leave a dataset out
+# until it has been measured; the page then says so.
+note = ""
+[dataset]
