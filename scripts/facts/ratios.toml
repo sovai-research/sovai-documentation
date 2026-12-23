@@ -4,7 +4,7 @@ date_means = "Friday that closes the week. Prices and market values are the last
 available = "By the end of that Friday. Prices, volume and market value are known at the close. A report can come out on Friday after the close, so act on a row from the next trading day."
 revisions = "Not when a company files again: the new filing counts from its own week. `closeadj`, `volume` and the per-share amounts are adjusted for every later split, `closeadj` also for later dividends. The ratios do not change with a split, apart from the vendor's rounding (see below)."
 frequency = "Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter."
-coverage = "US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files."
+coverage = "US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price, so a company's rows end with its last week of trading. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files."
 seid = "Attached from the ticker and date."
 caveats = [
   "**Income and cash flow cover a year.** An annual report gives the annual figure. For a report during the year it is the sum of the last four quarters, each as first reported. If one of the four is missing the ratio is blank, never a part of a year.",

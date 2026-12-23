@@ -52,7 +52,7 @@ Daily prices, daily valuations and quarterly fundamentals of US listed companies
 
 ## Coverage
 
-US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files.
+US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price, so a company's rows end with its last week of trading. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files.
 
 ## SEID
 
