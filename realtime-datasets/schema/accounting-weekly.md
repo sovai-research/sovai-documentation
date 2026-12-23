@@ -136,7 +136,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `research_development_expenses` | float32 | reporting currency | Research and development expense in the quarter. |
 | `selling_general_admin_expenses` | float32 | reporting currency | Selling, general and administrative expense in the quarter. |
 | `tax_expenses` | float32 | reporting currency | Income tax expense in the quarter. |
-| `cash_operating_profit` | float32 | reporting currency | Net cash flow from operations in the quarter + income tax + interest expense + research and development expense. Blank when one of the four is not reported. |
+| `cash_operating_profit` | float32 | reporting currency | Net cash flow from operations in the quarter + income tax + interest expense + research and development expense. Blank when one of the four is not reported. In 32,821 rows (0.4%) it is also blank because EBITDA or depreciation is missing. |
 | `comprehensive_net_income` | float32 | reporting currency | Net income plus the change in `accum_other_comp_income` since the quarter before. Blank when the quarter before is missing, or when the company starts or stops listing that reserve. |
 | `consolidated_income` | float32 | reporting currency | Net income in the quarter before the share of non-controlling interests is taken out. |
 | `ebit` | float32 | reporting currency | Earnings before interest and tax in the quarter. |
