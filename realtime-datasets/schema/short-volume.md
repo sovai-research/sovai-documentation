@@ -55,7 +55,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * One set of venues in every week since January 2011: NYSE, NYSE Arca, NYSE American, NYSE National (since May 2018), NYSE Chicago (since November 2019; NYSE Texas since June 2025), and the off-exchange trades reported to FINRA's Nasdaq Carteret, NYSE and OTC facilities.
-* Not covered: Nasdaq's three exchanges, Cboe's four, the smaller exchanges, and FINRA's Nasdaq Chicago facility. Cboe's free files end on 1 June 2023, so its venues are left out of the whole history and the level has no break there.
+* Not covered: Nasdaq's three exchanges, Cboe's four, the smaller exchanges, and FINRA's Nasdaq Chicago facility (0.3% to 0.4% of the volume, but up to 19% for single companies). Cboe's free files end on 1 June 2023, so its venues are left out of the whole history and the level has no break there.
 * Retail, institutional and market maker are groups of venues chosen by SovAI. They do not identify who sold short.
 * Short sale volume is not short interest. Much of it is closed again within the day.
 * A group ratio is empty where the group had no venue yet (market maker before November 2019) or the company had no short sale that day.
