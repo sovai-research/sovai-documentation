@@ -16,7 +16,7 @@ icon: star-sharp-half-stroke
 
 **Publication lag.** 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.
 
-**Point-in-time.** Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still.
+**Point-in-time.** Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer is known later still.
 
 **Frequency.** Daily events. Designed to refresh once a week, on Sunday.
 
@@ -33,6 +33,13 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 This dataset provides detailed information on consumer complaints filed against financial institutions, mapped to company ticker symbols. It includes data on complaint types, company responses, and resolution status, along with derived risk scores.&#x20;
 
 This data enables analysis of consumer sentiment, regulatory compliance, and potential risks across different financial companies and products.
+
+### The four scores
+
+* **`culpability_score`:** the chance that a complaint ends badly for the company: it pays or gives relief, answers late, closes without a word, or says in public that it made a mistake. Each year is scored by a model that saw only complaints settled before that year, so nothing in a row comes from later. It is blank for 2011 and 2012, because there was no earlier year to learn from. The number is on a stretched scale (the chance to the power 0.2), so use it to rank complaints and not as a percentage.
+* **`grievance_score`:** how severe the product and the issue are. All complaints with the same categories get the same score.
+* **`complaint_score`:** how severe the consumer's own text is. It is blank where there is no text, which is 90% of the rows for listed companies. The CFPB no longer publishes the texts, so new complaints have none.
+* **`total_risk_rating`:** the average of `culpability_score` and `grievance_score`.
 
 ## Data Access
 
