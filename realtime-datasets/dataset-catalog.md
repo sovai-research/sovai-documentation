@@ -14,7 +14,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 
 | Name | What it is | History | Rows | SEIDs | Rows with a SEID |
 |---|---|---|--:|--:|--:|
-| [`accounting/weekly`](schema/accounting-weekly.md) | Accounting values, weekly | 1993-12-24 to 2026-12-18 | 8,529,644 | 16,690 | 98.8% |
+| [`accounting/weekly`](schema/accounting-weekly.md) | Accounting values, weekly | 1993-12-24 to 2026-12-18 | 9,162,270 | 17,711 | 99.9% |
 | [`allocation/all`](schema/allocation-all.md) | Asset allocation weights, history and forecast | 1959-11-30 to 2034-11-30 | 901 | - | - |
 | [`allocation/returns`](schema/allocation-returns.md) | Asset class return scores, history and forecast | 1959-06-30 to 2034-11-30 | 906 | - | - |
 | [`bankruptcy`](schema/bankruptcy.md) | Bankruptcy probability, monthly | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,122 | 98.9% |
@@ -29,10 +29,10 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,692 | 99.9% |
 | [`corprisk/misstatements`](schema/corprisk-misstatements.md) | Numbers the company later reported differently, weekly | 1998-01-02 to 2026-12-18 | 7,572,392 | 16,173 | 100% |
 | [`corprisk/risks`](schema/corprisk-risks.md) | Corporate risk scores, weekly | 1998-01-02 to 2026-12-18 | 8,647,281 | 17,681 | 100% |
-| [`factors/accounting`](schema/factors-accounting.md) | Accounting and price factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 17,969 | 98.9% |
-| [`factors/alternative`](schema/factors-alternative.md) | Risk and inflation factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 17,969 | 98.9% |
+| [`factors/accounting`](schema/factors-accounting.md) | Accounting and price factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
+| [`factors/alternative`](schema/factors-alternative.md) | Risk and inflation factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
 | [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
-| [`factors/comprehensive`](schema/factors-comprehensive.md) | All factor scores with weekly returns | 1998-01-09 to 2026-12-18 | 9,494,556 | 17,969 | 98.9% |
+| [`factors/comprehensive`](schema/factors-comprehensive.md) | All factor scores with weekly returns | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
 | [`factors/model_metrics`](schema/factors-model_metrics.md) | Fit of the factor regressions, weekly | 1999-05-14 to 2026-12-18 | 8,079,542 | 16,336 | 98.9% |
 | [`factors/standard_errors`](schema/factors-standard_errors.md) | Standard errors of the factor loadings, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
 | [`factors/t_statistics`](schema/factors-t_statistics.md) | T-statistics of the factor loadings, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
@@ -72,17 +72,17 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`news/word_count`](schema/news-word_count.md) | News word count, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
 | [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 388,884 | 98.7% |
 | [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,097 | 98.6% |
-| [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 17,973 | 98.9% |
-| [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 17,973 | 98.9% |
+| [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,177 | 99.9% |
+| [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,177 | 99.9% |
 | [`risks`](schema/risks.md) | Turing risk index, all series | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`risks/business`](schema/risks-business.md) | Business risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`risks/market`](schema/risks-market.md) | Market risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`risks/politics`](schema/risks-politics.md) | Political risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`senators`](schema/senators.md) | Senate trade filings | 2012-07-25 to 2026-12-15 | 2,444 | - | - |
 | [`senators/transactions/scanned`](schema/senators-transactions-scanned.md) | Senate paper filings | 2012-07-25 to 2026-08-31 | 605 | - | - |
-| [`short/maker`](schema/short-maker.md) | Over-shorted score, weekly (second name) | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
-| [`short/over_shorted`](schema/short-over_shorted.md) | Over-shorted score, weekly | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
-| [`short/volume`](schema/short-volume.md) | Short sale volume, weekly | 2011-01-07 to 2026-12-18 | 6,561,079 | 13,074 | 99.9% |
+| [`short/maker`](schema/short-maker.md) | Short interest, weekly (second name) | 1998-01-02 to 2026-12-18 | 7,418,344 | 14,957 | 100% |
+| [`short/over_shorted`](schema/short-over_shorted.md) | Short interest, weekly | 1998-01-02 to 2026-12-18 | 7,418,344 | 14,957 | 100% |
+| [`short/volume`](schema/short-volume.md) | Short sale volume, weekly | 2011-01-07 to 2026-12-18 | 7,211,228 | 13,458 | 100% |
 | [`spending/awards`](schema/spending-awards.md) | Government contract awards | 2007-10-01 to 2026-11-04 | 71,246,514 | 466,221 | 97.1% |
 | [`spending/compensation`](schema/spending-compensation.md) | Pay of contractors' top officers | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/competition`](schema/spending-competition.md) | Government contract competition | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |

@@ -11,9 +11,9 @@ icon: wave-square
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`factors/comprehensive`](../schema/factors-comprehensive.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 98.9% |
-| [`factors/accounting`](../schema/factors-accounting.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 98.9% |
-| [`factors/alternative`](../schema/factors-alternative.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 98.9% |
+| [`factors/comprehensive`](../schema/factors-comprehensive.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
+| [`factors/accounting`](../schema/factors-accounting.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
+| [`factors/alternative`](../schema/factors-alternative.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
 | [`factors/coefficients`](../schema/factors-coefficients.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
 | [`factors/standard_errors`](../schema/factors-standard_errors.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
 | [`factors/t_statistics`](../schema/factors-t_statistics.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |

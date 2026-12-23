@@ -17,15 +17,15 @@ Counted in the served files on 2026-12-23.
 | Dataset | History starts | Data through | Rows | Tickers | SEIDs | Rows with a SEID | Refresh design |
 |---|---|---|--:|--:|--:|--:|---|
 | [Daily stock prices](../realtime-datasets/schema/market-prices.md) (`market/prices` and 1 more) | 1997-12-31 | 2026-12-18 | 45.8 M | 21,098 | 18,177 | 99.9% | trading days |
-| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 8.5 M | 17,121 | 16,690 | 98.8% | weekly |
-| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 17,973 | 98.9% | weekly |
-| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 17,969 | 98.9% | weekly |
+| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 9.2 M | 17,936 | 17,711 | 99.9% | weekly |
+| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 18,177 | 99.9% | weekly |
+| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 18,174 | 99.9% | weekly |
 | [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 5.3 M | 6,584 | 5,348 | 99.8% | trading days |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1997-12-31 | 2026-11-30 | 1.8 M | 14,464 | 14,122 | 98.9% | monthly |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 8.6 M | 17,909 | 17,681 | 100% | weekly |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) (`institutional/trading` and 1 more) | 2016-12-31 | 2026-09-30 | 187,374 | 4,999 | 4,033 | 99.5% | twice a quarter |
-| [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 6.5 M | 13,769 | 12,257 | 99.9% | weekly |
+| [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 7.4 M | 16,833 | 14,957 | 100% | weekly |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) (`liquidity/price_improvement` and 1 more) | 2022-11-25 | 2026-12-25 (the date is the Friday after the week it covers) | 2.4 M | 18,454 | 9,487 | 99.7% | weekly |
 | [News by company](../realtime-datasets/schema/news-daily.md) (`news/daily` and 15 more) | 2017-01-01 | 2026-12-20 | 32.8 M | 39,153 | 32,781 | 87.5% | daily |
 | [News by theme](../realtime-datasets/schema/news-sentiment_score.md) (`news/sentiment_score` and 2 more) | 2016-07-01 | 2026-12-20 | 42,075 | - | - | - | daily |
@@ -69,7 +69,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Patents Data](../realtime-datasets/equity-datasets/patents-data.md) (`patents/grants`) | 6 days after the grant (one export). | Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list. |
 | [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design. |
 | [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's. |
-| [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history. |
+| [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Yes, since the full rebuild of December 2026. Short interest enters after its publication, and shares and volume are as traded on the day. The columns of the over-shorted model are empty in this release. |
 | [Wikipedia Views](../realtime-datasets/equity-datasets/wikipedia-views.md) (`wikipedia/views`) | 1 to 2 days (two exports). | Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. |
 | [Asset Rotation](../realtime-datasets/economic-datasets/asset-rotation.md) (`allocation/all`) | 21 to 25 days after the month end (two exports). | No. Past weights come from models trained on the whole history, and the last 96 months are forecasts. |
 | [Core Economic Data](../realtime-datasets/economic-datasets/core-economic-data.md) (`macro/features`) | 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old. | No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date. |
@@ -102,7 +102,6 @@ is and when a row is first known. The short version:
   * price breakout
   * bankruptcy
   * institutional flow prediction
-  * over-shorted
   * asset allocation, where the last 96 months are forecasts
 
 ## Companies that left the market
@@ -126,6 +125,7 @@ corporate risk, bankruptcy, insider trading and short selling keep them too. The
 * Box office stopped in March 2026 with its source.
 * [Earnings surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) is served but not counted above: it stopped at 2026-07-17, has no `seid`, and its earnings columns hold results that were not yet published.
 * Column descriptions on these pages come from the pipeline code. Where the code does not settle a meaning, the page says so.
+* **Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected.
 * **Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates.
 * **Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample.
 * **Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
