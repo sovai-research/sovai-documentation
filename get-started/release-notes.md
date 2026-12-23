@@ -1,8 +1,31 @@
 ---
-description: What changed in the sovai package.
+description: What changed in the data and in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+## Data
+
+### **Corrected history: corporate risk**
+
+**Live since: date to be filled in on the day of publication**
+
+The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. **15 columns now run the other way.** If you use one of them, turn your signal round.
+
+* **[`corprisk/accounting`](../realtime-datasets/schema/corprisk-accounting.md), 2 columns:** `oshaughnessy_1` and `oshaughnessy_2`. High now means expensive or indebted (1) and expensive or unprofitable (2), as in `oshaughnessy_3`. Before, cheap companies scored high, and debt lowered the risk.
+* **[`corprisk/events`](../realtime-datasets/schema/corprisk-events.md), 13 columns:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. High now means many of these events, 0 means none. Before, high meant few. They still lower the overall event risk.
+
+Also changed:
+
+* **Every score is a place within its own week,** made from what was filed by then. Before, it was a place among all years, so new data moved old scores.
+* **Blank means unknown.** Before, a gap was filled from a later filing or with a middle value.
+* **0 in an event column means none.** Before, a company without that event got the average of its sector. Blank now means that the kind did not exist yet.
+* **A loss counts as the most expensive.** Before, a loss gave a negative P/E, which ranked next to the lowest ones.
+* **A changed number counts from the filing one year later,** when the company shows the old quarter again. Before, it counted from the old quarter itself.
+* **Fewer rows** in all tables but `corprisk/events`. Preferred shares, second share classes and other listings that file nothing themselves are out, and so are the weeks before a company's first known figure.
+* **What the scores say about failure** is now [on the page](../realtime-datasets/equity-datasets/risk-indicators.md#what-the-scores-say-about-failure), next to five simple measures.
+
+## The sovai package
 
 ### **Sovai 0.3.0**
 

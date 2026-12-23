@@ -36,15 +36,15 @@ df[["average", "accountantchange", "nonreliancestatement"]].tail()
 
 The Friday that ends the week the row describes.
 
-**When a row is known.** After that Friday's close. The weekly run is on Saturday, and the unfinished week is never served. Fundamentals enter in the week they were filed, not at quarter end. The restatement measures are the exception: see the caveats.
+**When a row is known.** By the end of that Friday. The unfinished week is never served. A filing counts from the day it was made; a report can come out on Friday after the close, so act on a row from the next trading day.
 
-**Can history change?** Yes, all of it, every week. Each run recomputes the full history, and every score is ranked against all companies and all dates together, so a past value moves whenever new rows are added or fundamentals are restated.
+**Can history change?** A new week or a new filing leaves earlier rows alone. The vendor does add and correct old numbers, and a score is a place among the companies of its week, so the others of that week then move a little too.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Quarterly fundamentals, daily prices and valuation ratios, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and restatement measures, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
+Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
 
 ## Coverage
 
@@ -56,13 +56,12 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 ## Before you use it
 
-* Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.
-* Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.
-* A measure that cannot be computed gets the average rank. A middling value can mean "no data" rather than "average risk".
-* Sector medians use each company's sector as classified today, applied to all of its history.
-* Good-news columns are reversed: a high value means fewer of those events. Check the direction in each column's meaning.
-* When a company had none of an event in a week, the sector's average count for that week is used instead of zero before ranking.
-* The 360-day counts of mergers, acquisitions, spin-offs and ticker changes begin only about 360 days after a company's first corporate action, so that first action is effectively not counted.
+* **Every score is a place within its own week.** 0.9 is above 90% of the companies that had an event in the same week. A new week changes no earlier score.
+* **In every event column 0 means none and a high value means many.** The value is the share of companies with strictly fewer events of that kind, among the companies with an event in the same week. Filings are averaged over 180 days. Acquisitions, mergers, spin-offs, splits and ticker changes are counted over the past 360 days first.
+* **Blank means that this kind of event did not exist yet** in the source. Most kinds start in August 2004.
+* **13 kinds count as good news and lower `average`:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. They enter it as 1 minus their value. The other 26 raise it. This was decided before the result was seen. `definitiveagreement` shows its limit: companies that failed within a year had more of these agreements, not fewer.
+* **Five kinds are practically always 0:** `creditenhancementchange`, `attorneynoticereceipt`, `distributionfailure`, `securitiesactupdate` and `servicertrusteechange`. The source has 3 to 11 filings of each in all years.
+* **The sector is the one the company has today,** applied to its whole history. The vendor moved more than 2,400 companies to another sector between April and December 2026. That shifts `industry_adj_avg` by more than 10 places on 2.6% of rows. `average` and the event columns have no sector in them, so use them for history.
 
 ## Columns
 
@@ -70,45 +69,45 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that ends the week the row describes. |
-| `average` | float32 | rank, 0 to 1 | Overall event risk: the mean of all event columns in this table, ranked again. 0 is the lowest risk, 1 the highest. |
-| `industry_adj_avg` | float32 | rank, 0 to 1 | Event risk against the sector: the average gap between the company's event columns and the median of its sector that week, ranked again. 1 is the riskiest relative to peers. |
-| `accountantchange` | float32 | rank, 0 to 1 | Rank of filings that report a change of the certifying accountant (auditor), averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `agreementtermination` | float32 | rank, 0 to 1 | Rank of filings that report termination of a material definitive agreement, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `assetacquisitioncompletion` | float32 | rank, 0 to 1 | Rank of filings that report completion of an acquisition or disposal of assets, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `attorneynoticereceipt` | float32 | rank, 0 to 1 | Rank of filings that report receipt of an attorney's written notice under 17 CFR 205.3(d), averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `bankruptcy` | float32 | rank, 0 to 1 | Rank of filings that report bankruptcy or receivership, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `controlchanges` | float32 | rank, 0 to 1 | Rank of filings that report a change in control of the company, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `creditenhancementchange` | float32 | rank, 0 to 1 | Rank of filings that report a change in credit enhancement or other external support, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `definitiveagreement` | float32 | rank, 0 to 1 | Rank of filings that report entry into a material definitive agreement, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `delistingnotice` | float32 | rank, 0 to 1 | Rank of filings that report a delisting notice, failure of a listing rule, or transfer of listing, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `directorofficerchanges` | float32 | rank, 0 to 1 | Rank of filings that report departure, election or appointment of directors or officers, or their pay arrangements, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `distributionfailure` | float32 | rank, 0 to 1 | Rank of filings that report failure to make a required distribution, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `ethicsamendments` | float32 | rank, 0 to 1 | Rank of filings that report an amendment to, or waiver of, the code of ethics, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `exitcosts` | float32 | rank, 0 to 1 | Rank of filings that report costs of exit or disposal activities, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `financialexhibits` | float32 | rank, 0 to 1 | Rank of filings that report financial statements and exhibits, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `financialobligationcreation` | float32 | rank, 0 to 1 | Rank of filings that report creation of a direct financial or off-balance-sheet obligation, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `impairments` | float32 | rank, 0 to 1 | Rank of filings that report material impairments, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `incorporationamendments` | float32 | rank, 0 to 1 | Rank of filings that report amendments to the articles or bylaws, or a change of fiscal year, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `minesafetyreports` | float32 | rank, 0 to 1 | Rank of filings that report mine safety shutdowns and patterns of violations, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `nonreliancestatement` | float32 | rank, 0 to 1 | Rank of filings that report notice that earlier financial statements or audit reports should no longer be relied on, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `obligationtriggerevents` | float32 | rank, 0 to 1 | Rank of filings that report events that accelerate or increase a financial obligation, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `operationsresults` | float32 | rank, 0 to 1 | Rank of filings that report results of operations and financial condition, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `otherevents` | float32 | rank, 0 to 1 | Rank of filings that report other events, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `regfddisclosure` | float32 | rank, 0 to 1 | Rank of filings that report Regulation FD disclosure, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `schedule13dfiling` | float32 | rank, 0 to 1 | Rank of filings that report a Schedule 13D filing (holder of more than 5% with possible intent to influence), averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `schedule13gfiling` | float32 | rank, 0 to 1 | Rank of filings that report a Schedule 13G filing (passive holder of more than 5%), averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `securitiesactupdate` | float32 | rank, 0 to 1 | Rank of filings that report Securities Act updating disclosure, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `securityholdermodifications` | float32 | rank, 0 to 1 | Rank of filings that report material modifications to the rights of security holders, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `servicertrusteechange` | float32 | rank, 0 to 1 | Rank of filings that report a change of servicer or trustee, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `shareholdernominations` | float32 | rank, 0 to 1 | Rank of filings that report shareholder nominations of directors under Rule 14a-11, averaged over 180 days. Treated as good news: a value near 1 means few such events, near 0 many. |
-| `shellstatuschange` | float32 | rank, 0 to 1 | Rank of filings that report a change in shell company status, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `tenderofferstatement` | float32 | rank, 0 to 1 | Rank of filings that report a tender offer statement, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `tradingsuspension` | float32 | rank, 0 to 1 | Rank of filings that report a temporary suspension of trading under employee benefit plans, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `unregisteredequitysales` | float32 | rank, 0 to 1 | Rank of filings that report unregistered sales of equity securities, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `votesubmission` | float32 | rank, 0 to 1 | Rank of filings that report matters put to a vote of security holders, averaged over 180 days. Treated as bad news: a value near 1 means many such events. |
-| `acquisitions` | float32 | rank, 0 to 1 | Rank of the number of acquisitions made in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many. |
-| `mergers` | float32 | rank, 0 to 1 | Rank of the number of mergers in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many. |
-| `spinoffs` | float32 | rank, 0 to 1 | Rank of the number of spin-offs in the past 360 days, averaged over 180 days. Treated as good news: a value near 1 means few, near 0 many. |
-| `split` | float32 | rank, 0 to 1 | Rank of share splits, averaged over 180 days. Only a split dated on the Friday itself is seen, so most splits are missed. Treated as good news: a value near 1 means few, near 0 many. |
-| `tickerchange` | float32 | rank, 0 to 1 | Rank of the number of ticker changes in the past 360 days, averaged over 180 days. Treated as bad news: a value near 1 means many. |
+| `average` | float32 | rank, 0 to 1 | Overall event risk: the mean of all event columns in this table, with the 13 kinds of good news turned round, ranked within the week. 0 is the lowest risk, 1 the highest. |
+| `industry_adj_avg` | float32 | rank, 0 to 1 | Event risk against the sector: the average gap between the company's event columns, good news turned round, and the median of its sector that week, ranked within the week. 1 is the riskiest relative to peers. |
+| `accountantchange` | float32 | share, 0 to 1 | Filings that report a change of the certifying accountant (auditor), averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `agreementtermination` | float32 | share, 0 to 1 | Filings that report termination of a material definitive agreement, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `assetacquisitioncompletion` | float32 | share, 0 to 1 | Filings that report completion of an acquisition or disposal of assets, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `attorneynoticereceipt` | float32 | share, 0 to 1 | Filings that report receipt of an attorney's written notice under 17 CFR 205.3(d), averaged over 180 days: the share of companies with fewer. The source has only 5 of these filings, from 2003 and 2004, so this is 0 almost everywhere. Bad news: raises `average`. |
+| `bankruptcy` | float32 | share, 0 to 1 | Filings that report bankruptcy or receivership, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `controlchanges` | float32 | share, 0 to 1 | Filings that report a change in control of the company, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `creditenhancementchange` | float32 | share, 0 to 1 | Filings that report a change in credit enhancement or other external support, averaged over 180 days: the share of companies with fewer. The source has only 11 of these filings, so this is 0 almost everywhere. Bad news: raises `average`. |
+| `definitiveagreement` | float32 | share, 0 to 1 | Filings that report entry into a material definitive agreement, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `delistingnotice` | float32 | share, 0 to 1 | Filings that report a delisting notice, failure of a listing rule, or transfer of listing, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `directorofficerchanges` | float32 | share, 0 to 1 | Filings that report departure, election or appointment of directors or officers, or their pay arrangements, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `distributionfailure` | float32 | share, 0 to 1 | Filings that report failure to make a required distribution, averaged over 180 days: the share of companies with fewer. The source has only 3 of these filings, so this is 0 almost everywhere. Bad news: raises `average`. |
+| `ethicsamendments` | float32 | share, 0 to 1 | Filings that report an amendment to, or waiver of, the code of ethics, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `exitcosts` | float32 | share, 0 to 1 | Filings that report costs of exit or disposal activities, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `financialexhibits` | float32 | share, 0 to 1 | Filings that report financial statements and exhibits, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `financialobligationcreation` | float32 | share, 0 to 1 | Filings that report creation of a direct financial or off-balance-sheet obligation, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `impairments` | float32 | share, 0 to 1 | Filings that report material impairments, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `incorporationamendments` | float32 | share, 0 to 1 | Filings that report amendments to the articles or bylaws, or a change of fiscal year, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `minesafetyreports` | float32 | share, 0 to 1 | Filings that report mine safety shutdowns and patterns of violations, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `nonreliancestatement` | float32 | share, 0 to 1 | Filings that report notice that earlier financial statements or audit reports should no longer be relied on, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `obligationtriggerevents` | float32 | share, 0 to 1 | Filings that report events that accelerate or increase a financial obligation, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `operationsresults` | float32 | share, 0 to 1 | Filings that report results of operations and financial condition, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `otherevents` | float32 | share, 0 to 1 | Filings that report other events, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `regfddisclosure` | float32 | share, 0 to 1 | Filings that report Regulation FD disclosure, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `schedule13dfiling` | float32 | share, 0 to 1 | Filings that report a Schedule 13D filing (holder of more than 5% with possible intent to influence), averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `schedule13gfiling` | float32 | share, 0 to 1 | Filings that report a Schedule 13G filing (passive holder of more than 5%), averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `securitiesactupdate` | float32 | share, 0 to 1 | Filings that report Securities Act updating disclosure, averaged over 180 days: the share of companies with fewer. The source has only 11 of these filings, so this is 0 almost everywhere. Good news: lowers `average`. |
+| `securityholdermodifications` | float32 | share, 0 to 1 | Filings that report material modifications to the rights of security holders, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `servicertrusteechange` | float32 | share, 0 to 1 | Filings that report a change of servicer or trustee, averaged over 180 days: the share of companies with fewer. The source has only 7 of these filings, so this is 0 almost everywhere. Bad news: raises `average`. |
+| `shareholdernominations` | float32 | share, 0 to 1 | Filings that report shareholder nominations of directors under Rule 14a-11, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `shellstatuschange` | float32 | share, 0 to 1 | Filings that report a change in shell company status, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `tenderofferstatement` | float32 | share, 0 to 1 | Filings that report a tender offer statement, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `tradingsuspension` | float32 | share, 0 to 1 | Filings that report a temporary suspension of trading under employee benefit plans, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `unregisteredequitysales` | float32 | share, 0 to 1 | Filings that report unregistered sales of equity securities, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `votesubmission` | float32 | share, 0 to 1 | Filings that report matters put to a vote of security holders, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
+| `acquisitions` | float32 | share, 0 to 1 | Acquisitions made in the past 360 days, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `mergers` | float32 | share, 0 to 1 | Mergers in the past 360 days, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `spinoffs` | float32 | share, 0 to 1 | Spin-offs in the past 360 days, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `split` | float32 | share, 0 to 1 | Share splits in the past 360 days, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Good news: lowers `average`. |
+| `tickerchange` | float32 | share, 0 to 1 | Ticker changes in the past 360 days, averaged over 180 days: the share of companies with fewer. 0 is none, near 1 is many. Bad news: raises `average`. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

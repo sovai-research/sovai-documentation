@@ -443,8 +443,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's.",
+   "pointInTimeBasis": "tested by building the whole history again from data cut on seven days: no row before a cut changed"
   },
   "short-selling": {
    "endpoint": "short/over_shorted",
