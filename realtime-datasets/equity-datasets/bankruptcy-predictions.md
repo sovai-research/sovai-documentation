@@ -33,14 +33,16 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year.
 
-**Use the order, not the percentage.** The percentage is not calibrated from year to year: in 2003 it said 6.4% on average and 3.2% failed, in 2007 it said 2.8% and 4.5% failed.
+**Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,123 rows); of 2007 it said 2.8% and 4.5% failed (65,598 rows).
 
 `probability` is the average of two models:
 
 * **The boosting model** (`probability_light`): LightGBM on 143 inputs from prices and filings.
 * **The rocket model** (`probability_rocket`): it reads the last 24 months of the same inputs as a time series. It needs 24 months of history, so a young company has the boosting score alone.
 
-**What counts as a failure:** the first of two events, dated at its month end: the vendor's action "bankruptcy or liquidation" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From that month on a company has no more rows, also if it traded on or came out of bankruptcy.
+**What counts as a failure:** the first of two events, dated at its month end: the vendor's action "bankruptcy or liquidation" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From the month of the failure on a company has no more rows, also if it traded on or came out of bankruptcy. Known gaps: 65 companies of the court register (770 rows; UAL 2002, Delta and Northwest 2005, Calpine 2005) stand as safe although they had filed, and Ameren (since December 2016) and PG&E (since April 2001) have no rows because a subsidiary filed.
+
+**Failures are dated late.** The vendor dates a failure on the day the share is struck off. Against 513 court filings that is 3 months later in the middle and 20 months or more for one in ten (Enron 35, UAL 38, Kodak 20), so some of a company's last rows show a company already in bankruptcy.
 
 A third model, `probability_fundamental`, sees only what the company filed. It is not part of the average.
 
@@ -48,7 +50,7 @@ The scores start in January 2001. Earlier months are empty, because no model cou
 
 ### How good is the ranking?
 
-We took every month end from January 2001 to December 2020, with outcomes closed by the end of 2022, and asked which companies failed within the next 24 months: 866,536 company months of 9,032 companies, of which 1,651 failed. A result of 0.50 is a coin toss, 1.00 is perfect: it is the share of pairs, one company that failed and one that did not, in which the measure puts the failed one higher in the same month. All are compared on the same rows.
+We took every month end from January 2001 to December 2020, with outcomes closed by the end of 2022, and asked which companies failed within the next 24 months: 866,536 company months of 9,032 companies, of which 1,651 failed. A result of 0.50 is a coin toss, 1.00 is perfect: it is the share of pairs, one company that failed and one that did not, in which the measure puts the failed one higher in the same month. All are compared on the same rows, those where all seven measures are known.
 
 | Measure | Result, month ends 2001 to 2020 |
 |---|--:|
@@ -62,6 +64,7 @@ We took every month end from January 2001 to December 2020, with outcomes closed
 | Debt to assets, high is risky | 0.677 |
 
 * **Most of the skill comes from well-known measures.** A plain average of the six simple ranks reaches 0.891, so the model adds 0.017. From 2001 to 2005 it adds nothing to that average (0.893 against 0.890); from 2016 to 2020 it adds 0.037.
+* **`probability_light` alone ranks a little better** (0.917) than `probability` (0.909).
 * **Among companies of the same size** it reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
 * **The worst tenth of each month** holds 65% of the failing company months in the same frame.
 

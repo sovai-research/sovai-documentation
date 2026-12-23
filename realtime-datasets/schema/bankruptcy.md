@@ -42,7 +42,7 @@ Month end. Every row describes the calendar month that ends on `date`.
 
 **Point-in-time.** Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.
 
-**Can history change?** A little. The models of a past year are stored and never fitted again. A past score moves only when the vendor edits an old filing or price.
+**Can history change?** A little. The models of a past year are stored and never fitted again. A past score moves when the vendor edits an old filing or price, and on a few hundred rows (541 measured) by up to 0.9 points when another processor computes it.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -60,13 +60,15 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* **What counts as a failure:** the first of two events, dated at its month end: the vendor's action "bankruptcy or liquidation" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From that month on a company has no more rows, also if it traded on or came out of bankruptcy.
+* **What counts as a failure:** the first of two events, dated at its month end: the vendor's action "bankruptcy or liquidation" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From the month of the failure on a company has no more rows, also if it traded on or came out of bankruptcy. Known gaps: 65 companies of the court register (770 rows; UAL 2002, Delta and Northwest 2005, Calpine 2005) stand as safe although they had filed, and Ameren (since December 2016) and PG&E (since April 2001) have no rows because a subsidiary filed.
+* **Failures are dated late.** The vendor dates a failure on the day the share is struck off. Against 513 court filings that is 3 months later in the middle and 20 months or more for one in ten (Enron 35, UAL 38, Kodak 20), so some of a company's last rows show a company already in bankruptcy.
 * **The horizon is 24 months.** The score is about bankruptcy or liquidation within the next 24 months.
-* **Use the order, not the percentage.** The percentage is not calibrated from year to year: in 2003 it said 6.4% on average and 3.2% failed, in 2007 it said 2.8% and 4.5% failed.
+* **Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,123 rows); of 2007 it said 2.8% and 4.5% failed (65,598 rows).
 * **Scores start in January 2001.** Earlier months are empty, because no model could know them: the first models learn from failures that were known by the end of 2000.
 * `probability_convolution` and `probability_encoder` are always empty. Those two models were fitted once on all history and cannot be fitted on the past alone.
 * The settings of the models were chosen years ago, with later years in view. The fits themselves use only the past.
-* For 34 companies with extreme reverse splits later, the vendor's restated share count is 0 on 2,618 rows (0.14%). That moves 493 scores by more than one percentage point.
+* `probability_light` alone ranks a little better (0.917) than `probability` (0.909), on month ends from 2001 to 2020 with outcomes closed by the end of 2022.
+* The last row of a company that left is dated the end of its last month, up to 30 days after its last trade.
 
 ## Columns
 
