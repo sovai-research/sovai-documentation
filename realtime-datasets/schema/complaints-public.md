@@ -14,9 +14,9 @@ One row per complaint about a listed company or one of its subsidiaries: what it
 |---|---|
 | **Call** | `sov.data("complaints/public")` |
 | **History** | 2011-12-01 to 2026-12-20 |
-| **Rows** | 18,289,777 |
-| **Tickers** | 414 |
-| **Companies and organisations (SEIDs)** | 442 |
+| **Rows** | 18,282,161 |
+| **Tickers** | 403 |
+| **Companies and organisations (SEIDs)** | 432 |
 | **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-20, fresh when checked on 2026-12-21 |
 | **Frequency** | Daily events. Designed to refresh once a week, on Sunday. |

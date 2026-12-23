@@ -20,8 +20,8 @@ One row per company and day: how often its English Wikipedia article was viewed,
 | **History** | 2015-07-31 to 2026-12-19 |
 | **Rows** | 14,672,847 |
 | **Tickers** | 3,689 |
-| **Companies and organisations (SEIDs)** | 3,621 |
-| **Rows with a SEID** | 99.2% |
+| **Companies and organisations (SEIDs)** | 3,633 |
+| **Rows with a SEID** | 99.4% |
 | **Data through** | 2026-12-19, fresh when checked on 2026-12-21 |
 | **Frequency** | Daily rows, refreshed once a week on Friday. |
 | **Filter by** | ticker, date |

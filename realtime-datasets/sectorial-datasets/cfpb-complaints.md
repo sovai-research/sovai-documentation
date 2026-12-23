@@ -11,8 +11,8 @@ icon: star-sharp-half-stroke
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`complaints/public`](../schema/complaints-public.md) | 2011-12-01 to 2026-12-20 | 18,289,777 | 414 | 100% |
-| [`complaints/private`](../schema/complaints-private.md) | 2011-12-01 to 2026-12-19 | 1,710,597 | - | 96.7% |
+| [`complaints/public`](../schema/complaints-public.md) | 2011-12-01 to 2026-12-20 | 18,282,161 | 403 | 100% |
+| [`complaints/private`](../schema/complaints-private.md) | 2011-12-01 to 2026-12-19 | 1,718,213 | - | 96.4% |
 
 **Publication lag.** 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.
 
