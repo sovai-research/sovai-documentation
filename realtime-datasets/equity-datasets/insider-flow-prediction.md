@@ -33,7 +33,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 This dataset ranks companies by what their insiders did in the last 52 weeks: how much they acquired and disposed of, how large that was against the usual trade of the company's insiders, which insiders acted, and how that changed. Every column is a percentile rank among the companies of the same week, and is empty where the number is unknown.
 
-It offers investors and regulators valuable insights into insider trading strategies, market effects, and potential signaling, enabling more informed decision-making and risk assessment in the context of insider activities.
+Use it to study insider activity company by company and over time.
 
 ## Data Access
 
