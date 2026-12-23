@@ -65,6 +65,7 @@ None. The indexes describe markets, economies and politics, so there is no compa
 * Use the total from January 1992 on. The indexes are built from the inputs there are on that day, so early years rest on few of them. Before October 1990 the total has no political part, and all three parts count in full from 21 October 1991. An input gains its full weight over its first year, and loses it over a year when its next release is late.
 * Higher is meant to mean more risk. Columns ending in `_NEG` have had their sign flipped for that reason. `TERM_SPREAD`, `NEW_TRUCKS` and `NEW_HOMES` are not flipped, although a high value normally points to a healthy economy.
 * When a source is late, its last value is carried forward. Nothing in the table marks this.
+* Every run builds the whole history again from its sources, so single old days can change slightly even when no source revised anything. The largest such change is in `SYSTEMIC`, which is made from a number kept to four decimals: when a downloaded price differs in its last digit, a day can move by one step of that number. Between two builds of 23 December 2026 this happened on 3 of 10,829 days, by at most 0.16 points. One step is worth at most 0.37 points in 1989 and 0.09 since 2010. Apart from `SYSTEMIC` and the two averages that contain it (`MARKET_RISK`, 0.015; `TURING_RISK`, 0.008), all columns agreed within 0.003.
 
 ## Columns
 
