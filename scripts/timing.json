@@ -440,10 +440,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's.",
+   "pointInTimeBasis": "tested by building the whole history again from data cut on seven days: no row before a cut changed"
   },
   "short-selling": {
    "endpoint": "short/over_shorted",
@@ -555,7 +559,7 @@
   "turing-risk-index": {
    "endpoint": "risks",
    "docs": "realtime-datasets/economic-datasets/turing-risk-index",
-   "publicationLag": "None: the row for a day is served on that day (two exports), filled with the last known inputs and completed by later runs.",
+   "publicationLag": "None: the row for a day is served on that day (three exports), with the figures that have entered by then. The next run adds that day's own values.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 0,
@@ -569,10 +573,14 @@
     {
      "newestRow": "2026-12-21",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-23",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "No. The whole history is rescaled on every run, so past values are not the ones that were visible at the time.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day.",
+   "pointInTimeBasis": "built again independently from the raw series on 23 December 2026: every column equal on every day"
   },
   "box-office-stats": {
    "endpoint": "movies/boxoffice",
