@@ -236,7 +236,7 @@ caveats = [
   "A rank of 1 is the highest value of the date. Companies with the same value share the average of their places.",
   "A loss gives a negative `price_to_earnings`, which ranks at the low end, next to cheap companies.",
   "`closeadj`, `volume` and the four per-share amounts are ranked in the units of that day: as traded, not adjusted for later splits. Their ranks depend on how many shares a company chose to have, so they say little.",
-  "**Rounding.** The vendor rounds after adjusting for later splits, and that can move a rank a little. In a test with a made-up later split for 2,612 companies a rank moved by more than 0.05 on 0.41% of rows for `volume`, 0.09% for `dividend_yield` and 0.02% for the earnings per share, and nothing else moved (measured 2026-12-23).",
+  "**Rounding.** The vendor rounds after adjusting for later splits, and that can move a rank a little. In a test with a made-up later split for 2,612 companies a rank moved by more than 0.05 on 0.41% of rows for `volume`, 0.09% for `dividend_yield`, 0.08% for `dividend_payout_ratio` and `retention_ratio`, and 0.02% for the earnings per share (measured 2026-12-23). `free_cashflow_ps` moved on 0.004%. The other ratios do not use an adjusted amount and did not move.",
 ]
 example = '''
 df = sov.data("ratios/relative", tickers=["AAPL", "MSFT"], start_date="2023-01-01")
