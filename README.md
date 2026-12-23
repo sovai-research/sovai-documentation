@@ -20,10 +20,10 @@ layout:
 
 # Statistical Investment Screening
 
-You need an API key. To ask for one, see [sov.ai](https://sov.ai) or email [d.snow@sov.ai](mailto:d.snow@sov.ai).
+You need a personal API token. Access is given by hand. Write to us at [sov.ai](https://sov.ai) or [d.snow@sov.ai](mailto:d.snow@sov.ai) with your name, your organisation and the datasets you want. If we agree, we send you a personal API token privately, with the date on which it ends.
 
 <pre class="language-python"><code class="lang-python">import sovai as sov
-<strong>sov.token_auth(token="add_your_subscriber_token_here")
+<strong>sov.token_auth(token="add_your_token_here")
 </strong></code></pre>
 
 ## Installation
