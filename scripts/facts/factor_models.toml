@@ -77,10 +77,11 @@ what = "One row per company and week: 20 scores from 1 to 100 on profitability, 
 caveats = [
   "High always means more of what the name says. `solvency` 100 is the least debt, `illiquidity` 100 the hardest to trade, `small_size` 100 the smallest, `low_rnd` 100 no research spending.",
   "A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.",
+  "**A late company keeps its row.** When its next report is 13 weeks overdue, the scores that need the filing go blank until it files again. The price scores go on.",
   "Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.",
   "Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.",
   "**Set a lower limit for price or size before you form portfolios.** Shares without a real market are in the table. Some are quoted at 0.001 in one week and 0.98 in the next.",
-  "**Do not count these as separate factors:** `momentum`, `momentum_long_term` and `momentum_medium_term` are nearly the same score (correlation 0.97 to 0.99), and so are `cash_flow` and `profitability` (0.97).",
+  "**`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.",
 ]
 example = '''
 df = sov.data("factors/accounting", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -108,11 +109,12 @@ what = "One row per company and week: the 20 accounting and price scores, the fi
 caveats = [
   "High always means more of what the name says. `solvency` 100 is the least debt, `illiquidity` 100 the hardest to trade, `small_size` 100 the smallest, `low_rnd` 100 no research spending.",
   "A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.",
+  "**A late company keeps its row.** When its next report is 13 weeks overdue, the scores that need the filing go blank until it files again. The price scores go on.",
   "`returns` is the return of the same week as the scores, not of the week after. Shift it forward by one week per company before testing a score.",
   "Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.",
   "Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.",
   "**Set a lower limit for price or size before you form portfolios.** Shares without a real market are in the table. Some are quoted at 0.001 in one week and 0.98 in the next.",
-  "**Do not count these as separate factors:** `momentum`, `momentum_long_term` and `momentum_medium_term` are nearly the same score (correlation 0.97 to 0.99), and so are `cash_flow` and `profitability` (0.97).",
+  "**`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.",
   "The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.",
 ]
 example = '''
@@ -128,16 +130,16 @@ returns = "fraction"
 
 [endpoints."factors/coefficients"]
 title = "Factor loadings per company, weekly"
-what = "One row per company and week: the company's loading on each of 25 factors, from a regression over the last 36 weeks."
-date_means = "Friday that ends the 36-week window."
+what = "One row per company and week: the company's loading on each of 25 factors, from a regression over the last 156 weeks, three years."
+date_means = "Friday that ends the 156-week window."
 available = "By the end of that Friday: the window includes the week's own return."
-revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week."
+revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week."
 caveats = [
-  "For each week and factor, the factor return is the average return of the companies that score 90 or more, minus that of the companies that score 10 or less. A least-squares fit explains the company's last 36 weekly returns with those factor returns and a constant.",
-  "A company needs 36 weekly returns in a row.",
-  "A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.",
-  "Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
-  "**A loading is not a lasting trait of the company.** Loadings of the same company, fitted on two separate periods of three years, hardly agree.",
+  "For each week and factor, the factor return is the average return of the companies that score 90 or more, minus that of the companies that score 10 or less. In that average a single return counts at most as much as the first or last hundredth of its week. A least-squares fit explains the company's last 156 weekly returns with those factor returns and a constant.",
+  "A company needs a return in that week and in at least 104 of the last 156 weeks. A company whose price did not move in them has no row.",
+  "A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.",
+  "**A loading is not a lasting trait of the company.** The loadings of one company from two separate three-year periods hardly agree: the correlation is 0.03 at the median of the 25 factors, and 0.18 for the best one, `price_volatility`. Read them as a description of those 156 weeks. The usual 95% interval of a loading is about 3.0 wide, which is as wide as most loadings are large.",
+  "**Some factors move as one.** The returns of the three momentum factors are nearly one series (correlation 0.97 and 0.96), and those of `cash_flow` and `profitability` too (0.91). Their single loadings cannot be told apart, only their sum.",
   "The factor returns are of the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.",
 ]
 example = '''
@@ -199,18 +201,18 @@ coef_market_risk = "return per unit of factor return"
 coef_business_risk = "return per unit of factor return"
 coef_political_risk = "return per unit of factor return"
 coef_inflation_fluctuation = "return per unit of factor return"
-coef_inflation_persistence = "weekly return, fraction"
+coef_inflation_persistence = "return per unit of factor return"
 
 [endpoints."factors/standard_errors"]
 title = "Standard errors of the factor loadings, weekly"
 what = "One row per company and week: the standard error of each loading in `factors/coefficients`, from the same fit."
-date_means = "Friday that ends the 36-week window."
+date_means = "Friday that ends the 156-week window."
 available = "By the end of that Friday: the window includes the week's own return."
-revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week."
+revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week."
 caveats = [
   "These are the ordinary least-squares standard errors. They assume that the errors have the same spread in every week and do not depend on each other, which weekly stock returns only roughly do.",
-  "A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.",
-  "Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
+  "A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.",
+  "Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the usual 95% interval of a loading is about 3.0 wide.",
 ]
 example = '''
 df = sov.data("factors/standard_errors", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -276,13 +278,13 @@ se_inflation_persistence = "same as the loading"
 [endpoints."factors/t_statistics"]
 title = "T-statistics of the factor loadings, weekly"
 what = "One row per company and week: each loading in `factors/coefficients` divided by its standard error in `factors/standard_errors`."
-date_means = "Friday that ends the 36-week window."
+date_means = "Friday that ends the 156-week window."
 available = "By the end of that Friday: the window includes the week's own return."
-revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week."
+revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week."
 caveats = [
-  "With all 25 factors in the fit there are only 10 degrees of freedom, so a loading differs from zero at the 5% level when its t-statistic is above about 2.2 or below -2.2. With 25 factors at a time, expect one to pass by chance.",
-  "A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.",
-  "Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
+  "A loading differs from zero at the 5% level when its t-statistic is above about 2.0 or below -2.0. With 25 factors at a time, expect one to pass by chance.",
+  "A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.",
+  "Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the usual 95% interval of a loading is about 3.0 wide.",
 ]
 example = '''
 df = sov.data("factors/t_statistics", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -347,14 +349,13 @@ tvalue_inflation_persistence = "ratio"
 
 [endpoints."factors/model_metrics"]
 title = "Fit of the factor regressions, weekly"
-what = "One row per company and week: how well the factors explain the company's returns over the last 36 weeks."
-date_means = "Friday that ends the 36-week window."
+what = "One row per company and week: how well the factors explain the company's returns over the last 156 weeks."
+date_means = "Friday that ends the 156-week window."
 available = "By the end of that Friday: the window includes the week's own return."
-revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week."
+revisions = "A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week."
 caveats = [
-  "The fit is in-sample: it says how well the factors describe the same 36 weeks, not how well they predict.",
-  "Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
-  "All columns except the two mean squares are blank when the price did not move for 36 weeks.",
+  "The fit is in-sample: it says how well the factors describe the same 156 weeks, not how well they predict.",
+  "Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the usual 95% interval of a loading is about 3.0 wide.",
 ]
 example = '''
 df = sov.data("factors/model_metrics", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -367,8 +368,8 @@ rsquared_adj = "`rsquared` adjusted for the number of factors in the fit."
 fvalue = "F-statistic of the fit: do the factors together explain anything?"
 aic = "Akaike information criterion. Lower is better. Compare only within a company."
 bic = "Bayesian information criterion. Lower is better. Compare only within a company."
-mse_resid = "Sum of squared residuals over the degrees of freedom left: 10 with all 25 factors."
-mse_total = "Variance of the weekly return over the 36 weeks."
+mse_resid = "Sum of squared residuals over the degrees of freedom left: 130 with all 25 factors and every week."
+mse_total = "Variance of the weekly return over the 156 weeks."
 
 [endpoints."factors/model_metrics".units]
 rsquared = "fraction"

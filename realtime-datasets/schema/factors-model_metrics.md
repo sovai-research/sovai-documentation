@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: how well the factors explain the company's returns over the last 36 weeks.
+  One row per company and week: how well the factors explain the company's returns over the last 156 weeks.
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Fit of the factor regressions, weekly
 
-One row per company and week: how well the factors explain the company's returns over the last 36 weeks.
+One row per company and week: how well the factors explain the company's returns over the last 156 weeks.
 
 | | |
 |---|---|
@@ -34,11 +34,11 @@ df[["rsquared", "rsquared_adj"]].tail()
 
 ## What the date means
 
-Friday that ends the 36-week window.
+Friday that ends the 156-week window.
 
 **When a row is known.** By the end of that Friday: the window includes the week's own return.
 
-**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week.
+**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -56,9 +56,8 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The fit is in-sample: it says how well the factors describe the same 36 weeks, not how well they predict.
-* Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
-* All columns except the two mean squares are blank when the price did not move for 36 weeks.
+* The fit is in-sample: it says how well the factors describe the same 156 weeks, not how well they predict.
+* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the usual 95% interval of a loading is about 3.0 wide.
 
 ## Columns
 
@@ -71,6 +70,6 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `fvalue` | float64 | ratio | F-statistic of the fit: do the factors together explain anything? |
 | `aic` | float64 | - | Akaike information criterion. Lower is better. Compare only within a company. |
 | `bic` | float64 | - | Bayesian information criterion. Lower is better. Compare only within a company. |
-| `mse_resid` | float64 | squared weekly return | Sum of squared residuals over the degrees of freedom left: 10 with all 25 factors. |
-| `mse_total` | float64 | squared weekly return | Variance of the weekly return over the 36 weeks. |
+| `mse_resid` | float64 | squared weekly return | Sum of squared residuals over the degrees of freedom left: 130 with all 25 factors and every week. |
+| `mse_total` | float64 | squared weekly return | Variance of the weekly return over the 156 weeks. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

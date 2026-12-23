@@ -42,7 +42,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 * **A score is a place from 1 to 100** among all companies of the same date. High always means more of what the name says: `solvency` 100 is the least debt, `value` 100 the cheapest, `illiquidity` 100 the hardest to trade.
 * **Only what was known by that date.** Company figures come from the newest filing, as first reported. Income and cash flow cover a year, by the same rule as in [Financial Ratios](financial-ratios.md).
 * **Blank means unknown.** A score needs at least half of its inputs. Nothing stands in for a missing one.
-* **Coefficients, standard errors and t-statistics** come from an ordinary least-squares fit over the last 36 weeks, and each column holds the factor it is named after.
+* **Coefficients, standard errors and t-statistics** come from an ordinary least-squares fit over the last 156 weeks, and each column holds the factor it is named after.
 
 ***
 

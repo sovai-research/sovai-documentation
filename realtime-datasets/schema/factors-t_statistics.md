@@ -34,11 +34,11 @@ df[["tvalue_intercept", "tvalue_value"]].tail()
 
 ## What the date means
 
-Friday that ends the 36-week window.
+Friday that ends the 156-week window.
 
 **When a row is known.** By the end of that Friday: the window includes the week's own return.
 
-**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week.
+**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -56,9 +56,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* With all 25 factors in the fit there are only 10 degrees of freedom, so a loading differs from zero at the 5% level when its t-statistic is above about 2.2 or below -2.2. With 25 factors at a time, expect one to pass by chance.
-* A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.
-* Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* A loading differs from zero at the 5% level when its t-statistic is above about 2.0 or below -2.0. With 25 factors at a time, expect one to pass by chance.
+* A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.
+* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the usual 95% interval of a loading is about 3.0 wide.
 
 ## Columns
 

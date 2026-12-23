@@ -34,11 +34,11 @@ df[["se_intercept", "se_value"]].tail()
 
 ## What the date means
 
-Friday that ends the 36-week window.
+Friday that ends the 156-week window.
 
 **When a row is known.** By the end of that Friday: the window includes the week's own return.
 
-**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week.
+**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -57,8 +57,8 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * These are the ordinary least-squares standard errors. They assume that the errors have the same spread in every week and do not depend on each other, which weekly stock returns only roughly do.
-* A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.
-* Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.
+* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the usual 95% interval of a loading is about 3.0 wide.
 
 ## Columns
 

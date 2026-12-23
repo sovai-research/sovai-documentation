@@ -41,6 +41,7 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **`low_depreciation_growth`, `current_liquidity` and `low_rnd`** now use their own inputs. Before, each held those of another score.
 * **Blank where the input is unknown.** Before, the score was 50 or the company's own median over all years, later ones included.
 * **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one. Errors and t-statistics are now those of the regression; before, they were a rule of thumb.
+* **The factor regressions now use the last 156 weeks, three years.** Before, they used 36 weeks for up to 26 numbers, which left the loadings mostly noise. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
 
 ## The sovai package
 
