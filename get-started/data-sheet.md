@@ -67,7 +67,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Lobbying Data](../realtime-datasets/equity-datasets/lobbying-data.md) (`lobbying`) | 0 to 2 days after the filing was posted (two exports). | Yes. The date is the day the filing was posted, so it was public that day; the link to a company follows today's company list. |
 | [News Sentiment](../realtime-datasets/equity-datasets/news-sentiment.md) (`news/sentiment`) | 1 day (two exports). | Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024. |
 | [Patents Data](../realtime-datasets/equity-datasets/patents-data.md) (`patents/grants`) | 6 days after the grant (one export). | Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list. |
-| [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design. |
+| [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Yes. Every score comes from models fitted on outcomes that had closed before its quarter. `target` and `future_returns` are outcomes and look ahead by design. |
 | [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included. |
 | [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history. |
 | [Wikipedia Views](../realtime-datasets/equity-datasets/wikipedia-views.md) (`wikipedia/views`) | 1 to 2 days (two exports). | Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. |
@@ -99,7 +99,6 @@ is and when a row is first known. The short version:
 * **Not known on their date:** accounting values and ratios. Between two filings they move in a straight line towards the next one.
 * **Restated:** contract awards show the latest state of each award; the risk indexes are rescaled over the whole history on every run; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
-  * price breakout
   * bankruptcy
   * insider flow prediction
   * institutional flow prediction
@@ -110,8 +109,8 @@ is and when a row is first known. The short version:
 ## Companies that left the market
 
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading and short selling keep them too. The exceptions hold survivors only, so their history looks better than it was:
-13F holdings and government websites. Wikipedia views miss many companies that were bought or failed. Price breakout holds a company only from the time a run first scored it.
+corporate risk, bankruptcy, insider trading, short selling and price breakout keep them too. The exceptions hold survivors only, so their history looks better than it was:
+13F holdings and government websites. Wikipedia views miss many companies that were bought or failed.
 
 ## Delivery
 

@@ -1,7 +1,6 @@
 ---
 description: >-
-  A dataset with daily updated predictions of price breaking upwards for US
-  Equities.
+  A daily score from past prices only, for US listed companies.
 icon: chart-line-up
 ---
 
@@ -15,9 +14,9 @@ icon: chart-line-up
 
 **Publication lag.** 1 day on a weekday, 3 over a weekend (three exports).
 
-**Point-in-time.** Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design.
+**Point-in-time.** Yes. Every score comes from models fitted on outcomes that had closed before its quarter. `target` and `future_returns` are outcomes and look ahead by design.
 
-**How stable is the history?** History contains prices the vendor added later, and a share split changes the adjusted price of every earlier day. [How much changes](../../get-started/history-stability.md).
+**How stable is the history?** The models of past quarters are stored and never fitted again. The prices behind the scores can change a little, because the vendor adds and corrects old days. [How much changes](../../get-started/history-stability.md).
 
 **Frequency.** Daily rows, refreshed after each trading day.
 
@@ -27,18 +26,20 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Price Breakout Prediction Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Breakout%20Prediction.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>Daily adjusted closing prices and share volume</td></tr><tr><td>Models Used</td><td>Eight sets of LightGBM models</td></tr><tr><td>Model Outputs</td><td>Scores, the spread between the models, outcomes</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>Daily prices, share volume, splits and dividends</td></tr><tr><td>Models Used</td><td>Eight LightGBM models for each quarter</td></tr><tr><td>Model Outputs</td><td>Scores, the spread between the models, outcomes</td></tr></tbody></table>
 
 ## Description
 
-One row per company and trading day: a score for whether the price will be higher in 56 trading days.
+A daily score from past prices only. It ranks shares by how likely the next 56 trading days are to be up.
 
-The score ranks stocks; its level is too low to read as a probability. Treat the history as in-sample: the models were fitted once on past prices of the same companies and are not retrained.
+**What it is worth.** The score is close to a low-volatility ranking (correlation 0.72), and plain low volatility (0.245) and last year's return (0.229) ranked the following 56 days better than it did (0.177) in the period tested, 14 January to 11 October 2022, which holds only about four independent periods. [The comparison](#how-it-compares-with-simple-measures).
+
+For every quarter the models are fitted anew, on outcomes that had closed before the quarter began, and then kept.
 
 The columns come from:
 
 * **Eight LightGBM models**: `prediction` is their average score, and `standard_deviation` shows how far they disagree.
-* **A conformal interval**: `bottom_conformal` and `top_conformal` give a 50% interval for the 0 or 1 outcome, not for the return.
+* **A band**: `bottom_conformal` and `top_conformal`. Said to hold 50% of outcomes, it held 59%. It is 0.91 wide on an outcome that is either 0 or 1, so it is of no practical use.
 
 ## Data Access
 
@@ -86,15 +87,13 @@ sov.plot("breakout", chart_type="predictions", df=df_msft)
 
 <figure><img src="../../.gitbook/assets/price_breakout_3 (2).png" alt=""><figcaption></figcaption></figure>
 
-### Prediction Accuracy
+### Scores and outcomes
 
-Compare the scores with what happened. Leave out the newest 56 trading days first, because their outcome is not known yet, and remember that the older history is in-sample:
+Compare the scores with what happened. The outcome of the newest 56 trading days is not known yet, so those rows are empty:
 
 ```python
 sov.plot("breakout", chart_type="accuracy", df=df_msft)
 ```
-
-<figure><img src="../../.gitbook/assets/price_breakout_4 (2).png" alt=""><figcaption></figcaption></figure>
 
 ## Columns
 
@@ -102,28 +101,20 @@ sov.plot("breakout", chart_type="accuracy", df=df_msft)
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`breakout`](../schema/breakout.md): Price breakout predictions, daily (12 columns)
+* [`breakout`](../schema/breakout.md): Price breakout scores, daily (12 columns)
 
 <!-- END GENERATED: COLUMNS -->
 
-## Use Case
+## How it compares with simple measures
 
-• Portfolio optimization:
+186 trading days from 14 January to 11 October 2022, with every outcome closed by the end of 2022. Outcomes of 56 days overlap, so this is about four independent periods.
 
-* Identify potential new additions to diversified stock portfolios
-* Rebalance existing holdings based on breakout predictions
+| Measure, and the side that should rise | Rank correlation with the next 56 days | AUC for "up" |
+|---|--:|--:|
+| Volatility, low | 0.245 | 0.571 |
+| Last year's return, high | 0.229 | 0.586 |
+| **Breakout score, high** | **0.177** | **0.549** |
+| Return of the last 6 months, high | 0.174 | 0.561 |
+| Last month's return, low | -0.031 | 0.482 |
 
-• Risk management:
-
-* Use confidence intervals and standard deviations to assess potential downside risk
-* Implement more precise hedging strategies based on predicted price movements
-
-• Sector and market analysis:
-
-* Identify trends across industry sectors or the broader market
-* Compare breakout potentials across different stock categories (e.g., large-cap vs. small-cap)
-
-• Market timing:
-
-* Use aggregate predictions across multiple stocks to gauge overall market sentiment
-* Time entry and exit points for broader market positions
+An AUC of 0.500 is a coin toss. The simple measures were written down before the score was read.

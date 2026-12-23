@@ -1,20 +1,20 @@
-title = "Price breakout predictions, daily"
-source = "Daily adjusted closing prices and share volume of US listed companies (Sharadar). SovAI scores them with eight sets of its own LightGBM models."
+title = "Price breakout scores, daily"
+source = "Daily prices, share volume, splits and dividends of US listed companies (Sharadar). SovAI scores them with eight sets of its own LightGBM models, fitted anew for every quarter."
 date_means = "Trading day. The scores on a row use prices and volume up to and including that day's close."
 available = "The scores can be calculated after the close on `date`. `target` and `future_returns` are outcomes: they are known only 56 trading days later and must never be used as inputs."
-revisions = "Yes. Every refresh rescores about three and a half years of history with the same fixed models and replaces those rows. Older rows, and rows of companies that stopped trading, keep the score they had. Past scores are therefore not what was published at the time."
+revisions = "Hardly. The models of a quarter are stored and never fitted again, so a refresh repeats the old scores and adds days. A price that the vendor corrects later can still move the scores of that company. The outcomes are filled in 56 trading days after the row."
 frequency = "Daily rows, refreshed after each trading day."
-coverage = "US listed companies with more than 512 days of prices that were still trading when a run scored them. A company that stopped trading keeps its earlier rows."
+coverage = "US listed companies with about two years of daily prices on that day, those that stopped trading later included."
 seid = "Attached from the ticker and date."
 caveats = [
-  "Treat the history as in-sample. The models were fitted once, on prices up to 7 April 2026, and are not retrained. Only scores after that day are out of sample.",
-  "Drop the latest 56 trading days of `target` and `future_returns` before measuring accuracy. They hold fixed placeholders (1 and 0), not results.",
-  "The level of `prediction` is too low to read as a probability. The original training code left out cases where the stock gained 5% or more over the next 56 days, so the scores rank stocks but do not say how often they rise.",
+  "**What it is worth.** The score is close to a low-volatility ranking (correlation 0.72), and plain low volatility (0.245) and last year's return (0.229) ranked the following 56 days better than it did (0.177) in the period tested, 14 January to 11 October 2022, which holds only about four independent periods.",
+  "**Past only.** The models of a quarter were fitted on outcomes that had closed before the quarter began. Prices and volume are those of the day, without knowledge of later splits. The 64 inputs and the model settings are those of the earlier version; they were not chosen anew for each quarter.",
+  "**`target` and `future_returns` are empty until the outcome is known,** on the latest 56 trading days. For a company that stopped trading they run to its last trade.",
   "`bottom_prediction` and `top_prediction` are the range of the eight models. They are not a confidence interval.",
-  "The conformal interval is for the 0 or 1 outcome, not for the return. It is wide, and its lower end is often exactly 0.",
-  "Survivorship: companies that had already stopped trading before they were ever scored are missing.",
+  "**The band is of no practical use.** `bottom_conformal` to `top_conformal` is said to hold 50% of outcomes and held 59% in the period tested. It is 0.91 wide on an outcome that is either 0 or 1.",
 ]
 code = [
+  "src/pipelines/price_breakout/stages/_walk_forward.py",
   "src/pipelines/price_breakout/stages/_breakout_model.py",
   "src/pipelines/price_breakout/stages/step1_fetch.py",
   "src/pipelines/price_breakout/stages/step4_export.py",
@@ -23,14 +23,14 @@ code = [
 
 [columns]
 date = "Trading day the row describes."
-target = "The outcome: 1 when the stock's return over the NEXT 56 trading days was zero or higher, otherwise 0. Placeholder of 1 on the latest 56 trading days."
-future_returns = "The outcome: return over the NEXT 56 trading days, from the adjusted close. Placeholder of 0 on the latest 56 trading days."
-prediction = "Average score of the eight models that the price will be higher in 56 trading days. Use it to rank stocks, not as a literal probability."
+target = "The outcome: 1 when the stock's return over the NEXT 56 trading days was zero or higher, otherwise 0. Empty until those 56 days have passed."
+future_returns = "The outcome: return over the NEXT 56 trading days, dividends included, or up to the last trade of a company that stopped trading. Empty until those 56 days have passed."
+prediction = "Average score of the eight models that the price will be higher in 56 trading days. Use it to rank stocks."
 bottom_prediction = "Lowest score among the eight models."
 top_prediction = "Highest score among the eight models."
 standard_deviation = "Disagreement between the eight models: the standard deviation of their scores."
-bottom_conformal = "Lower end of a 50% prediction interval, averaged over the eight models and cut off at 0."
-top_conformal = "Upper end of a 50% prediction interval, averaged over the eight models and cut off at 1."
+bottom_conformal = "`prediction` minus half the width of the band, cut off at 0. The width is the one that would have held half of the earlier outcomes known when the quarter began."
+top_conformal = "`prediction` plus half the width of the band, cut off at 1."
 slope = "Trend of `prediction` over the last 60 trading days: the slope of a straight line through it, times 100."
 
 [units]
@@ -45,7 +45,7 @@ top_conformal = "score (0 to 1)"
 slope = "percentage points per trading day"
 
 [endpoints."breakout"]
-title = "Price breakout predictions, daily"
+title = "Price breakout scores, daily"
 what = "One row per company and trading day: a model score for whether the price will be higher in 56 trading days, the spread between eight models, and the outcome once it is known."
 example = '''
 df = sov.data("breakout", tickers=["AAPL", "MSFT"], start_date="2025-01-01")

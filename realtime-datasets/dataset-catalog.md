@@ -20,7 +20,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`bankruptcy`](schema/bankruptcy.md) | Bankruptcy probability, monthly | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,122 | 98.9% |
 | [`bankruptcy/description`](schema/bankruptcy-description.md) | Bankruptcy training labels, monthly | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,122 | 98.9% |
 | [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1997-12-31 to 2026-11-30 | 1,856,930 | 14,232 | 99.7% |
-| [`breakout`](schema/breakout.md) | Price breakout predictions, daily | 2022-01-14 to 2026-12-18 | 5,282,296 | 5,348 | 99.8% |
+| [`breakout`](schema/breakout.md) | Price breakout scores, daily | 2022-01-14 to 2026-12-18 | 5,282,296 | 5,348 | 99.8% |
 | [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,268 | 99.2% |
 | [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,710,597 | 7,505 | 96.7% |
 | [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,289,777 | 442 | 100% |

@@ -417,7 +417,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design.",
+   "pointInTime": "Yes. Every score comes from models fitted on outcomes that had closed before its quarter. `target` and `future_returns` are outcomes and look ahead by design.",
    "pointInTimeBasis": "tested on the served files"
   },
   "risk-indicators": {
