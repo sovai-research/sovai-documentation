@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: each of the 91 columns of `ratios/normal` as a percentile rank among all companies on the same date.
+  One row per company and week: each of the 91 columns of `ratios/normal` as a percentile rank among the companies for which it is known on that date.
 icon: table-columns
 ---
 
@@ -8,11 +8,7 @@ icon: table-columns
 
 # Financial ratios ranked across companies, weekly
 
-One row per company and week: each of the 91 columns of `ratios/normal` as a percentile rank among all companies on the same date.
-
-{% hint style="warning" %}
-**Not point-in-time.** Between two filings the values are a straight line towards the next filing, so most weeks hold numbers nobody had yet. In `accounting/weekly`, revenue is more than 5% away from the last filing in 38% of rows and net income in 70% (measured 2026-12-23). Do not backtest on this table as if each row was known on its date.
-{% endhint %}
+One row per company and week: each of the 91 columns of `ratios/normal` as a percentile rank among the companies for which it is known on that date.
 
 | | |
 |---|---|
@@ -20,10 +16,10 @@ One row per company and week: each of the 91 columns of `ratios/normal` as a per
 | **History** | 1998-01-02 to 2026-12-18 |
 | **Rows** | 9,515,654 |
 | **Tickers** | 21,098 |
-| **Companies and organisations (SEIDs)** | 17,973 |
-| **Rows with a SEID** | 98.9% |
+| **Companies and organisations (SEIDs)** | 18,177 |
+| **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
-| **Frequency** | Weekly rows, refreshed weekly. The fundamentals behind them change once a quarter. |
+| **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
@@ -38,25 +34,25 @@ df[["return_on_equity", "market_to_book_ratio"]].tail()
 
 ## What the date means
 
-Friday that closes the week. Prices are the last of the week. A filing enters on the first Friday on or after the day it was filed; between two filings the fundamentals follow a straight line from one to the next.
+Friday that closes the week. Prices and market values are the last of that week. The company figures are those of its newest filing made by that Friday, as first reported.
 
-**When a row is known.** The ranks use only companies present on the same date, but they rank the values of `ratios/normal`. They inherit its look-ahead between filings.
+**When a row is known.** By the end of that Friday, like `ratios/normal`. A rank uses only companies of the same date.
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.
 
-**Can history change?** Yes, every refresh rebuilds the whole history. A new filing changes the ratios of all weeks since the previous one. Adjusted prices change after later splits and dividends.
+**Can history change?** Not when a company files again. A row that the vendor adds or corrects later moves the ranks of its date a little.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar). SovAI puts them on one weekly grid and calculates the ratios.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar). SovAI calculates the ratios from the company's filings as first reported and the market value of the week.
 
 ## Coverage
 
-US listed companies with weekly prices. Before a company's first filing, its fundamentals count as 0. After its last filing, the last values are carried on.
+US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price, so a company's rows end with its last week of trading. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files.
 
 ## SEID
 
@@ -65,11 +61,12 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * A high rank means a high raw value, not a good one. A high rank on `debt_ratio` means more debt.
-* The ranks inherit the look-ahead of `ratios/normal`: between filings the fundamentals already lean towards the next filing.
-* Missing inputs count as 0 in `ratios/normal` and are ranked as real zeros here.
-* When a ratio is empty, its rank is copied from the next row, sorted by ticker and date. That is usually the same company's following week, and for a company's last row it is another company. Any gap left is set to 0.5.
-* Because the fundamentals cover one quarter for every company, the ranks are less affected by the missing annualisation than the raw ratios.
-* Companies that do not report in US dollars are ranked on valuation ratios of the wrong scale.
+* **Blank means unknown.** A ratio that is blank in `ratios/normal` has no rank, and it does not count in the ranks of the others.
+* A rank of 1 is the highest value of the date. Companies with the same value share the average of their places.
+* A loss gives a negative `price_to_earnings`, which ranks at the low end, next to cheap companies.
+* `closeadj`, `volume` and the four per-share amounts are ranked in the units of that day: as traded, not adjusted for later splits. Their ranks depend on how many shares a company chose to have, so they say little.
+* **`volume` can be too high before October 2014.** At a spin-off or a special dividend in those years the price vendor raised the earlier volume of some companies: proven for 129 companies, typically by 1.2 times, at most 8.8 times (Abbott before 2013: 2.1 times). It is not yet taken out here.
+* **Rounding.** The vendor rounds after adjusting for later splits, and that can move a rank a little. In a test with a made-up later split for 2,612 companies a rank moved by more than 0.05 on 0.41% of rows for `volume`, 0.09% for `dividend_yield`, 0.08% for `dividend_payout_ratio` and `retention_ratio`, and 0.02% for the earnings per share (measured 2026-12-23). `free_cashflow_ps` moved on 0.004%. The other ratios do not use an adjusted amount and did not move.
 
 ## Columns
 
@@ -77,95 +74,95 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `closeadj` | float64 | percentile (0 to 1) | Percentile rank of `closeadj` across all companies on `date`. 1 is the highest value. Last closing price of the week, adjusted for splits, dividends and spin-offs. |
-| `volume` | float64 | percentile (0 to 1) | Percentile rank of `volume` across all companies on `date`. 1 is the highest value. Average daily share volume over the week. |
-| `market_cap` | float64 | percentile (0 to 1) | Percentile rank of `market_cap` across all companies on `date`. 1 is the highest value. Market capitalisation on the last trading day of the week. |
-| `evebit_ttm` | float64 | percentile (0 to 1) | Percentile rank of `evebit_ttm` across all companies on `date`. 1 is the highest value. Enterprise value over trailing-twelve-month EBIT, from the vendor's daily valuations. |
-| `evebitda_ttm` | float64 | percentile (0 to 1) | Percentile rank of `evebitda_ttm` across all companies on `date`. 1 is the highest value. Enterprise value over trailing-twelve-month EBITDA, from the vendor's daily valuations. |
-| `current_ratio` | float64 | percentile (0 to 1) | Percentile rank of `current_ratio` across all companies on `date`. 1 is the highest value. Current assets over current liabilities. |
-| `quick_ratio` | float64 | percentile (0 to 1) | Percentile rank of `quick_ratio` across all companies on `date`. 1 is the highest value. Current assets without inventory, over current liabilities. |
-| `cash_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_ratio` across all companies on `date`. 1 is the highest value. Cash and equivalents over current liabilities. |
-| `operating_cash_flow_ratio` | float64 | percentile (0 to 1) | Percentile rank of `operating_cash_flow_ratio` across all companies on `date`. 1 is the highest value. Quarterly operating cash flow over current liabilities. |
-| `net_working_capital_ratio` | float64 | percentile (0 to 1) | Percentile rank of `net_working_capital_ratio` across all companies on `date`. 1 is the highest value. Current assets minus current liabilities, over total assets. |
-| `acid_test_ratio` | float64 | percentile (0 to 1) | Percentile rank of `acid_test_ratio` across all companies on `date`. 1 is the highest value. Current assets without inventory, over debt due within a year. |
-| `excess_cash_margin_ratio` | float64 | percentile (0 to 1) | Percentile rank of `excess_cash_margin_ratio` across all companies on `date`. 1 is the highest value. Operating cash flow minus operating income, over revenue. |
-| `earnings_per_share` | float64 | percentile (0 to 1) | Percentile rank of `earnings_per_share` across all companies on `date`. 1 is the highest value. Basic earnings per share for the quarter, as reported. |
-| `eps_usd` | float64 | percentile (0 to 1) | Percentile rank of `eps_usd` across all companies on `date`. 1 is the highest value. Quarterly net income to common shareholders in US dollars, over weighted average shares. |
-| `eps_diluted` | float64 | percentile (0 to 1) | Percentile rank of `eps_diluted` across all companies on `date`. 1 is the highest value. Quarterly net income over weighted average diluted shares. |
-| `gross_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `gross_profit_margin` across all companies on `date`. 1 is the highest value. Gross profit over revenue. |
-| `operating_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `operating_profit_margin` across all companies on `date`. 1 is the highest value. Operating income over revenue. |
-| `ebitda_margin` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_margin` across all companies on `date`. 1 is the highest value. EBITDA over revenue. |
-| `net_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `net_profit_margin` across all companies on `date`. 1 is the highest value. Net income over revenue. |
-| `return_on_assets` | float64 | percentile (0 to 1) | Percentile rank of `return_on_assets` across all companies on `date`. 1 is the highest value. Quarterly net income over average total assets. |
-| `return_on_equity` | float64 | percentile (0 to 1) | Percentile rank of `return_on_equity` across all companies on `date`. 1 is the highest value. Quarterly net income over shareholders' equity. |
-| `return_on_net_assets` | float64 | percentile (0 to 1) | Percentile rank of `return_on_net_assets` across all companies on `date`. 1 is the highest value. Quarterly net income over fixed assets plus working capital. |
-| `roce_sub_cash` | float64 | percentile (0 to 1) | Percentile rank of `roce_sub_cash` across all companies on `date`. 1 is the highest value. Quarterly operating income over total assets less cash, payables and deferred revenue. |
-| `roce_with_cash` | float64 | percentile (0 to 1) | Percentile rank of `roce_with_cash` across all companies on `date`. 1 is the highest value. Quarterly operating income over total assets less payables and deferred revenue. |
-| `fcf_roce_with_cash` | float64 | percentile (0 to 1) | Percentile rank of `fcf_roce_with_cash` across all companies on `date`. 1 is the highest value. Quarterly free cash flow over total assets less payables and deferred revenue. |
-| `fcf_roce_sub_cash` | float64 | percentile (0 to 1) | Percentile rank of `fcf_roce_sub_cash` across all companies on `date`. 1 is the highest value. Quarterly free cash flow over total assets less cash, payables and deferred revenue. |
-| `income_dividend_payout_ratio` | float64 | percentile (0 to 1) | Percentile rank of `income_dividend_payout_ratio` across all companies on `date`. 1 is the highest value. Cash dividends paid over net income. |
-| `return_on_invested_capital` | float64 | percentile (0 to 1) | Percentile rank of `return_on_invested_capital` across all companies on `date`. 1 is the highest value. Quarterly EBIT over invested capital. |
-| `asset_turnover` | float64 | percentile (0 to 1) | Percentile rank of `asset_turnover` across all companies on `date`. 1 is the highest value. Quarterly revenue over total assets. |
-| `inventory_turnover` | float64 | percentile (0 to 1) | Percentile rank of `inventory_turnover` across all companies on `date`. 1 is the highest value. Quarterly cost of revenue over inventory. |
-| `days_sales_outstanding` | float64 | percentile (0 to 1) | Percentile rank of `days_sales_outstanding` across all companies on `date`. 1 is the highest value. Receivables over quarterly revenue, times 365. About four times the usual figure, because the revenue covers one quarter. |
-| `days_inventory_outstanding` | float64 | percentile (0 to 1) | Percentile rank of `days_inventory_outstanding` across all companies on `date`. 1 is the highest value. Inventory over quarterly cost of revenue, times 365. About four times the usual figure. |
-| `days_payable_outstanding` | float64 | percentile (0 to 1) | Percentile rank of `days_payable_outstanding` across all companies on `date`. 1 is the highest value. Payables over quarterly cost of revenue, times 365. About four times the usual figure. |
-| `cash_conversion_cycle` | float64 | percentile (0 to 1) | Percentile rank of `cash_conversion_cycle` across all companies on `date`. 1 is the highest value. Days of sales plus days of inventory minus days of payables. |
-| `total_asset_efficiency` | float64 | percentile (0 to 1) | Percentile rank of `total_asset_efficiency` across all companies on `date`. 1 is the highest value. Quarterly revenue over fixed assets, plus quarterly revenue over current assets. |
-| `working_capital_turnover_ratio` | float64 | percentile (0 to 1) | Percentile rank of `working_capital_turnover_ratio` across all companies on `date`. 1 is the highest value. Quarterly revenue over current assets minus current liabilities. |
-| `gross_operating_cycle` | float64 | percentile (0 to 1) | Percentile rank of `gross_operating_cycle` across all companies on `date`. 1 is the highest value. Days of inventory plus days of sales. |
-| `sg_and_gross_profit_ratio` | float64 | percentile (0 to 1) | Percentile rank of `sg_and_gross_profit_ratio` across all companies on `date`. 1 is the highest value. Selling, general and administrative expense over gross profit. |
-| `depreciation_revenue_ratio` | float64 | percentile (0 to 1) | Percentile rank of `depreciation_revenue_ratio` across all companies on `date`. 1 is the highest value. Depreciation and amortisation over revenue. |
-| `depreciation_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `depreciation_cfo_ratio` across all companies on `date`. 1 is the highest value. Depreciation and amortisation over operating cash flow. |
-| `debt_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_ratio` across all companies on `date`. 1 is the highest value. Total debt over total assets. |
-| `equity_multiplier` | float64 | percentile (0 to 1) | Percentile rank of `equity_multiplier` across all companies on `date`. 1 is the highest value. Total assets over shareholders' equity. |
-| `interest_coverage_ratio` | float64 | percentile (0 to 1) | Percentile rank of `interest_coverage_ratio` across all companies on `date`. 1 is the highest value. EBIT over interest expense. |
-| `debt_to_capital` | float64 | percentile (0 to 1) | Percentile rank of `debt_to_capital` across all companies on `date`. 1 is the highest value. Total debt over debt plus equity. |
-| `debt_service_coverage` | float64 | percentile (0 to 1) | Percentile rank of `debt_service_coverage` across all companies on `date`. 1 is the highest value. Operating income minus capital expenditure as stored, over interest expense. |
-| `liabilities_equity_ratio` | float64 | percentile (0 to 1) | Percentile rank of `liabilities_equity_ratio` across all companies on `date`. 1 is the highest value. Total liabilities over shareholders' equity. |
-| `debt_ebitda_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_ebitda_ratio` across all companies on `date`. 1 is the highest value. Total debt over quarterly EBITDA. About four times the usual annual figure. |
-| `debt_ebitda_minus_capex_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_ebitda_minus_capex_ratio` across all companies on `date`. 1 is the highest value. Total debt over quarterly EBITDA less capital expenditure. |
-| `debt_equity_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_equity_ratio` across all companies on `date`. 1 is the highest value. Total debt over shareholders' equity. |
-| `ebitda_interest_coverage` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_interest_coverage` across all companies on `date`. 1 is the highest value. EBITDA over interest expense. |
-| `ebitda_minus_capex_interest_coverage` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_minus_capex_interest_coverage` across all companies on `date`. 1 is the highest value. EBITDA less capital expenditure, over interest expense. |
-| `interest_to_cfo_plus_interest_coverage` | float64 | percentile (0 to 1) | Percentile rank of `interest_to_cfo_plus_interest_coverage` across all companies on `date`. 1 is the highest value. Interest expense over operating cash flow plus interest expense. |
-| `debt_to_total_capital` | float64 | percentile (0 to 1) | Percentile rank of `debt_to_total_capital` across all companies on `date`. 1 is the highest value. Total debt over invested capital. |
-| `debt_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_cfo_ratio` across all companies on `date`. 1 is the highest value. Total debt over quarterly operating cash flow. |
-| `ltdebt_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ltdebt_cfo_ratio` across all companies on `date`. 1 is the highest value. Non-current debt over quarterly operating cash flow. |
-| `ltdebt_earnings_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ltdebt_earnings_ratio` across all companies on `date`. 1 is the highest value. Non-current debt over quarterly net income. |
-| `cash_flow_to_debt_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_to_debt_ratio` across all companies on `date`. 1 is the highest value. Quarterly operating cash flow over total debt. |
-| `cash_flow_coverage_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_coverage_ratio` across all companies on `date`. 1 is the highest value. Operating cash flow over interest expense. |
-| `operating_cash_flow_to_sales` | float64 | percentile (0 to 1) | Percentile rank of `operating_cash_flow_to_sales` across all companies on `date`. 1 is the highest value. Operating cash flow over revenue. |
-| `free_cash_flow_conversion_ratio` | float64 | percentile (0 to 1) | Percentile rank of `free_cash_flow_conversion_ratio` across all companies on `date`. 1 is the highest value. Free cash flow over EBITDA. |
-| `rough_dividend_payout_ratio` | float64 | percentile (0 to 1) | Percentile rank of `rough_dividend_payout_ratio` across all companies on `date`. 1 is the highest value. Cash dividends paid over net income plus depreciation. |
-| `dividends_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `dividends_cfo_ratio` across all companies on `date`. 1 is the highest value. Cash dividends paid over operating cash flow. |
-| `preferred_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `preferred_cfo_ratio` across all companies on `date`. 1 is the highest value. Preferred dividends over operating cash flow. |
-| `cash_flow_reinvestment_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_reinvestment_ratio` across all companies on `date`. 1 is the highest value. Capital expenditure as stored (negative for spending) plus the one-week change in interpolated working capital, over operating cash flow. |
-| `free_cashflow_ps` | float64 | percentile (0 to 1) | Percentile rank of `free_cashflow_ps` across all companies on `date`. 1 is the highest value. Quarterly free cash flow over weighted average shares. |
-| `enterprise_value` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value` across all companies on `date`. 1 is the highest value. Enterprise value on the last trading day of the week. |
-| `price_to_earnings` | float64 | percentile (0 to 1) | Percentile rank of `price_to_earnings` across all companies on `date`. 1 is the highest value. Market capitalisation over one quarter of net income. |
-| `price_to_book` | float64 | percentile (0 to 1) | Percentile rank of `price_to_book` across all companies on `date`. 1 is the highest value. Share price at the filing over book value per share at the filing. |
-| `price_to_sales` | float64 | percentile (0 to 1) | Percentile rank of `price_to_sales` across all companies on `date`. 1 is the highest value. Market capitalisation over one quarter of revenue. |
-| `dividend_yield` | float64 | percentile (0 to 1) | Percentile rank of `dividend_yield` across all companies on `date`. 1 is the highest value. Dividends per share for one quarter over the share price at the filing. |
-| `market_to_book_ratio` | float64 | percentile (0 to 1) | Percentile rank of `market_to_book_ratio` across all companies on `date`. 1 is the highest value. Market capitalisation over shareholders' equity. |
-| `ev_opinc_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ev_opinc_ratio` across all companies on `date`. 1 is the highest value. Enterprise value over one quarter of operating income. |
-| `rough_ffo` | float64 | percentile (0 to 1) | Percentile rank of `rough_ffo` across all companies on `date`. 1 is the highest value. Net income plus depreciation and amortisation for the quarter: a rough funds-from-operations amount, not a ratio. |
-| `dividend_payout_ratio_pref` | float64 | percentile (0 to 1) | Percentile rank of `dividend_payout_ratio_pref` across all companies on `date`. 1 is the highest value. Preferred dividends over net income. |
-| `dividend_payout_ratio` | float64 | percentile (0 to 1) | Percentile rank of `dividend_payout_ratio` across all companies on `date`. 1 is the highest value. Dividends per share over earnings per share, for the quarter. |
-| `retention_ratio` | float64 | percentile (0 to 1) | Percentile rank of `retention_ratio` across all companies on `date`. 1 is the highest value. 1 minus `dividend_payout_ratio`. |
-| `greenblatt_earnings_yield` | float64 | percentile (0 to 1) | Percentile rank of `greenblatt_earnings_yield` across all companies on `date`. 1 is the highest value. One quarter of EBIT over enterprise value. |
-| `enterprise_value_to_revenue` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_revenue` across all companies on `date`. 1 is the highest value. Enterprise value over one quarter of revenue. |
-| `enterprise_value_to_ebitda` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_ebitda` across all companies on `date`. 1 is the highest value. Enterprise value over one quarter of EBITDA. About four times the usual multiple: `evebitda_ttm` is the trailing-year version. |
-| `enterprise_value_to_ebit` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_ebit` across all companies on `date`. 1 is the highest value. Enterprise value over one quarter of EBIT. About four times the usual multiple: `evebit_ttm` is the trailing-year version. |
-| `enterprise_value_to_invested_capital` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_invested_capital` across all companies on `date`. 1 is the highest value. Enterprise value over invested capital. |
-| `enterprise_value_to_free_cash_flow` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_free_cash_flow` across all companies on `date`. 1 is the highest value. Enterprise value over one quarter of free cash flow. |
-| `cash_productivity_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_productivity_ratio` across all companies on `date`. 1 is the highest value. Market capitalisation plus non-current debt minus total assets, over cash and current investments. |
-| `debt_to_market_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_to_market_ratio` across all companies on `date`. 1 is the highest value. Total debt over market capitalisation. |
-| `net_debt_to_price_ratio` | float64 | percentile (0 to 1) | Percentile rank of `net_debt_to_price_ratio` across all companies on `date`. 1 is the highest value. Total debt minus cash and current investments, over market capitalisation. |
-| `cash_flow_to_price_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_to_price_ratio` across all companies on `date`. 1 is the highest value. Quarterly operating cash flow minus capital expenditure as stored, over market capitalisation. |
-| `rd_to_market_ratio` | float64 | percentile (0 to 1) | Percentile rank of `rd_to_market_ratio` across all companies on `date`. 1 is the highest value. Quarterly research and development expense over market capitalisation. |
-| `book_to_market_enterprise_value_ratio` | float64 | percentile (0 to 1) | Percentile rank of `book_to_market_enterprise_value_ratio` across all companies on `date`. 1 is the highest value. Operating capital (invested capital plus current debt minus investments) over market capitalisation plus debt minus cash. |
-| `equity_payout_yield` | float64 | percentile (0 to 1) | Percentile rank of `equity_payout_yield` across all companies on `date`. 1 is the highest value. Quarterly common and preferred dividends over market capitalisation. |
-| `equity_net_payout_yield` | float64 | percentile (0 to 1) | Percentile rank of `equity_net_payout_yield` across all companies on `date`. 1 is the highest value. Quarterly dividends minus net income to common shareholders, over market capitalisation. |
-| `ebitda_to_mev_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_to_mev_ratio` across all companies on `date`. 1 is the highest value. One quarter of EBITDA over market capitalisation plus debt minus cash. |
+| `closeadj` | float64 | percentile (0 to 1) | Percentile rank of `closeadj` among the companies with a value on `date`. 1 is the highest. Last closing price of the week as traded, not adjusted. |
+| `volume` | float64 | percentile (0 to 1) | Percentile rank of `volume` among the companies with a value on `date`. 1 is the highest. Average daily share volume over the week as traded, not adjusted. |
+| `market_cap` | float64 | percentile (0 to 1) | Percentile rank of `market_cap` among the companies with a value on `date`. 1 is the highest. Market capitalisation on the last trading day of the week. |
+| `evebit_ttm` | float64 | percentile (0 to 1) | Percentile rank of `evebit_ttm` among the companies with a value on `date`. 1 is the highest. Enterprise value over EBIT of the last twelve months, as the vendor calculates it each day. |
+| `evebitda_ttm` | float64 | percentile (0 to 1) | Percentile rank of `evebitda_ttm` among the companies with a value on `date`. 1 is the highest. Enterprise value over EBITDA of the last twelve months, as the vendor calculates it each day. |
+| `current_ratio` | float64 | percentile (0 to 1) | Percentile rank of `current_ratio` among the companies with a value on `date`. 1 is the highest. Current assets over current liabilities. |
+| `quick_ratio` | float64 | percentile (0 to 1) | Percentile rank of `quick_ratio` among the companies with a value on `date`. 1 is the highest. Current assets without inventory, over current liabilities. |
+| `cash_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_ratio` among the companies with a value on `date`. 1 is the highest. Cash and equivalents over current liabilities. |
+| `operating_cash_flow_ratio` | float64 | percentile (0 to 1) | Percentile rank of `operating_cash_flow_ratio` among the companies with a value on `date`. 1 is the highest. Operating cash flow of the year over current liabilities. |
+| `net_working_capital_ratio` | float64 | percentile (0 to 1) | Percentile rank of `net_working_capital_ratio` among the companies with a value on `date`. 1 is the highest. Current assets minus current liabilities, over total assets. |
+| `acid_test_ratio` | float64 | percentile (0 to 1) | Percentile rank of `acid_test_ratio` among the companies with a value on `date`. 1 is the highest. Current assets without inventory, over debt due within a year. |
+| `excess_cash_margin_ratio` | float64 | percentile (0 to 1) | Percentile rank of `excess_cash_margin_ratio` among the companies with a value on `date`. 1 is the highest. Operating cash flow minus operating income, over revenue. |
+| `earnings_per_share` | float64 | percentile (0 to 1) | Percentile rank of `earnings_per_share` among the companies with a value on `date`. 1 is the highest. Basic earnings per share of the year. Per share of that week, not adjusted for later splits. |
+| `eps_usd` | float64 | percentile (0 to 1) | Percentile rank of `eps_usd` among the companies with a value on `date`. 1 is the highest. Basic earnings per share of the year, in US dollars. Per share of that week, not adjusted for later splits. |
+| `eps_diluted` | float64 | percentile (0 to 1) | Percentile rank of `eps_diluted` among the companies with a value on `date`. 1 is the highest. Diluted earnings per share of the year. Per share of that week, not adjusted for later splits. |
+| `gross_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `gross_profit_margin` among the companies with a value on `date`. 1 is the highest. Gross profit over revenue. |
+| `operating_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `operating_profit_margin` among the companies with a value on `date`. 1 is the highest. Operating income over revenue. |
+| `ebitda_margin` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_margin` among the companies with a value on `date`. 1 is the highest. EBITDA over revenue. |
+| `net_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `net_profit_margin` among the companies with a value on `date`. 1 is the highest. Net income over revenue. |
+| `return_on_assets` | float64 | percentile (0 to 1) | Percentile rank of `return_on_assets` among the companies with a value on `date`. 1 is the highest. ROA. Net income of the year over average total assets. |
+| `return_on_equity` | float64 | percentile (0 to 1) | Percentile rank of `return_on_equity` among the companies with a value on `date`. 1 is the highest. ROE. Net income to common shareholders of the year over average shareholders' equity. |
+| `return_on_net_assets` | float64 | percentile (0 to 1) | Percentile rank of `return_on_net_assets` among the companies with a value on `date`. 1 is the highest. Net income of the year over fixed assets plus working capital, both at the last balance sheet. |
+| `roce_sub_cash` | float64 | percentile (0 to 1) | Percentile rank of `roce_sub_cash` among the companies with a value on `date`. 1 is the highest. Operating income of the year over total assets less cash, payables and deferred revenue. |
+| `roce_with_cash` | float64 | percentile (0 to 1) | Percentile rank of `roce_with_cash` among the companies with a value on `date`. 1 is the highest. Operating income of the year over total assets less payables and deferred revenue. |
+| `fcf_roce_with_cash` | float64 | percentile (0 to 1) | Percentile rank of `fcf_roce_with_cash` among the companies with a value on `date`. 1 is the highest. Free cash flow of the year over total assets less payables and deferred revenue. |
+| `fcf_roce_sub_cash` | float64 | percentile (0 to 1) | Percentile rank of `fcf_roce_sub_cash` among the companies with a value on `date`. 1 is the highest. Free cash flow of the year over total assets less cash, payables and deferred revenue. |
+| `income_dividend_payout_ratio` | float64 | percentile (0 to 1) | Percentile rank of `income_dividend_payout_ratio` among the companies with a value on `date`. 1 is the highest. Cash dividends paid over net income. |
+| `return_on_invested_capital` | float64 | percentile (0 to 1) | Percentile rank of `return_on_invested_capital` among the companies with a value on `date`. 1 is the highest. ROIC. EBIT of the year over average invested capital. |
+| `asset_turnover` | float64 | percentile (0 to 1) | Percentile rank of `asset_turnover` among the companies with a value on `date`. 1 is the highest. Revenue of the year over average total assets. |
+| `inventory_turnover` | float64 | percentile (0 to 1) | Percentile rank of `inventory_turnover` among the companies with a value on `date`. 1 is the highest. Cost of revenue of the year over inventory at the last balance sheet. |
+| `days_sales_outstanding` | float64 | percentile (0 to 1) | Percentile rank of `days_sales_outstanding` among the companies with a value on `date`. 1 is the highest. Receivables over revenue of the year, times 365. |
+| `days_inventory_outstanding` | float64 | percentile (0 to 1) | Percentile rank of `days_inventory_outstanding` among the companies with a value on `date`. 1 is the highest. Inventory over cost of revenue of the year, times 365. |
+| `days_payable_outstanding` | float64 | percentile (0 to 1) | Percentile rank of `days_payable_outstanding` among the companies with a value on `date`. 1 is the highest. Payables over cost of revenue of the year, times 365. |
+| `cash_conversion_cycle` | float64 | percentile (0 to 1) | Percentile rank of `cash_conversion_cycle` among the companies with a value on `date`. 1 is the highest. Days of sales plus days of inventory minus days of payables. |
+| `total_asset_efficiency` | float64 | percentile (0 to 1) | Percentile rank of `total_asset_efficiency` among the companies with a value on `date`. 1 is the highest. Revenue over fixed assets, plus revenue over current assets. |
+| `working_capital_turnover_ratio` | float64 | percentile (0 to 1) | Percentile rank of `working_capital_turnover_ratio` among the companies with a value on `date`. 1 is the highest. Revenue of the year over current assets minus current liabilities. |
+| `gross_operating_cycle` | float64 | percentile (0 to 1) | Percentile rank of `gross_operating_cycle` among the companies with a value on `date`. 1 is the highest. Days of inventory plus days of sales. |
+| `sg_and_gross_profit_ratio` | float64 | percentile (0 to 1) | Percentile rank of `sg_and_gross_profit_ratio` among the companies with a value on `date`. 1 is the highest. Selling, general and administrative expense over gross profit. |
+| `depreciation_revenue_ratio` | float64 | percentile (0 to 1) | Percentile rank of `depreciation_revenue_ratio` among the companies with a value on `date`. 1 is the highest. Depreciation and amortisation over revenue. |
+| `depreciation_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `depreciation_cfo_ratio` among the companies with a value on `date`. 1 is the highest. Depreciation and amortisation over operating cash flow. |
+| `debt_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_ratio` among the companies with a value on `date`. 1 is the highest. Total debt over total assets. |
+| `equity_multiplier` | float64 | percentile (0 to 1) | Percentile rank of `equity_multiplier` among the companies with a value on `date`. 1 is the highest. Total assets over shareholders' equity. |
+| `interest_coverage_ratio` | float64 | percentile (0 to 1) | Percentile rank of `interest_coverage_ratio` among the companies with a value on `date`. 1 is the highest. EBIT over interest expense. |
+| `debt_to_capital` | float64 | percentile (0 to 1) | Percentile rank of `debt_to_capital` among the companies with a value on `date`. 1 is the highest. Total debt over debt plus equity. |
+| `debt_service_coverage` | float64 | percentile (0 to 1) | Percentile rank of `debt_service_coverage` among the companies with a value on `date`. 1 is the highest. Operating income less capital expenditure, over interest expense. |
+| `liabilities_equity_ratio` | float64 | percentile (0 to 1) | Percentile rank of `liabilities_equity_ratio` among the companies with a value on `date`. 1 is the highest. Total liabilities over shareholders' equity. |
+| `debt_ebitda_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_ebitda_ratio` among the companies with a value on `date`. 1 is the highest. Total debt over EBITDA of the year. |
+| `debt_ebitda_minus_capex_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_ebitda_minus_capex_ratio` among the companies with a value on `date`. 1 is the highest. Total debt over EBITDA less capital expenditure of the year. |
+| `debt_equity_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_equity_ratio` among the companies with a value on `date`. 1 is the highest. Total debt over shareholders' equity. |
+| `ebitda_interest_coverage` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_interest_coverage` among the companies with a value on `date`. 1 is the highest. EBITDA over interest expense. |
+| `ebitda_minus_capex_interest_coverage` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_minus_capex_interest_coverage` among the companies with a value on `date`. 1 is the highest. EBITDA less capital expenditure, over interest expense. |
+| `interest_to_cfo_plus_interest_coverage` | float64 | percentile (0 to 1) | Percentile rank of `interest_to_cfo_plus_interest_coverage` among the companies with a value on `date`. 1 is the highest. Interest expense over operating cash flow plus interest expense. |
+| `debt_to_total_capital` | float64 | percentile (0 to 1) | Percentile rank of `debt_to_total_capital` among the companies with a value on `date`. 1 is the highest. Total debt over invested capital. |
+| `debt_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_cfo_ratio` among the companies with a value on `date`. 1 is the highest. Total debt over operating cash flow of the year. |
+| `ltdebt_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ltdebt_cfo_ratio` among the companies with a value on `date`. 1 is the highest. Non-current debt over operating cash flow of the year. |
+| `ltdebt_earnings_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ltdebt_earnings_ratio` among the companies with a value on `date`. 1 is the highest. Non-current debt over net income of the year. |
+| `cash_flow_to_debt_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_to_debt_ratio` among the companies with a value on `date`. 1 is the highest. Operating cash flow of the year over total debt. |
+| `cash_flow_coverage_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_coverage_ratio` among the companies with a value on `date`. 1 is the highest. Operating cash flow over interest expense. |
+| `operating_cash_flow_to_sales` | float64 | percentile (0 to 1) | Percentile rank of `operating_cash_flow_to_sales` among the companies with a value on `date`. 1 is the highest. Operating cash flow over revenue. |
+| `free_cash_flow_conversion_ratio` | float64 | percentile (0 to 1) | Percentile rank of `free_cash_flow_conversion_ratio` among the companies with a value on `date`. 1 is the highest. Free cash flow over EBITDA. |
+| `rough_dividend_payout_ratio` | float64 | percentile (0 to 1) | Percentile rank of `rough_dividend_payout_ratio` among the companies with a value on `date`. 1 is the highest. Cash dividends paid over net income plus depreciation and amortisation. |
+| `dividends_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `dividends_cfo_ratio` among the companies with a value on `date`. 1 is the highest. Cash dividends paid over operating cash flow. |
+| `preferred_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `preferred_cfo_ratio` among the companies with a value on `date`. 1 is the highest. Preferred dividends over operating cash flow. |
+| `cash_flow_reinvestment_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_reinvestment_ratio` among the companies with a value on `date`. 1 is the highest. Capital expenditure plus the change in working capital since one year earlier, over operating cash flow of the year. |
+| `free_cashflow_ps` | float64 | percentile (0 to 1) | Percentile rank of `free_cashflow_ps` among the companies with a value on `date`. 1 is the highest. Free cash flow of the year per share, on the weighted average number of shares. Per share of that week, not adjusted for later splits. |
+| `enterprise_value` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value` among the companies with a value on `date`. 1 is the highest. Enterprise value on the last trading day of the week. |
+| `price_to_earnings` | float64 | percentile (0 to 1) | Percentile rank of `price_to_earnings` among the companies with a value on `date`. 1 is the highest. P/E. Market capitalisation over net income to common shareholders of the year. |
+| `price_to_book` | float64 | percentile (0 to 1) | Percentile rank of `price_to_book` among the companies with a value on `date`. 1 is the highest. P/B. Market capitalisation over shareholders' equity. |
+| `price_to_sales` | float64 | percentile (0 to 1) | Percentile rank of `price_to_sales` among the companies with a value on `date`. 1 is the highest. P/S. Market capitalisation over revenue of the year. |
+| `dividend_yield` | float64 | percentile (0 to 1) | Percentile rank of `dividend_yield` among the companies with a value on `date`. 1 is the highest. Dividends per share of the year over the last closing price of the week. |
+| `market_to_book_ratio` | float64 | percentile (0 to 1) | Percentile rank of `market_to_book_ratio` among the companies with a value on `date`. 1 is the highest. Market capitalisation over shareholders' equity. |
+| `ev_opinc_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ev_opinc_ratio` among the companies with a value on `date`. 1 is the highest. Enterprise value over operating income of the year. |
+| `rough_ffo` | float64 | percentile (0 to 1) | Percentile rank of `rough_ffo` among the companies with a value on `date`. 1 is the highest. Net income plus depreciation and amortisation of the year: a rough funds-from-operations amount, not a ratio. |
+| `dividend_payout_ratio_pref` | float64 | percentile (0 to 1) | Percentile rank of `dividend_payout_ratio_pref` among the companies with a value on `date`. 1 is the highest. Preferred dividends over net income. |
+| `dividend_payout_ratio` | float64 | percentile (0 to 1) | Percentile rank of `dividend_payout_ratio` among the companies with a value on `date`. 1 is the highest. Dividends per share over earnings per share, both of the year and in US dollars. |
+| `retention_ratio` | float64 | percentile (0 to 1) | Percentile rank of `retention_ratio` among the companies with a value on `date`. 1 is the highest. 1 minus `dividend_payout_ratio`. |
+| `greenblatt_earnings_yield` | float64 | percentile (0 to 1) | Percentile rank of `greenblatt_earnings_yield` among the companies with a value on `date`. 1 is the highest. EBIT of the year over enterprise value. |
+| `enterprise_value_to_revenue` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_revenue` among the companies with a value on `date`. 1 is the highest. Enterprise value over revenue of the year. |
+| `enterprise_value_to_ebitda` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_ebitda` among the companies with a value on `date`. 1 is the highest. Enterprise value over EBITDA of the year. |
+| `enterprise_value_to_ebit` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_ebit` among the companies with a value on `date`. 1 is the highest. Enterprise value over EBIT of the year. |
+| `enterprise_value_to_invested_capital` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_invested_capital` among the companies with a value on `date`. 1 is the highest. Enterprise value over invested capital. |
+| `enterprise_value_to_free_cash_flow` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value_to_free_cash_flow` among the companies with a value on `date`. 1 is the highest. Enterprise value over free cash flow of the year. |
+| `cash_productivity_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_productivity_ratio` among the companies with a value on `date`. 1 is the highest. Market capitalisation plus non-current debt minus total assets, over cash and current investments. |
+| `debt_to_market_ratio` | float64 | percentile (0 to 1) | Percentile rank of `debt_to_market_ratio` among the companies with a value on `date`. 1 is the highest. Total debt over market capitalisation. |
+| `net_debt_to_price_ratio` | float64 | percentile (0 to 1) | Percentile rank of `net_debt_to_price_ratio` among the companies with a value on `date`. 1 is the highest. Total debt minus cash and current investments, over market capitalisation. |
+| `cash_flow_to_price_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_to_price_ratio` among the companies with a value on `date`. 1 is the highest. Free cash flow of the year over market capitalisation. |
+| `rd_to_market_ratio` | float64 | percentile (0 to 1) | Percentile rank of `rd_to_market_ratio` among the companies with a value on `date`. 1 is the highest. Research and development expense of the year over market capitalisation. |
+| `book_to_market_enterprise_value_ratio` | float64 | percentile (0 to 1) | Percentile rank of `book_to_market_enterprise_value_ratio` among the companies with a value on `date`. 1 is the highest. Shareholders' equity plus net debt, over market capitalisation plus net debt. Net debt is total debt minus cash and current investments. |
+| `equity_payout_yield` | float64 | percentile (0 to 1) | Percentile rank of `equity_payout_yield` among the companies with a value on `date`. 1 is the highest. Cash dividends paid in the year over market capitalisation. |
+| `equity_net_payout_yield` | float64 | percentile (0 to 1) | Percentile rank of `equity_net_payout_yield` among the companies with a value on `date`. 1 is the highest. Cash dividends paid plus share buybacks minus share issues of the year, over market capitalisation. |
+| `ebitda_to_mev_ratio` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_to_mev_ratio` among the companies with a value on `date`. 1 is the highest. EBITDA of the year over market capitalisation plus debt minus cash and current investments. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
