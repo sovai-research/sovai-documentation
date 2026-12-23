@@ -19,7 +19,7 @@ description: >-
 
 **Publication lag.** None: the row for a day is served on that day (two exports), with the newest releases public by then. The next run adds that day's own values.
 
-**Point-in-time.** Partly. The scale and the models use only the past, and each release enters on the day it was public. Most figures are today's revised ones, so the values are not what a reader saw on that day. (Read from the pipeline code, not tested.)
+**Point-in-time.** Partly. The scale and the models use only the past, and each release enters on the day it was public. Except for five columns the figures are today's revised ones, so the values are not what a reader saw on that day. (Read from the pipeline code, not tested.)
 
 **Frequency.** Daily rows. Designed to refresh once a day at 12:00 UTC.
 
@@ -37,7 +37,9 @@ One daily number for overall risk, built from three parts: market, business and 
 
 These are index values, not raw data. Each value shows where a series stood that day in its own history up to that day: 9.14 is the lowest it had been and 82.69 the highest, after its trend up to then is taken out. A column is blank until its input has five years of history.
 
-The scale and the models use only the past, and each release enters on the day it was public. But publishers revise their figures, and most columns hold today's revised ones. Several of these indexes were first published years after their first date. So this is not what a reader saw on that day. The [column list](../schema/risks.md#before-you-use-it) names the exceptions.
+Each row uses only observations published by that day, and the scale and the models use only the past. Publishers revise their past; except for five columns, the values are today's revised ones. Several of these indexes were first published years after their first date. So this is not what a reader saw on that day. The [column list](../schema/risks.md#before-you-use-it) names the five, and every column that is revised.
+
+Use the total from January 1992 on. Before that it rests on few inputs.
 
 ## Data Access
 

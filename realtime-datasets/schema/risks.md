@@ -38,7 +38,7 @@ Calendar day, weekends and holidays included. Each release enters on the day it 
 
 **Publication lag.** None: the row for a day is served on that day (two exports), with the newest releases public by then. The next run adds that day's own values.
 
-**Point-in-time.** Partly. The scale and the models use only the past, and each release enters on the day it was public. Most figures are today's revised ones, so the values are not what a reader saw on that day. (Read from the pipeline code, not tested.)
+**Point-in-time.** Partly. The scale and the models use only the past, and each release enters on the day it was public. Except for five columns the figures are today's revised ones, so the values are not what a reader saw on that day. (Read from the pipeline code, not tested.)
 
 **Can history change?** Yes, when a publisher revises its figures or a source is late. New data alone does not change the scale of past rows: each row uses only the trend and range up to its own day.
 
@@ -56,14 +56,16 @@ None. The indexes describe markets, economies and politics, so there is no compa
 
 ## Before you use it
 
-* Not what a reader saw on that day. The scale and the models use only the past. Publishers revise their figures; except for the columns in the next point, the values are today's revised ones. Several of these indexes were first published years after their first date.
-* Three columns hold the figures as they were published at the time, from the first archived version on: `ADS_BUSINESS_NEG` (from 5 December 2008), `CFNAI_FNEG` and `WEI_NEG`. Earlier values come from the oldest archived version, which was worked out with later data.
-* Some publishers work out their whole past again with later data and keep no free archive of old versions. `NEWS_SENT_NEG` and `CORP_BOND_DISTRESS` are two of these. Their past can show things that were not known then.
-* Release days are a fixed number of days for each source, measured on archived releases or taken from the publisher's calendar. A release that came out unusually late can therefore appear a few days early.
+* Not what a reader saw on that day. Each row uses only observations published by that day, and the scale and the models use only the past. Publishers revise their past; except for the five columns in the next point, the values are today's revised ones. Several of these indexes were first published years after their first date.
+* Five columns hold what had been posted by each day, because their sources work out the whole past again at every release: `ADS_BUSINESS_NEG` from 5 December 2008, `CFNAI_FNEG` from 5 March 2001, `WEI_NEG` from 16 April 2020, `CFSEC_NEG` from 13 January 2016 and `GLOBAL_POLICY_UNC_M` from 9 October 2019. Days before that come from the first version that was kept, so they contain later data.
+* Two more columns are worked out again by their source, and no archive of the older versions was found: `NEWS_SENT_NEG` and `WEB_SEARCH_UNC_M`. An old day of these two contains later data.
+* Ordinary revisions, such as seasonal factors and late answers. These columns hold today's figures, not the first ones: `CAPE`, the three `RECESSION` scores (through their inputs), `ATLANTA_UNC`, `MAN_PHIL_NEG`, `MAN_TEX_NEG`, `MAN_NY_NEG`, `NONMAN_OUTLOOK_NEG`, `NEW_TRUCKS`, `NEW_HOMES`, `MISERY_INDEX`, `HOUSING_AFFORD_NEG`, `BUILDING_INDEX_NEG`, `CONSUMER_INDEX_NEG`, `INDUSTRY_INDEX_NEG`, `MAIN_INDEX_NEG`, `RETAIL_INDEX_NEG`, `SERVICES_INDEX_NEG`, `US_POLICY_UNC_D`, `UK_POLICY_UNC_D`, `US_MARKET_UNC_D`, `CHINA_POLICY_UNC_M`, `US_POLICY_VOL_M`, `US_SOVEREIGN_UNC_M`, `GEO_UNC_D`, `GEO_UNC_M` and `GEO_EQUAL_M`. Where an archive allows a check, today's figure and the one known at the time are 0 to 3.5 points apart on average. Single days of `US_POLICY_UNC_D` can be much further apart, because its last weeks are still being counted.
+* The recession models use today's revised data; in real time they would have been slightly less accurate. For 1973 to 2024 the ROC area is .90, .85 and .84 for 6, 12 and 24 months ahead on the figures as they stood at the time, against .91, .87 and .84 on today's figures. Over the whole history, on today's figures, it is .90, .84 and .73.
+* Release days are a fixed number of days for each source, measured on archived releases or taken from the publisher's calendar. A release that came out unusually late can therefore appear a few days early. The five columns above carry their true release days from the dates given there.
 * All columns are on one scale, not in their own units: 9.14 is the lowest a series had been by that day and 82.69 the highest, after its trend up to then is taken out. A value of 20 in a recession column is not 20%, a spread column is not in percentage points, and `VIX` is not the VIX close.
 * High and low are judged against what had been seen by then. The same market stress gives a higher value in 1998 than it would after 2008.
 * Blank means no value: the input had less than five years of history, or its source has stopped. `NAIIM_NEG` is blank from 2026-08-29 and `AAII_NEG` from 2026-09-19.
-* The indexes are built from the inputs there are on that day, so early years rest on few of them. An input gains its full weight over its first year, and loses it over a year when its next release is late. Before October 1990 the total has no political part.
+* Use the total from January 1992 on. The indexes are built from the inputs there are on that day, so early years rest on few of them. Before October 1990 the total has no political part, and all three parts count in full from 21 October 1991. An input gains its full weight over its first year, and loses it over a year when its next release is late.
 * Higher is meant to mean more risk. Columns ending in `_NEG` have had their sign flipped for that reason. `TERM_SPREAD`, `NEW_TRUCKS` and `NEW_HOMES` are not flipped, although a high value normally points to a healthy economy.
 * When a source is late, its last value is carried forward. Nothing in the table marks this.
 
@@ -85,17 +87,17 @@ None. The indexes describe markets, economies and politics, so there is no compa
 | `CAPE` | float64 | - | Cyclically adjusted price-to-earnings ratio of the S&P 500, as Robert Shiller publishes it. It enters 45 days after the start of its month. From 1960. |
 | `MARKET_RISK` | float64 | - | Average of the 12 market columns, from `VIX` to `CAPE`. Blank until the inputs add up to five at full weight. From 1965. |
 | `SP500` | float64 | - | Logarithm of the S&P 500, with its trend up to that day removed, put on the range `MARKET_RISK` has had by then. It is not a price. From 1965. |
-| `ADS_BUSINESS_NEG` | float64 | - | Philadelphia Fed ADS index of business conditions, sign flipped. From 5 December 2008 each day carries the newest value published by that day. From 1965. |
+| `ADS_BUSINESS_NEG` | float64 | - | Philadelphia Fed ADS index of business conditions, sign flipped. From 5 December 2008 each day carries the newest value posted by that day; earlier days come from the version of that date. From 1965. |
 | `CREDIT_SPREAD` | float64 | - | Yield spread of US high-yield bonds minus the spread of investment-grade bonds. From 2002. |
 | `TERM_SPREAD` | float64 | - | 10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value. From 1982. |
-| `NEWS_SENT_NEG` | float64 | - | San Francisco Fed daily news sentiment index compared with its previous 365 observations, sign flipped. From 1986. |
+| `NEWS_SENT_NEG` | float64 | - | San Francisco Fed daily news sentiment index compared with its previous 365 observations, sign flipped. The source works out its past again every week. From 1986. |
 | `CORP_BOND_DISTRESS` | float64 | - | New York Fed corporate bond market distress index, for the whole market. From 2010. |
 | `NAIIM_NEG` | float64 | - | NAAIM exposure of active managers to US stocks, sign flipped. The public file stopped in August 2026: blank from 2026-08-29. From 2011. |
 | `AAII_NEG` | float64 | - | AAII survey of individual investors: bearish minus bullish share (40%) mixed with its slow movement up to that week (60%). The public file stopped in September 2026: blank from 2026-09-19. From 1992. |
-| `WEI_NEG` | float64 | - | Weekly Economic Index published by the Dallas Fed, sign flipped. From 2013. |
+| `WEI_NEG` | float64 | - | Weekly Economic Index published by the Dallas Fed, sign flipped. From 16 April 2020 each day carries the newest value posted by that day; earlier days come from the version of that date. From 2013. |
 | `ATLANTA_UNC` | float64 | - | Atlanta Fed Survey of Business Uncertainty: uncertainty about sales and jobs, minus their expected growth. From 2021. |
-| `CFSEC_NEG` | float64 | - | Chicago Fed Survey of Economic Conditions, activity index, sign flipped. From 2018. |
-| `CFNAI_FNEG` | float64 | - | Chicago Fed National Activity Index (20%) mixed with its slow movement up to that month (80%), sign flipped. From 1972. |
+| `CFSEC_NEG` | float64 | - | Chicago Fed Survey of Economic Conditions, activity index, sign flipped. Each day carries the newest value posted by that day. From 2018. |
+| `CFNAI_FNEG` | float64 | - | Chicago Fed National Activity Index as first released for the month (20%) mixed with its slow movement up to then (80%), sign flipped. As posted by each day from 5 March 2001; earlier days come from the version of that date. From 1972. |
 | `BUILDING_INDEX_NEG` | float64 | - | European Commission construction confidence indicator for the whole EU, sign flipped. From 1990. |
 | `CONSUMER_INDEX_NEG` | float64 | - | European Commission consumer confidence indicator for the whole EU, sign flipped. From 1990. |
 | `INDUSTRY_INDEX_NEG` | float64 | - | European Commission industrial confidence indicator for the whole EU, sign flipped. From 1990. |
@@ -121,12 +123,12 @@ None. The indexes describe markets, economies and politics, so there is no compa
 | `CHINA_POLICY_UNC_M` | float64 | - | Monthly economic policy uncertainty index for China, based on two mainland newspapers (Davis, Liu and Sheng). From 2005. |
 | `US_MARKET_UNC_D` | float64 | - | Daily US equity market uncertainty index, based on newspaper counts. From 1990. |
 | `US_POLICY_VOL_M` | float64 | - | Monthly newspaper-based tracker of US equity market volatility, the overall index. From 1990. |
-| `GLOBAL_POLICY_UNC_M` | float64 | - | Monthly global economic policy uncertainty index, countries weighted by GDP at current prices. From 2002. |
+| `GLOBAL_POLICY_UNC_M` | float64 | - | Monthly global economic policy uncertainty index, countries weighted by GDP at current prices. From 9 October 2019 each day carries the newest value posted by that day; earlier days come from the version of that date. New months appear sooner from then on, so the column steps on that day. From 2002. |
 | `US_SOVEREIGN_UNC_M` | float64 | - | Monthly US policy uncertainty about sovereign debt and currency crises. From 1990. |
 | `GEO_UNC_D` | float64 | - | Daily geopolitical risk index from newspapers. From 1990. |
 | `GEO_UNC_M` | float64 | - | Monthly global geopolitical risk index from newspapers. From 1990. |
 | `GEO_EQUAL_M` | float64 | - | Monthly geopolitical risk, simple average of 44 country indexes. SovAI works out this average. From 1990. |
-| `WEB_SEARCH_UNC_M` | float64 | - | Monthly US economic uncertainty index based on web searches. From 2009. |
+| `WEB_SEARCH_UNC_M` | float64 | - | Monthly US economic uncertainty index based on web searches. Google rescales its past at each update. From 2009. |
 | `THINKTANK_UNC_M` | float64 | - | Monthly World Uncertainty Index, 71 countries weighted by GDP. From 2013. |
 | `POLITICAL_RISK` | float64 | - | Eight-day average of the four daily political columns and one group of six monthly ones. `GEO_UNC_M` and `THINKTANK_UNC_M` are not used in it. From 1990. |
 | `TURING_RISK` | float64 | - | Total risk: 45% market risk, 40% business risk and 15% political risk, with the trend of market risk up to that day taken out. From 1965. |

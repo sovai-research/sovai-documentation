@@ -572,7 +572,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. The scale and the models use only the past, and each release enters on the day it was public. Most figures are today's revised ones, so the values are not what a reader saw on that day.",
+   "pointInTime": "Partly. The scale and the models use only the past, and each release enters on the day it was public. Except for five columns the figures are today's revised ones, so the values are not what a reader saw on that day.",
    "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "box-office-stats": {
