@@ -22426,6 +22426,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "yearly_pay",
+     "Float32"
     ]
    ],
    "columns_checked_on": "42 dates spread over the history",

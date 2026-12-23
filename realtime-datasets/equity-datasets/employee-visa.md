@@ -54,7 +54,7 @@ To compare or average pay, use `yearly_pay`. The other pay columns are in the un
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`visas/h1b`](../schema/visas-h1b.md): Work visa applications (H-1B, H-1B1, E-3) (44 columns)
+* [`visas/h1b`](../schema/visas-h1b.md): Work visa applications (H-1B, H-1B1, E-3) (45 columns)
 
 <!-- END GENERATED: COLUMNS -->
 
