@@ -24,6 +24,14 @@ The values of [`risks`](../realtime-datasets/schema/risks.md), `risks/market`, `
 * **`CHINA_POLICY_UNC_M` is a different index,** because the old one stopped in May 2026.
 * **The recession and GARCH models** are fitted again each January on what was known by then. Before, they were fitted once on the whole history.
 
+### **Small corrections: congressional trading, complaints, Wikipedia**
+
+**Live since: 2026-12-23**
+
+* [`congress`](../realtime-datasets/schema/congress.md): 657 trades reported between February and September 2025 were in the table twice. Each one is there once now.
+* [`complaints/public`](../realtime-datasets/schema/complaints-public.md): 7,616 complaints about 16 small companies stood under a listed company that is not theirs. They are now in [`complaints/private`](../realtime-datasets/schema/complaints-private.md).
+* [`wikipedia/views`](../realtime-datasets/schema/wikipedia-views.md): 263,110 rows have the SEID of the right company now. Before, they had that of another one.
+
 ### **Corrected history: insider trading**
 
 **Live since: 2026-12-23**
