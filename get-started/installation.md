@@ -3,7 +3,7 @@
 ## Install
 
 <pre class="language-python"><code class="lang-python"><strong>import sovai as sov
-</strong><strong>sov.token_auth(token="add_your_subscriber_token_here")
+</strong><strong>sov.token_auth(token="add_your_token_here")
 </strong></code></pre>
 
 ### Full package

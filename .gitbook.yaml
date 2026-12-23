@@ -2,4 +2,6 @@
 root: ./
 
 redirects:
+  dashboard-examples/bankruptcy-prediction: realtime-datasets/equity-datasets/bankruptcy-predictions.md
+  dashboard-examples/turing-risk-index: realtime-datasets/economic-datasets/turing-risk-index.md
   realtime-datasets/sectorial-datasets/phrama-clinical-trials: realtime-datasets/sectorial-datasets/pharma-clinical-trials.md
