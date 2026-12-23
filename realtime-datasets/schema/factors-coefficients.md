@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: the company's loading on each of 25 factors, from a regression over the last 36 weeks.
+  One row per company and week: the company's loading on each of 25 factors, from a regression over the last 156 weeks, three years.
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Factor loadings per company, weekly
 
-One row per company and week: the company's loading on each of 25 factors, from a regression over the last 36 weeks.
+One row per company and week: the company's loading on each of 25 factors, from a regression over the last 156 weeks, three years.
 
 | | |
 |---|---|
@@ -34,11 +34,11 @@ df[["coef_intercept", "coef_value", "coef_momentum"]].tail()
 
 ## What the date means
 
-Friday that ends the 36-week window.
+Friday that ends the 156-week window.
 
 **When a row is known.** By the end of that Friday: the window includes the week's own return.
 
-**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week.
+**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -56,11 +56,11 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* For each week and factor, the factor return is the average return of the companies that score 90 or more, minus that of the companies that score 10 or less. A least-squares fit explains the company's last 36 weekly returns with those factor returns and a constant.
-* A company needs 36 weekly returns in a row.
-* A factor that has no return in one of the 36 weeks is left out of that fit, and its column is blank: the inflation factors before 2003, and factors that need three years of history in the first years.
-* Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
-* **A loading is not a lasting trait of the company.** Loadings of the same company, fitted on two separate periods of three years, hardly agree.
+* For each week and factor, the factor return is the average return of the companies that score 90 or more, minus that of the companies that score 10 or less. In that average a single return counts at most as much as the first or last hundredth of its week. A least-squares fit explains the company's last 156 weekly returns with those factor returns and a constant.
+* A company needs a return in that week and in at least 104 of the last 156 weeks. A company whose price did not move in them has no row.
+* A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.
+* **A loading is not a lasting trait of the company.** The loadings of one company from two separate three-year periods hardly agree: the correlation is 0.03 at the median of the 25 factors, and 0.18 for the best one, `price_volatility`. Read them as a description of those 156 weeks. The usual 95% interval of a loading is about 3.0 wide, which is as wide as most loadings are large.
+* **Some factors move as one.** The returns of the three momentum factors are nearly one series (correlation 0.97 and 0.96), and those of `cash_flow` and `profitability` too (0.91). Their single loadings cannot be told apart, only their sum.
 * The factor returns are of the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.
 
 ## Columns
@@ -94,5 +94,5 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `coef_business_risk` | float64 | return per unit of factor return | Loading on the `business_risk` factor: how much the stock's weekly return moves with a factor return of 1. |
 | `coef_political_risk` | float64 | return per unit of factor return | Loading on the `political_risk` factor: how much the stock's weekly return moves with a factor return of 1. |
 | `coef_inflation_fluctuation` | float64 | return per unit of factor return | Loading on the `inflation_fluctuation` factor: how much the stock's weekly return moves with a factor return of 1. |
-| `coef_inflation_persistence` | float64 | weekly return, fraction | Loading on the `inflation_persistence` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_inflation_persistence` | float64 | return per unit of factor return | Loading on the `inflation_persistence` factor: how much the stock's weekly return moves with a factor return of 1. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

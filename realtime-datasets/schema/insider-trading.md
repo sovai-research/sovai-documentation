@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: 68 measures of insider buying, selling, grants and option use drawn from Form 4 filings, each as a percentile rank, plus a model rank of expected return over the next quarter. Single transactions are not served
+  One row per company and week: 68 measures of insider buying, selling, grants and option use drawn from Form 4 filings, each as a percentile rank, plus a model rank of expected return over the next quarter.
 icon: table-columns
 ---
 

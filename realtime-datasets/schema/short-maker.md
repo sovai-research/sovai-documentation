@@ -1,6 +1,6 @@
 ---
 description: >-
-  The same data as `short/over_shorted` under a second name. One row per company and week: how much of the company is sold short, how many days of trading it would take to buy back, how heavily a model expects it to be shorted, and the gap be
+  The same data as `short/over_shorted` under a second name.
 icon: table-columns
 ---
 
