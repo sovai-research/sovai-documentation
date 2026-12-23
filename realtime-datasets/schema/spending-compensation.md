@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per award and fiscal year: the names and total pay of the recipient's five best-paid officers, where the recipient reports them.
 
-{% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("spending/compensation")` |
@@ -42,11 +38,11 @@ The action date: the day the agency signed the contract action, either the award
 
 **When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
-**Can history change?** Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links.
+**Can history change?** Yes. Agencies add, correct and delete records for years after a contract action, so the total of a past year keeps moving. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Older years change only when the full history is rebuilt, which also renews the company links.
 
 ## Source
 
-The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master.
+The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps every action on a prime contract and every order under one, splits them into eight tables and links each recipient to a company through its security master.
 
 ## Coverage
 
@@ -54,7 +50,7 @@ All contract recipients, but few report officer pay, so most rows have empty off
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -62,7 +58,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 * The same officers repeat on every award of a recipient. There is no award key here, so remove duplicates before you count.
 * The year the pay relates to is not given.
 * `date` is the date of the contract action, not of the pay report, and not the day the row became public.
-* Company links use today's names. Rows with `PRIVATE` as ticker are recipients with no listed company.
+* Rows with `PRIVATE` as ticker are recipients with no listed company.
 
 ## Columns
 
@@ -70,8 +66,8 @@ Matched by name, because the source does not carry tickers. The matching engine 
 |---|---|---|---|
 | `recipient_uei` | text | - | Unique Entity Identifier of the recipient, the US government's ID for a contractor. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
-| `recipient_name` | text | - | Name of the company or organisation that received the contract. |
-| `recipient_parent_name` | text | - | Name of the recipient's parent company, as reported. |
+| `recipient_name` | text | - | Name of the company or organisation that received the contract, as the source writes it today. On old rows it can be a later name. |
+| `recipient_parent_name` | text | - | Name of the recipient's parent company, as the source writes it today. It is not always the parent of that day. |
 | `highly_compensated_officer_1_name` | text | - | Name of officer number 1 among the recipient's five best-paid officers, as reported. |
 | `highly_compensated_officer_1_amount` | float64 | US dollars | Total pay of officer number 1, in US dollars, as reported. |
 | `highly_compensated_officer_2_name` | text | - | Name of officer number 2 among the recipient's five best-paid officers, as reported. |

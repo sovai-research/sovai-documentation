@@ -6,6 +6,18 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Full history: government contracts**
+
+**Live since: date to be filled in on the day of publication**
+
+All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/government-contracts.md) were built again from 1 October 2007. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every contract action is in [`spending/transactions`](../realtime-datasets/schema/spending-transactions.md).** Before, only one action per contract and fiscal year was kept, so a fiscal year held 27% to 42% of the dollars that agencies report. Now each year is within 1% of USAspending, in actions and in dollars. The page has [the table of all years](../realtime-datasets/equity-datasets/government-contracts.md#every-year-against-usaspending).
+* **More rows:** 95,450,399 actions, against 78,716,955 before.
+* **June to September 2024 are filled.** Before, they were mostly missing.
+* **The other tables keep one row per contract and fiscal year,** now in its latest state of that year. Before, it was the first action listed in the yearly file.
+* **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide. Kellogg Brown & Root, for example, stood under Halliburton (about 8,100 rows, $23.5 billion), although the two have been separate since April 2007.
+
 ### **Corrected history: Turing risk index**
 
 **Live since: 2026-12-23**

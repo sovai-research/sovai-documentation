@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per contract award in its latest known state: the most it can be worth, when the work runs, and who won it.
 
-{% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("spending/awards")` |
@@ -46,20 +42,20 @@ The action date of the award's latest action in the data. When an award gets a n
 
 ## Source
 
-The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master.
+The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps every action on a prime contract and every order under one, splits them into eight tables and links each recipient to a company through its security master.
 
 ## Coverage
 
-Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts.
+Every contract action and every order under a contract that USAspending publishes, from 1 October 2007 (the start of fiscal year 2008), for all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts. Fiscal year 2027 holds October to December 2026 so far.
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * Do not backtest on this table. It is restated to the latest state, and value, end dates and `date` all carry later knowledge.
-* `total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. They need every action of an award, and only one per fiscal year is kept.
+* `total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. Add up `spending/transactions` by `contract_award_unique_key` instead.
 * `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent.
 * `time_to_start_performance` is negative when the latest action is a change made after the work began.
 * `similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.
@@ -87,7 +83,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 | `time_to_start_performance` | int64 | days | Start date of the work minus `date`. Negative when the action came after the start. |
 | `modification_number` | text | - | Number of the change this action made to the award. 0 is the award itself. |
 | `last_modified_date` | datetime | - | Day the record was last changed at the source. The row in this form was not known before that day. |
-| `recipient_name` | text | - | Name of the company or organisation that received the contract. |
+| `recipient_name` | text | - | Name of the company or organisation that received the contract, as the source writes it today. On old rows it can be a later name. |
 | `recipient_uei` | text | - | Unique Entity Identifier of the recipient, the US government's ID for a contractor. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day of the award's latest action. It moves when the award changes. |

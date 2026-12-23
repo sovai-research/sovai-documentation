@@ -10,8 +10,6 @@ checked yet.
 
 [dataset."lobbying"]
 precision = "92.0% (86.5 to 95.4)"
-[dataset."spending/awards"]
-precision = "99.3% (96.3 to 99.9)"
 [dataset."patents/grants"]
 precision = "99.3% (96.3 to 99.9)"
 [dataset."visas/h1b"]

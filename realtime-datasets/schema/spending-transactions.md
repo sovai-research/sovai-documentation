@@ -1,6 +1,6 @@
 ---
 description: >-
-  Contract actions with the money each one committed or took back. One row per award and fiscal year, not one per action (see caveats).
+  Every contract action with the money it committed or took back. The only spending table with all actions, so the one to add up.
 icon: table-columns
 ---
 
@@ -8,11 +8,7 @@ icon: table-columns
 
 # Government contract actions
 
-Contract actions with the money each one committed or took back. One row per award and fiscal year, not one per action (see caveats).
-
-{% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
-{% endhint %}
+Every contract action with the money it committed or took back. The only spending table with all actions, so the one to add up.
 
 | | |
 |---|---|
@@ -33,7 +29,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 ```python
 import sovai as sov
 df = sov.data("spending/transactions", tickers=["LMT"], start_date="2025-01-01")
-df[["transaction_description", "federal_action_obligation"]].head()
+df["federal_action_obligation"].sum()  # negative amounts included
 ```
 
 ## What the date means
@@ -42,26 +38,28 @@ The action date: the day the agency signed the contract action, either the award
 
 **When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
-**Can history change?** Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links.
+**Can history change?** Yes. Agencies add, correct and delete records for years after a contract action, so the total of a past year keeps moving. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Older years change only when the full history is rebuilt, which also renews the company links.
 
 ## Source
 
-The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master.
+The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps every action on a prime contract and every order under one, splits them into eight tables and links each recipient to a company through its security master.
 
 ## Coverage
 
-Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts.
+Every contract action and every order under a contract that USAspending publishes, from 1 October 2007 (the start of fiscal year 2008), for all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts. Fiscal year 2027 holds October to December 2026 so far.
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* This is not a full list of actions. Of all the actions an award had in a fiscal year, only the first one listed in the yearly file is kept. Sums of `federal_action_obligation` are therefore too low, and a busy contract looks quiet.
+* **Keep the negative amounts when you add up.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.
+* **The newest three months are too low.** The Defense Department publishes its contract actions 90 days late. A drop at the end of the data is that delay, not a fall in spending.
+* **Past totals keep moving.** Agencies correct old actions for years, so the sum of a past year can differ from the one you saved.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
-* `federal_action_obligation` is money committed, not money paid. Negative values take back earlier commitments.
-* Company links use today's names. Rows with `PRIVATE` as ticker are recipients with no listed company.
+* `federal_action_obligation` is money committed, not money paid.
+* Rows with `PRIVATE` as ticker are recipients with no listed company. Some early ones did belong to a listed company, but the business is known only under a later owner or name. We do not guess.
 * Always pass a ticker. The tables are very large.
 
 ## Columns
