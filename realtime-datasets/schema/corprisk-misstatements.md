@@ -54,6 +54,7 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 ## Before you use it
 
+* A different later number can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the name of the column or table says.
 * Do not use as a trading signal in a backtest: each row contains restatements made after its date.
 * Scores are ranked over the whole history at once. A value in an early year already reflects how later companies and years looked, so the history is not point-in-time.
 * Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.

@@ -145,7 +145,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `net_income` | float32 | reporting currency | Net income attributable to the parent company in the quarter, before preferred dividends. |
 | `net_income_common_stock` | float32 | reporting currency | Net income available to common shareholders in the quarter, after preferred dividends. |
 | `net_income_common_stock_usd` | float32 | USD | Net income available to common shareholders in the quarter, converted to US dollars. |
-| `net_income_discontinued_ops` | float32 | reporting currency | Net income or loss from discontinued operations in the quarter. |
+| `net_income_discontinued_ops` | float32 | reporting currency | Loss from discontinued operations in the quarter, after tax. The sign is the vendor's: a positive number is a loss, a negative one a gain. |
 | `net_income_excluding_discontinued` | float32 | reporting currency | Net income minus `total_operating_net_income`. Despite the name, this is not income from continuing operations. |
 | `net_income_non_controlling_int` | float32 | reporting currency | Net income in the quarter attributable to non-controlling interests. |
 | `operating_income` | float32 | reporting currency | Gross profit minus operating expenses in the quarter. |

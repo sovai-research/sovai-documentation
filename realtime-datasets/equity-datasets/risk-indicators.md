@@ -1,7 +1,7 @@
 ---
 description: >-
-  Here we develop three tables to develop a final score of corporate risk to US
-  equities.
+  Three tables of risk scores for US listed companies, and one that combines
+  them.
 icon: shield-cross
 ---
 
@@ -32,9 +32,9 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-This dataset provides comprehensive corporate risk indicators for US equities, including accounting risk, financial event risk, and misstatement risk.
+Risk scores for US listed companies from three sources: accounting ratios, corporate events, and numbers the company later reported differently.
 
-It combines various financial metrics and event data to generate standardized risk scores, enabling investors to assess and compare company risks across industries for more informed decision-making.
+Every score is a rank from 0 to 1, with a version against the company's own sector.
 
 ## Data Access
 
@@ -60,9 +60,9 @@ df_events_risk = sov.data("corprisk/events")
 
 <figure><img src="../../.gitbook/assets/risk_indicators_2 (2).png" alt=""><figcaption></figcaption></figure>
 
-### Misstatement Risk
+### Changed Numbers
 
-**Misstatement Table**: This table highlights the potential risks of financial misstatements in a company’s reporting. A higher score in this table indicates a greater risk or occurrence of financial misstatements, which can be a red flag for investors.
+**Misstatements Table**: how far 21 figures differ from what the company first reported. A higher score means the later numbers look worse than the first ones. The company later reported a different number: that can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the table's name says.
 
 ```python
 import sovai as sov
@@ -73,7 +73,7 @@ df_miss_risk = sov.data("corprisk/misstatements")
 
 ### Aggregated Risks
 
-Accounting, Event, and Misstatement Risks combined together:
+The three scores together, with their average:
 
 ```python
 import sovai as sov
@@ -115,7 +115,7 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 Understanding these tables is essential for investors:
 
-* **Risk Assessment**: By analyzing the Misstatement and its industry-adjusted tables, investors can gauge the risk associated with a company's financial reporting.
+* **Risk Assessment**: See which companies have weak accounting scores, unusual events or numbers that changed after they were first reported.
 * **Comparative Analysis**: The industry-adjusted tables enable investors to compare companies within the same sector on a like-for-like basis, making the analysis more relevant and accurate.
 * **Informed Decision-Making**: Comprehensive data covering raw financials and industry-adjusted scores empowers investors to make well-informed investment decisions.
 

@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, frequent restatements or troubling filings.
+  One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, numbers that changed after they were first report
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Corporate risk scores, weekly
 
-One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, frequent restatements or troubling filings.
+One row per company and week: three risk scores (accounting, restatements, events), the same scores against the sector, and their averages. Use it to screen for companies with weak accounts, numbers that changed after they were first reported, or troubling filings.
 
 | | |
 |---|---|
@@ -63,6 +63,7 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 * Gaps in a company's fundamentals are filled forward and then backward, and values missing from the original filing are taken from restated or annual figures. Early rows can therefore hold numbers that were filed later.
 * A measure that cannot be computed gets the average rank. A middling value can mean "no data" rather than "average risk".
 * Sector medians use each company's sector as classified today, applied to all of its history.
+* A different later number can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the name of the column or table says.
 * The restatement score compares first-reported figures with later restated ones and is dated just after quarter end, before either was filed. See `corprisk/misstatements`.
 
 ## Columns
