@@ -34,7 +34,7 @@ df[["bonds", "equities", "commodities"]].tail()
 
 End of the month the return covers.
 
-**When a row is known.** After the month has closed. The newest row is the exception: it covers the current month up to the day of the run, but is dated at the coming month end. Drop it if its date is still in the future.
+**When a row is known.** After the month has closed. Only finished months are served.
 
 **Can history change?** Yes. The whole table is rebuilt every month, and the bond and dollar columns are rescaled each time by a factor measured over the full history, so all their past values shift a little.
 
@@ -55,7 +55,6 @@ None. These are figures for the whole economy or for asset classes, so there is 
 * Bonds and the dollar are multiplied so that their volatility equals that of equities over the whole sample. They are not returns anyone could have earned, and the factor uses the future.
 * Real estate is built from the monthly change of an index multiplied by ten, averaged with a listed real-estate fund once that fund exists. Treat its level of volatility as a modelling choice.
 * Equities are the price change of the NASDAQ Composite, without dividends. It is not the broad US market.
-* A month without prices for bonds, equities or the dollar shows 0 or repeats the last return.
 * Values are empty before a series starts.
 
 ## Columns
