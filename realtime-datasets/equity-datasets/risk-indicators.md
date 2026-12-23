@@ -20,6 +20,8 @@ icon: shield-cross
 
 **Point-in-time.** Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 **Frequency.** Weekly rows, refreshed once a week on Saturday.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

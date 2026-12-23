@@ -237,6 +237,7 @@ text = """
 title = "Known limits"
 text = """
 * Nothing refreshes by itself at the moment (since 2026-12-23): runs are started by hand.
+* The vendor's price, filing and ownership files change a little after the fact: of the quarterly accounts filed up to September 2024, 2.59% were added later and 0.41% changed. See [How stable is the history](history-stability.md).
 * 12.5% of company-news rows, all before 2026-06-19, have no `seid`.
 * Rows under a ticker that later moved to another company can name the wrong company in congressional trading and news.
 * Box office stopped in March 2026 with its source.

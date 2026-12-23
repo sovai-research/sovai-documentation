@@ -17,6 +17,8 @@ icon: chart-line-up
 
 **Point-in-time.** Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design.
 
+**How stable is the history?** History contains prices the vendor added later, and a share split changes the adjusted price of every earlier day. [How much changes](../../get-started/history-stability.md).
+
 **Frequency.** Daily rows, refreshed after each trading day.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

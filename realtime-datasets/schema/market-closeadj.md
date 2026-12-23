@@ -38,6 +38,8 @@ The trading day of the prices.
 
 **Can history change?** Yes. The complete price history is replaced at every refresh. A new split, stock dividend, cash dividend or spinoff changes the adjusted prices of all earlier days for that stock. `closeunadj` is not affected by later corporate actions.
 
+**How stable is the history?** History contains prices the vendor added later, and a share split changes the adjusted price of every earlier day. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Sharadar daily equity prices. SovAI publishes the provider's figures unchanged, apart from sorting and number formats.

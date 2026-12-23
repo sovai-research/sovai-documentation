@@ -19,6 +19,8 @@ icon: seal-exclamation
 
 **Point-in-time.** Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 **Frequency.** Monthly rows, refreshed once a month.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

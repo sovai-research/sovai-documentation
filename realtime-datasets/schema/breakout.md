@@ -44,6 +44,8 @@ Trading day. The scores on a row use prices and volume up to and including that 
 
 **Can history change?** Yes. Every refresh rescores about three and a half years of history with the same fixed models and replaces those rows. Older rows, and rows of companies that stopped trading, keep the score they had. Past scores are therefore not what was published at the time.
 
+**How stable is the history?** History contains prices the vendor added later, and a share split changes the adjusted price of every earlier day. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Daily adjusted closing prices and share volume of US listed companies (Sharadar). SovAI scores them with eight sets of its own LightGBM models.

@@ -44,6 +44,7 @@ Files that start with `_` are shared:
 |---|---|
 | `_status.toml` | One line about the refresh, shown on every page. Change it when the schedules change. |
 | `_notices.toml` | Temporary notices. Each names the endpoints it covers; delete the entry and it is gone from every page. |
+| `_stability.toml` | One line on datasets that start from the vendor's files, with a link to the measured page. |
 | `_guides.toml` | Which endpoints each hand-written guide is about. |
 | `_sheet.toml` | Rows and text of the data sheet. |
 | `_seid_quality.toml` | Share of SEID matches that are right, per dataset, from a checked sample. Empty means "not measured yet". |

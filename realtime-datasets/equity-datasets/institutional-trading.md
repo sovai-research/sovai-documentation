@@ -19,6 +19,8 @@ icon: piano-keyboard
 
 **Point-in-time.** No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 **Frequency.** Quarterly rows. Refreshed twice a quarter: on the 20th of the month in which filings are due (February, May, August, November) and again on the 20th of the next month to pick up late filings.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

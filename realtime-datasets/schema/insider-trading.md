@@ -44,6 +44,8 @@ The Friday that ends the week in which the forms were filed. It is not the date 
 
 **Can history change?** Yes, all of it, every week. The features are rebuilt over the full history. The model is retrained in each run on every week whose 70-day return is known, with no hold-out, and then rescores all of history. Past `flow_prediction` values are therefore in-sample. Only about the latest 70 trading days were scored without their own outcome in the training data.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Insider transactions reported to the SEC on Form 4, and daily share prices (Sharadar). SovAI classifies the transactions, builds 52-week measures, ranks them, and trains a LightGBM model on later share returns.

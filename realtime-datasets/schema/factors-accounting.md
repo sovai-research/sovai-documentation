@@ -44,6 +44,8 @@ Friday that closes the week. Prices are the last of that week. Fundamentals are 
 
 **Can history change?** Yes, every refresh rebuilds the whole history. Scores are relative to all companies on the date, so late data or a changed company list moves everyone. Gap-filled scores change as the company's median changes.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Weekly prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indices, and US breakeven inflation rates from FRED. SovAI calculates the scores and the regressions.

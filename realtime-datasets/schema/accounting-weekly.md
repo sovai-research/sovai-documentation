@@ -48,6 +48,8 @@ A Friday. A filing enters on the first Friday on or after the day it was filed, 
 
 **Can history change?** Yes, every refresh rebuilds the whole history. When a company files, all weeks since its previous filing change from a flat line to a slope towards the new values. Changes in the source data also flow back.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Quarterly fundamentals of US listed companies (Sharadar), taken from the filings as first reported. SovAI adds 14 derived measures and turns the quarterly filings into a weekly series.

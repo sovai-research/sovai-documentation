@@ -44,6 +44,8 @@ Friday that closes the week. Short interest is not the position on that Friday. 
 
 **Can history change?** Yes, every refresh. The model is fitted again on all rows, so every past `short_prediction` and `over_shorted` value changes, at times clearly. `short_percentage` and `short_interest` change only when their inputs do.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Short interest from FINRA, and from a WRDS short interest file for earlier years. Prices, ratios and fundamentals come from Sharadar through SovAI's `ratios/normal` and `accounting/weekly` datasets. SovAI fits the model and calculates the score.

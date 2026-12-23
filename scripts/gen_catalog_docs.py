@@ -66,6 +66,7 @@ def load() -> dict[str, Any]:
             "status": toml(FACTS / "_status.toml"), "guides": toml(FACTS / "_guides.toml"),
             "notices": toml(FACTS / "_notices.toml").get("notice", []), "sheet": toml(FACTS / "_sheet.toml"),
             "unsettled": toml(FACTS / "_unsettled.toml").get("columns", {}),
+            "stability": toml(FACTS / "_stability.toml")["line"],
             "timing": json.loads((SCRIPTS / "timing.json").read_text())}
 
 
@@ -151,6 +152,12 @@ def timing_lines(data: dict[str, Any], names: list[str]) -> list[str]:
     return [f"**Publication lag.** {t['publicationLag']}", "", f"**Point-in-time.** {t['pointInTime']}{checked}", ""]
 
 
+def stability_line(data: dict[str, Any], name: str) -> list[str]:
+    """How much the source's own history changes, for the datasets that start from the vendor's files."""
+    text = next((x["text"] for x in data["stability"] if re.search(x["endpoints"], name)), "")
+    return [text, ""] if text else []
+
+
 def check_timing(data: dict[str, Any], problems: list[str]) -> None:
     """The file is written by hand, so its numbers and links are checked here."""
     entries = data["timing"]["datasets"]
@@ -222,6 +229,7 @@ def render_dataset(ds: dict[str, Any], data: dict[str, Any], problems: list[str]
               f"**When a row is known.** {f['available']}", "", *timing_lines(data, [name])]
     if f["revisions"]:
         lines += [f"**Can history change?** {f['revisions']}", ""]
+    lines += stability_line(data, name)
     lines += ["## Source", "", str(f["source"]), "", "## Coverage", "", str(f["coverage"]), "",
               "## SEID", "", str(f["seid"]) + (" See [SEID](../../get-started/seid.md)." if has_seid else ""), ""]
     if f["caveats"]:
@@ -345,6 +353,8 @@ def guide_facts(data: dict[str, Any], names: list[str]) -> str:
         lines += ["", f"**History.** {note}."]
     if timing := timing_lines(data, names):
         lines += ["", *timing[:-1]]
+    if stable := next((x for n in names if (x := stability_line(data, n))), []):
+        lines += ["", *stable[:-1]]
     days = sorted({data["measured"][n]["measured_on"] for n in names if n in data["measured"]})
     return "\n".join(lines + ["", f"**Frequency.** {fact(first, names[0], 'frequency')}", "",
                               f"Counted in the served files on {days[-1] if days else '(not measured)'}. {data['status'].get('refresh', '')}".strip()])

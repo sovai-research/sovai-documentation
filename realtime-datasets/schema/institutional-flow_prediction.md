@@ -40,6 +40,8 @@ The calendar quarter end that the holdings describe. It is not the filing date.
 
 **Can history change?** Yes, all of it, on every run. The model is refitted each time on every quarter except the newest complete one, then rescores all of history. Past values are in-sample, not what the model said at the time.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by Sharadar), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns.

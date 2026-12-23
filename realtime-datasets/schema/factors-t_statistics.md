@@ -40,6 +40,8 @@ Friday that ends the 36-week window.
 
 **Can history change?** Yes. Every new week can change the company's figures for all past weeks.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week. The t-value divides the loading by a rule-of-thumb error.

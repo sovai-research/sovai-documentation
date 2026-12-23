@@ -8,6 +8,7 @@
 * [🚀 Quick Start](get-started/quickstart.md)
 * [Data sheet](get-started/data-sheet.md)
 * [SEID](get-started/seid.md)
+* [How stable is the history](get-started/history-stability.md)
 * [⭐ Tutorials](get-started/tutorials.md)
 * [💻 Installation](get-started/installation.md)
 * [⚒️ Release Notes](get-started/release-notes.md)

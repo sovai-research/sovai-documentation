@@ -44,6 +44,8 @@ Friday that closes the week. Prices are the last of the week. A filing enters on
 
 **Can history change?** Yes, every refresh rebuilds the whole history. A new filing changes the ratios of all weeks since the previous one. Adjusted prices change after later splits and dividends.
 
+**How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
+
 ## Source
 
 Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar). SovAI puts them on one weekly grid and calculates the ratios.
