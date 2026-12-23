@@ -46,6 +46,8 @@ df_visa = sov.data("visas/h1b", start_date="2010-01-01", tickers=["MSFT","TSLA"]
 
 This dataset encompasses detailed records from labor condition applications, which are indicative of employment patterns within companies that hire foreign workers under various temporary visa categories in the United States. It provides a comprehensive view of job positions, wages, and employment periods.
 
+To compare or average pay, use `yearly_pay`. The other pay columns are in the unit that the filer named, from an hour to a year.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->

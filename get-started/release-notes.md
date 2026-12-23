@@ -1,8 +1,22 @@
 ---
-description: What changed in the sovai package.
+description: What changed in the data and in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+## Data
+
+### **Work visas: offered pay corrected, and pay for a full year**
+
+**Live since: date to be filled in on the day of publication**
+
+* **Offered pay for fiscal 2013 to 2018 was shown at half its value** on 1.46 million filings in [`visas/h1b`](../realtime-datasets/schema/visas-h1b.md), because the government files write 0 for a missing upper end. This is corrected.
+* **A new column, `yearly_pay`,** gives the middle of the offered pay range for a full year. It is the last column and is filled on about 94% of rows.
+* **Unknown is blank.** Before, it was 0 or empty text. This concerns pay, the pay units, the industry code and the counts of workers.
+* **`similarity` is blank where no company was matched.** Before, it said 1.0.
+* **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.
+
+## The sovai package
 
 ### **Sovai 0.3.0**
 
