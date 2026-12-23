@@ -11,6 +11,8 @@ description: What changed in the sovai package.
 * **Companies**: `sov.seid()`, `sov.entities()`, `sov.subsidiaries()` and `sov.parent()`. `sov.data(..., seids=[...])` works on every dataset with a `seid` column. See [Company Identifiers](../api-reference/identifiers.md).
 * **Complete answers**: a download that fails part of the way raises `DataReadError`, where it used to return the rows it had. Unknown tickers, companies without rows and ignored dates give a `SovaiDataWarning`.
 * **Lighter**: `pip install sovai` brings 15 packages instead of 135. Reading many days or companies is several times faster.
+* **Full histories**: `full_history=True` on the largest tables takes about a third of the time and half the memory. Distances over dates are much faster, with the same numbers.
+* **Charts and reports**: every one was run on live data and repaired. Dashboards open on the company you ask for, and the news and corporate-risk charts work with Plotly 6.
 * **Weight optimization**: works again on a fresh install.
 * **Filter**: `frame.filter(["market_cap > 10b", "debt_ratio < 0.5"])` and `frame.merge_data("market_cap")` work again.
 * **Check your code**: plots, reports and the analysis methods need `sovai[full]`. Without it `sov.data()` returns a plain pandas DataFrame. Packages such as seaborn, networkx and s3fs no longer come with `pip install sovai`. A rejected token raises an error. `frame.filter()` no longer reads conditions in plain words.
