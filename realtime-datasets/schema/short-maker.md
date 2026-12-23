@@ -36,7 +36,7 @@ df[["short_interest", "short_percentage", "days_to_cover", "over_shorted"]].tail
 
 Friday that closes the week. Short interest is not the position on that Friday. It is the latest settlement figure that is at least 15 days old. Settlements are monthly until August 2007 and twice a month since. One is used for eight weeks at most.
 
-**When a row is known.** After the close on `date`. Each settlement enters on a Friday 15 to 21 days after its settlement date, which allows for publication (FINRA publishes about eight business days after settlement). Prices, share counts and fundamentals are those known on `date`. `short_prediction` comes from a model fitted on earlier weeks only.
+**When a row is known.** After the close on `date`. If that Friday is a market holiday, the week follows with the next trading day. Each settlement enters on a Friday 15 to 21 days after its settlement date, which allows for publication (FINRA publishes about eight business days after settlement). Prices, share counts and fundamentals are those known on `date`. `short_prediction` comes from a model fitted on earlier weeks only.
 
 **Can history change?** Small. The whole history is rebuilt in each run, with the same result unless a source corrects a figure. A `short_prediction` of the past does not change when later weeks are added.
 

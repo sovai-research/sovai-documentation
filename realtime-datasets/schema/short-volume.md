@@ -36,7 +36,7 @@ df[["short_volume", "total_volume", "short_volume_ratio_exchange"]].tail()
 
 Friday that closes the week. The row sums the trading days from Saturday to that Friday.
 
-**When a row is known.** After the exchanges and FINRA publish Friday's files, the evening of `date`. A week is served only once its Friday is in.
+**When a row is known.** After the exchanges and FINRA publish Friday's files, the evening of `date`. A week is served only once its Friday is in. If that Friday is a market holiday, the week follows with the next trading day.
 
 **Can history change?** Rarely. Each daily file is stored once and not fetched again, so a later correction by an exchange is not picked up. The weekly rows are recalculated at each refresh from the same stored files.
 
