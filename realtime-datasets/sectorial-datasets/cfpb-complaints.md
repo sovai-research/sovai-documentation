@@ -46,8 +46,10 @@ df_complaints = sov.data("complaints/public")
 You can also retrieve data for specific tickers. For example:
 
 ```python
-df_ticker_complaints = sov.data("complaints/public", tickers=["WFC", "EXPGY"])
+df_ticker_complaints = sov.data("complaints/public", tickers=["WFC", "JPM"], start_date="2025-01-01")
 ```
+
+Large companies have many complaints. Experian alone has about 5 million rows, so give a `start_date` when you ask for one of the credit bureaus.
 
 ## Columns
 

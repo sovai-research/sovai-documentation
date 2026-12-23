@@ -36,7 +36,7 @@
    "pointInTime": "No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
    "pointInTimeBasis": "tested on the served files",
    "ifCorrected": {
-    "status": "undecided",
+    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
     "change": "ACCOUNTING_VALUES_AS_OF=1 (self-cleaning-new #23)",
     "pointInTime": "Partly, until it is checked on the rebuilt files. Each row holds the newest filing made by its Friday, but later corrections in the source still flow back."
    }
@@ -195,7 +195,7 @@
    "pointInTime": "Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.",
    "pointInTimeBasis": "tested on the served files",
    "ifCorrected": {
-    "status": "undecided",
+    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
     "change": "FACTOR_MODELS_CORRECTED=1 (self-cleaning-new #32)",
     "pointInTime": "Partly. Filings enter in the week they were made and illiquidity uses the dollars traded that day, but gaps are still filled with later values."
    }
@@ -226,7 +226,7 @@
    "pointInTime": "No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
    "pointInTimeBasis": "tested on the served files",
    "ifCorrected": {
-    "status": "undecided",
+    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
     "change": "RATIOS_AS_OF=1 (self-cleaning-new #23)",
     "pointInTime": "Partly, until it is checked on the rebuilt files. Each row uses the newest filing made by its Friday, but later corrections in the source still flow back."
    }
@@ -300,7 +300,7 @@
    "pointInTime": "Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample.",
    "pointInTimeBasis": "tested on the served files",
    "ifCorrected": {
-    "status": "undecided",
+    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
     "change": "INSIDER_CORRECTED=1 (self-cleaning-new #36)",
     "pointInTime": "Partly. Rows are dated in the week the forms were filed and the impact uses the prices of that day, but the flow prediction is still in-sample."
    }
@@ -464,7 +464,7 @@
    "pointInTime": "Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history.",
    "pointInTimeBasis": "tested on the served files",
    "ifCorrected": {
-    "status": "undecided",
+    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
     "change": "SHORT_SELLING_OVER_SHORTED_CORRECTED=1 (self-cleaning-new #33)",
     "pointInTime": "Partly. Short interest and `short_percentage` enter only after publication, but the over-shorted score is still fitted on the whole history."
    }

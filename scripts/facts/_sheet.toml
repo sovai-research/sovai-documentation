@@ -196,8 +196,8 @@ match = "none"
 title = "How it joins together"
 text = """
 Every table about companies or organisations carries `seid`, a permanent ID for one legal organisation,
-listed or private. Checked on 2026-12-23 in all 60 tables that have it: no row holds a retired or unknown
-ID, and large companies (Apple, Meta, Lockheed Martin, JPMorgan and others) have the same ID in every table they
+listed or private. Checked on 2026-12-23 in all 60 tables that have it: every ID is in the company list. A new list published that
+day retired 65 IDs as duplicates; at most 17 of them are still in any one table until its next export. Large companies (Apple, Meta, Lockheed Martin, JPMorgan and others) have the same ID in every table they
 appear in. A blank `seid` means the organisation could not be named with confidence. `market/prices` and
 `market/closeadj` are keyed on ticker only. See [SEID](seid.md).
 """
