@@ -29,7 +29,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 ```python
 import sovai as sov
 df = sov.data("visas/h1b", tickers=["MSFT", "TSLA"], start_date="2023-01-01")
-df[["employer_name", "job_title", "case_status", "yearly_pay"]].head()
+df[["employer_name", "job_title", "case_status", "predicted_pay", "wage_unit_of_pay"]].head()
 ```
 
 ## What the date means
@@ -61,8 +61,9 @@ Matched by name, because the files carry no company ID. The employer name is cle
 * An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.
 * `case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.
 * **Blank means unknown.** The filing did not say, or the form did not ask yet.
-* **Use `yearly_pay` to compare or average pay.** The other pay columns are in the unit that the filer named, an hour, a week, two weeks, a month or a year.
-* Filers' mistakes, such as a yearly wage marked as hourly, stay in the columns as filed. `yearly_pay` is blank there.
+* **Pay is in the unit that the filer named** in `wage_unit_of_pay`: an hour, a week, two weeks, a month or a year. Bring it to one unit before you compare or average.
+* Filers' mistakes stay as filed, such as a yearly wage marked as hourly or a figure with a digit too many: on 1,216 rows the upper end of the pay is over five times the lower one. The words `N/A` or `NA` stand in 106 employer names, job titles and occupation codes.
+* Where a filing gives no upper end, `wage_rate_of_pay_to` repeats the lower one and `wage_potential_increase` is 0 (about 5.5 million rows). It does not mean that no rise is planned.
 * `predicted_pay` is not a prediction. It is the middle of the offered pay range.
 * `subsidiary_name` is one company name of the matched group. It can be a different subsidiary from the one that applied. Use `employer_name` for the applicant.
 * Company links use today's names and today's knowledge of who owns whom, also for old applications.
@@ -116,4 +117,3 @@ Matched by name, because the files carry no company ID. The employer name is cle
 | `change_employer` | float64 | workers | Number of those workers who move from another employer. Blank on the 3.9 million filings made before the form asked for it. |
 | `amended_petition` | float64 | workers | Number of those workers covered by a changed petition. Blank on the 3.9 million filings made before the form asked for it. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
-| `yearly_pay` | float32 | US dollars per year | Middle of the offered pay range, for a full year. Hourly pay is multiplied by 2,080 (40 hours a week, 52 weeks), weekly pay by 52, two-weekly by 26, monthly by 12. Blank when the filing names no pay unit (all of fiscal 2010), when an hourly job is not filed as full-time, and when the unit cannot be right, for example $90,000 an hour. Filled on about 94% of rows. |

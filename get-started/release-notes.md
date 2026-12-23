@@ -6,12 +6,11 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
-### **Work visas: offered pay corrected, and pay for a full year**
+### **Work visas: offered pay corrected, and blank for unknown**
 
 **Live since: date to be filled in on the day of publication**
 
-* **Offered pay for fiscal 2013 to 2018 was shown at half its value** on 1.46 million filings in [`visas/h1b`](../realtime-datasets/schema/visas-h1b.md), because the government files write 0 for a missing upper end. This is corrected.
-* **A new column, `yearly_pay`,** gives the middle of the offered pay range for a full year. It is the last column and is filled on about 94% of rows.
+* **`predicted_pay` for fiscal 2016 to 2018 was shown at half its value** on 1.46 million filings in [`visas/h1b`](../realtime-datasets/schema/visas-h1b.md), because the government files write 0 for a missing upper end. `wage_potential_increase` was negative there. Both are corrected.
 * **Unknown is blank.** Before, it was 0 or empty text. This concerns pay, the pay units, the industry code and the counts of workers.
 * **`similarity` is blank where no company was matched.** Before, it said 1.0.
 * **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.

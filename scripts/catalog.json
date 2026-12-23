@@ -17613,7 +17613,7 @@
       "pipeline": "foreign_employment",
       "serving_bucket": "sovai-foreign-employment-enam",
       "layout_version": "1.0.0",
-      "column_count": 45,
+      "column_count": 44,
       "columns": [
         {
           "name": "ticker",
@@ -17919,13 +17919,6 @@
         {
           "name": "seid",
           "dtype": "String",
-          "nullable": true,
-          "description": "",
-          "unit": ""
-        },
-        {
-          "name": "yearly_pay",
-          "dtype": "Float32",
           "nullable": true,
           "description": "",
           "unit": ""
