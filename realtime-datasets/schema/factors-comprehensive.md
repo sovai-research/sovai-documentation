@@ -64,6 +64,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.
 * **Set a lower limit for price or size before you form portfolios.** Shares without a real market are in the table. Some are quoted at 0.001 in one week and 0.98 in the next.
 * **`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.
+* **`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.
+* **Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on about 27% of rows.
+* The five risk and inflation scores need 36 weeks of returns in a row. The two inflation scores start in September 2003.
 * The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.
 
 ## Columns
@@ -76,7 +79,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `value` | float32 | score (1 to 100) | 100 is the cheapest. Equity, net income to common shareholders and revenue, each over market value. A loss counts as expensive, not as cheap. |
 | `solvency` | float32 | score (1 to 100) | 100 is the least indebted. Liabilities over assets, debt over market value, debt over equity, and interest over EBIT and over operating income less capital expenditure. |
 | `cash_flow` | float32 | score (1 to 100) | 100 has the strongest cash flow. Operating cash flow over assets and over revenue, and free cash flow over assets. |
-| `illiquidity` | float32 | score (1 to 100) | 100 is the hardest to trade. Estimated spread, turnover and price impact, averaged over 36 weeks. |
+| `illiquidity` | float32 | score (1 to 100) | 100 is the hardest to trade. Estimated spread, turnover and price impact, averaged over 36 weeks. The spread is estimated from how much the weekly return changes, so a volatile stock scores higher too. |
 | `momentum_long_term` | float32 | score (1 to 100) | 100 has the strongest price trend over about 15 to 75 weeks. The latest 8 weeks are left out. |
 | `momentum_medium_term` | float32 | score (1 to 100) | 100 has the strongest price trend over about 4 to 15 weeks. The latest 8 weeks are left out. |
 | `short_term_reversal` | float32 | score (1 to 100) | 100 fell the most over the last 2 to 6 weeks. |
@@ -87,7 +90,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `low_growth` | float32 | score (1 to 100) | 100 has the slowest three-year growth in capital expenditure, total assets and net operating assets. |
 | `low_equity_issuance` | float32 | score (1 to 100) | 100 issued the fewest shares: growth of the share count over 35 weeks, and diluted over basic shares. |
 | `bounce_dip` | float32 | score (1 to 100) | 100 fell the most over the last 13 to 26 weeks after a rise in the months before. |
-| `accrual_growth` | float32 | score (1 to 100) | 100 has the largest two-year increase in accruals, relative to income and assets. |
+| `accrual_growth` | float32 | score (1 to 100) | 100 has the largest two-year increase in accruals, relative to income and assets. Hard to read when income is near zero or cash flow is negative: there, more profit with the same cash can lower it. |
 | `low_depreciation_growth` | float32 | score (1 to 100) | 100 has the slowest two-year growth in depreciation, also relative to assets, enterprise value, market value and operating cash flow. |
 | `current_liquidity` | float32 | score (1 to 100) | 100 has the most current assets and cash relative to current debt and current liabilities. |
 | `low_rnd` | float32 | score (1 to 100) | 100 spends the least on research and development, relative to revenue, assets, enterprise value, market value and operating cash flow. All companies without such spending share a score of 100. |

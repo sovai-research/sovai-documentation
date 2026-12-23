@@ -57,7 +57,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * The scores rank correlations, not betas. A high score means the stock moved with the index, not that it is riskier.
-* A score needs 36 weeks of returns in a row. Before that, or when a value of the index is missing in those 36 weeks, it is blank.
+* A score needs 36 weeks of returns in a row. Before that, or when a value of the index is missing in those 36 weeks, it is blank. It is also blank when the price did not move in those weeks. The two inflation scores start in September 2003.
 * The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.
 
 ## Columns
