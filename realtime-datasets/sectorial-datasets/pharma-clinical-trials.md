@@ -51,6 +51,8 @@ import sovai as sov
 df_clinical = sov.data("clinical/trials", full_history=True)
 ```
 
+This gives the trials of listed companies, 110,553 of the 672,669 rows. Read by dates to have every sponsor, or by ticker: `tickers=["PRIVATE"]` for private companies, `tickers=["GOV"]` for universities, hospitals and governments.
+
 <figure><img src="../../.gitbook/assets/phrama_clinical_trials_2 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### Accessing Specific Tickers
