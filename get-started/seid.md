@@ -94,7 +94,7 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 
 ## How a row is matched
 
-* **Tables that arrive with a ticker** (accounting, ratios, factors, shorts, insiders, 13F) take the SEID of the company that held that ticker on the row's date.
+* **Tables that arrive with a ticker** (prices, accounting, ratios, factors, shorts, insiders, 13F) take the SEID of the company that held that ticker on the row's date.
 * **Tables that arrive with a name** (contracts, lobbying, patents, visas, trials, complaints, news) are matched to the list. Identifiers come first,
   then the exact name, then known aliases, former names and subsidiaries, then close spellings checked by language models.
   A match is taken only when one organisation clearly fits.
@@ -117,6 +117,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 
 | Dataset | Rows with a SEID | Different SEIDs | How it is matched | Share of matches that are right |
 |---|--:|--:|---|---|
+| [Daily stock prices](../realtime-datasets/schema/market-prices.md) | 99.9% | 18,177 | from the ticker and date | not checked |
 | [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 98.8% | 16,690 | from the ticker and date | not checked |
 | [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 98.9% | 17,973 | from the ticker and date | not checked |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 98.9% | 17,969 | from the ticker and date | not checked |
@@ -155,4 +156,5 @@ checked yet.
   insider trading, bankruptcy and short selling.
 * **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
 * **Lobbying clients that share a client number.** 48,347 rows, about 3%, name the wrong organisation. The cause is fixed; the served rows change at the next export.
-* **Prices.** `market/prices` and `market/closeadj` have no SEID. Join them on `ticker` and `date`. Reading them with `seids=`, from version 0.3.0, adds it.
+* **Several rows for one SEID in prices.** `market/prices` and `market/closeadj` have one row per share, not per company: Alphabet's `GOOG` and `GOOGL` carry one SEID, and so do
+  preferred shares. Keep one `ticker` per company before you join prices to another table on `seid` and `date`, or every row of the other table is repeated.

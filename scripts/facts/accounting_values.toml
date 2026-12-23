@@ -15,6 +15,7 @@ caveats = [
   "**Banks:** `total_revenue` is what is left after interest expense. At most of the banks we checked, the provision for loan losses is taken off too, for example at American Express (AXP) and Webster (WBS). At Citigroup (C) it is not. Check this before you compare the revenue of banks.",
   "**Mergers through a shell company:** the weeks before the merger can show the operating business and not the shell, because the merger papers hold its accounts. Examples: AVPT from 2021-05-21, and SPIR, SPWR and PIII.",
   "**Discontinued operations:** the vendor gives the sign of this result. Since 2010, the years the SEC data can check, it is the wrong way round in about 0.3% of the filings with such a result, and now and then a small one is missing. This affects `net_income_excluding_discontinued`, `total_operating_net_income` and `operating_accruals`, but not `cash_operating_profit`.",
+  "**`dividends_total` is rough for some companies that split later.** The vendor rounds a dividend per share to a tenth of a cent after adjusting it for later splits. Where that made it smaller than one cent (1,653 of 170,210 quarters with a dividend), 34% are more than 10% away from the cash paid, against 20% elsewhere (measured 2026-12-23). `net_cash_flow_dividends` is the cash paid.",
   "Amounts are in the currency the company reports in, except the columns in US dollars. Do not compare or add them across companies without checking the currency.",
   "When two filings fall in one week, the row shows the later one. A late paper for an older period does not replace a newer one.",
   "There is no filing date column. A new filing shows as a change in the values from one week to the next.",
@@ -82,7 +83,7 @@ operating_cash_flow = "Net cash flow from operations in the quarter. The same nu
 stock_based_compensation = "Share-based compensation in the quarter, a non-cash expense."
 total_accruals = "Net income minus operating cash flow in the quarter."
 cost_of_revenue = "Direct cost of the goods and services sold in the quarter."
-dividends_total = "Dividends declared per share in the quarter times the shares outstanding."
+dividends_total = "Dividends declared per share in the quarter times the shares outstanding. Rough where later splits made the dividend per share smaller than one cent: use `net_cash_flow_dividends` there."
 interest_expense = "Interest expense in the quarter."
 operating_expenses = "Operating expenses in the quarter, not including cost of revenue."
 preferred_dividends = "Preferred dividends charged against net income in the quarter."

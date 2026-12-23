@@ -16,7 +16,8 @@ One row per stock and trading day: open, high, low, close and volume, with the c
 | **History** | 1997-12-31 to 2026-12-18 |
 | **Rows** | 45,801,878 |
 | **Tickers** | 21,098 |
-| **SEID** | This table has no `seid` column |
+| **Companies and organisations (SEIDs)** | 18,177 |
+| **Rows with a SEID** | 99.9% |
 | **Frequency** | One row per stock and trading day. Designed to refresh from Tuesday to Saturday, after each US trading day. |
 | **Filter by** | ticker, date |
 
@@ -36,7 +37,11 @@ The trading day of the prices.
 
 **When a row is known.** After the market close. The provider delivers the day's prices early the next morning UTC, and the pipeline is designed to run at 10:30 UTC, so Monday's prices can be used from Tuesday before the US open.
 
-**Can history change?** Yes. The complete price history is replaced at every refresh. A new split, stock dividend, cash dividend or spinoff changes the adjusted prices of all earlier days for that stock. `closeunadj` is not affected by later corporate actions.
+**Publication lag.** 1 day on a weekday, 3 over a weekend (five exports).
+
+**Point-in-time.** Partly. `closeunadj` is the price as traded on the day, and later splits and dividends do not change it. All other prices and `volume` are adjusted again for the whole history after every split, and `closeadj` after every cash dividend and spinoff too. On a sample of trading days, 1.08% of the split-adjusted rows changed by more than 1% between 8 October and 21 December 2026, and 0.07% of the rows as traded.
+
+**Can history change?** Yes. The complete price history is replaced at every refresh. A new split or stock dividend changes the prices and the volume of all earlier days for that stock; a cash dividend or spinoff changes `closeadj`. Only `closeunadj` stays as it was traded.
 
 **How stable is the history?** History contains prices the vendor added later, and a share split changes the adjusted price of every earlier day. [How much changes](../../get-started/history-stability.md).
 
@@ -50,14 +55,16 @@ Stocks in Sharadar's US equity price table. When you ask for tickers, stocks wit
 
 ## SEID
 
-None. The table is published as the provider delivers it, keyed on the ticker only. Join on `ticker` and `date`, and take care with tickers that were renamed or used again by another company.
+From the ticker and the date: the company the share belongs to. The table is filed by ticker. One company can have several rows a day, one for each class of its shares and each preferred share, all under one SEID: Alphabet has `GOOG` and `GOOGL`, Berkshire Hathaway `BRK.A` and `BRK.B`. On 2026-12-18, 463 companies had more than one row, together 1,139. So join on `ticker` and `date` to keep one line per share, and choose one ticker per company before you join on `seid`. Five tickers have no SEID on some or all of their rows (2,991 rows). See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Adjusted prices are not the prices seen at the time. Do not use the level of `close` or `closeadj` in a rule such as a minimum price; use `closeunadj` for that. Returns calculated from `closeadj` are not affected.
+* Adjusted prices are not the prices seen at the time. Do not use the level of `close` or `closeadj` in a rule such as a minimum price; use `closeunadj` for that.
+* **Rounding.** The provider rounds to 0.001 dollars after it adjusts for later splits and dividends, so an old price that is now a few cents is coarse. NVIDIA's `closeadj` in 2002 runs from 0.056 to 0.546, and its daily return is off by 0.14 percentage points at the median and by 1.1 at most, against the prices as traded. 0.7% of all rows have a `closeadj` below 0.10 dollars (measured 2026-12-23). For short horizons in such years, calculate returns from `closeunadj` and leave out the days of a split or dividend.
 * Stocks with many reverse splits show extremely large adjusted prices in their early years. They are correct, but they distort averages.
 * Without tickers and without dates you get only the latest day. Give a `start_date` or tickers to get history.
 * A ticker that disappears from the provider's file keeps its last published prices in ticker requests, and those are then no longer adjusted for new events.
+* Prices of funds are not here: no call returns them yet, and `SPY` gives an empty table.
 
 ## Columns
 
@@ -73,3 +80,4 @@ None. The table is published as the provider delivers it, keyed on the ticker on
 | `closeadj` | float64 | US dollars | Closing price adjusted for splits, stock dividends, cash dividends and spinoffs. Use it for total returns. |
 | `closeunadj` | float64 | US dollars | Closing price as traded on the day, without any adjustment. |
 | `lastupdated` | datetime | - | Day the provider last changed the row. Present only in requests without tickers. |
+| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

@@ -10,7 +10,7 @@ name = "Daily stock prices"
 main = "market/prices"
 also = ["market/closeadj"]
 refresh = "trading days"
-match = "none"
+match = "from the ticker and date"
 
 [[dataset]]
 name = "Accounting values"
@@ -196,10 +196,10 @@ match = "none"
 title = "How it joins together"
 text = """
 Every table about companies or organisations carries `seid`, a permanent ID for one legal organisation,
-listed or private. Checked on 2026-12-23 in all 60 tables that have it: every ID is in the company list. A new list published that
+listed or private. Checked on 2026-12-23 in all 62 tables that have it: every ID is in the company list. A new list published that
 day retired 65 IDs as duplicates; at most 17 of them are still in any one table until its next export. Large companies (Apple, Meta, Lockheed Martin, JPMorgan and others) have the same ID in every table they
-appear in. A blank `seid` means the organisation could not be named with confidence. `market/prices` and
-`market/closeadj` are keyed on ticker only. See [SEID](seid.md).
+appear in. A blank `seid` means the organisation could not be named with confidence. In `market/prices` one
+company can have several rows a day, one per class of shares. See [SEID](seid.md).
 """
 
 [[section]]
@@ -213,8 +213,13 @@ is and when a row is first known. The short version:
 * **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (about 45 days). Each page gives the delay to add.
 * **Dated on the first Friday by which the company had filed:** accounting values, ratios, factor signals and corporate risk (except its score for changed numbers). They hold the numbers as first reported, and a blank where the filing says nothing. History contains filings the vendor added later: see [How stable is the history](history-stability.md).
 * **Restated:** contract awards show the latest state of each award; the risk indexes are rescaled over the whole history on every run; economic indicators are today's vintage. Do not treat their history as what was known then.
-* **Model scores are in-sample:** breakout, bankruptcy, insider and institutional flow predictions, over-shorted and asset allocation were fitted on the
-  history they describe. They are not a track record. The last 96 months of the allocation tables are forecasts.
+* **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
+  * price breakout
+  * bankruptcy
+  * insider flow prediction
+  * institutional flow prediction
+  * over-shorted
+  * asset allocation, where the last 96 months are forecasts
 """
 
 [[section]]
