@@ -64,8 +64,10 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.
 * **A late company keeps its row.** When its next report is 13 weeks overdue, the scores that need the filing go blank until it files again. The price scores go on.
 * Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.
-* Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.
-* **Set a lower limit for price or size before you form portfolios.** Shares without a real market are in the table. Some are quoted at 0.001 in one week and 0.98 in the next.
+* Companies with the same value share one score, the lowest place of the group. A company that pays no dividend scores 1 on `dividend_yield` (about half of them), and one that spends nothing on research scores 100 on `low_rnd` (48%).
+* **`earnings_consistency` and `dividend_yield` are rough for shares with large later splits.** The source rounds earnings and dividends per share to a thousandth after adjusting them, so small dividends round to nothing.
+* A later split still moves the price scores a little for 32 companies.
+* **Set a lower limit for price or size before you form portfolios.** Shares without a real market, or under a tenth of a cent, are in the table and have rough returns. Some are quoted at 0.001 in one week and 0.98 in the next.
 * **`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.
 * **`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.
 * **Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on about 27% of rows.
