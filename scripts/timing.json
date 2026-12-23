@@ -91,10 +91,10 @@
   "earnings-surprise": {
    "endpoint": "earnings/surprise",
    "docs": "realtime-datasets/equity-datasets/earnings-surprise",
-   "publicationLag": "Not measured. The served table has not been refreshed since the run history begins; its newest row is 17 July 2026.",
+   "publicationLag": "Not measured. The table is not updated: it ends on 5 June 2026, where our copies of the vendor's feed end. A report enters on the first trading day after it was out.",
    "publicationLagMeasured": false,
-   "pointInTime": "No. In 93% of the rows the reported earnings came out after the date in the row, and the past scores are in-sample.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. A row holds only reports that a filing shows were out by then, but the estimate is that of the first copy we kept, not of the day, and about half of the companies that later failed or were bought are missing.",
+   "pointInTimeBasis": "built again with the inputs cut on three days"
   },
   "congressional-data": {
    "endpoint": "congress",
