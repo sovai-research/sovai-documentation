@@ -44,11 +44,11 @@ df_grants = sov.data("patents/grants", tickers=["AAPL", "AMZN"]) # Example ticke
 Always pass `tickers=`. The full-text `description` column is left out by default because it is most of the data; every other column is returned, and you get `description` by naming it in `columns=` (`ticker` and `date` are always kept):
 
 ```python
-df_grants = sov.data("patents/grants", tickers=["AAPL"],
+df_grants = sov.data("patents/grants", tickers=["AAPL"], start_date="2026-01-01",
                      columns=["title", "abstract", "claims", "description"])
 ```
 
-The full text is large: for a big filer such as AAPL, asking for `description` needs about 5 GB of memory.
+The full text is large, so ask for a short period. All years of a big filer such as AAPL need 6 GB of memory or more.
 
 #### Accessing Specific Tickers and Dates
 

@@ -21,7 +21,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Price Breakout Prediction Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Breakout%20Prediction.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>Daily adjusted closing prices and share volume</td></tr><tr><td>Models Used</td><td>Eight sets of LightGBM models</td></tr><tr><td>Model Outputs</td><td>Price Movement Predictions, Probability Scores, Confidence Intervals</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>Daily adjusted closing prices and share volume</td></tr><tr><td>Models Used</td><td>Eight sets of LightGBM models</td></tr><tr><td>Model Outputs</td><td>Scores, the spread between the models, outcomes</td></tr></tbody></table>
 
 ## Description
 
@@ -31,9 +31,8 @@ The score ranks stocks; its level is too low to read as a probability. Treat the
 
 The columns come from:
 
-* **Calibrated Classifier**: A classification model trained on the engineered features to predict the binary target.
-* **Proprietory Regressor**: A proprietory regression model is used to predict the probability of a price increase.
-* **Conformal Regressor**: Gives an interval for the 0 or 1 outcome, not for the return.
+* **Eight LightGBM models**: `prediction` is their average score, and `standard_deviation` shows how far they disagree.
+* **A conformal interval**: `bottom_conformal` and `top_conformal` give a 50% interval for the 0 or 1 outcome, not for the return.
 
 ## Data Access
 
@@ -83,7 +82,7 @@ sov.plot("breakout", chart_type="predictions", df=df_msft)
 
 ### Prediction Accuracy
 
-Assess the accuracy of breakout predictions:
+Compare the scores with what happened. Leave out the newest 56 trading days first, because their outcome is not known yet, and remember that the older history is in-sample:
 
 ```python
 sov.plot("breakout", chart_type="accuracy", df=df_msft)
