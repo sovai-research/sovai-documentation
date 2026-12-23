@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: 68 measures of insider buying, selling, grants and option use drawn from SEC insider filings, each as a percentile rank among the companies of that week, plus a model rank of expected return over the next 70 tr
+  One row per company and week: 68 measures of insider buying, selling, grants and option use drawn from SEC insider filings, each as a percentile rank among the companies of that week, plus a model rank of expected return over the next...
 icon: table-columns
 ---
 
