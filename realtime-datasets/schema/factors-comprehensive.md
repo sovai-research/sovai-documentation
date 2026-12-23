@@ -34,21 +34,21 @@ df[["profitability", "market_risk", "returns"]].tail()
 
 ## What the date means
 
-Friday that closes the week. Prices are the last of that week. Fundamentals are the newest filing made by that Friday.
+Friday that closes the week. Prices are the last of that week. Company figures are those of the newest filing made by that Friday, as first reported.
 
-**When a row is known.** After the close on `date`. Filings enter by filing date, not period end. One exception: a score that could not be calculated is filled with the company's median score over its whole history, which includes later weeks.
+**When a row is known.** By the end of that Friday. A report can come out on Friday after the close, so act on a row from the next trading day.
 
-**Can history change?** Yes, every refresh rebuilds the whole history. Scores are relative to all companies on the date, so late data or a changed company list moves everyone. Gap-filled scores change as the company's median changes.
+**Can history change?** A new week or a new filing leaves earlier scores alone. A score is a place among the companies of its date, so a row that the vendor adds or corrects later moves the others of that date a little.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Weekly prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indices, and US breakeven inflation rates from FRED. SovAI calculates the scores and the regressions.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions.
 
 ## Coverage
 
-US listed companies with weekly prices and filed fundamentals.
+US listed companies with weekly prices, including those that have left the market. Scores that need a filing are blank before the first filing and when the next report is 13 weeks overdue.
 
 ## SEID
 
@@ -56,12 +56,12 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Four names do not match their contents. `dividend_yield` is a copy of `price_volatility`. `low_depreciation_growth` holds low current liquidity, `current_liquidity` holds research intensity, and `low_rnd` holds low growth in depreciation.
-* Read the direction of each score before use. A high `solvency` score means more debt. A high `illiquidity` score means a low spread, turnover and price impact.
-* Gaps look ahead. A missing score takes the company's median over its whole history, then the last known score, then 50. Missing fundamentals in early filings are filled backwards from the first later value, and some missing as-reported values come from restated figures.
+* High always means more of what the name says. `solvency` 100 is the least debt, `illiquidity` 100 the hardest to trade, `small_size` 100 the smallest, `low_rnd` 100 no research spending.
+* A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.
 * `returns` is the return of the same week as the scores, not of the week after. Shift it forward by one week per company before testing a score.
-* A score of 50 can be a neutral fill rather than a measured value.
-* A small random number breaks ties. Its seed is fixed, but scores can move by a point when the company list changes.
+* Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.
+* Companies with the same value share one score, the lowest place of the group. The many companies that pay no dividend all score 1 on `dividend_yield`.
+* The risk indexes are SovAI's own. Their history is rescaled on every run, which can change past scores.
 
 ## Columns
 
@@ -69,30 +69,30 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `profitability` | float32 | score (1 to 100) | Higher means more profitable: net margin, return on assets, return on equity, EBITDA over market value and earnings over market value. |
-| `value` | float32 | score (1 to 100) | Higher means cheaper on price-to-book, price-to-earnings and price-to-sales. Negative multiples (losses, negative equity) count as cheap too. |
-| `solvency` | float32 | score (1 to 100) | Higher means MORE debt and weaker interest cover, despite the name: liabilities over assets, debt over market value, debt over equity, and interest over operating profit. The score is not flipped. |
-| `cash_flow` | float32 | score (1 to 100) | Higher means stronger operating cash flow relative to assets and revenue. |
-| `illiquidity` | float32 | score (1 to 100) | Higher means a lower estimated spread, lower turnover and lower price impact over 36 weeks. The score is flipped, so a high value does not mean illiquid. |
-| `momentum_long_term` | float32 | score (1 to 100) | Higher means a stronger price trend over roughly 15 to 75 weeks, leaving out the latest 8 weeks. |
-| `momentum_medium_term` | float32 | score (1 to 100) | Higher means a stronger price trend over roughly 4 to 15 weeks, leaving out the latest 8 weeks. |
-| `short_term_reversal` | float32 | score (1 to 100) | Higher means the price fell more over the last 2 to 6 weeks. |
-| `price_volatility` | float32 | score (1 to 100) | Higher means more volatile weekly returns over 10 and 60 weeks. |
-| `dividend_yield` | float32 | score (1 to 100) | Contains no dividend data. It is a copy of `price_volatility`, built from the same inputs by mistake. |
-| `earnings_consistency` | float32 | score (1 to 100) | Higher means faster three-year growth in earnings per share and a larger share of recent changes that were increases. |
-| `small_size` | float32 | score (1 to 100) | Higher means a smaller company, by market value and enterprise value. |
-| `low_growth` | float32 | score (1 to 100) | Higher means slower three-year growth in capital expenditure, total assets and net operating assets. |
-| `low_equity_issuance` | float32 | score (1 to 100) | Higher means less growth in the share count over 35 weeks. It also counts the gap between diluted and basic shares, where a bigger gap scores higher. |
-| `bounce_dip` | float32 | score (1 to 100) | Higher means a fall over the last 13 to 26 weeks after a rise in the months before. |
-| `accrual_growth` | float32 | score (1 to 100) | Higher means faster two-year growth in accruals relative to income and assets. |
-| `low_depreciation_growth` | float32 | score (1 to 100) | Mislabelled. It holds current liquidity, flipped: higher means LESS current assets and cash relative to current liabilities and short-term debt. |
-| `current_liquidity` | float32 | score (1 to 100) | Mislabelled. It holds research intensity: higher means more research and development expense relative to revenue, assets, market value and cash flow. |
-| `low_rnd` | float32 | score (1 to 100) | Mislabelled. It holds growth in depreciation, flipped: higher means slower two-year growth in depreciation and amortisation. |
-| `momentum` | float32 | score (1 to 100) | Rank of the average of `momentum_long_term` and `momentum_medium_term`. Higher means a stronger trend. |
-| `market_risk` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's market risk index over the last 36 weeks. |
-| `business_risk` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's business risk index over the last 36 weeks. |
-| `political_risk` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's political risk index over the last 36 weeks. |
-| `inflation_fluctuation` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in the average US breakeven inflation rate over the last 36 weeks. |
-| `inflation_persistence` | float32 | score (1 to 100) | Higher means the stock's weekly returns moved more in step with weekly changes in long-dated relative to short-dated US breakeven inflation over the last 36 weeks. |
+| `profitability` | float32 | score (1 to 100) | 100 is the most profitable. Net income over revenue, over total assets and over equity, plus EBITDA and net income over market value. |
+| `value` | float32 | score (1 to 100) | 100 is the cheapest. Equity, net income to common shareholders and revenue, each over market value. A loss counts as expensive, not as cheap. |
+| `solvency` | float32 | score (1 to 100) | 100 is the least indebted. Liabilities over assets, debt over market value, debt over equity, and interest over EBIT and over operating income less capital expenditure. |
+| `cash_flow` | float32 | score (1 to 100) | 100 has the strongest cash flow. Operating cash flow over assets and over revenue, and free cash flow over assets. |
+| `illiquidity` | float32 | score (1 to 100) | 100 is the hardest to trade. Estimated spread, turnover and price impact, averaged over 36 weeks. |
+| `momentum_long_term` | float32 | score (1 to 100) | 100 has the strongest price trend over about 15 to 75 weeks. The latest 8 weeks are left out. |
+| `momentum_medium_term` | float32 | score (1 to 100) | 100 has the strongest price trend over about 4 to 15 weeks. The latest 8 weeks are left out. |
+| `short_term_reversal` | float32 | score (1 to 100) | 100 fell the most over the last 2 to 6 weeks. |
+| `price_volatility` | float32 | score (1 to 100) | 100 has the most volatile weekly returns, over 10 and 60 weeks. |
+| `dividend_yield` | float32 | score (1 to 100) | 100 pays the highest dividend: dividends per share of the year over the share price. Companies that pay none share a score of 1. |
+| `earnings_consistency` | float32 | score (1 to 100) | 100 has the steadiest growth in earnings per share: growth over three years, and the share of filings in the last two years that raised yearly earnings. |
+| `small_size` | float32 | score (1 to 100) | 100 is the smallest company, by market value and enterprise value in US dollars. |
+| `low_growth` | float32 | score (1 to 100) | 100 has the slowest three-year growth in capital expenditure, total assets and net operating assets. |
+| `low_equity_issuance` | float32 | score (1 to 100) | 100 issued the fewest shares: growth of the share count over 35 weeks, and diluted over basic shares. |
+| `bounce_dip` | float32 | score (1 to 100) | 100 fell the most over the last 13 to 26 weeks after a rise in the months before. |
+| `accrual_growth` | float32 | score (1 to 100) | 100 has the largest two-year increase in accruals, relative to income and assets. |
+| `low_depreciation_growth` | float32 | score (1 to 100) | 100 has the slowest two-year growth in depreciation, also relative to assets, enterprise value, market value and operating cash flow. |
+| `current_liquidity` | float32 | score (1 to 100) | 100 has the most current assets and cash relative to current debt and current liabilities. |
+| `low_rnd` | float32 | score (1 to 100) | 100 spends the least on research and development, relative to revenue, assets, enterprise value, market value and operating cash flow. All companies without such spending share a score of 100. |
+| `momentum` | float32 | score (1 to 100) | Rank of the average of `momentum_long_term` and `momentum_medium_term`. 100 has the strongest trend. |
+| `market_risk` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's market risk index over the last 36 weeks. |
+| `business_risk` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's business risk index over the last 36 weeks. |
+| `political_risk` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's political risk index over the last 36 weeks. |
+| `inflation_fluctuation` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in the average US breakeven inflation rate over the last 36 weeks. |
+| `inflation_persistence` | float32 | score (1 to 100) | 100 is the stock whose weekly returns moved most in step with weekly changes in long-dated relative to short-dated US breakeven inflation over the last 36 weeks. |
 | `returns` | float32 | fraction | Return of the stock over the week that ends on `date`, from the adjusted close. Empty when the week has no usable price. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

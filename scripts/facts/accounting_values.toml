@@ -1,38 +1,36 @@
 title = "Accounting values, weekly"
-source = "Quarterly fundamentals of US listed companies (Sharadar), taken from the filings as first reported. SovAI adds 14 derived measures and turns the quarterly filings into a weekly series."
-date_means = "A Friday. A filing enters on the first Friday on or after the day it was filed, not on the fiscal period end. The Fridays between two filings hold a straight line from one filing to the next."
-available = "Only the rows on a filing week are point-in-time: those values are known by the row's Friday. A row between two filings already leans towards the next filing, which was not public yet. The rows after a company's newest filing hold that filing's values and are safe until the next one arrives."
-revisions = "Yes, every refresh rebuilds the whole history. When a company files, all weeks since its previous filing change from a flat line to a slope towards the new values. Changes in the source data also flow back."
-warning = "**Not point-in-time.** Between two filings the values are a straight line towards the next filing, so most weeks hold numbers nobody had yet. In `accounting/weekly`, revenue is more than 5% away from the last filing in 38% of rows and net income in 70% (measured 2026-12-23). Do not backtest on this table as if each row was known on its date."
-frequency = "Weekly rows from quarterly filings, refreshed weekly."
-coverage = "US listed companies with quarterly filings. A company's rows run from its first to its last filing week. A company that filed within four months of the newest filing week is carried on to the newest Friday; the others stop at their last filing."
+source = "Quarterly fundamentals of US listed companies (Sharadar), taken from the filings as first reported. SovAI adds 14 derived measures and puts each filing on a weekly grid."
+date_means = "A Friday. The row holds the numbers of the company's newest filing made by that Friday, as the company first reported them. It is not the end of the quarter the numbers cover: that was weeks or months earlier."
+available = "By the end of that Friday. A filing counts from the first Friday on or after the day it was filed. A report can come out on Friday after the market has closed, so act on a row from the next trading day."
+revisions = "Not when a company files again: a new filing starts new rows and leaves the old ones alone, and an amended report counts from its own filing date. Only a change in the vendor's own record of the past changes a row."
+frequency = "Weekly rows, refreshed weekly. The numbers change when the company files, usually once a quarter."
+coverage = "US listed companies that file financial reports, including those that have left the market. A company's rows start with its first filing. They stop when its next report is 13 weeks overdue: 26 weeks after the last filing for a company that reports every quarter, 65 weeks for one that reports once a year."
 seid = "Attached from the ticker and date."
 caveats = [
-  "Look-ahead: do not use the weeks between filings as a backtest signal. They mix in numbers from a filing up to three months in the future.",
-  "There is no filing date column, so the filing weeks cannot be told apart inside this dataset.",
-  "A field that is missing in a company's early filings is filled backwards from its first later value.",
-  "A missing as-reported value is filled from the restated figure for the same quarter, then from earlier values and annual or trailing figures divided by four. Some history is therefore not as first reported.",
-  "Missing values are served as 0, never as empty. A zero can mean 'not reported', for example current assets of a bank.",
-  "Income statement and cash flow columns are single-quarter figures, not annual or trailing-twelve-month totals.",
+  "**Blank means the filing did not state it.** Nothing is filled in from a later filing, an earlier quarter or an annual figure. Banks and insurers do not split their balance sheet into current and non-current, so about 19% of filings have those columns blank (measured 2026-12-23).",
+  "A 0 is a 0 at the vendor: zero, or an item the company does not list, such as research spending.",
+  "Income and cash flow columns cover the one quarter the filing reports. They are not annual or trailing-year totals.",
+  "Companies that report by half-years or once a year have their balance sheet here, and blanks for income and cash flow. For their yearly figures see `ratios/normal`.",
   "Amounts are in the currency the company reports in, except the columns in US dollars. Do not compare or add them across companies without checking the currency.",
-  "`total_operating_net_income` leaves out cost of revenue. The gap carries into `net_income_excluding_discontinued`, `operating_accruals` and `cash_operating_profit`, so these four are not standard measures.",
-  "When two filings fall in one week, that Friday shows the earlier one.",
+  "When two filings fall in one week, the row shows the later one. A late paper for an older period does not replace a newer one.",
+  "There is no filing date column. A new filing shows as a change in the values from one week to the next.",
 ]
 glossaries = ["sharadar"]
 code = [
+  "src/selfclean/fundamentals.py",
+  "src/pipelines/sharadar/as_reported.py",
   "src/pipelines/accounting_values/stages/step1_fetch.py",
   "src/pipelines/accounting_values/stages/step2_normalize.py",
   "src/pipelines/accounting_values/stages/step4_export.py",
   "src/pipelines/accounting_values/contracts/schema.py",
-  "src/pipelines/sharadar/transforms.py",
 ]
 
 [columns]
 date = "Friday that closes the week."
 cash_short_term = "Cash, cash equivalents and current investments."
 operating_working_capital = "Current assets without cash and current investments, minus current liabilities without current debt."
-total_nonoperating_assets = "Non-current assets without investments, minus non-current liabilities without debt. Despite the name, this is the company's net long-term operating assets."
-total_operating_assets = "Total assets without cash and investments, minus non-current liabilities without debt."
+total_nonoperating_assets = "Cash, cash equivalents and all investments, current and non-current. With `total_operating_assets` it adds up to `total_assets`."
+total_operating_assets = "Total assets without cash, cash equivalents and investments."
 accounts_receivable = "Trade and other receivables."
 cash_equiv_usd = "Cash and cash equivalents, converted to US dollars."
 cash_equivalents = "Cash and cash equivalents."
@@ -48,7 +46,7 @@ total_assets = "Total assets."
 total_investments = "Total investments: securities, loans and other invested assets."
 accum_other_comp_income = "Accumulated other comprehensive income: gains and losses held in equity that have not passed through net income."
 adjusted_parent_equity = "Shareholders' equity plus tax assets."
-book_equity_value = "Invested capital plus current debt, minus total investments. This is an operating capital measure, not plain book equity: use `total_equity` for that."
+book_equity_value = "Invested capital plus current debt, minus total investments. Despite the name this is operating capital, not book equity: use `total_equity` for that."
 equity_usd = "Shareholders' equity, converted to US dollars."
 retained_earnings = "Retained earnings, or accumulated deficit when negative."
 total_equity = "Shareholders' equity attributable to the parent company."
@@ -75,12 +73,12 @@ net_cash_flow_financing = "Net cash flow from financing in the quarter."
 net_cash_flow_fx = "Effect of exchange rate changes on cash in the quarter."
 net_cash_flow_investing = "Net cash flow from investing in the quarter."
 net_cash_flow_operating = "Net cash flow from operations in the quarter, as filed."
-operating_accruals = "`net_income_excluding_discontinued` minus operating cash flow. It is not the usual accruals measure: use `total_accruals` for net income minus operating cash flow."
-operating_cash_flow = "Net cash flow from operations in the quarter. Same as `net_cash_flow_operating`, with an estimate where that is missing."
+operating_accruals = "`net_income_excluding_discontinued` minus operating cash flow."
+operating_cash_flow = "Net cash flow from operations in the quarter. The same number as `net_cash_flow_operating`."
 stock_based_compensation = "Share-based compensation in the quarter, a non-cash expense."
 total_accruals = "Net income minus operating cash flow in the quarter."
 cost_of_revenue = "Direct cost of the goods and services sold in the quarter."
-dividends_total = "Dividends declared per share in the quarter times shares outstanding."
+dividends_total = "Dividends declared per share in the quarter times the shares outstanding."
 interest_expense = "Interest expense in the quarter."
 operating_expenses = "Operating expenses in the quarter, not including cost of revenue."
 preferred_dividends = "Preferred dividends charged against net income in the quarter."
@@ -88,7 +86,7 @@ research_development_expenses = "Research and development expense in the quarter
 selling_general_admin_expenses = "Selling, general and administrative expense in the quarter."
 tax_expenses = "Income tax expense in the quarter."
 cash_operating_profit = "EBITDA plus research and development expense, minus `operating_accruals`."
-comprehensive_net_income = "Sum of `total_operating_net_income` and `net_income_excluding_discontinued`, which works out to net income. It does not include other comprehensive income."
+comprehensive_net_income = "Net income plus the change in `accum_other_comp_income` since the quarter before. Blank when the quarter before is missing, or when the company starts or stops listing that reserve."
 consolidated_income = "Net income in the quarter before the share of non-controlling interests is taken out."
 ebit = "Earnings before interest and tax in the quarter."
 ebit_usd = "EBIT in the quarter, converted to US dollars."
@@ -97,11 +95,11 @@ net_income = "Net income attributable to the parent company in the quarter, befo
 net_income_common_stock = "Net income available to common shareholders in the quarter, after preferred dividends."
 net_income_common_stock_usd = "Net income available to common shareholders in the quarter, converted to US dollars."
 net_income_discontinued_ops = "Loss from discontinued operations in the quarter, after tax. The sign is the vendor's: a positive number is a loss, a negative one a gain."
-net_income_excluding_discontinued = "Net income minus `total_operating_net_income`. Despite the name, this is not income from continuing operations."
+net_income_excluding_discontinued = "Net income without the result of discontinued operations."
 net_income_non_controlling_int = "Net income in the quarter attributable to non-controlling interests."
 operating_income = "Gross profit minus operating expenses in the quarter."
 revenue_usd = "Revenue in the quarter, converted to US dollars."
-total_operating_net_income = "Revenue minus operating expenses, plus income from discontinued operations. Cost of revenue is not deducted, so this is well above operating income."
+total_operating_net_income = "Revenue minus cost of revenue, operating expenses and the loss from discontinued operations."
 total_revenue = "Revenue in the quarter."
 tangible_assets = "Total assets minus intangible assets."
 working_capital = "Current assets minus current liabilities."
@@ -109,7 +107,7 @@ free_cash_flow = "Operating cash flow less capital expenditure in the quarter."
 invested_capital = "Total debt plus total assets, minus intangible assets, cash and current liabilities."
 earnings_before_tax = "Net income plus tax expense in the quarter."
 ebitda = "EBIT plus depreciation, amortisation and accretion in the quarter."
-enterprise_value = "Enterprise value at the filing: market capitalisation plus debt minus cash. Between filings it is a straight line, not the weekly market value."
+enterprise_value = "Enterprise value at the filing: market capitalisation plus debt minus cash. It stays the same until the next filing. For the value of the week see `enterprise_value` in `ratios/normal`."
 
 [units]
 cash_short_term = "reporting currency"
@@ -163,6 +161,7 @@ operating_cash_flow = "reporting currency"
 stock_based_compensation = "reporting currency"
 total_accruals = "reporting currency"
 cost_of_revenue = "reporting currency"
+dividends_total = "reporting currency"
 interest_expense = "reporting currency"
 operating_expenses = "reporting currency"
 preferred_dividends = "reporting currency"
@@ -195,7 +194,7 @@ enterprise_value = "USD"
 
 [endpoints."accounting/weekly"]
 title = "Accounting values, weekly"
-what = "One row per company and week: 81 balance sheet, income statement and cash flow items, spread from quarterly filings onto a weekly grid."
+what = "One row per company and week: 81 balance sheet, income statement and cash flow items from the company's newest filing made by that Friday, as first reported."
 example = '''
 df = sov.data("accounting/weekly", tickers=["AAPL", "MSFT"], start_date="2023-01-01")
 df[["total_revenue", "net_income", "total_assets"]].tail()

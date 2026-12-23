@@ -9,10 +9,6 @@ icon: percent
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="warning" %}
-**Not point-in-time.** Between two filings the values are a straight line towards the next filing, so most weeks hold numbers nobody had yet. In `accounting/weekly`, revenue is more than 5% away from the last filing in 38% of rows and net income in 70% (measured 2026-12-23). Do not backtest on this table as if each row was known on its date.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`ratios/normal`](../schema/ratios-normal.md) | 1998-01-02 to 2026-12-18 | 9,515,654 | 21,098 | 98.9% |
@@ -20,11 +16,11 @@ icon: percent
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
-**Frequency.** Weekly rows, refreshed weekly. The fundamentals behind them change once a quarter.
+**Frequency.** Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
@@ -39,6 +35,36 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 Diversified selection of ratios for factor development or bottom-up equity selection strategies. The Financial Ratios dataset offers over 80 standardized financial ratios calculated from financial statements and market data.
 
 This comprehensive set of ratios, covering categories such as liquidity, profitability, efficiency, solvency, cash flow, and valuation, provides investors with crucial metrics for in-depth financial analysis, factor development, and bottom-up equity selection strategies.
+
+## How the ratios are calculated
+
+Each row takes the company's newest filing made by that Friday, as first reported, and the market value of that week.
+
+**The year.** Income and cash flow always cover a year:
+
+| The company's newest filing | The year in the ratio |
+|---|---|
+| Annual report | The annual figure in that report |
+| Report during the year, company files quarters | The sum of the last four quarters, each as first reported. Blank if one is missing |
+| Report during the year, no quarterly figures in it | The newest annual report, for at most 15 months after it was filed |
+
+If a company that normally reports quarters leaves one quarter blank, its ratios use the last annual report for that filing. They then stay blank until four quarters are complete again, so you may see a step.
+
+**The main ratios.** Averages are the mean of the last four quarter-ends.
+
+| Ratio | Column | Formula |
+|---|---|---|
+| ROA | `return_on_assets` | Net income of the year / average total assets |
+| ROE | `return_on_equity` | Net income to common shareholders of the year / average equity |
+| ROIC | `return_on_invested_capital` | EBIT of the year / average invested capital |
+| Asset turnover | `asset_turnover` | Revenue of the year / average total assets |
+| P/E | `price_to_earnings` | Market value of the week / net income to common shareholders of the year |
+| P/B | `price_to_book` | Market value of the week / equity in the newest filing |
+| P/S | `price_to_sales` | Market value of the week / revenue of the year |
+| EV/EBITDA | `enterprise_value_to_ebitda` | Enterprise value of the week / EBITDA of the year |
+| Dividend yield | `dividend_yield` | Dividends per share of the year / last close of the week |
+
+The formula of every other column is in [`ratios/normal`](../schema/ratios-normal.md). **Blank means unknown:** the filing did not state a number the ratio needs, or the ratio divides by zero.
 
 ## Data Access
 

@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: how well the 25 factors explain the company's returns over the trailing 36 weeks.
+  One row per company and week: how well the factors explain the company's returns over the last 36 weeks.
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Fit of the factor regressions, weekly
 
-One row per company and week: how well the 25 factors explain the company's returns over the trailing 36 weeks.
+One row per company and week: how well the factors explain the company's returns over the last 36 weeks.
 
 | | |
 |---|---|
@@ -36,19 +36,19 @@ df[["rsquared", "rsquared_adj"]].tail()
 
 Friday that ends the 36-week window.
 
-**When a row is known.** The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the factor scores behind them carry the gap-filling look-ahead described in `factors/comprehensive`.
+**When a row is known.** By the end of that Friday: the window includes the week's own return.
 
-**Can history change?** Yes, every refresh rebuilds the whole history. Changes to scores, prices or the company list move the factor returns and with them past estimates.
+**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 36 fits that use that week.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions.
 
 ## Coverage
 
-Companies with at least 40 weeks of returns and 36 weeks of residuals.
+US listed companies with weekly prices, including those that have left the market. Scores that need a filing are blank before the first filing and when the next report is 13 weeks overdue.
 
 ## SEID
 
@@ -56,10 +56,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The fit is in-sample. Each week's residual comes from a regression that includes that week, so `rsquared` overstates how well the factors explain or predict returns.
-* 26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.
-* The residuals in one window come from 36 different regressions, one per week, not from a single fit. `rsquared` can be negative.
-* `fvalue` can be infinite when the fit is almost perfect, and is 0 when `rsquared` is zero or below.
+* The fit is in-sample: it says how well the factors describe the same 36 weeks, not how well they predict.
+* Up to 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* All columns except the two mean squares are blank when the price did not move for 36 weeks.
 
 ## Columns
 
@@ -67,11 +66,11 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `rsquared` | float64 | fraction | Share of the variation in weekly returns explained over the trailing 36 weeks, in-sample. |
-| `rsquared_adj` | float64 | fraction | `rsquared` adjusted for the 25 factors used. |
-| `fvalue` | float64 | ratio | F-statistic calculated from `rsquared`, with 25 and 10 degrees of freedom. |
-| `aic` | float64 | - | Akaike information criterion of the 36-week window. Lower is better. Compare only within a company. |
-| `bic` | float64 | - | Bayesian information criterion of the 36-week window. Lower is better. Compare only within a company. |
-| `mse_resid` | float64 | squared weekly return | Average squared residual over the 36 weeks. |
-| `mse_total` | float64 | squared weekly return | Sum of squared deviations of the weekly return from its mean over the 36 weeks, divided by 36. |
+| `rsquared` | float64 | fraction | Share of the variation in weekly returns that the fit explains. |
+| `rsquared_adj` | float64 | fraction | `rsquared` adjusted for the number of factors in the fit. |
+| `fvalue` | float64 | ratio | F-statistic of the fit: do the factors together explain anything? |
+| `aic` | float64 | - | Akaike information criterion. Lower is better. Compare only within a company. |
+| `bic` | float64 | - | Bayesian information criterion. Lower is better. Compare only within a company. |
+| `mse_resid` | float64 | squared weekly return | Sum of squared residuals over the degrees of freedom left: 10 with all 25 factors. |
+| `mse_total` | float64 | squared weekly return | Variance of the weekly return over the 36 weeks. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

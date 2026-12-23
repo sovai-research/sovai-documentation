@@ -21,7 +21,7 @@ icon: wave-square
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.
+**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change, because those indexes are rescaled on every run. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -37,9 +37,12 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-This dataset includes traditional accounting factors, alternative financial metrics, and advanced statistical analyses, enabling sophisticated financial modeling.
+25 scores for every US listed company and week, and a regression of each company's returns on those factors.
 
-It could be used for bottom-up equity selection strategies and for the development of investment strategies.
+* **A score is a place from 1 to 100** among all companies of the same date. High always means more of what the name says: `solvency` 100 is the least debt, `value` 100 the cheapest, `illiquidity` 100 the hardest to trade.
+* **Only what was known by that date.** Company figures come from the newest filing, as first reported. Income and cash flow cover a year, by the same rule as in [Financial Ratios](financial-ratios.md).
+* **Blank means unknown.** A score needs at least half of its inputs. Nothing stands in for a missing one.
+* **Coefficients, standard errors and t-statistics** come from an ordinary least-squares fit over the last 36 weeks, and each column holds the factor it is named after.
 
 ***
 
@@ -123,8 +126,8 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 * [`factors/accounting`](../schema/factors-accounting.md): Accounting and price factor scores, weekly (23 columns)
 * [`factors/alternative`](../schema/factors-alternative.md): Risk and inflation factor scores, weekly (8 columns)
 * [`factors/coefficients`](../schema/factors-coefficients.md): Factor loadings per company, weekly (29 columns)
-* [`factors/standard_errors`](../schema/factors-standard_errors.md): Approximate errors of the factor loadings, weekly (29 columns)
-* [`factors/t_statistics`](../schema/factors-t_statistics.md): Approximate t-values of the factor loadings, weekly (29 columns)
+* [`factors/standard_errors`](../schema/factors-standard_errors.md): Standard errors of the factor loadings, weekly (29 columns)
+* [`factors/t_statistics`](../schema/factors-t_statistics.md): T-statistics of the factor loadings, weekly (29 columns)
 * [`factors/model_metrics`](../schema/factors-model_metrics.md): Fit of the factor regressions, weekly (10 columns)
 
 <!-- END GENERATED: COLUMNS -->

@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: 81 balance sheet, income statement and cash flow items, spread from quarterly filings onto a weekly grid.
+  One row per company and week: 81 balance sheet, income statement and cash flow items from the company's newest filing made by that Friday, as first reported.
 icon: table-columns
 ---
 
@@ -8,11 +8,7 @@ icon: table-columns
 
 # Accounting values, weekly
 
-One row per company and week: 81 balance sheet, income statement and cash flow items, spread from quarterly filings onto a weekly grid.
-
-{% hint style="warning" %}
-**Not point-in-time.** Between two filings the values are a straight line towards the next filing, so most weeks hold numbers nobody had yet. In `accounting/weekly`, revenue is more than 5% away from the last filing in 38% of rows and net income in 70% (measured 2026-12-23). Do not backtest on this table as if each row was known on its date.
-{% endhint %}
+One row per company and week: 81 balance sheet, income statement and cash flow items from the company's newest filing made by that Friday, as first reported.
 
 | | |
 |---|---|
@@ -23,7 +19,7 @@ One row per company and week: 81 balance sheet, income statement and cash flow i
 | **Companies and organisations (SEIDs)** | 16,690 |
 | **Rows with a SEID** | 98.8% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
-| **Frequency** | Weekly rows from quarterly filings, refreshed weekly. |
+| **Frequency** | Weekly rows, refreshed weekly. The numbers change when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
@@ -38,25 +34,25 @@ df[["total_revenue", "net_income", "total_assets"]].tail()
 
 ## What the date means
 
-A Friday. A filing enters on the first Friday on or after the day it was filed, not on the fiscal period end. The Fridays between two filings hold a straight line from one filing to the next.
+A Friday. The row holds the numbers of the company's newest filing made by that Friday, as the company first reported them. It is not the end of the quarter the numbers cover: that was weeks or months earlier.
 
-**When a row is known.** Only the rows on a filing week are point-in-time: those values are known by the row's Friday. A row between two filings already leans towards the next filing, which was not public yet. The rows after a company's newest filing hold that filing's values and are safe until the next one arrives.
+**When a row is known.** By the end of that Friday. A filing counts from the first Friday on or after the day it was filed. A report can come out on Friday after the market has closed, so act on a row from the next trading day.
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+**Point-in-time.** Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
 
-**Can history change?** Yes, every refresh rebuilds the whole history. When a company files, all weeks since its previous filing change from a flat line to a slope towards the new values. Changes in the source data also flow back.
+**Can history change?** Not when a company files again: a new filing starts new rows and leaves the old ones alone, and an amended report counts from its own filing date. Only a change in the vendor's own record of the past changes a row.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Quarterly fundamentals of US listed companies (Sharadar), taken from the filings as first reported. SovAI adds 14 derived measures and turns the quarterly filings into a weekly series.
+Quarterly fundamentals of US listed companies (Sharadar), taken from the filings as first reported. SovAI adds 14 derived measures and puts each filing on a weekly grid.
 
 ## Coverage
 
-US listed companies with quarterly filings. A company's rows run from its first to its last filing week. A company that filed within four months of the newest filing week is carried on to the newest Friday; the others stop at their last filing.
+US listed companies that file financial reports, including those that have left the market. A company's rows start with its first filing. They stop when its next report is 13 weeks overdue: 26 weeks after the last filing for a company that reports every quarter, 65 weeks for one that reports once a year.
 
 ## SEID
 
@@ -64,15 +60,13 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Look-ahead: do not use the weeks between filings as a backtest signal. They mix in numbers from a filing up to three months in the future.
-* There is no filing date column, so the filing weeks cannot be told apart inside this dataset.
-* A field that is missing in a company's early filings is filled backwards from its first later value.
-* A missing as-reported value is filled from the restated figure for the same quarter, then from earlier values and annual or trailing figures divided by four. Some history is therefore not as first reported.
-* Missing values are served as 0, never as empty. A zero can mean 'not reported', for example current assets of a bank.
-* Income statement and cash flow columns are single-quarter figures, not annual or trailing-twelve-month totals.
+* **Blank means the filing did not state it.** Nothing is filled in from a later filing, an earlier quarter or an annual figure. Banks and insurers do not split their balance sheet into current and non-current, so about 19% of filings have those columns blank (measured 2026-12-23).
+* A 0 is a 0 at the vendor: zero, or an item the company does not list, such as research spending.
+* Income and cash flow columns cover the one quarter the filing reports. They are not annual or trailing-year totals.
+* Companies that report by half-years or once a year have their balance sheet here, and blanks for income and cash flow. For their yearly figures see `ratios/normal`.
 * Amounts are in the currency the company reports in, except the columns in US dollars. Do not compare or add them across companies without checking the currency.
-* `total_operating_net_income` leaves out cost of revenue. The gap carries into `net_income_excluding_discontinued`, `operating_accruals` and `cash_operating_profit`, so these four are not standard measures.
-* When two filings fall in one week, that Friday shows the earlier one.
+* When two filings fall in one week, the row shows the later one. A late paper for an older period does not replace a newer one.
+* There is no filing date column. A new filing shows as a change in the values from one week to the next.
 
 ## Columns
 
@@ -82,8 +76,8 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `date` | datetime | - | Friday that closes the week. |
 | `cash_short_term` | float32 | reporting currency | Cash, cash equivalents and current investments. |
 | `operating_working_capital` | float32 | reporting currency | Current assets without cash and current investments, minus current liabilities without current debt. |
-| `total_nonoperating_assets` | float32 | reporting currency | Non-current assets without investments, minus non-current liabilities without debt. Despite the name, this is the company's net long-term operating assets. |
-| `total_operating_assets` | float32 | reporting currency | Total assets without cash and investments, minus non-current liabilities without debt. |
+| `total_nonoperating_assets` | float32 | reporting currency | Cash, cash equivalents and all investments, current and non-current. With `total_operating_assets` it adds up to `total_assets`. |
+| `total_operating_assets` | float32 | reporting currency | Total assets without cash, cash equivalents and investments. |
 | `accounts_receivable` | float32 | reporting currency | Trade and other receivables. |
 | `cash_equiv_usd` | float32 | USD | Cash and cash equivalents, converted to US dollars. |
 | `cash_equivalents` | float32 | reporting currency | Cash and cash equivalents. |
@@ -99,7 +93,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `total_investments` | float32 | reporting currency | Total investments: securities, loans and other invested assets. |
 | `accum_other_comp_income` | float32 | reporting currency | Accumulated other comprehensive income: gains and losses held in equity that have not passed through net income. |
 | `adjusted_parent_equity` | float32 | reporting currency | Shareholders' equity plus tax assets. |
-| `book_equity_value` | float32 | reporting currency | Invested capital plus current debt, minus total investments. This is an operating capital measure, not plain book equity: use `total_equity` for that. |
+| `book_equity_value` | float32 | reporting currency | Invested capital plus current debt, minus total investments. Despite the name this is operating capital, not book equity: use `total_equity` for that. |
 | `equity_usd` | float32 | USD | Shareholders' equity, converted to US dollars. |
 | `retained_earnings` | float32 | reporting currency | Retained earnings, or accumulated deficit when negative. |
 | `total_equity` | float32 | reporting currency | Shareholders' equity attributable to the parent company. |
@@ -126,12 +120,12 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `net_cash_flow_fx` | float32 | reporting currency | Effect of exchange rate changes on cash in the quarter. |
 | `net_cash_flow_investing` | float32 | reporting currency | Net cash flow from investing in the quarter. |
 | `net_cash_flow_operating` | float32 | reporting currency | Net cash flow from operations in the quarter, as filed. |
-| `operating_accruals` | float32 | reporting currency | `net_income_excluding_discontinued` minus operating cash flow. It is not the usual accruals measure: use `total_accruals` for net income minus operating cash flow. |
-| `operating_cash_flow` | float32 | reporting currency | Net cash flow from operations in the quarter. Same as `net_cash_flow_operating`, with an estimate where that is missing. |
+| `operating_accruals` | float32 | reporting currency | `net_income_excluding_discontinued` minus operating cash flow. |
+| `operating_cash_flow` | float32 | reporting currency | Net cash flow from operations in the quarter. The same number as `net_cash_flow_operating`. |
 | `stock_based_compensation` | float32 | reporting currency | Share-based compensation in the quarter, a non-cash expense. |
 | `total_accruals` | float32 | reporting currency | Net income minus operating cash flow in the quarter. |
 | `cost_of_revenue` | float32 | reporting currency | Direct cost of the goods and services sold in the quarter. |
-| `dividends_total` | float32 | - | Dividends declared per share in the quarter times shares outstanding. |
+| `dividends_total` | float32 | reporting currency | Dividends declared per share in the quarter times the shares outstanding. |
 | `interest_expense` | float32 | reporting currency | Interest expense in the quarter. |
 | `operating_expenses` | float32 | reporting currency | Operating expenses in the quarter, not including cost of revenue. |
 | `preferred_dividends` | float32 | reporting currency | Preferred dividends charged against net income in the quarter. |
@@ -139,7 +133,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `selling_general_admin_expenses` | float32 | reporting currency | Selling, general and administrative expense in the quarter. |
 | `tax_expenses` | float32 | reporting currency | Income tax expense in the quarter. |
 | `cash_operating_profit` | float32 | reporting currency | EBITDA plus research and development expense, minus `operating_accruals`. |
-| `comprehensive_net_income` | float32 | reporting currency | Sum of `total_operating_net_income` and `net_income_excluding_discontinued`, which works out to net income. It does not include other comprehensive income. |
+| `comprehensive_net_income` | float32 | reporting currency | Net income plus the change in `accum_other_comp_income` since the quarter before. Blank when the quarter before is missing, or when the company starts or stops listing that reserve. |
 | `consolidated_income` | float32 | reporting currency | Net income in the quarter before the share of non-controlling interests is taken out. |
 | `ebit` | float32 | reporting currency | Earnings before interest and tax in the quarter. |
 | `ebit_usd` | float32 | USD | EBIT in the quarter, converted to US dollars. |
@@ -148,11 +142,11 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `net_income_common_stock` | float32 | reporting currency | Net income available to common shareholders in the quarter, after preferred dividends. |
 | `net_income_common_stock_usd` | float32 | USD | Net income available to common shareholders in the quarter, converted to US dollars. |
 | `net_income_discontinued_ops` | float32 | reporting currency | Loss from discontinued operations in the quarter, after tax. The sign is the vendor's: a positive number is a loss, a negative one a gain. |
-| `net_income_excluding_discontinued` | float32 | reporting currency | Net income minus `total_operating_net_income`. Despite the name, this is not income from continuing operations. |
+| `net_income_excluding_discontinued` | float32 | reporting currency | Net income without the result of discontinued operations. |
 | `net_income_non_controlling_int` | float32 | reporting currency | Net income in the quarter attributable to non-controlling interests. |
 | `operating_income` | float32 | reporting currency | Gross profit minus operating expenses in the quarter. |
 | `revenue_usd` | float32 | USD | Revenue in the quarter, converted to US dollars. |
-| `total_operating_net_income` | float32 | reporting currency | Revenue minus operating expenses, plus income from discontinued operations. Cost of revenue is not deducted, so this is well above operating income. |
+| `total_operating_net_income` | float32 | reporting currency | Revenue minus cost of revenue, operating expenses and the loss from discontinued operations. |
 | `total_revenue` | float32 | reporting currency | Revenue in the quarter. |
 | `tangible_assets` | float32 | reporting currency | Total assets minus intangible assets. |
 | `working_capital` | float32 | reporting currency | Current assets minus current liabilities. |
@@ -160,5 +154,5 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `invested_capital` | float32 | reporting currency | Total debt plus total assets, minus intangible assets, cash and current liabilities. |
 | `earnings_before_tax` | float32 | reporting currency | Net income plus tax expense in the quarter. |
 | `ebitda` | float32 | reporting currency | EBIT plus depreciation, amortisation and accretion in the quarter. |
-| `enterprise_value` | float32 | USD | Enterprise value at the filing: market capitalisation plus debt minus cash. Between filings it is a straight line, not the weekly market value. |
+| `enterprise_value` | float32 | USD | Enterprise value at the filing: market capitalisation plus debt minus cash. It stays the same until the next filing. For the value of the week see `enterprise_value` in `ratios/normal`. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

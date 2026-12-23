@@ -33,13 +33,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "ACCOUNTING_VALUES_AS_OF=1 (self-cleaning-new #23)",
-    "pointInTime": "Partly, until it is checked on the rebuilt files. Each row holds the newest filing made by its Friday, but later corrections in the source still flow back."
-   }
+   "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "bankruptcy-predictions": {
    "endpoint": "bankruptcy",
@@ -192,13 +187,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "FACTOR_MODELS_CORRECTED=1 (self-cleaning-new #32)",
-    "pointInTime": "Partly. Filings enter in the week they were made and illiquidity uses the dollars traded that day, but gaps are still filled with later values."
-   }
+   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change, because those indexes are rescaled on every run. History contains filings the vendor added later.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "financial-ratios": {
    "endpoint": "ratios/relative",
@@ -223,13 +213,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "RATIOS_AS_OF=1 (self-cleaning-new #23)",
-    "pointInTime": "Partly, until it is checked on the rebuilt files. Each row uses the newest filing made by its Friday, but later corrections in the source still flow back."
-   }
+   "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "government-contracts": {
    "endpoint": "spending/contracts",
@@ -443,8 +428,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. Filings enter in the week they were made, but every score is a rank against the whole history, later years included.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. Each row uses only what was filed by that Friday and is ranked within its own week. But a number the company later reported differently counts from the filing one year later, by a rule, and the sector is today's.",
+   "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "short-selling": {
    "endpoint": "short/over_shorted",
