@@ -24,6 +24,22 @@ The values of [`risks`](../realtime-datasets/schema/risks.md), `risks/market`, `
 * **`CHINA_POLICY_UNC_M` is a different index,** because the old one stopped in May 2026.
 * **The recession and GARCH models** are fitted again each January on what was known by then. Before, they were fitted once on the whole history.
 
+### **Corrected history: insider trading**
+
+**Live since: 2026-12-23**
+
+The whole history of [`insider/trading`](../realtime-datasets/schema/insider-trading.md) was built again. Column names, types and weeks stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
+
+* **Past data only.** Every number uses filings and prices up to its Friday, and `flow_prediction` is fitted only on returns that had ended by then. Before, ranks, typical trade sizes and the model were made over the whole history.
+* **Prices of the day.** A trade is compared with the closing price of its own day. Before, that price was restated for later splits.
+* **One trade counts once.** Amendments that repeat a trade, and joint filers who report the same one, are left out.
+* **No filler.** 16 columns, such as `days_to_file`, `holding_period` and `sale_to_purchase_ratio`, held 0.5 in every row. They now hold measured ranks.
+* **Blank means nothing to compare.** 60 of the 69 value columns can be blank, for example when neither side of a ratio has a trade in the last 52 weeks. Before, no column was ever blank: 0.5 stood there. Drop or fill blanks before you fit a model.
+* **Ratios have a new definition:** A / (A + B) where it was A / B, and (A - B) / (|A| + |B|) for the net ones. They are defined when one side is zero. The first one orders companies as A / B did.
+* **Weeks without news are gone.** A company without a filing in the last 52 weeks has no row. Before, its last values were repeated. 134,203 rows go and 4,761 come. No company disappears, and 488 new tickers come in.
+* **Every row has a SEID.** Before, 34,744 rows had none.
+* **Expect other ranks.** Over the rows that both have, the old and the new `flow_prediction` have a rank correlation of 0.55, `market_impact` of 0.66 and `transaction_value` of 0.39.
+
 ## The sovai package
 
 ### **Sovai 0.3.0**
