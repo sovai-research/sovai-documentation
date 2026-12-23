@@ -17,7 +17,7 @@ icon: sort-down
 
 **Publication lag.** 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date.
 
-**Point-in-time.** Partly. Short interest enters only after it was published, but `short_percentage` knows about later splits and the over-shorted score is fitted on the whole history.
+**Point-in-time.** Yes, since the full rebuild of December 2026. Short interest enters after its publication, shares and volume are as traded on the day, and the over-shorted score comes from a model that saw only earlier weeks. (Rebuilt with inputs cut at 2010-06-18, 2018-12-21 and 2026-06-19: no row up to those dates changed; rebuilt after a made-up later split of every company: no value changed.)
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -29,7 +29,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Short Selling Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Short%20Data.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>Financial Intermediaries, NASDAQ, NYSE, CME</td></tr><tr><td><strong>Models Used</strong></td><td>Parsing Techniques</td></tr><tr><td><strong>Model Outputs</strong></td><td>Predictions, Volume</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>FINRA short interest and daily short sale files, NYSE group short sale files, market data</td></tr><tr><td><strong>Models Used</strong></td><td>Machine Learning (Gradient Boost) for the over-shorted score</td></tr><tr><td><strong>Model Outputs</strong></td><td>Predictions, Volume</td></tr></tbody></table>
 
 ## Description
 
@@ -59,7 +59,7 @@ df_over_shorted = sov.data("short/over_shorted", full_history=True)
 
 ### Short Volume Dataset
 
-The Short Volume dataset offers information on the short selling volume for specified stocks, including breakdowns by different types of market participants.
+The Short Volume dataset offers information on the short selling volume for specified stocks, with the shares of the short volume by group of venues.
 
 #### Latest Data
 
@@ -90,8 +90,8 @@ df_ticker_short_volume = sov.data("short/volume", tickers=["AAPL", "MSFT"])
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`short/over_shorted`](../schema/short-over_shorted.md): Over-shorted score, weekly (13 columns)
-* [`short/maker`](../schema/short-maker.md): Over-shorted score, weekly (second name) (13 columns)
+* [`short/over_shorted`](../schema/short-over_shorted.md): Short interest and over-shorted score, weekly (13 columns)
+* [`short/maker`](../schema/short-maker.md): Short interest and over-shorted score, weekly (second name) (13 columns)
 * [`short/volume`](../schema/short-volume.md): Short sale volume, weekly (9 columns)
 
 <!-- END GENERATED: COLUMNS -->

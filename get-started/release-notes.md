@@ -41,6 +41,17 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **Blank where the input is unknown.** Before, the score was 50 or the company's own median over all years, later ones included.
 * **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one. Errors and t-statistics are now those of the regression; before, they were a rule of thumb.
 
+[`short/over_shorted`](../realtime-datasets/schema/short-over_shorted.md), [`short/maker`](../realtime-datasets/schema/short-maker.md) and [`short/volume`](../realtime-datasets/schema/short-volume.md)
+
+* **`short_percentage` is now the share of all shares outstanding that is sold short:** 0.05 is 5%. Before, it held a rank from 0 to 1.
+* **`days_to_cover` is now short interest divided by daily volume.** Before, it was upside down.
+* **The short interest of the right company.** 0.48% of the rows (655 tickers) held the short interest of another company, mostly after mergers or where a symbol was used again. Corrected. Which company a figure belongs to is confirmed by FINRA's own files since 29 December 2017; before that date it is not.
+* **Units of the day.** Shares and volumes are those of the day. Before, they were restated for later splits.
+* **`over_shorted` is fitted on earlier weeks only.** Before, the model had seen the whole history.
+* **Blank means unknown.** Before, an unknown share count was written as 0.
+* **`short/volume` counts the same venues in every week since 2011:** the NYSE group and FINRA's off-exchange facilities. Before, FINRA's venues ended in June 2023 and the level fell by about 70%. Cboe's venues are left out, because its free files end there.
+* **A symbol that changed hands:** each day's volume goes to the company that held the symbol on that day.
+
 ## The sovai package
 
 ### **Sovai 0.3.0**

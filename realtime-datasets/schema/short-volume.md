@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: shares sold short and shares traded on the exchanges covered, with the split of short volume by group of exchanges.
+  One row per company and week: shares sold short and shares traded on the NYSE group and off exchange, with the split of short volume by group of venues.
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Short sale volume, weekly
 
-One row per company and week: shares sold short and shares traded on the exchanges covered, with the split of short volume by group of exchanges.
+One row per company and week: shares sold short and shares traded on the NYSE group and off exchange, with the split of short volume by group of venues.
 
 | | |
 |---|---|
@@ -36,17 +36,17 @@ df[["short_volume", "total_volume", "short_volume_ratio_exchange"]].tail()
 
 Friday that closes the week. The row sums the trading days from Saturday to that Friday.
 
-**When a row is known.** After the exchanges publish Friday's files, following the close on `date`. A week is served only once its Friday is in.
+**When a row is known.** After the exchanges and FINRA publish Friday's files, the evening of `date`. A week is served only once its Friday is in.
 
 **Can history change?** Rarely. Each daily file is stored once and not fetched again, so a later correction by an exchange is not picked up. The weekly rows are recalculated at each refresh from the same stored files.
 
 ## Source
 
-Daily short sale volume files published by the exchanges and FINRA. Since June 2025 only the NYSE group is covered: NYSE, NYSE Arca, NYSE American and NYSE National. SovAI adds up the exchanges and the days.
+Daily short sale volume files published by the NYSE group and by FINRA. SovAI adds up the venues and the days.
 
 ## Coverage
 
-US listed companies in the Sharadar ticker list with at least five weeks of data. Symbols are kept as the exchanges printed them, so a company that changed ticker has two series.
+US listed companies, from their first week. Preferred shares of the NYSE are not covered. Each day's symbol goes to the company that held it on that day, and a company keeps one ticker, its latest, for its whole history.
 
 ## SEID
 
@@ -54,12 +54,12 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The exchanges covered changed, and levels break with them. Cboe's four exchanges end on 1 June 2023, FINRA's off-exchange volume ends on 28 June 2023, and NYSE Chicago ends on 30 May 2025. Do not compare volumes or ratios across these dates.
-* Since mid-2023 most of the market is missing, including all off-exchange trading.
-* Retail, institutional and market maker are groups of exchanges chosen by SovAI. They do not identify who sold short.
-* Since June 2025 the retail group is only NYSE American and NYSE National, the institutional group is NYSE and NYSE Arca, and the market maker group is empty.
+* One set of venues in every week since January 2011: NYSE, NYSE Arca, NYSE American, NYSE National (since May 2018), NYSE Chicago (since November 2019; NYSE Texas since June 2025), and the off-exchange trades reported to FINRA's Nasdaq Carteret, NYSE and OTC facilities.
+* Not covered: Nasdaq's three exchanges, Cboe's four, the smaller exchanges, and FINRA's Nasdaq Chicago facility. Cboe's free files end on 1 June 2023, so its venues are left out of the whole history and the level has no break there.
+* Retail, institutional and market maker are groups of venues chosen by SovAI. They do not identify who sold short.
 * Short sale volume is not short interest. Much of it is closed again within the day.
-* The three group ratios are empty when a day in the week had no short volume.
+* A group ratio is empty where the group had no venue yet (market maker before November 2019) or the company had no short sale that day.
+* A venue's row that reports more shares sold short than traded is left out: about 6,200 rows, mostly units and warrants on their first day.
 
 ## Columns
 
@@ -67,10 +67,10 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | date | - | Friday that closes the week. |
-| `short_volume` | float64 | shares | Shares sold short during the week, summed over the exchanges covered at the time. |
-| `total_volume` | float64 | shares | Shares traded during the week on the same exchanges. Not the volume of the whole market. |
-| `short_volume_ratio_exchange` | float64 | fraction | Short volume over total volume, averaged first over exchanges and then over the days of the week. A small exchange counts as much as a large one, so it differs from `short_volume` divided by `total_volume`. |
-| `retail_short_ratio` | float64 | fraction | Share of short volume traded on the exchanges SovAI groups as retail: NYSE American, NYSE National, Cboe BYX, Cboe EDGX and the FINRA off-exchange reporting facilities. Average of the daily values. |
-| `institutional_short_ratio` | float64 | fraction | Share of short volume traded on the exchanges SovAI groups as institutional: NYSE, NYSE Arca and Cboe BZX. Average of the daily values. |
-| `market_maker_short_ratio` | float64 | fraction | Share of short volume traded on the exchanges SovAI groups as market maker: NYSE Chicago and Cboe EDGA. Average of the daily values. Always 0 since June 2025, when neither exchange is covered any more. |
+| `short_volume` | float64 | shares | Shares sold short during the week, summed over the venues covered. |
+| `total_volume` | float64 | shares | Shares traded during the week on the same venues. Not the volume of the whole market. |
+| `short_volume_ratio_exchange` | float64 | fraction | Short volume over total volume, averaged first over venues and then over the days of the week. A small venue counts as much as a large one, so it differs from `short_volume` divided by `total_volume`. |
+| `retail_short_ratio` | float64 | fraction | Share of short volume on the venues SovAI groups as retail: NYSE American, NYSE National and the FINRA off-exchange facilities. Average of the daily values. |
+| `institutional_short_ratio` | float64 | fraction | Share of short volume on the venues SovAI groups as institutional: NYSE and NYSE Arca. Average of the daily values. |
+| `market_maker_short_ratio` | float64 | fraction | Share of short volume on the venue SovAI groups as market maker: NYSE Chicago, renamed NYSE Texas in 2025. Average of the daily values. Empty before November 2019. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

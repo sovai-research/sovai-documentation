@@ -80,8 +80,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`risks/politics`](schema/risks-politics.md) | Political risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`senators`](schema/senators.md) | Senate trade filings | 2012-07-25 to 2026-12-15 | 2,444 | - | - |
 | [`senators/transactions/scanned`](schema/senators-transactions-scanned.md) | Senate paper filings | 2012-07-25 to 2026-08-31 | 605 | - | - |
-| [`short/maker`](schema/short-maker.md) | Over-shorted score, weekly (second name) | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
-| [`short/over_shorted`](schema/short-over_shorted.md) | Over-shorted score, weekly | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
+| [`short/maker`](schema/short-maker.md) | Short interest and over-shorted score, weekly (second name) | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
+| [`short/over_shorted`](schema/short-over_shorted.md) | Short interest and over-shorted score, weekly | 1998-01-02 to 2026-12-18 | 6,471,644 | 12,257 | 99.9% |
 | [`short/volume`](schema/short-volume.md) | Short sale volume, weekly | 2011-01-07 to 2026-12-18 | 6,561,079 | 13,074 | 99.9% |
 | [`spending/awards`](schema/spending-awards.md) | Government contract awards | 2007-10-01 to 2026-11-04 | 71,246,514 | 466,221 | 97.1% |
 | [`spending/compensation`](schema/spending-compensation.md) | Pay of contractors' top officers | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
