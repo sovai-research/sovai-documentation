@@ -32,13 +32,13 @@ df[["TURING_RISK", "MARKET_RISK", "BUSINESS_RISK", "POLITICAL_RISK"]].tail()
 
 ## What the date means
 
-Calendar day, weekends and holidays included. Each release enters on the day it was public and stays until the next one.
+Calendar day, weekends and holidays included. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day, and stays until the next one.
 
-**When a row is known.** A row for today appears on the day itself, with the newest releases public by then. Values that belong to that day, such as the closing VIX, are added by the next run, so treat a row as known on the next day.
+**When a row is known.** A row for today appears on the day itself, with the figures that have entered by then. Values that belong to that day, such as the closing VIX, are added by the next run, so treat a row as known on the next day.
 
-**Publication lag.** None: the row for a day is served on that day (two exports), with the newest releases public by then. The next run adds that day's own values.
+**Publication lag.** None: the row for a day is served on that day (two exports), with the figures that have entered by then. The next run adds that day's own values.
 
-**Point-in-time.** Partly. The scale and the models use only the past, and each release enters on the day it was public. Except for five columns the figures are today's revised ones, so the values are not what a reader saw on that day. (Read from the pipeline code, not tested.)
+**Point-in-time.** Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day. (Read from the pipeline code, not tested.)
 
 **Can history change?** Yes, when a publisher revises its figures or a source is late. New data alone does not change the scale of past rows: each row uses only the trend and range up to its own day.
 
@@ -56,12 +56,13 @@ None. The indexes describe markets, economies and politics, so there is no compa
 
 ## Before you use it
 
-* Not what a reader saw on that day. Each row uses only observations published by that day, and the scale and the models use only the past. Publishers revise their past; except for the five columns in the next point, the values are today's revised ones. Several of these indexes were first published years after their first date.
+* Not what a reader saw on that day. The scale and the models of each row use the past alone. A figure enters on the day it came out, where ALFRED (the archive of the St. Louis Fed) has that day; otherwise on its publisher's usual day. Five columns show what had been posted by each day. The others show today's revised figures. Several of these indexes were first published years after their first date.
 * Five columns hold what had been posted by each day, because their sources work out the whole past again at every release: `ADS_BUSINESS_NEG` from 5 December 2008, `CFNAI_FNEG` from 5 March 2001, `WEI_NEG` from 16 April 2020, `CFSEC_NEG` from 13 January 2016 and `GLOBAL_POLICY_UNC_M` from 9 October 2019. Days before that come from the first version that was kept, so they contain later data.
 * Two more columns are worked out again by their source, and no archive of the older versions was found: `NEWS_SENT_NEG` and `WEB_SEARCH_UNC_M`. An old day of these two contains later data.
 * Ordinary revisions, such as seasonal factors and late answers. These columns hold today's figures, not the first ones: `CAPE`, the three `RECESSION` scores (through their inputs), `ATLANTA_UNC`, `MAN_PHIL_NEG`, `MAN_TEX_NEG`, `MAN_NY_NEG`, `NONMAN_OUTLOOK_NEG`, `NEW_TRUCKS`, `NEW_HOMES`, `MISERY_INDEX`, `HOUSING_AFFORD_NEG`, `BUILDING_INDEX_NEG`, `CONSUMER_INDEX_NEG`, `INDUSTRY_INDEX_NEG`, `MAIN_INDEX_NEG`, `RETAIL_INDEX_NEG`, `SERVICES_INDEX_NEG`, `US_POLICY_UNC_D`, `UK_POLICY_UNC_D`, `US_MARKET_UNC_D`, `CHINA_POLICY_UNC_M`, `US_POLICY_VOL_M`, `US_SOVEREIGN_UNC_M`, `GEO_UNC_D`, `GEO_UNC_M` and `GEO_EQUAL_M`. Where an archive allows a check, today's figure and the one known at the time are 0 to 3.5 points apart on average. Single days of `US_POLICY_UNC_D` can be much further apart, because its last weeks are still being counted.
-* The recession models use today's revised data; in real time they would have been slightly less accurate. For 1973 to 2024 the ROC area is .90, .85 and .84 for 6, 12 and 24 months ahead on the figures as they stood at the time, against .91, .87 and .84 on today's figures. Over the whole history, on today's figures, it is .90, .84 and .73.
-* Release days are a fixed number of days for each source, measured on archived releases or taken from the publisher's calendar. A release that came out unusually late can therefore appear a few days early. The five columns above carry their true release days from the dates given there.
+* The recession models use today's revised data; in real time they would have been slightly less accurate. For 1973 to 2024 (622 months) the ROC area is .903, .850 and .837 for 6, 12 and 24 months ahead on the figures as they stood at the time, against .912, .872 and .839 on today's figures. Over the whole history, on today's figures, it is .90, .84 and .73.
+* Real release days, where ALFRED has them: `TERM_SPREAD`, `US_POLICY_UNC_D`, `US_MARKET_UNC_D`, `ATLANTA_UNC`, `MAN_PHIL_NEG`, `MAN_NY_NEG`, `MAN_TEX_NEG`, `NONMAN_OUTLOOK_NEG`, `NEW_TRUCKS`, `NEW_HOMES`, the three `MICS` columns, `CHINA_POLICY_UNC_M`, `US_POLICY_VOL_M`, `US_SOVEREIGN_UNC_M`, the three `RECESSION` scores, and each input of `MISERY_INDEX` and `HOUSING_AFFORD_NEG`. A figure enters on its usual day, or on the day it came out if that was later. The archive starts on a different day for each, from 1960 for the jobless rate to 2020 for `ATLANTA_UNC`; before that the usual day counts. An example to check: the jobless rate of September 2025 came out on 20 November 2025, after the government shutdown, and enters `MISERY_INDEX` that day.
+* By the publisher's usual schedule, because no archive keeps the day: `AAII_NEG`, `NAIIM_NEG`, the two `ZEW` columns, the six European Commission surveys, `GEO_UNC_D`, `GEO_UNC_M`, `GEO_EQUAL_M`, `NEWS_SENT_NEG`, `WEB_SEARCH_UNC_M`, `THINKTANK_UNC_M`, `UK_POLICY_UNC_D`, `CORP_BOND_DISTRESS`, `CAPE` and `CREDIT_SPREAD`. A figure that came out late stands a few days too early in these.
 * All columns are on one scale, not in their own units: 9.14 is the lowest a series had been by that day and 82.69 the highest, after its trend up to then is taken out. A value of 20 in a recession column is not 20%, a spread column is not in percentage points, and `VIX` is not the VIX close.
 * High and low are judged against what had been seen by then. The same market stress gives a higher value in 1998 than it would after 2008.
 * Blank means no value: the input had less than five years of history, or its source has stopped. `NAIIM_NEG` is blank from 2026-08-29 and `AAII_NEG` from 2026-09-19.
@@ -89,7 +90,7 @@ None. The indexes describe markets, economies and politics, so there is no compa
 | `SP500` | float64 | - | Logarithm of the S&P 500, with its trend up to that day removed, put on the range `MARKET_RISK` has had by then. It is not a price. From 1965. |
 | `ADS_BUSINESS_NEG` | float64 | - | Philadelphia Fed ADS index of business conditions, sign flipped. From 5 December 2008 each day carries the newest value posted by that day; earlier days come from the version of that date. From 1965. |
 | `CREDIT_SPREAD` | float64 | - | Yield spread of US high-yield bonds minus the spread of investment-grade bonds. From 2002. |
-| `TERM_SPREAD` | float64 | - | 10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value. From 1982. |
+| `TERM_SPREAD` | float64 | - | 10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value. It enters on the next business day. From 1982. |
 | `NEWS_SENT_NEG` | float64 | - | San Francisco Fed daily news sentiment index compared with its previous 365 observations, sign flipped. The source works out its past again every week. From 1986. |
 | `CORP_BOND_DISTRESS` | float64 | - | New York Fed corporate bond market distress index, for the whole market. From 2010. |
 | `NAIIM_NEG` | float64 | - | NAAIM exposure of active managers to US stocks, sign flipped. The public file stopped in August 2026: blank from 2026-08-29. From 2011. |
