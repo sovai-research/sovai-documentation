@@ -295,6 +295,10 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
    "pointInTime": "Yes. Every number uses filings and prices dated up to its Friday, later splits change nothing, and the flow prediction is fitted only on returns that had ended by then.",

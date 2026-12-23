@@ -14,10 +14,10 @@ One row per company and week: 68 measures of insider buying, selling, grants and
 |---|---|
 | **Call** | `sov.data("insider/trading")` |
 | **History** | 2008-12-26 to 2026-12-18 |
-| **Rows** | 3,911,282 |
-| **Tickers** | 8,875 |
-| **Companies and organisations (SEIDs)** | 8,711 |
-| **Rows with a SEID** | 99.1% |
+| **Rows** | 3,781,840 |
+| **Tickers** | 9,363 |
+| **Companies and organisations (SEIDs)** | 9,295 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed once a week. |
 | **Filter by** | ticker, date |
@@ -147,5 +147,3 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 | `sale_press_occurrences_direct_to_indirect_abs_ratio_pert` | float32 | percentile, 0 to 1 | Percentile rank of the 14-week percentage change in a share: selling pressure for directly held shares as a part of that plus the same for indirectly held shares. Selling pressure is number of transactions in disposals as a part of disposals plus acquisitions. Sums of 52 weeks, on absolute values. |
 | `flow_prediction` | float32 | percentile, 0 to 1 | Percentile rank of a model score: how likely the share is to do better than the median company of that Friday over the next 70 trading days. 1 is the most attractive. Each score comes from a model that was fitted only on outcomes known on that Friday. A relative rank, not a probability. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
-
-Same value in every row (checked on the whole file): `market_impact_percentage`, `percentage_shares`, `days_to_file`, `holding_period`, `sale_to_purchase_ratio`, `holding_period_pert`, `sale_to_purchase_ratio_pert`, `liquidity_situation_ratio_impact_abs_ratio`, `sale_press_impactperc_director_to_officer_net_ratio_pert`, `sale_press_impactperc_director_to_officer_abs_ratio_pert`, `sale_press_percshares_ten_ninety_net_ratio`, `sale_press_insiderscore_ten_ninety_abs_ratio`, `sale_press_percshares_direct_to_indirect_net_ratio_pert`, `sale_press_impactperc_direct_to_indirect_abs_ratio_pert`, `sale_press_relativesize_direct_to_indirect_abs_ratio`, `sale_press_relativesize_director_to_officer_abs_ratio_pert`.
