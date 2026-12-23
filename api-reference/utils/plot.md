@@ -14,7 +14,7 @@ def plotting_data(
     x: Optional[str] = None,
     y: Optional[str] = None,
     chart_type: str = 'line',
-    kwargs = {},
+    **kwargs,
 ) -> None
 ```
 
@@ -28,6 +28,7 @@ This function takes dataFrame or dict (JSON) and then draw plot using your param
 | `x`          | `str`          | defaults to None   |
 | `y`          | `str`          | defaults to None   |
 | `chart_type` | `str`          | defaults to "line" |
+| `kwargs` | — |  |
 
 **Returns:** `None`
 

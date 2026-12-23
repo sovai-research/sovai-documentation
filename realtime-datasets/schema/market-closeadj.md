@@ -61,7 +61,7 @@ From the ticker and the date: the company the share belongs to. The table is fil
 * **A known fault of the source.** `QVCGB` goes from 3.905 dollars on 23 May 2025 to 198.01 dollars on 27 May 2025, its last row: a rise of 4,971%. The size of the step fits a 1-for-50 reverse split, but the provider lists no split on that day, so the earlier prices are not adjusted. Leave this ticker out of return calculations.
 * Without tickers and without dates you get only the latest day. Give a `start_date` or tickers to get history.
 * A ticker that disappears from the provider's file keeps its last published prices in ticker requests, and those are then no longer adjusted for new events.
-* Prices of funds are not here: no call returns them yet, and `SPY` gives an empty table.
+* Prices of ETFs, other funds and indexes are in a table of their own, from version 0.3.0 of the package: `sov.data("market/fundprices", tickers=["SPY", "^GSPC"])`. Its `seid` is that of the trust that runs the fund, not of the fund, and it is empty for an index.
 
 ## Columns
 

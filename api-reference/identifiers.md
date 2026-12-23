@@ -6,7 +6,7 @@ description: >-
 # Company Identifiers
 
 {% hint style="info" %}
-These functions come with version 0.3.0. Check yours with `sovai.__version__`.
+These functions need version 0.3.0. Check yours with `sovai.__version__`.
 {% endhint %}
 
 [SEID](../get-started/seid.md) is SovAI's permanent ID for one organisation. These functions turn any identifier into a SEID, look an

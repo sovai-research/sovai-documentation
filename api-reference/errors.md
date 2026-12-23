@@ -84,7 +84,7 @@ means that no rows match.
 class SovaiDataWarning(UserWarning)
 ```
 
-From version 0.3.0. The read was answered, but not exactly as asked: a ticker is unknown, has no rows, or was found under another ticker. To turn these into errors:
+From version 0.3.0. The read was answered, but not exactly as asked: a ticker is unknown, has no rows, or was found under another ticker; a date or a column was ignored; or the API sent a note, for example that a token without a subscription gets the free sample. The tools warn the same way when they leave a company or a column out. To turn these into errors:
 
 ```python
 # New in 0.3.0

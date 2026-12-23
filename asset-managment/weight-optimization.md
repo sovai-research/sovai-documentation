@@ -20,51 +20,66 @@ description: >-
 * Correlation and clustering analysis
 * Daily weight tracking
 
-{% hint style="warning" %}
-**Version 0.2.88 needs an older cvxpy.** A fresh install brings one that does not work with it, and the module fails to load. Install it with `pip install "sovai[full]" "pandas<3" "cvxpy-base<1.7"`. Version 0.3.0 does not need this.
-{% endhint %}
-
 ### Usage
 
-To use the Weight Optimization module, you first need to prepare your dataset. Here's an example of how to set up and run the optimization:
+The input is a table of daily returns: one row a day, more than 342 of them, and one column a company, without gaps.
 
-<pre class="language-python"><code class="lang-python">import sovai as sov
+```python
+import sovai as sov
 
 # Authenticate
 sov.token_auth(token="your_authentication_token")
 
-# Prepare your data
-df_price = sov.data("market/closeadj", start_date="2021-01-01")
-df_mega = df_price.select_stocks("mega")
-df_returns = df_mega.calculate_returns().dropna(axis=1, how="any")
+# The 100 largest companies in the first week of 2021
+size = sov.data("ratios/normal", columns=["market_cap"], start_date="2021-01-01", end_date="2021-01-08")
+largest = size["market_cap"].groupby("ticker").first().nlargest(100).index.tolist()
 
-# Select the most uncorrelated stocks
-feature_importance = df_returns.importance()
-df_select = df_returns[feature_importance["feature"].head(25)]
+# Their daily returns, without the companies that have gaps
+df_price = sov.data("market/closeadj", tickers=largest, start_date="2021-01-01", end_date="2026-12-18")
+df_returns = df_price.calculate_returns().dropna(axis=1, how="any")
+
+# The 25 that moved least with the others in 2021, the year before the first test day
+importance = df_returns.loc[:"2021-12-31"].importance()
+df_select = df_returns[importance["feature"].tail(25)]
 
 # Run weight optimization
-<a data-footnote-ref href="#user-content-fn-1">portfolio</a> = df_select.weight_optimization()
-</code></pre>
+portfolio = df_select.weight_optimization()
+```
 
-If the solver finds no solution for your stocks and dates, `weight_optimization()` prints the error and returns `None`. Try other dates or fewer stocks.
+{% hint style="info" %}
+This page describes version 0.3.0. Older versions gave other weights and better-looking results: they chose the settings of each model by how it did over the whole history.
+In 0.2.88, `daily_weights` also had wrong dates. If you tested a strategy with it, test it again.
+{% endhint %}
+
+It returns the portfolios, or raises an error that says why. `n_jobs=-1` uses every core of your computer; without it, 2 processes work.
+
+### How it tests
+
+* Four portfolios: hierarchical risk parity (`HRP`), hierarchical equal risk contribution (`HERC`), nested clusters (`NCO`) and equal weights (`EQUAL`).
+* Each is fitted on 252 days and tested on the 90 days after them. Then both windows move on by 90 days. The settings are fixed.
+* **How the companies here were chosen:** by size in January 2021 and by the returns of 2021, so before the first test day. Two of the 100 are missing because they left the exchange and their prices end.
+  The figures below show what the module prints. They are no evidence of skill.
+* **Choose your companies the same way.** `select_stocks("mega")` takes the companies that are largest today, and so the winners. With those, equal weights reach a Sharpe ratio of 1.01 over the same days, not 0.50.
 
 ## Overall Portfolio Analysis
 
 ### **Sharpe Ratio Distribution**
 
-Shows the distribution of Sharpe ratios across different strategies, helping to understand the consistency of risk-adjusted returns.
+The spread of the Sharpe ratio when the test days are put together in many ways (combinatorial cross-validation). In most of those ways the model is also fitted on days after the test, so read it as a spread and not as a backtest.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-2">portfolio</a>.sharpe_plot
-</code></pre>
+```python
+portfolio.sharpe_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_1 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Cumulative Returns Plot**
 
-Displays the cumulative returns of all portfolio strategies over time, allowing for easy comparison of overall performance.
+The cumulative return of each portfolio over the test days, not compounded.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-3">portfolio</a>.return_plot
-</code></pre>
+```python
+portfolio.return_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_2 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -72,30 +87,41 @@ Displays the cumulative returns of all portfolio strategies over time, allowing 
 
 Illustrates the asset allocation of all strategies, allowing for a comparison of how different models allocate capital.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-4">portfolio</a>.composition_plot
-</code></pre>
+```python
+portfolio.composition_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_3 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Best Performing Model**
 
-Identifies the strategy that performed best according to the Sharpe ratio.
+The portfolio with the highest Sharpe ratio over the test days. It is known only afterwards.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-5">portfolio</a>.best_model
-</code></pre>
+```python
+portfolio.best_model
+```
 
 ```
-'NCO'
+'HERC'
 ```
 
 ### **Performance Summary**
 
-Provides a comprehensive summary of key performance metrics for all strategies, including returns, volatility, Sharpe ratio, and more.
+About 45 figures for each portfolio over the test days. Some of them:
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-6">portfolio</a>.performance_report
-</code></pre>
+```python
+portfolio.performance_report
+```
 
-<figure><img src="../.gitbook/assets/weight_optimization_4 (2).png" alt=""><figcaption></figcaption></figure>
+|                               |    HRP |   HERC |    NCO |  EQUAL |
+| ----------------------------- | -----: | -----: | -----: | -----: |
+| Annualized Mean               |  5.75% | 12.75% |  6.58% |  7.98% |
+| Annualized Standard Deviation | 14.19% | 21.19% | 14.16% | 16.01% |
+| CVaR at 95%                   |  1.95% |  3.00% |  1.84% |  2.16% |
+| MAX Drawdown                  | 19.27% | 37.00% | 19.24% | 17.27% |
+| Annualized Sharpe Ratio       |   0.41 |   0.60 |   0.46 |   0.50 |
+| Annualized Sortino Ratio      |   0.57 |   0.88 |   0.67 |   0.71 |
+| Number of Portfolios          |     14 |     14 |     14 |     14 |
 
 ## Model-Specific Analysis
 
@@ -103,28 +129,35 @@ The examples use the model `NCO`. The others are `HRP`, `HERC` and `EQUAL`.
 
 ### **Cumulative Returns**
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-7">portfolio</a>["NCO"].backtest_plot
-</code></pre>
+```python
+portfolio["NCO"].backtest_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_5 (2).png" alt=""><figcaption></figcaption></figure>
 
-Displays the cumulative returns of the specific model over the backtesting period.
+Each line is one way to put the test days together, as in the Sharpe ratio distribution above. For the plain walk-forward test use `portfolio.return_plot`.
 
 ### **Backtest Report**
 
-Detailed performance statistics from the backtesting period for the specific model.
+The figures of the performance summary for each of those lines, best first.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-8">portfolio</a>["NCO"].backtest_report
-</code></pre>
+```python
+portfolio["NCO"].backtest_report
+```
 
-<figure><img src="../.gitbook/assets/weight_optimization_6 (2).png" alt=""><figcaption></figcaption></figure>
+|         | Mean   | Annualized Mean | Annualized Standard Deviation |
+| ------- | -----: | --------------: | ----------------------------: |
+| path_20 | 0.053% |          13.36% |                        14.76% |
+| path_23 | 0.049% |          12.42% |                        14.36% |
+| path_10 | 0.047% |          11.79% |                        18.52% |
 
 ### **Rolling Sharpe Ratio**
 
 Visualizes how the Sharpe ratio of the model changes over time, indicating consistency of performance.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-9">portfolio</a>["NCO"].sharpe_rolling_plot
-</code></pre>
+```python
+portfolio["NCO"].sharpe_rolling_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_7 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -132,8 +165,9 @@ Visualizes how the Sharpe ratio of the model changes over time, indicating consi
 
 Illustrates the asset allocation for the specific model.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-10">portfolio</a>["NCO"].composition_plot
-</code></pre>
+```python
+portfolio["NCO"].composition_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_8 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -141,8 +175,9 @@ Illustrates the asset allocation for the specific model.
 
 Shows which assets contribute most to the portfolio's drawdowns, helping identify risk sources.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-11">portfolio</a>["NCO"].drawdown_contribution_plot
-</code></pre>
+```python
+portfolio["NCO"].drawdown_contribution_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_9 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -150,8 +185,9 @@ Shows which assets contribute most to the portfolio's drawdowns, helping identif
 
 Indicates which assets contribute most to the portfolio's Sharpe ratio, highlighting return drivers.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-12">portfolio</a>["NCO"].sharpe_contribution_plot
-</code></pre>
+```python
+portfolio["NCO"].sharpe_contribution_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_10 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -159,8 +195,9 @@ Indicates which assets contribute most to the portfolio's Sharpe ratio, highligh
 
 Displays the correlation structure of assets used in the model (not available for EQUAL).
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-13">portfolio</a>["NCO"].heatmap_plot
-</code></pre>
+```python
+portfolio["NCO"].heatmap_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_11 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -168,68 +205,47 @@ Displays the correlation structure of assets used in the model (not available fo
 
 Visualizes the hierarchical clustering of assets used in the model (not available for EQUAL).
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-14">portfolio</a>["NCO"].cluster_plot
-</code></pre>
+```python
+portfolio["NCO"].cluster_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_12 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Current Recommended Allocation**
 
-Provides the model's most recent recommended asset allocation.
+The weights for tomorrow, fitted on the last 252 days. The first ten of 25:
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-15">portfolio</a>["NCO"].recommended_allocation
-</code></pre>
+```python
+portfolio["NCO"].recommended_allocation
+```
 
-<figure><img src="../.gitbook/assets/weight_optimization_13 (2).png" alt=""><figcaption></figcaption></figure>
+|            |    VZ |   AMT |   DHR |  NFLX |   NVO |   SNY |   NKE |    TM |  TSLA |   IBM |
+| ---------- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
+| 2026-12-18 | 0.064 | 0.030 | 0.044 | 0.016 | 0.010 | 0.066 | 0.000 | 0.046 | 0.093 | 0.010 |
 
 ### **Sharpe Ratio Distribution**
 
-Shows the distribution of Sharpe ratio helping to understand the consistency of risk-adjusted returns.
+The same spread for one model.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-16">portfolio</a>["NCO"].recommended_allocation
-</code></pre>
+```python
+portfolio["NCO"].sharpe_dist_plot
+```
 
 <figure><img src="../.gitbook/assets/weight_optimization_14 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Daily Weights**
 
-Shows how the model's asset allocation changes day-by-day over the backtesting period.
+The weights of each test day, fitted on the 252 days before its period of 90 days. Days that have passed do not change when new ones come in. The first five of 25 columns:
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-17">portfolio</a>["NCO"].daily_weights
-</code></pre>
+```python
+portfolio["NCO"].daily_weights
+```
 
-<figure><img src="../.gitbook/assets/weight_optimization_15 (2).png" alt=""><figcaption></figcaption></figure>
-
-[^1]: class module
-
-[^2]: class module
-
-[^3]: class module
-
-[^4]: class module
-
-[^5]: class module
-
-[^6]: class module
-
-[^7]: class module
-
-[^8]: class module
-
-[^9]: class module
-
-[^10]: class module
-
-[^11]: class module
-
-[^12]: class module
-
-[^13]: class module
-
-[^14]: class module
-
-[^15]: class module
-
-[^16]: class module
-
-[^17]: class module
+| date       |    VZ |   AMT |   DHR |  NFLX |   NVO |
+| ---------- | ----: | ----: | ----: | ----: | ----: |
+| 2022-01-04 | 0.078 | 0.090 | 0.033 | 0.012 | 0.025 |
+| …          |       |       |       |       |       |
+| 2022-05-12 | 0.078 | 0.090 | 0.033 | 0.012 | 0.025 |
+| 2022-05-13 | 0.063 | 0.068 | 0.025 | 0.003 | 0.027 |
+| …          |       |       |       |       |       |
+| 2026-12-18 | 0.078 | 0.066 | 0.018 | 0.031 | 0.005 |

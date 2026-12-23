@@ -1,10 +1,6 @@
 # API Overview
 
-Complete API reference for the SovAI Python SDK, auto-generated from source code.
-
-This section contains auto-generated API documentation for the `sovai` Python SDK.
-
-Every public function, class, and module is documented with its signature, parameters, return types, and docstring.
+Every public function of the `sovai` package, with its arguments and what it returns. The pages describe version 0.3.0. `sov.data()`, the company identifiers and the sign-in come with `pip install sovai`; plots, reports, tools and the methods on tables need `sovai[full]`.
 
 ## Core API
 
@@ -12,11 +8,11 @@ Every public function, class, and module is documented with its signature, param
 | --------------------------------------------------------------- | --------------------------------------- |
 | [`sov.data()`](data.md)       | Read any of the served datasets         |
 | [`sov.datasets()`, `sov.schema()`](sovai.md) | List the datasets and their columns |
-| [`sov.seid()`, `sov.entities()`](identifiers.md) | Look companies up (from 0.3.0) |
+| [`sov.seid()`, `sov.entities()`](identifiers.md) | Look companies up |
 | [`sov.plot()`](plots.md)      | Generate pre-built visualizations       |
 | [`sov.report()`](reports.md)  | Generate analytical reports             |
 | [`sov.compute()`](compute.md) | Run computations on data                |
-| [`sov.explain()`](tools.md)   | AI-powered chart and table explanations |
+| [`sov.explain()`](tools.md)   | Experimental: a language model explains a chart or a table, with your own key |
 
 ## Authentication
 

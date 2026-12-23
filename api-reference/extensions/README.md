@@ -9,7 +9,7 @@ DataFrame extensions for analytics, feature engineering, and signal evaluation.
 * [Anomalies](anomalies.md) — API reference for sovai.extensions.anomalies
 * [Ask Df Llm](ask-df-llm.md) — API reference for sovai.extensions.ask\_df\_llm
 * [Change Point Generator](change-point-generator.md) — API reference for sovai.extensions.change\_point\_generator
-* [Chart Explainer](chart-explainer.md) — Chart Explanation Module using Gemini via Ephemeral Token Broker
+* [Chart Explainer](chart-explainer.md) — Chart Explanation Module using Gemini
 * [Clustering](clustering.md) — API reference for sovai.extensions.clustering
 * [Core Kshape](core-kshape.md) — API reference for sovai.extensions.core\_kshape
 * [Cusum](cusum.md) — API reference for sovai.extensions.cusum
@@ -30,6 +30,6 @@ DataFrame extensions for analytics, feature engineering, and signal evaluation.
 * [Shapley Global Importance](shapley-global-importance.md) — API reference for sovai.extensions.shapley\_global\_importance
 * [Shapley Importance](shapley-importance.md) — API reference for sovai.extensions.shapley\_importance
 * [Signal Evaluation](signal-evaluation.md) — API reference for sovai.extensions.signal\_evaluation
-* [Table Explainer](table-explainer.md) — Table Explanation Module using Gemini via Ephemeral Token Broker
+* [Table Explainer](table-explainer.md) — Table Explanation Module using Gemini
 * [Technical Indicators](technical-indicators.md) — API reference for sovai.extensions.technical\_indicators
 * [Time Decomposition](time-decomposition.md) — API reference for sovai.extensions.time\_decomposition

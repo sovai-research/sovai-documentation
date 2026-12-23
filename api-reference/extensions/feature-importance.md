@@ -6,19 +6,23 @@ API reference for sovai.extensions.feature\_importance
 
 ## Functions
 
-### `random_projection_importance()`
+### `correlation_importance()`
 
 ```python
-def random_projection_importance(df_filled, n_components = 100)
+def correlation_importance(df)
 ```
+
+The mean squared correlation of each feature with the others: 1 when they all move together. This is the default of `importance()`.
 
 ***
 
 ### `fast_nonlinear_diverse_selector()`
 
 ```python
-def fast_nonlinear_diverse_selector(df_valid, n_components = 100, gamma = 1.0)
+def fast_nonlinear_diverse_selector(df_valid, n_components = 100, gamma = None)
 ```
+
+The share of each feature that waves of the main directions keep: like `truncated_svd_selector()`, with relations that are not straight lines.
 
 ***
 
@@ -28,6 +32,8 @@ def fast_nonlinear_diverse_selector(df_valid, n_components = 100, gamma = 1.0)
 def fast_ica_selector(df_filled, n_components = 20)
 ```
 
+The share of each feature that the one independent signal it follows most explains.
+
 ***
 
 ### `truncated_svd_selector()`
@@ -36,13 +42,7 @@ def fast_ica_selector(df_filled, n_components = 20)
 def truncated_svd_selector(df_filled, n_components = 20)
 ```
 
-***
-
-### `sparse_random_projection_selector()`
-
-```python
-def sparse_random_projection_selector(df_returns, n_components = 30)
-```
+The share of each feature that the main directions of the table keep.
 
 ***
 

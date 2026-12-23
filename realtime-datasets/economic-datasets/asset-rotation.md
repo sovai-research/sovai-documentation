@@ -58,6 +58,16 @@ import sovai as sov
 df_allocate = sov.data("allocation/all")
 ```
 
+#### Forecasts Only
+
+The 96 months after the newest month in `macro/features`. `allocation/past` gives the months before.
+
+```python
+# New in 0.3.0
+import sovai as sov 
+df_forecast = sov.data("allocation/future")
+```
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->
@@ -73,7 +83,7 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 #### Line Plot
 
-In-sample and forecast weights over time
+The weights over time. The chart opens on the forecast, which is dashed; the menu shows the past.
 
 ```python
 import sovai as sov 
@@ -84,7 +94,7 @@ sov.plot("allocation", "line")
 
 #### Stacked Plot
 
-In-sample and forecast weights over time, stacked
+In-sample and forecast weights over time, stacked. The forecast is paler.
 
 ```python
 import sovai as sov 

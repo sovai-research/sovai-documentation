@@ -9,8 +9,10 @@ API reference for sovai.get\_tools
 ### `sec_search()`
 
 ```python
-def sec_search(search = 'CFO Resgination')
+def sec_search(search: str = 'CFO Resignation')
 ```
+
+Searches the full text of SEC filings, in a notebook form with dates and filing types.
 
 ***
 
@@ -20,6 +22,8 @@ def sec_search(search = 'CFO Resgination')
 def sec_filing(ticker = 'AAPL', form = '10-Q', date_input = '2023-Q3', verbose = False)
 ```
 
+Opens one SEC filing of a company, section by section. `form` is `"10-Q"`, `"10-K"` or `"8-K"`. `date_input` is a quarter, `"2023-Q3"`, or a date, `"2022-06-06"`.
+
 ***
 
 ### `code()`
@@ -28,11 +32,13 @@ def sec_filing(ticker = 'AAPL', form = '10-Q', date_input = '2023-Q3', verbose =
 def code(prompt = 'get bankruptcy data for Tesla', verbose = False, run = False)
 ```
 
+**Experimental.** Turns a question into a `sov.data()` call; `run=True` also runs it. A language model on our server writes the call. The server is not always there, and then an error says so (checked on December 23, 2026: it did not answer).
+
 ***
 
 ### `sec_graph()`
 
-Uses OpenAI with your own key: set the environment variable `OPENAI_API_KEY`.
+**Experimental:** a language model reads the filing. Uses OpenAI with your own key: set the environment variable `OPENAI_API_KEY`.
 
 ```python
 def sec_graph(

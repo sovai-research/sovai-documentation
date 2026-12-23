@@ -14,14 +14,6 @@ def hash_dataframe(df)
 
 ***
 
-### `nowcast_data_cached()`
-
-```python
-def nowcast_data_cached(df_hash, selected_tickers_hash, selected_feature)
-```
-
-***
-
 ### `nowcast_data_source()`
 
 ```python

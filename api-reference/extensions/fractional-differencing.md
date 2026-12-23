@@ -6,16 +6,6 @@ API reference for sovai.extensions.fractional\_differencing
 
 ## Functions
 
-### `frac_weights_5()`
-
-```python
-def frac_weights_5(d: float, m: int) -> np.ndarray
-```
-
-**Returns:** `np.ndarray`
-
-***
-
 ### `fractional_diff()`
 
 ```python

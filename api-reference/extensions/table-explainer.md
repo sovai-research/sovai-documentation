@@ -1,45 +1,19 @@
 # Table Explainer
 
 {% hint style="info" %}
-The explanations come from Google Gemini. In 0.2.88 they no longer work, because the service that handed out access is gone. From version 0.3.0 they use your own key: set the environment variable `GEMINI_API_KEY`. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
+The explanations come from Google Gemini. They use your own key: set the environment variable `GEMINI_API_KEY`. This is experimental: a language model writes what they say. In 0.2.88 they no longer work, because the service that handed out access is gone. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
 {% endhint %}
 
 
-Table Explanation Module using Gemini via Ephemeral Token Broker
+Table Explanation Module using Gemini
 
 **Module:** `sovai.extensions.table_explainer`
 
-Table Explanation Module using Gemini via Ephemeral Token Broker
+Table Explanation Module using Gemini
 
-This module provides functionality to automatically explain table data using Google's Gemini model through a secure ephemeral token broker. It integrates with the existing chart explanation caching system.
+This module provides functionality to automatically explain table data using Google's Gemini model. It integrates with the existing chart explanation caching system.
 
 ## Functions
-
-### `explain_table_async()`
-
-```python
-def explain_table_async(
-    table_data: pd.DataFrame,
-    table_metadata: Dict[str, Any],
-    ephemeral_token: str,
-) -> str
-```
-
-Use Gemini to explain the table using metadata.
-
-**Parameters**
-
-| Parameter         | Type             | Description                                                     |
-| ----------------- | ---------------- | --------------------------------------------------------------- |
-| `table_data`      | `pd.DataFrame`   | pd.DataFrame The table data to explain                          |
-| `table_metadata`  | `Dict[str, Any]` | dict Table metadata including title, description, and key stats |
-| `ephemeral_token` | `str`            | str Ephemeral token for Gemini API                              |
-
-**Returns**
-
-str : Markdown explanation of the table
-
-***
 
 ### `explain_table()`
 

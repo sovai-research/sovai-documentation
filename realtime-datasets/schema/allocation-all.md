@@ -67,7 +67,7 @@ None. These are figures for the whole economy or for asset classes, so there is 
 * The target for a row is the return in the month that ends on its `date`, so a past row does not predict the month that follows it.
 * Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.
 * The method spreads the weights: every asset always gets some weight, and no weight can reach 1.
-* `allocation/past` and `allocation/future` are other names for this same table. They do not cut it at today's date.
+* From version 0.3.0 of the package, `sov.data("allocation/past")` gives the observed months and `sov.data("allocation/future")` the 96 forecast months. In 0.2.88 both give the whole table.
 
 ## Columns
 

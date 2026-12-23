@@ -1,8 +1,7 @@
 ---
 icon: chart-mixed
 description: >-
-  This module provides functionality for nowcasting financial data using a
-  Multi-Frequency Long-term and Event-based forecasting method.
+  A weekly forecast of one figure, company by company.
 ---
 
 # Nowcasting Series
@@ -11,11 +10,13 @@ description: >-
 
 ## Nowcasting Module
 
-This module demonstrates how to use the `sovai` library for nowcasting financial data, particularly focusing on accounting data for mega-cap stocks.
+`nowcast_data()` fits a model to the history of one figure of each company and returns that history together with a weekly forecast.
 
 {% hint style="warning" %}
-**`nowcast_data` does not work with pandas 3 yet**, neither in 0.2.88 nor in 0.3.0. Install it with `pip install "sovai[full]" "pandas<3"`.
+This looks at all rows you pass, later dates included, so old values change when new dates come in. For a backtest pass only the rows known on the day. The values for old dates are the model's fit, not forecasts that were made then.
 {% endhint %}
+
+It works with pandas 2 and 3 from version 0.3.0; 0.2.88 needs `pip install "sovai[full]" "pandas<3"`.
 
 ### Setup
 
@@ -41,7 +42,7 @@ df_accounting.query("ticker == 'AAPL'").nowcast_data("accounts_receivable")
 
 #### For All Stocks
 
-To perform nowcasting for all stocks in the dataset:
+For every company in the table. This is slow, several seconds for each company:
 
 ```python
 df_accounting.nowcast_data("accounts_receivable")
@@ -49,7 +50,7 @@ df_accounting.nowcast_data("accounts_receivable")
 
 ### Visualization
 
-To create a plot of the nowcasted data:
+A dashboard with the history and the forecast. It runs until you stop it:
 
 ```python
 df_accounting.nowcast_plot("total_revenue")
@@ -59,8 +60,5 @@ df_accounting.nowcast_plot("total_revenue")
 
 ### Notes
 
-* The `sovai` library provides methods for data retrieval, stock selection, and nowcasting.
-* `nowcast_data` returns the nowcast of one column, `nowcast_plot` draws it.
-* Make sure you have the necessary permissions and a valid token to access the `sovai` library and its data.
-
-This notebook demonstrates a streamlined approach to nowcasting financial data using the `sovai` library, allowing for quick analysis of accounting metrics for mega-cap stocks.
+* `nowcast_data` returns a table with `ticker`, `date` and `nowcast`; `nowcast_plot` draws it.
+* To see how good the forecasts are for your figure, cut the table at a date in the past and compare the forecast with what came.

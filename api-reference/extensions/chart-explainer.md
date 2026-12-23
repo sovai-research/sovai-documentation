@@ -1,17 +1,17 @@
 # Chart Explainer
 
 {% hint style="info" %}
-The explanations come from Google Gemini. In 0.2.88 they no longer work, because the service that handed out access is gone. From version 0.3.0 they use your own key: set the environment variable `GEMINI_API_KEY`. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
+The explanations come from Google Gemini. They use your own key: set the environment variable `GEMINI_API_KEY`. This is experimental: a language model writes what they say. In 0.2.88 they no longer work, because the service that handed out access is gone. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
 {% endhint %}
 
 
-Chart Explanation Module using Gemini via Ephemeral Token Broker
+Chart Explanation Module using Gemini
 
 **Module:** `sovai.extensions.chart_explainer`
 
-Chart Explanation Module using Gemini via Ephemeral Token Broker
+Chart Explanation Module using Gemini
 
-This module provides functionality to automatically explain chart metadata using Google's Gemini model through a secure ephemeral token broker.
+This module provides functionality to automatically explain chart metadata using Google's Gemini model.
 
 ## Functions
 
@@ -107,58 +107,6 @@ List all available plots for a given category.
 **Returns**
 
 list : List of plot names
-
-***
-
-### `get_ephemeral_token()`
-
-```python
-def get_ephemeral_token(
-    sovai_token: str = SOVAI_TOKEN,
-    broker_url: str = BROKER_URL,
-) -> Optional[str]
-```
-
-Get ephemeral token from the broker using Sovai key.
-
-**Parameters**
-
-| Parameter     | Type  | Description                        |
-| ------------- | ----- | ---------------------------------- |
-| `sovai_token` | `str` | str The Sovai authentication token |
-| `broker_url`  | `str` | str The broker endpoint URL        |
-
-**Returns**
-
-str or None : Ephemeral token if successful, None otherwise
-
-***
-
-### `explain_chart_async()`
-
-```python
-def explain_chart_async(
-    chart_card: Dict[str, Any],
-    key_stats: Dict[str, Any],
-    description: str,
-    ephemeral_token: str,
-) -> str
-```
-
-Use Gemini to explain the chart using metadata.
-
-**Parameters**
-
-| Parameter         | Type             | Description                                            |
-| ----------------- | ---------------- | ------------------------------------------------------ |
-| `chart_card`      | `Dict[str, Any]` | dict Chart metadata including title, axes, series info |
-| `key_stats`       | `Dict[str, Any]` | dict Key statistics from the chart                     |
-| `description`     | `str`            | str Chart description                                  |
-| `ephemeral_token` | `str`            | str Ephemeral token for Gemini API                     |
-
-**Returns**
-
-str : Markdown explanation of the chart
 
 ***
 

@@ -21,21 +21,34 @@ description: >-
 
 ### Usage
 
-To use the Signal Evaluator, you first need to prepare your signal data. The module expects a DataFrame containing your signal values. Once you have your data ready, you can initialize the Signal Evaluator as follows:
-
-<pre class="language-python"><code class="lang-python">import sovai as sov
+```python
+import sovai as sov
 
 # Authenticate
 sov.token_auth(token="your_authentication_token")
 
-# Prepare your signal data: one column, indexed by ticker and date
-df_signal = sov.data("factors/comprehensive", columns=["business_risk"], start_date="2015-01-01").select_stocks("mega")
+# The 100 largest companies in the first week of 2010, those bought or failed since included
+size = sov.data("ratios/normal", columns=["market_cap"], start_date="2010-01-01", end_date="2010-01-08")
+largest = size["market_cap"].groupby("ticker").first().nlargest(100).index.tolist()
+
+# One column, indexed by ticker and date, on a scale from 0 to 100
+df_signal = sov.data("factors/comprehensive", tickers=largest, columns=["business_risk"],
+                     start_date="2010-01-01", end_date="2020-12-31")
 
 # Initialize the Signal Evaluator
-<a data-footnote-ref href="#user-content-fn-1">evaluator</a> = df_signal.signal_evaluator()
-</code></pre>
+evaluator = df_signal.signal_evaluator()
+```
 
-Give it several years of history. With data from 2023 only, the stress plot and the drawdown table fail.
+* **The signal** is the first column, one date a week, on a scale from 0 to 100. For any other scale use `(frame.percentile() * 100).signal_evaluator()`.
+* **The portfolio** buys the companies at 90 and above and sells short those at 10 and below, all with the same weight. A position starts the week after its signal and is held for four weeks.
+  The first ones start in the fifth week. Costs are not taken off.
+* **How the companies here were chosen:** by size in January 2010. The figures below show what the module prints. They are no evidence of skill: this signal loses money.
+* **Choose your companies the same way.** `select_stocks("mega")` takes the companies that are largest today, for all years. That picks the winners afterwards.
+
+{% hint style="info" %}
+This page describes version 0.3.0. Results of older versions were wrong in several places, among them the maximum drawdown, the turnover and the profit of short trades. Run them again.
+It also works on a short history now. A plot that needs more says which dates are missing.
+{% endhint %}
 
 ## Available Analyses and Visualizations
 
@@ -43,23 +56,25 @@ Give it several years of history. With data from 2023 only, the stress plot and 
 
 This visualization helps in understanding the overall effectiveness of the signal and its risk-adjusted performance over time.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-2">evaluator</a>.performance_plot
-</code></pre>
+```python
+evaluator.performance_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_1 (2).png" alt=""><figcaption></figcaption></figure>
 
 This plot provides a comprehensive view of the signal's performance over time. It includes:
 
 * Cumulative returns of the strategy
-* A 95% confidence interval based on random simulations
+* A 98% band from 1,000 random portfolios: one in a hundred ends above it and one in a hundred below
 * A rolling Sharpe ratio on a secondary y-axis
 
 ### Signal Decile Plot
 
-This helps in understanding how different levels of the signal correspond to future returns, providing insights into the signal's predictive power across its range.
+How companies did at each level of the signal, from the lowest tenth to the highest.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-3">evaluator</a>.signal_decile_plot
-</code></pre>
+```python
+evaluator.signal_decile_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_2 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -70,8 +85,9 @@ This plot breaks down the signal's performance by strength, showing:
 
 ### Stress Test Plot
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-4">evaluator</a>.stress_plot
-</code></pre>
+```python
+evaluator.stress_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_3 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -83,8 +99,9 @@ This visualization shows how the signal performs during various historical marke
 
 ### Drawdown Plot
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-5">evaluator</a>.drawdown_plot
-</code></pre>
+```python
+evaluator.drawdown_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_4 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -98,8 +115,9 @@ This plot visualizes the drawdowns of the strategy over time, helping to underst
 
 This plot helps in understanding the risk profile of the strategy and the likelihood of extreme returns.
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-6">evaluator</a>.distribution_plot
-</code></pre>
+```python
+evaluator.distribution_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_5 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -112,8 +130,9 @@ This histogram shows the distribution of strategy returns, typically including:
 
 ### Returns Heatmap
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-7">evaluator</a>.returns_heatmap_plot
-</code></pre>
+```python
+evaluator.returns_heatmap_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_6 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -125,8 +144,9 @@ This heatmap displays strategy returns across different months and years, useful
 
 ### Signal Autocorrelation Plot
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-8">evaluator</a>.signal_correlation_plot
-</code></pre>
+```python
+evaluator.signal_correlation_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_7 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -138,12 +158,13 @@ This plot shows the autocorrelation of the signal over time, providing insights 
 
 ### Portfolio Turnover Plot
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-9">evaluator</a>.turnover_plot
-</code></pre>
+```python
+evaluator.turnover_plot
+```
 
 <figure><img src="../.gitbook/assets/signal_evaluation_8 (2).png" alt=""><figcaption></figcaption></figure>
 
-This visualization depicts portfolio turnover over time, separated into long and short positions. It helps in assessing:
+The share of the portfolio replaced at each date, for long and short positions. It helps in assessing:
 
 * Trading costs
 * Strategy stability
@@ -151,34 +172,43 @@ This visualization depicts portfolio turnover over time, separated into long and
 
 ### Performance Statistics Table
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-10">evaluator</a>.performance_table
-</code></pre>
+```python
+evaluator.performance_table
+```
 
-<figure><img src="../.gitbook/assets/signal_evaluation_9 (2).png" alt=""><figcaption></figcaption></figure>
+|                             | All trades | Short trades | Long trades |
+| --------------------------- | ---------: | -----------: | ----------: |
+| Total number of round trips |      2,556 |        1,807 |         749 |
+| Percent profitable          |     47.50% |       44.33% |      55.14% |
+| Profit factor               |      0.898 |        0.804 |       1.230 |
+| Avg. winning trade          |      $0.05 |        $0.06 |       $0.05 |
+| Avg. losing trade           |     $-0.05 |       $-0.06 |      $-0.05 |
 
-<figure><img src="../.gitbook/assets/signal_evaluation_10 (2).png" alt=""><figcaption></figcaption></figure>
+Two tables: the trades, and what they earned in all and on average.
 
-This comprehensive table presents key performance statistics, including:
+### Drawdown Analysis Table
 
-* Annualized returns
-* Sharpe ratio
-* Sortino ratio
-* Maximum drawdown
-* Calmar ratio
-* Other relevant performance indicators
+```python
+evaluator.drawdown_table
+```
 
-#### 10. Drawdown Analysis Table
+| Worst drawdowns | Peak date  | Valley date | Recovery date | Weeks |
+| --------------- | ---------- | ----------- | ------------- | ----: |
+| 48.59%          | 2010-05-07 | 2020-01-17  | Not Recovered |       |
+| 1.83%           | 2010-01-29 | 2010-02-19  | 2010-03-19    |     7 |
+| 1.22%           | 2010-04-09 | 2010-04-23  | 2010-05-07    |     4 |
+| 0.23%           | 2010-03-26 | 2010-04-02  | 2010-04-09    |     2 |
 
-<pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-11">evaluator</a>.drawdown_table
-</code></pre>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_11 (2).png" alt=""><figcaption></figcaption></figure>
-
-This table provides detailed information about the worst drawdown periods, including:
-
-* Drawdown magnitude
-* Duration of drawdowns
-* Recovery times
+|                      |    All |
+| -------------------- | -----: |
+| Annual return        | -0.054 |
+| Annual volatility    |  0.156 |
+| Sharpe ratio         | -0.281 |
+| Sortino ratio        | -0.399 |
+| Max drawdown         |  0.486 |
+| Calmar ratio         | -0.112 |
+| Weekly value at risk | -0.031 |
+| Weekly turnover      |  0.097 |
 
 ### Other Core Attributes
 
@@ -192,25 +222,3 @@ The Signal Evaluator also provides access to several core attributes for further
 6. `evaluator.resampled_returns`: Returns resampled to match rebalancing frequency
 7. `evaluator.portfolio_returns`: Aggregate portfolio returns
 8. `evaluator.cumulative_returns`: Cumulative performance of the portfolio
-
-[^1]: Class Module
-
-[^2]: <mark style="color:blue;">class module</mark>
-
-[^3]: class module
-
-[^4]: class module
-
-[^5]: class module
-
-[^6]: class module
-
-[^7]: class module
-
-[^8]: class module
-
-[^9]: class module
-
-[^10]: class module
-
-[^11]: class module

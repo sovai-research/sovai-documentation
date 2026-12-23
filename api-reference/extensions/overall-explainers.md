@@ -1,7 +1,7 @@
 # Overall Explainers
 
 {% hint style="info" %}
-The explanations come from Google Gemini. In 0.2.88 they no longer work, because the service that handed out access is gone. From version 0.3.0 they use your own key: set the environment variable `GEMINI_API_KEY`. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
+The explanations come from Google Gemini. They use your own key: set the environment variable `GEMINI_API_KEY`. This is experimental: a language model writes what they say. In 0.2.88 they no longer work, because the service that handed out access is gone. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
 {% endhint %}
 
 
@@ -14,32 +14,6 @@ Overall Explainers Module
 This module provides functionality to generate comprehensive explanations across multiple charts and analyses within a category. It leverages the hierarchical caching system from chart\_explainer to aggregate data and explanations for holistic insights. Now includes support for table explanations.
 
 ## Functions
-
-### `generate_overall_explanation_async()`
-
-```python
-def generate_overall_explanation_async(
-    category: str,
-    cached_data: Dict[str, Any],
-    ephemeral_token: str,
-) -> str
-```
-
-Generate an overall explanation using Gemini AI.
-
-**Parameters**
-
-| Parameter         | Type             | Description                                              |
-| ----------------- | ---------------- | -------------------------------------------------------- |
-| `category`        | `str`            | str The category to explain (e.g., "signal\_evaluation") |
-| `cached_data`     | `Dict[str, Any]` | dict Hierarchical cached data and explanations           |
-| `ephemeral_token` | `str`            | str Ephemeral token for Gemini API                       |
-
-**Returns**
-
-str : Comprehensive overall explanation
-
-***
 
 ### `explain_overall()`
 

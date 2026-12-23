@@ -12,7 +12,7 @@ description: >-
 ### Key Features
 
 1. Multiple anomaly detection methods:
-   * Global anomalies: Identify outliers considering the entire dataset
+   * Global anomalies: how far a value is from the middle of all values
    * Local anomalies: Detect outliers within local neighborhoods
    * Cluster anomalies: Find anomalies considering multi-dimensional data structure
 2. Anomaly scoring: Compute anomaly scores for each data point
@@ -23,14 +23,20 @@ description: >-
 Load the accounting factors data:
 
 ```python
-import pandas as pd
+import sovai as sov
 
-df_factors = sov.data("factors/accounting", purge_cache=True)
-df_last_3_years = df_factors.loc[(slice(None), slice(pd.Timestamp.now() - pd.DateOffset(years=3), None)), :]
-df_last_3_years = df_last_3_years.percentile()
+sov.token_auth(token="your_token_here")
+df_factors = sov.data("factors/accounting", start_date="2024-01-01")
+
+# Each value's rank among all companies of the same date
+df_last_3_years = df_factors.percentile()
 ```
 
 ### Anomaly Detection
+
+This looks at all rows you pass, later dates included, so old values change when new dates come in. For a backtest pass only the rows known on the day.
+
+Each call takes the company you name and those most like it. A score near 1 is the most unusual. `global` and `local` take `n_jobs=-1` to use every core.
 
 #### Compute Anomaly Scores
 
@@ -53,7 +59,17 @@ df_local = df_last_3_years.anomalies("local", ticker="NVDA")
 df_global = df_last_3_years.anomalies("global", ticker="NVDA")
 ```
 
-<figure><img src="../.gitbook/assets/anomaly_detection_3 (3).png" alt=""><figcaption></figcaption></figure>
+```python
+df_global.ticker("NVDA").tail(3)[["profitability", "value", "solvency", "cash_flow", "illiquidity", "anomaly_score"]]
+```
+
+| ticker | date       | profitability | value | solvency | cash_flow | illiquidity | anomaly_score |
+| ------ | ---------- | ------------: | ----: | -------: | --------: | ----------: | ------------: |
+| NVDA   | 2026-12-04 |         0.604 | 0.253 |    0.360 |     0.338 |       0.287 |         0.487 |
+| NVDA   | 2026-12-11 |         0.628 | 0.368 |    0.361 |     0.529 |       0.565 |         0.506 |
+| NVDA   | 2026-12-18 |         0.604 | 0.305 |    0.361 |     0.529 |       0.479 |         0.483 |
+
+A usual value scores about 0.5.
 
 #### Cluster Anomalies
 
@@ -65,7 +81,6 @@ df_cluster = df_last_3_years.anomalies("cluster", ticker="NVDA")
 
 ### Notes
 
-* The module uses the `sovai` library for data loading and processing. Ensure you have the necessary permissions and valid authentication token.
 * Anomaly detection methods can be applied to different time ranges and tickers. Adjust the parameters as needed for your analysis.
 * The module provides flexibility in analyzing anomalies at both the overall and feature level. Experiment with different combinations of methods for comprehensive insights.
 * When working with large datasets, be mindful of computational resources, especially when applying multiple anomaly detection methods or creating complex visualizations.

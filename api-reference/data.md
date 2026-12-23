@@ -18,7 +18,7 @@ month = sov.data("breakout", start_date="2026-11-01", end_date="2026-11-30")
 ```
 
 {% hint style="info" %}
-Lines marked **new** come with version 0.3.0. Check yours with `sovai.__version__`.
+This page describes version 0.3.0. Check yours with `sovai.__version__`. Lines marked **new** work differently, or not at all, in 0.2.88.
 {% endhint %}
 
 ## `data()`
@@ -52,16 +52,17 @@ def data(
 | Parameter | What it does |
 |---|---|
 | `endpoint` | The dataset, such as `"breakout"`. `sov.datasets()` lists them. |
-| `tickers` | One ticker, `"AAPL,MSFT"`, or a list. **New:** any case, and also CUSIP, ISIN, LEI, FIGI, ten-digit CIK and SEID. A ticker that a company no longer uses gives that company's rows from the time it did. |
-| `seids` | **New.** The same, by permanent company ID. It works on every dataset with a `seid` column and returns only rows about exactly these organisations; `tickers=` also returns the subsidiaries that a dataset files under a ticker. |
+| `tickers` | One ticker, `"AAPL,MSFT"`, or a list. **New:** any case, and also CUSIP, ISIN, LEI, FIGI, ten-digit CIK and SEID. A ticker that a company no longer uses gives the whole history of that company: `"FB"` gives the 3,668 rows of Meta in `market/prices` (0.2.88 gives none). `"ALL"` is Allstate; for every company leave `tickers` out. |
+| `seids` | **New.** The same, by permanent company ID. It works on every dataset with a `seid` column and returns every row about exactly these organisations, whatever ticker the row is filed under; `tickers=` also returns the subsidiaries that a dataset files under a ticker. |
 | `columns` | The columns to return. `ticker` and `date` come along; **new:** `seid` too. `sov.schema(endpoint)` lists them. |
-| `start_date`, `end_date` | First and last day, both included, as `"2024-01-31"`. |
+| `start_date`, `end_date` | First and last day, both included, as `"2024-01-31"`. **New:** a year or a month, `"2024"` or `"2024-03"`, means all of it. |
 | `use_polars` | Return a polars DataFrame. `ticker` and `date` are then ordinary columns. |
 | `full_history` | Every row there is. These are large downloads. |
 | `purge_cache` | Read again even when this exact call was answered recently. |
 | `by` | `by="seid"` reads `tickers` as companies in the tables that are stored by SEID (contracts, lobbying, patents, visas). **New:** use `seids=` instead. |
 | `version` | Leave out groups of columns: `"p72"` or `"sovai"`. |
-| `chart`, `plot`, `limit`, `frequency`, `source`, `params`, `body`, `parquet` | Passed to the API for the endpoints that support them. |
+| `limit` | Keep only the newest rows. **New:** on every dataset; before, it was ignored on most. |
+| `chart`, `plot`, `frequency`, `source`, `params`, `body`, `parquet` | Passed to the API for the endpoints that support them. |
 | `verbose` | Print each step. |
 
 **Returns.** A DataFrame indexed by `ticker` and `date`, or by `date` alone when a dataset has no tickers. An empty
@@ -72,7 +73,7 @@ most, and never across a new version of the data.
 
 **Raises.** `InvalidCredentialsError` without a valid token. `InvalidInputData` when there is no such dataset. **New:**
 `DataReadError` when the data exists but could not be downloaded; and a `SovaiDataWarning` when some companies had no rows, are unknown, or were
-found under another ticker. See [Error Classes](errors.md).
+found under another ticker, when an argument had no effect, or when the API sends a note with the answer. See [Error Classes](errors.md).
 
 ***
 
