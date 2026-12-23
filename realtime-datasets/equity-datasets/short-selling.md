@@ -35,13 +35,13 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 This dataset provides comprehensive information on short-selling activity for various stocks, including metrics on short interest, volume, and related indicators.&#x20;
 
-It offers investors and analysts insights into market sentiment, potential short squeezes, and overall risk assessment, enabling more informed decision-making in trading strategies and liquidity analysis.
+It offers investors and analysts insights into market sentiment and overall risk assessment, enabling more informed decision-making in trading strategies and liquidity analysis.
 
 ## Data Access
 
 ### Over-shorted Dataset
 
-The Over-Shorted dataset provides information on short interest and potentially over-shorted stocks, offering insights into short selling activity and related metrics.
+This dataset holds short interest, its share of the company, the days to cover, and a score that says whether a company is shorted more than usual for a company like this. The score describes, it does not predict. From 1999 to 2022 companies with a high score did slightly worse over the next 13 weeks, and the score found neither returns nor short squeezes better than volatility or last year's return did.
 
 #### Latest Data
 
@@ -98,7 +98,7 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Cases
 
-* Short Squeeze Analysis: Identify potentially over-shorted stocks that might be candidates for a short squeeze.
+* Crowded Shorts: Find heavily shorted stocks that would take many days to buy back, and stocks that are shorted more than usual for a company like them.
 * Risk Assessment: Evaluate the short interest in a stock as part of overall risk assessment.
 * Market Sentiment Analysis: Use short volume data to gauge market sentiment towards specific stocks.
 * Trading Strategy Development: Incorporate short selling data into quantitative trading strategies.
