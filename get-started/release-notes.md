@@ -43,6 +43,24 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one. Errors and t-statistics are now those of the regression; before, they were a rule of thumb.
 * **The factor regressions now use the last 156 weeks, three years.** Before, they used 36 weeks for up to 26 numbers, which left the loadings mostly noise. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
 
+### **Corrected history: Turing risk index**
+
+**Live since: 2026-12-23**
+
+The values of [`risks`](../realtime-datasets/schema/risks.md), `risks/market`, `risks/business` and `risks/politics` change on every date. Column names, types and dates stay the same.
+
+* **The scale uses the past alone.** Each row is placed on a scale made from the trend and range up to its own day. Before, the scale came from the whole history, so 1998 already knew 2008 and 2020. The late 1990s and the years 2001 and 2002 now score higher.
+* **A figure enters on the day it came out,** where an archive has that day, otherwise on its publisher's usual day. It stays until the next one. Before, the days between two releases already moved towards the next one.
+* **Five columns hold what had been posted by each day:** `ADS_BUSINESS_NEG`, `CFNAI_FNEG`, `WEI_NEG`, `CFSEC_NEG` and `GLOBAL_POLICY_UNC_M`. Their sources work out the whole past again at every release. Before, all of it was the latest version, which already knew what came later. The [column list](../realtime-datasets/schema/risks.md#before-you-use-it) has the day from which each one holds.
+* **The other columns still show today's revised figures.** A past row is not what a reader saw on that day.
+* **Blank instead of filler.** A column is blank until its input has five years of its own history. Before, its first value was repeated back to 1960.
+* **Two columns have ended** because their public files stopped: `NAIIM_NEG` is blank from 2026-08-29 and `AAII_NEG` from 2026-09-19.
+* **`CAPE` was wrong.** It is now built from the number Robert Shiller publishes.
+* **`MISERY_INDEX`** now adds inflation to unemployment. Before, it added the level of prices.
+* **The publisher's own headline number** replaces an average of several columns in the Federal Reserve and European Commission surveys, bond distress and several uncertainty indexes. You can check each one at its source.
+* **`CHINA_POLICY_UNC_M` is a different index,** because the old one stopped in May 2026.
+* **The recession and GARCH models** are fitted again each January on what was known by then. Before, they were fitted once on the whole history.
+
 ### **Corrected history: insider trading**
 
 **Live since: 2026-12-23**
