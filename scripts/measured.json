@@ -17318,6 +17318,10 @@
     [
      "date",
      "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "seid",
+     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -17329,6 +17333,8 @@
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 45801878,
+   "seid_share": 0.9999,
+   "seids": 18177,
    "tickers": 21098
   },
   "market/prices": {
@@ -17376,6 +17382,10 @@
     [
      "__index_level_0__",
      "Int64"
+    ],
+    [
+     "seid",
+     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -17387,6 +17397,8 @@
    "measured_on": "2026-12-23",
    "read_from": "file",
    "rows": 45801878,
+   "seid_share": 0.9999,
+   "seids": 18177,
    "tickers": 21098
   },
   "movies/boxoffice": {

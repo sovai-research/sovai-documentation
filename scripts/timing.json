@@ -631,6 +631,40 @@
    },
    "pointInTime": "Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.",
    "pointInTimeBasis": "tested on the served files"
+  },
+  "stock-prices": {
+   "endpoint": "market/prices",
+   "docs": "realtime-datasets/schema/market-prices",
+   "publicationLag": "1 day on a weekday, 3 over a weekend (five exports).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 1,
+    "max": 3
+   },
+   "exports": [
+    {
+     "newestRow": "2026-10-07",
+     "served": "2026-10-08"
+    },
+    {
+     "newestRow": "2026-10-12",
+     "served": "2026-10-13"
+    },
+    {
+     "newestRow": "2026-11-02",
+     "served": "2026-11-03"
+    },
+    {
+     "newestRow": "2026-11-24",
+     "served": "2026-11-25"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-21"
+    }
+   ],
+   "pointInTime": "Partly. `closeunadj` is the price as traded on the day, and later splits and dividends do not change it. All other prices and `volume` are adjusted again for the whole history after every split, and `closeadj` after every cash dividend and spinoff too. On a sample of trading days, 1.08% of the split-adjusted rows changed by more than 1% between 8 October and 21 December 2026, and 0.07% of the rows as traded.",
+   "pointInTimeBasis": "tested on the provider's files of 8 October and 21 December 2026; the lag from the exports of the price files"
   }
  }
 }
