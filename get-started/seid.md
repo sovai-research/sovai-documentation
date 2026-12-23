@@ -118,18 +118,18 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | Dataset | Rows with a SEID | Different SEIDs | How it is matched | Share of matches that are right |
 |---|--:|--:|---|---|
 | [Daily stock prices](../realtime-datasets/schema/market-prices.md) | 99.9% | 18,177 | from the ticker and date | not checked |
-| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 98.8% | 16,690 | from the ticker and date | not checked |
-| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 98.9% | 17,973 | from the ticker and date | not checked |
-| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 98.9% | 17,969 | from the ticker and date | not checked |
+| [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 99.9% | 17,711 | from the ticker and date | not checked |
+| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 99.9% | 18,177 | from the ticker and date | not checked |
+| [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 99.9% | 18,174 | from the ticker and date | not checked |
 | [Price breakout](../realtime-datasets/schema/breakout.md) | 99.8% | 5,348 | from the ticker and date | not checked |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 98.9% | 14,122 | from the ticker | not checked |
-| [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 98.9% | 17,973 | from the ticker and date | not checked |
-| [Insider trading](../realtime-datasets/schema/insider-trading.md) | 99.1% | 8,711 | from the ticker and date | not checked |
+| [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 100% | 17,681 | from the ticker and date | not checked |
+| [Insider trading](../realtime-datasets/schema/insider-trading.md) | 100% | 9,295 | from the ticker and date | not checked |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 99.5% | 4,033 | from the ticker and date | not checked |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 99.9% | 12,257 | from the ticker and date | not checked |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
 | [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026, against ticker history |
-| [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.2% | 3,621 | from the ticker and date, then Wikidata identifiers | not checked |
+| [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.4% | 3,633 | from the ticker and date, then Wikidata identifiers | not checked |
 | [Congressional trading](../realtime-datasets/schema/congress.md) | 99.3% | 4,299 | from the ticker | 96.7% of rows, against ticker history |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
@@ -137,8 +137,8 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Patent applications](../realtime-datasets/schema/patents-applications.md) | 98.7% | 388,884 | by organisation name | not checked |
 | [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.6% | 421,351 | by employer name | 98.0% (94.3 to 99.3) |
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | 97.3% (93.3 to 99.0) |
-| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 442 | by company name | 100% in the sample (97.5 to 100) |
-| [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.7% | 7,505 | by company name | not checked |
+| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 432 | by company name | 100% in the sample (97.5 to 100) |
+| [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.4% | 7,546 | by company name | not checked |
 | [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 293 | from the distributor's ticker | not checked |
 
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
@@ -150,7 +150,6 @@ checked yet.
 
 ## Known problems
 
-* **Some ticker dates are off.** Asked for a day between 2021-10-28 and June 2022, `sov.seid("FB", date=...)` names the wrong company instead of Meta. The company list has the right dates since 2026-12-23; the look-up does not use them yet.
 * **Old rows under a reused ticker.** In congressional trading and company news, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-23: for tickers that changed hands, 63.5% of congressional rows and 62.8% of news rows from the earlier period name the right company, against 99% or more in
   insider trading, bankruptcy and short selling.

@@ -2,6 +2,16 @@
 # page and guide it covers, and as a line under "Known limits" on the data sheet. When the repair
 # has been published, delete the entry and run scripts/gen_catalog_docs.py: it is gone everywhere.
 
+[[notice]] # delete when the factor regressions have been re-exported with the corrected method
+id = "old-factor-regressions"
+endpoints = '^factors/(coefficients|standard_errors|t_statistics)$'
+text = "**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`."
+
+[[notice]] # delete when the factor regressions have been re-exported with the corrected method
+id = "old-factor-fit"
+endpoints = '^factors/model_metrics$'
+text = "**Do not use: old method, will be replaced.** The column names in `factors/model_metrics` are right, but the values come from the same old fits as the factor loadings. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical."
+
 [[notice]] # delete when the company-news history has been rebuilt and re-exported
 id = "company-news-rebuild"
 endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
@@ -11,11 +21,6 @@ text = "**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical 
 id = "company-news-names"
 endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
 text = "**Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample."
-
-[[notice]] # delete when congressional_trading has been re-exported without the second copies of 2025
-id = "congress-twice"
-endpoints = '^congress$'
-text = "**657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count."
 
 [[notice]] # delete when the spending history has been rebuilt with every transaction
 id = "spending-incomplete"

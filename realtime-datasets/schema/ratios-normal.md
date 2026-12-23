@@ -16,8 +16,8 @@ One row per company and week: price, volume, market capitalisation and 88 ratios
 | **History** | 1998-01-02 to 2026-12-18 |
 | **Rows** | 9,515,654 |
 | **Tickers** | 21,098 |
-| **Companies and organisations (SEIDs)** | 17,973 |
-| **Rows with a SEID** | 98.9% |
+| **Companies and organisations (SEIDs)** | 18,177 |
+| **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
@@ -67,7 +67,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Do not compare companies, or build a signal, on the level of `closeadj`, `volume`, `earnings_per_share`, `eps_usd`, `eps_diluted` or `free_cashflow_ps`.** These six are adjusted for every later split, so that one company's history runs through. A low price or amount per share, or a high volume, can simply mean that the company split later. [`ratios/relative`](ratios-relative.md) ranks them as traded on the day.
 * `free_cashflow_ps` is on another basis for about ten companies whose ADS ratio the vendor restated (KZIA, CANF, FRSX, PPBT, CANG, SOS, BQ, XHG, LXEH and JZ, 261 filings).
 * **`volume` can be too high before October 2014.** At a spin-off or a special dividend in those years the price vendor raised the earlier volume of some companies: proven for 129 companies, typically by 1.2 times, at most 8.8 times (Abbott before 2013: 2.1 times). It is not yet taken out here.
-* **Rough where the amount per share is very small.** The vendor rounds amounts per share to a tenth of a cent after adjusting them for later splits. Where the adjusted amount is under two cents, `dividend_yield`, `dividend_payout_ratio`, `retention_ratio` and the earnings per share are rough: 21,474 rows with a dividend (0.7% of them, NVIDIA from 2013 to 2024 among them) and 60,586 rows with earnings (measured 2026-12-23). `equity_payout_yield` uses the dollars paid and has no such rounding.
+* **Rough where the amount per share is very small.** The vendor rounds amounts per share to a tenth of a cent after adjusting them for later splits. On 98.5% of the rows with a dividend, `dividend_yield` is within 1%. Where the adjusted dividend is under two cents it can be off by more than 2.5% (0.5% of those rows, 163 companies, NVIDIA before 2024 among them), under half a cent by more than 10% (0.04%, 20 companies, none after June 2019). `dividend_payout_ratio` and `retention_ratio` also divide by earnings per share, which are rounded the same way: on 60,586 rows the adjusted earnings per share are under two cents. `equity_payout_yield` uses the dollars paid and has no such rounding.
 * **Seven pairs say the same thing in another form. Count each once:** `price_to_book` = `market_to_book_ratio`; `days_inventory_outstanding` = 365 / `inventory_turnover`; `debt_to_capital` = x / (1 + x), where x is `debt_equity_ratio`; `cash_flow_to_debt_ratio` = 1 / `debt_cfo_ratio`; `interest_to_cfo_plus_interest_coverage` = 1 / (1 + `cash_flow_coverage_ratio`); `retention_ratio` = 1 - `dividend_payout_ratio`; `greenblatt_earnings_yield` = 1 / `enterprise_value_to_ebit`.
 * **You can check most of it yourself.** Adding up the last four quarters in `accounting/weekly` gives the year in the ratio within 1% for 92% of all rows: 99% of the rows that rest on a report during the year, and about two thirds of those that rest on an annual report (measured 2026-12-23). In the rest, the annual figure is not the sum of the four quarters, or a quarter is not stated.
 
