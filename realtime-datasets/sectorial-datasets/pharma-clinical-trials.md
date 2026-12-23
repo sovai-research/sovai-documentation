@@ -1,13 +1,17 @@
 ---
 description: >-
-  Clinical trials from ClinicalTrials.gov, linked to their sponsors and scored by
-  SovAI's models.
+  Clinical trials from ClinicalTrials.gov, linked to the companies that sponsor
+  them.
 icon: prescription
 ---
 
 # Pharma Clinical Trials
 
 <!-- BEGIN GENERATED: FACTS -->
+
+{% hint style="danger" %}
+**Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected.
+{% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
@@ -25,26 +29,17 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Clinical Trials Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Clinical%20Trials.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>ClinicalTrials.gov study records</td></tr><tr><td><strong>Models Used</strong></td><td>LightGBM</td></tr><tr><td><strong>Model Outputs</strong></td><td>Success prediction; Expected duration</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>ClinicalTrials.gov study records</td></tr><tr><td><strong>Models Used</strong></td><td>LightGBM</td></tr><tr><td><strong>Model Outputs</strong></td><td>Four score columns, not for use as forecasts</td></tr></tbody></table>
 
 ## Description
 
-One row per trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates and status), linked to the sponsor's ticker and SEID, with three model scores for success, market effect and duration.
+One row per trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates and status), linked to the sponsor's ticker and SEID.
 
-`success_prediction` ranks trials. Read it as a score, not as the chance that a trial succeeds. `clinical/predict` is a short name for the score columns of `clinical/trials`.
+Four columns hold model scores that have seen the outcome of the trials. Do not use them as forecasts: see the box at the top.
 
 ## Data Access
 
-#### Prediction Data:
-
-```python
-import sovai as sov
-df_clinical = sov.data("clinical/predict", full_history=True)
-```
-
-<figure><img src="../../.gitbook/assets/phrama_clinical_trials_1 (2).png" alt=""><figcaption></figcaption></figure>
-
-#### Description Data
+#### All Trials
 
 ```python
 import sovai as sov
@@ -61,7 +56,7 @@ You can also retrieve data for specific tickers. For example:
 
 ```python
 import sovai as sov
-df_pfizer = sov.data("clinical/predict", tickers=["PFE"]) 
+df_pfizer = sov.data("clinical/trials", tickers=["PFE"])
 ```
 
 ## Columns
@@ -77,6 +72,5 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 ## Use Cases
 
 * **Pipeline tracking**: follow a sponsor's trials by phase, condition and status.
-* **Catalysts**: list trials by primary completion date.
-* **Screening**: rank trials by the model scores within a phase or condition.
+* **Calendar**: list trials by primary completion date. For unfinished trials it is the sponsor's newest plan.
 * **Private sponsors**: `seid` identifies sponsors that are not listed, so you can follow them too.
