@@ -11,12 +11,12 @@ date = "Day the study was first submitted to the registry."
 
 [endpoints."clinical/trials"]
 title = "Clinical trials"
-what = "One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker, with SovAI's scores for success, market effect and duration."
+what = "One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. Four columns hold model scores that have seen the outcome: do not use them as forecasts."
 caveats = [
   "**A read of the whole dataset (`full_history=True`) gives the listed and the private companies:** 176,402 of the 672,669 rows (110,553 with a version before 0.3.0). A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=[\"GOV\"]` gives universities, hospitals and governments (measured 2026-12-23).",
   "Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.",
-  "The scores are in-sample. The models are retrained every week on all labelled trials and then score the same trials. Their inputs include the trial's current status and whether results were posted.",
-  "`success_prediction` is a relative score, not a probability. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.",
+  "**The four score columns have seen the outcome.** Their inputs include the trial's current status, the reason it stopped and whether results were posted, and the models score the same trials they were taught on.",
+  "`success_prediction` is a relative score. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.",
   "`duration_prediction` learns from the registry's own start and completion dates and also sees that same duration as an input. For most trials it repeats `study_duration_days` and adds little.",
   "`GOV` covers every unmatched sponsor that is not a company, including universities and hospitals, not only governments.",
   "Dates given only as a month are set to the first of that month. Completion dates of unfinished trials are plans.",
@@ -109,10 +109,10 @@ references_pmid = "PubMed IDs of the publications cited, separated by semicolons
 collaborators_name = "Names of the collaborators, separated by semicolons."
 collaborators_class = "Registry class of each collaborator, separated by semicolons."
 ipd_sharing = "Whether the sponsor plans to share participant-level data: YES, NO or UNDECIDED."
-success_prediction = "Relative score for trial success, compared with all trials in the run. 1 is the highest. Not a probability, and in-sample."
-economic_effect = "Relative score for the effect on the sponsor's share price, compared with all trials in the run. 1 is the highest. Not a dollar amount or a return, and in-sample."
-duration_prediction = "Modelled length of the trial from start to completion. For most trials it repeats the registry's own dates. See the caveats."
-success_composite = "Combined score: 50% `success_prediction`, 30% `economic_effect`, 10% short predicted duration and 10% phase, where later phases score higher. Scaled over all trials in the run."
+success_prediction = "Model score, 1 is the highest. Do not use it as a forecast: the model was given the trial's current status."
+economic_effect = "Model score, 1 is the highest. No better than chance."
+duration_prediction = "Model output for the length of the trial. For most trials it repeats the registry's own dates. Do not use it as a forecast."
+success_composite = "Do not use it as a forecast. Combined score: 50% `success_prediction`, 30% `economic_effect`, 10% short predicted duration and 10% phase, where later phases score higher. Scaled over all trials in the run."
 class = "Registry class of the sponsor in this row, such as INDUSTRY, OTHER or NIH. Always INDUSTRY for a collaborating company."
 
 [endpoints."clinical/trials".units]
