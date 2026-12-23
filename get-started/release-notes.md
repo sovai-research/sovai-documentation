@@ -1,8 +1,25 @@
 ---
-description: What changed in the sovai package.
+description: What changed in the data and in the sovai package.
 ---
 
 # ⚒️ Release Notes
+
+## Data
+
+### **The owner on the day of the row: contracts, visas, patents, trials, complaints and lobbying**
+
+**Live since: date to be filled in on the day of publication**
+
+For 165 businesses that changed hands, `ticker` and `seid` now follow the owner on the day of the row. Column names and types stay the same.
+[Who owns a row](owners.md) has the rules.
+
+* **Before, a row carried one company for all years.** Contracts of Hu-Friedy from 2015 to 2026 all stood under STERIS, which owned it from June 2021 to May 2024. Now its rows
+  stand under Cantel Medical from October 2019, under STERIS from June 2021, and under no listed company before and after.
+* **More rows have the ticker `PRIVATE`.** Of the 257,269 contract awards of these businesses, 204,829 have a listed owner, before 257,203. In the other years a private company or a fund owned
+  the business, or the owner is not known. In visas and patents more rows have a listed owner than before.
+* **You can look the reason up** when there is no owner.
+
+## The sovai package
 
 ### **Sovai 0.3.0**
 

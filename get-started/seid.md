@@ -47,7 +47,7 @@ Two things to know:
 
 * **Drop empty SEIDs before you join.** An empty `seid` means "not known", so two empty ones are not the same company.
 * **A subsidiary has its own SEID.** In contracts, lobbying, patents, visas, trials and complaints, `ticker` is the listed parent
-  and `seid` is the organisation itself. Lockheed Martin's contract rows hold three SEIDs under the ticker `LMT`.
+  and `seid` is the organisation itself. [Who owns a row](owners.md) says which parent that is after a sale. Lockheed Martin's contract rows hold three SEIDs under the ticker `LMT`.
   Join on `seid` for exactly one organisation; group by `ticker` for the whole group.
 
 ## Read by SEID
@@ -104,7 +104,8 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
 * **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. The list keeps from when to when a company used a ticker.
-* **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own.
+* **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own. Whose rows are whose in
+  contracts, patents and other tables matched by name: [Who owns a row](owners.md).
 * **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
   the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
   From version 0.3.0, reading by the ID that replaced it finds those rows too.

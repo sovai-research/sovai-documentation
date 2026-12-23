@@ -50,7 +50,7 @@ The public complaint database of the US Consumer Financial Protection Bureau (CF
 
 ## Coverage
 
-Complaints whose company name could be matched to a listed company. Complaints about a subsidiary are shown under the ticker of the listed parent that owned it when the complaint was received.
+Complaints whose company name could be matched to a listed company. Complaints about a subsidiary are shown under the ticker of the listed company that owned it when the complaint was received, where that is known: see [Who owns a row](../../get-started/owners.md).
 
 ## SEID
 

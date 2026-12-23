@@ -54,13 +54,13 @@ Prime contracts of all US federal agencies, with listed and private recipients. 
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent on the date of the row, where the ownership dates are known: see [Who owns a row](../../get-started/owners.md). A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * Only one action per award and fiscal year is kept. The source lists every change to a contract, and SovAI keeps the first one listed for each award in each yearly file. Changes in the same year are missing, so adding up amounts gives less than the government really committed.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
-* Company links use today's names. Where a recipient is linked through its reported parent, that is the parent named in the file.
+* Company links use today's names, and for most businesses today's owner. See [Who owns a row](../../get-started/owners.md). Where a recipient is linked through its reported parent, that is the parent named in the file.
 * `source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.
 * Always pass a ticker. The tables are very large.
 

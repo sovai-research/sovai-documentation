@@ -63,7 +63,7 @@ similarity = "score (0 to 1)"
 [endpoints."complaints/public"]
 title = "Consumer complaints, listed companies"
 what = "One row per complaint about a listed company or one of its subsidiaries: what it was about, how the company responded, and four risk scores. A company can have many rows on the same day."
-coverage = "Complaints whose company name could be matched to a listed company. Complaints about a subsidiary are shown under the ticker of the listed parent that owned it when the complaint was received."
+coverage = "Complaints whose company name could be matched to a listed company. Complaints about a subsidiary are shown under the ticker of the listed company that owned it when the complaint was received, where that is known: see [Who owns a row](../../get-started/owners.md)."
 seid = "Attached by matching the company name in the complaint to SovAI's entity list. Only clear matches are accepted. For a subsidiary, `ticker` is the parent's and `seid` stays the subsidiary's own, so the two can point to different entities."
 example = '''
 df = sov.data("complaints/public", tickers=["WFC", "JPM"], start_date="2025-01-01")

@@ -54,7 +54,7 @@ Studies registered on ClinicalTrials.gov, worldwide, from companies, universitie
 
 ## SEID
 
-Attached by matching the sponsor's name to SovAI's list of companies, by exact name, known alias or subsidiary, or a close spelling with no rival. Where that gives no answer, matches found by text similarity and confirmed by language models are used. A subsidiary's trials are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Private companies can have a `seid`. Universities, hospitals and public bodies normally have none. See [SEID](../../get-started/seid.md).
+Attached by matching the sponsor's name to SovAI's list of companies, by exact name, known alias or subsidiary, or a close spelling with no rival. Where that gives no answer, matches found by text similarity and confirmed by language models are used. A subsidiary's trials are shown under the ticker of the listed company that owned it on the date of the row, where the ownership dates are known, while `seid` stays the subsidiary's: see [Who owns a row](../../get-started/owners.md). Private companies can have a `seid`. Universities, hospitals and public bodies normally have none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
