@@ -10,7 +10,7 @@ icon: table-columns
 
 One row per company and week: how well the 25 factors explain the company's returns over the trailing 36 weeks.
 
-{% hint style="warning" %}
+{% hint style="danger" %}
 **Do not use: old method, will be replaced.** The column names in `factors/model_metrics` are right, but the values come from the same old fits as the factor loadings. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical.
 {% endhint %}
 
