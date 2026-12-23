@@ -16,7 +16,7 @@ Counted in the served files on 2026-12-23.
 
 | Dataset | History starts | Data through | Rows | Tickers | SEIDs | Rows with a SEID | Refresh design |
 |---|---|---|--:|--:|--:|--:|---|
-| [Daily stock prices](../realtime-datasets/schema/market-prices.md) (`market/prices` and 1 more) | 1997-12-31 | 2026-12-18 | 45.8 M | 21,098 | - | - | trading days |
+| [Daily stock prices](../realtime-datasets/schema/market-prices.md) (`market/prices` and 1 more) | 1997-12-31 | 2026-12-18 | 45.8 M | 21,098 | 18,177 | 99.9% | trading days |
 | [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 8.5 M | 17,121 | 16,690 | 98.8% | weekly |
 | [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 17,973 | 98.9% | weekly |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 17,969 | 98.9% | weekly |
@@ -78,14 +78,15 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Box Office Stats](../realtime-datasets/sectorial-datasets/box-office-stats.md) (`movies/boxoffice`) | Not measured. The source stopped on 3 March 2026, before the run history begins. | Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. |
 | [CFPB Complaints](../realtime-datasets/sectorial-datasets/cfpb-complaints.md) (`complaints/public`) | 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old. | Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still. |
 | [Pharma Clinical Trials](../realtime-datasets/sectorial-datasets/pharma-clinical-trials.md) (`clinical/trials`) | Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export. | Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day. |
+| [Daily stock prices and volume](../realtime-datasets/schema/market-prices.md) (`market/prices`) | 1 day on a weekday, 3 over a weekend (five exports). | Partly. `closeunadj` is the price as traded on the day, and later splits and dividends do not change it. All other prices and `volume` are adjusted again for the whole history after every split, and `closeadj` after every cash dividend and spinoff too. On a sample of trading days, 1.08% of the split-adjusted rows changed by more than 1% between 8 October and 21 December 2026, and 0.07% of the rows as traded. |
 
 ## How it joins together
 
 Every table about companies or organisations carries `seid`, a permanent ID for one legal organisation,
-listed or private. Checked on 2026-12-23 in all 60 tables that have it: every ID is in the company list. A new list published that
+listed or private. Checked on 2026-12-23 in all 62 tables that have it: every ID is in the company list. A new list published that
 day retired 65 IDs as duplicates; at most 17 of them are still in any one table until its next export. Large companies (Apple, Meta, Lockheed Martin, JPMorgan and others) have the same ID in every table they
-appear in. A blank `seid` means the organisation could not be named with confidence. `market/prices` and
-`market/closeadj` are keyed on ticker only. See [SEID](seid.md).
+appear in. A blank `seid` means the organisation could not be named with confidence. In `market/prices` one
+company can have several rows a day, one per class of shares. See [SEID](seid.md).
 
 ## Point in time
 
