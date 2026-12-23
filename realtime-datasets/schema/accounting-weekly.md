@@ -67,6 +67,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Step by date, not by row.** A late company has missing weeks (see Coverage), so 13 rows back is not always 13 weeks back.
 * **Banks:** `total_revenue` is what is left after interest expense. At most of the banks we checked, the provision for loan losses is taken off too, for example at American Express (AXP) and Webster (WBS). At Citigroup (C) it is not. Check this before you compare the revenue of banks.
 * **Mergers through a shell company:** the weeks before the merger can show the operating business and not the shell, because the merger papers hold its accounts. Examples: AVPT from 2021-05-21, and SPIR, SPWR and PIII.
+* **Discontinued operations:** the vendor gives the sign of this result. In 0.6% of the filings we could check at the SEC (59 of 9,852, from 2010 on) it is the wrong way round, and now and then a small result is missing. This affects `net_income_excluding_discontinued`, `total_operating_net_income` and `operating_accruals`, but not `cash_operating_profit`.
 * Amounts are in the currency the company reports in, except the columns in US dollars. Do not compare or add them across companies without checking the currency.
 * When two filings fall in one week, the row shows the later one. A late paper for an older period does not replace a newer one.
 * There is no filing date column. A new filing shows as a change in the values from one week to the next.
@@ -135,7 +136,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `research_development_expenses` | float32 | reporting currency | Research and development expense in the quarter. |
 | `selling_general_admin_expenses` | float32 | reporting currency | Selling, general and administrative expense in the quarter. |
 | `tax_expenses` | float32 | reporting currency | Income tax expense in the quarter. |
-| `cash_operating_profit` | float32 | reporting currency | Net cash flow from operations in the quarter, with income tax, interest expense, and research and development expense added back. |
+| `cash_operating_profit` | float32 | reporting currency | Net cash flow from operations in the quarter + income tax + interest expense + research and development expense. Blank when one of the four is not reported. |
 | `comprehensive_net_income` | float32 | reporting currency | Net income plus the change in `accum_other_comp_income` since the quarter before. Blank when the quarter before is missing, or when the company starts or stops listing that reserve. |
 | `consolidated_income` | float32 | reporting currency | Net income in the quarter before the share of non-controlling interests is taken out. |
 | `ebit` | float32 | reporting currency | Earnings before interest and tax in the quarter. |

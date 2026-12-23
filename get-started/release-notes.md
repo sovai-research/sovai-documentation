@@ -16,7 +16,7 @@ The whole history was built again. Column names and types stay the same. Numbers
 
 * **What was filed, not a straight line.** Each week shows the newest filing the company had made by that Friday. Before, the weeks between two filings already moved towards the next one, which nobody could know yet.
 * **Blank instead of 0** where the filing does not state a number.
-* **`cash_operating_profit` has a corrected formula:** operating cash flow + income tax + interest expense + research and development expense. The old one counted depreciation twice, so it was too high.
+* **`cash_operating_profit` has a corrected formula:** operating cash flow + income tax + interest expense + research and development expense. The old one counted depreciation twice, so it was too high: the new value is typically 19% lower (the median where it is positive).
 * **`total_operating_net_income` now takes off the cost of revenue.** `net_income_excluding_discontinued`, `operating_accruals` and `comprehensive_net_income` were built on the old number and are corrected too.
 * **A late company has missing weeks:** its rows stop 13 weeks after its next report was due and come back when it files.
 
