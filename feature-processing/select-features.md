@@ -6,8 +6,6 @@ icon: square-dashed-circle-plus
 
 # Select Features
 
-`Tutorials` are the best documentation — [<mark style="color:blue;">`Select Features Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Feature%20Selection.ipynb)
-
 `select_features()` keeps the columns that [`importance()`](feature-importance.md) ranks first, and returns them with their data.
 
 {% hint style="warning" %}

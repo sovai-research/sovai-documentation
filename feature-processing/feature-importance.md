@@ -7,8 +7,6 @@ description: >-
 
 # Feature Importance
 
-`Tutorials` are the best documentation — [<mark style="color:blue;">`Feature Importance Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Feature%20Importance.ipynb)
-
 `importance()` ranks the columns by how much of the whole table they carry. A column that moves with many others scores high, and one that only follows itself scores low. The unit of a column does not matter.
 
 {% hint style="warning" %}
