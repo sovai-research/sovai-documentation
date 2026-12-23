@@ -61,9 +61,9 @@ Matched by name, because the files carry no company ID. The employer name is cle
 * An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.
 * `case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.
 * **Blank means unknown.** The filing did not say, or the form did not ask yet.
-* **Pay is in the unit that the filer named** in `wage_unit_of_pay`: an hour, a week, two weeks, a month or a year. Bring it to one unit before you compare or average.
+* **Pay is per `wage_unit_of_pay`** (Hour, Week, Bi-Weekly, Month, Year). Never average it over different units.
 * Filers' mistakes stay as filed, such as a yearly wage marked as hourly or a figure with a digit too many: on 1,216 rows the upper end of the pay is over five times the lower one. The words `N/A` or `NA` stand in 106 employer names, job titles and occupation codes.
-* Where a filing gives no upper end, `wage_rate_of_pay_to` repeats the lower one and `wage_potential_increase` is 0 (about 5.5 million rows). It does not mean that no rise is planned.
+* Where the employer gave one figure and no upper end, `wage_rate_of_pay_to` is that figure and `wage_potential_increase` is 0 (about 5.5 million rows). It does not mean that no rise is planned.
 * `predicted_pay` is not a prediction. It is the middle of the offered pay range.
 * `subsidiary_name` is one company name of the matched group. It can be a different subsidiary from the one that applied. Use `employer_name` for the applicant.
 * Company links use today's names and today's knowledge of who owns whom, also for old applications.
