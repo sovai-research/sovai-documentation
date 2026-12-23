@@ -8,11 +8,7 @@ icon: table-columns
 
 # Financial ratios, weekly
 
-One row per company and week: price, volume, market capitalisation and 88 ratios and per-share or value figures on liquidity, profitability, efficiency, leverage, cash flow and valuation.
-
-{% hint style="warning" %}
-**Not point-in-time.** Between two filings the values are a straight line towards the next filing, so most weeks hold numbers nobody had yet. In `accounting/weekly`, revenue is more than 5% away from the last filing in 38% of rows and net income in 70% (measured 2026-12-23). Do not backtest on this table as if each row was known on its date.
-{% endhint %}
+One row per company and week: price, volume, market capitalisation and 88 ratios and per-share or value figures on liquidity, profitability, efficiency, leverage, cash flow and valuation. Each compares the company's last reported year with its balance sheet or with the market value of the week.
 
 | | |
 |---|---|
@@ -20,10 +16,10 @@ One row per company and week: price, volume, market capitalisation and 88 ratios
 | **History** | 1998-01-02 to 2026-12-18 |
 | **Rows** | 9,515,654 |
 | **Tickers** | 21,098 |
-| **Companies and organisations (SEIDs)** | 17,973 |
-| **Rows with a SEID** | 98.9% |
+| **Companies and organisations (SEIDs)** | 18,177 |
+| **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
-| **Frequency** | Weekly rows, refreshed weekly. The fundamentals behind them change once a quarter. |
+| **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
@@ -38,21 +34,21 @@ df[["net_profit_margin", "debt_equity_ratio", "evebitda_ttm"]].tail()
 
 ## What the date means
 
-Friday that closes the week. Prices are the last of the week. A filing enters on the first Friday on or after the day it was filed; between two filings the fundamentals follow a straight line from one to the next.
+Friday that closes the week. Prices and market values are the last of that week. The company figures are those of its newest filing made by that Friday, as first reported.
 
-**When a row is known.** Prices, volume and market capitalisation are known at the close on `date`. Anything built on fundamentals is point-in-time only on filing weeks and after a company's newest filing. In between, the fundamentals already lean towards the next filing, which was not public yet.
+**When a row is known.** By the end of that Friday. Prices, volume and market value are known at the close. A report can come out on Friday after the close, so act on a row from the next trading day.
 
-**Can history change?** Yes, every refresh rebuilds the whole history. A new filing changes the ratios of all weeks since the previous one. Adjusted prices change after later splits and dividends.
+**Can history change?** Not when a company files again: the new filing counts from its own week. `closeadj`, `volume` and the per-share amounts are adjusted for every later split, `closeadj` also for later dividends. The ratios do not change with a split, apart from the vendor's rounding (see below).
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar). SovAI puts them on one weekly grid and calculates the ratios.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar). SovAI calculates the ratios from the company's filings as first reported and the market value of the week.
 
 ## Coverage
 
-US listed companies with weekly prices. Before a company's first filing, its fundamentals count as 0. After its last filing, the last values are carried on.
+US listed companies with weekly prices, including those that have left the market. A row exists for every week with a price, so a company's rows end with its last week of trading. The ratios are blank before a company's first filing. They go blank again when its next report is 13 weeks overdue, until it files.
 
 ## SEID
 
@@ -60,15 +56,20 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Look-ahead: ratios in the weeks between filings mix in numbers from a filing up to three months in the future. Do not use them as a backtest signal without correcting for this.
-* Income and cash flow inputs cover one quarter and are not annualised. Valuation multiples and day counts come out about four times the usual size, and returns and turnover about a quarter of it. Margins are not affected.
-* A division by zero is replaced with the largest or smallest value that column has anywhere in the whole history. These placeholders can be huge, are not real ratios, and depend on later data. Clip or drop extreme values.
-* Missing inputs count as 0. A ratio of 0 can mean 'not reported'.
-* Zero divided by zero is left empty in the valuation ratios. In the other ratios it repeats the previous week, or 0 at the start.
-* Market capitalisation and enterprise value are in US dollars while the fundamentals are in the company's reporting currency. Valuation ratios are wrong in scale for companies that do not report in US dollars.
+* **Income and cash flow cover a year.** An annual report gives the annual figure. For a report during the year it is the sum of the last four quarters, each as first reported. If one of the four is missing the ratio is blank, never a part of a year.
+* **Balances are those of the newest filing.** Four ratios use an average instead: return on assets, return on equity, return on invested capital and asset turnover divide by the mean of the last four quarter-ends.
+* **A company that reports by half-years or once a year** gets the year from its newest annual report, for at most 15 months after that report was filed. The balance sheet is the one in its newest filing, so it can be more recent than the income.
+* **You may see a step.** If a company that normally reports quarters leaves one quarter blank, its ratios use the last annual report for that filing. They then stay blank until four quarters are complete again.
+* **Blank means unknown:** the filing did not state a number the ratio needs, or the ratio divides by zero. A 0 is a real 0, for example no dividends paid.
+* A loss or negative equity gives a negative ratio. A negative `price_to_earnings` is not cheap: leave those rows out, or use the earnings over the price.
+* Market values are converted to the currency the company reports in before they are compared with its figures, so the ratios can be compared across countries. Per-share amounts and `rough_ffo` stay in the reporting currency, except `eps_usd`.
 * `market_cap` is in millions of US dollars. `enterprise_value` is in US dollars.
-* `debt_service_coverage` and `cash_flow_to_price_ratio` add capital expenditure instead of deducting it, so both are too high for companies that invest.
-* A field missing in a company's early filings is filled backwards from its first later value, and some missing as-reported values are filled from restated figures.
+* **Do not compare companies, or build a signal, on the level of `closeadj`, `volume`, `earnings_per_share`, `eps_usd`, `eps_diluted` or `free_cashflow_ps`.** These six are adjusted for every later split, so that one company's history runs through. A low price or amount per share, or a high volume, can simply mean that the company split later. [`ratios/relative`](ratios-relative.md) ranks them as traded on the day.
+* `free_cashflow_ps` is on another basis for about ten companies whose ADS ratio the vendor restated (KZIA, CANF, FRSX, PPBT, CANG, SOS, BQ, XHG, LXEH and JZ, 261 filings).
+* **`volume` can be too high before October 2014.** At a spin-off or a special dividend in those years the price vendor raised the earlier volume of some companies: proven for 129 companies, typically by 1.2 times, at most 8.8 times (Abbott before 2013: 2.1 times). It is not yet taken out here.
+* **Rough where the amount per share is very small.** The vendor rounds amounts per share to a tenth of a cent after adjusting them for later splits. On 98.5% of the rows with a dividend, `dividend_yield` is within 1%. Where the adjusted dividend is under two cents it can be off by more than 2.5% (0.5% of those rows, 163 companies, NVIDIA before 2024 among them), under half a cent by more than 10% (0.04%, 20 companies, none after June 2019). `dividend_payout_ratio` and `retention_ratio` also divide by earnings per share, which are rounded the same way: on 60,586 rows the adjusted earnings per share are under two cents. `equity_payout_yield` uses the dollars paid and has no such rounding.
+* **Seven pairs say the same thing in another form. Count each once:** `price_to_book` = `market_to_book_ratio`; `days_inventory_outstanding` = 365 / `inventory_turnover`; `debt_to_capital` = x / (1 + x), where x is `debt_equity_ratio`; `cash_flow_to_debt_ratio` = 1 / `debt_cfo_ratio`; `interest_to_cfo_plus_interest_coverage` = 1 / (1 + `cash_flow_coverage_ratio`); `retention_ratio` = 1 - `dividend_payout_ratio`; `greenblatt_earnings_yield` = 1 / `enterprise_value_to_ebit`.
+* **You can check most of it yourself.** Adding up the last four quarters in `accounting/weekly` gives the year in the ratio within 1% for 92% of all rows: 99% of the rows that rest on a report during the year, and about two thirds of those that rest on an annual report (measured 2026-12-23). In the rest, the annual figure is not the sum of the four quarters, or a quarter is not stated.
 
 ## Columns
 
@@ -76,95 +77,95 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `closeadj` | float32 | USD | Last closing price of the week, adjusted for splits, dividends and spin-offs. It is re-adjusted after later corporate actions. |
-| `volume` | float32 | shares per day | Average daily share volume over the week. |
+| `closeadj` | float32 | USD | Last closing price of the week, adjusted for splits, dividends and spin-offs. It is adjusted again after later ones. |
+| `volume` | float32 | shares per day | Average daily share volume over the week, adjusted for later splits. |
 | `market_cap` | float32 | USD millions | Market capitalisation on the last trading day of the week. |
-| `evebit_ttm` | float32 | ratio | Enterprise value over trailing-twelve-month EBIT, from the vendor's daily valuations. |
-| `evebitda_ttm` | float32 | ratio | Enterprise value over trailing-twelve-month EBITDA, from the vendor's daily valuations. |
+| `evebit_ttm` | float32 | ratio | Enterprise value over EBIT of the last twelve months, as the vendor calculates it each day. |
+| `evebitda_ttm` | float32 | ratio | Enterprise value over EBITDA of the last twelve months, as the vendor calculates it each day. |
 | `current_ratio` | float32 | ratio | Current assets over current liabilities. |
 | `quick_ratio` | float32 | ratio | Current assets without inventory, over current liabilities. |
 | `cash_ratio` | float32 | ratio | Cash and equivalents over current liabilities. |
-| `operating_cash_flow_ratio` | float32 | ratio | Quarterly operating cash flow over current liabilities. |
+| `operating_cash_flow_ratio` | float32 | ratio | Operating cash flow of the year over current liabilities. |
 | `net_working_capital_ratio` | float32 | ratio | Current assets minus current liabilities, over total assets. |
 | `acid_test_ratio` | float32 | ratio | Current assets without inventory, over debt due within a year. The usual acid test divides by all current liabilities: see `quick_ratio`. |
 | `excess_cash_margin_ratio` | float32 | fraction | Operating cash flow minus operating income, over revenue. |
-| `earnings_per_share` | float32 | reporting currency per share | Basic earnings per share for the quarter, as reported. |
-| `eps_usd` | float32 | USD per share | Quarterly net income to common shareholders in US dollars, over weighted average shares. |
-| `eps_diluted` | float32 | reporting currency per share | Quarterly net income over weighted average diluted shares. |
+| `earnings_per_share` | float32 | reporting currency per share | Basic earnings per share of the year. Adjusted for later splits. |
+| `eps_usd` | float32 | USD per share | Basic earnings per share of the year, in US dollars. Adjusted for later splits. |
+| `eps_diluted` | float32 | reporting currency per share | Diluted earnings per share of the year. Adjusted for later splits. |
 | `gross_profit_margin` | float32 | fraction | Gross profit over revenue. |
 | `operating_profit_margin` | float32 | fraction | Operating income over revenue. |
 | `ebitda_margin` | float32 | fraction | EBITDA over revenue. |
 | `net_profit_margin` | float32 | fraction | Net income over revenue. |
-| `return_on_assets` | float32 | fraction | Quarterly net income over average total assets. Not annualised. |
-| `return_on_equity` | float32 | fraction | Quarterly net income over shareholders' equity. Not annualised. |
-| `return_on_net_assets` | float32 | fraction | Quarterly net income over fixed assets plus working capital. Not annualised. |
-| `roce_sub_cash` | float32 | fraction | Quarterly operating income over total assets less cash, payables and deferred revenue. Not annualised. |
-| `roce_with_cash` | float32 | fraction | Quarterly operating income over total assets less payables and deferred revenue. Not annualised. |
-| `fcf_roce_with_cash` | float32 | fraction | Quarterly free cash flow over total assets less payables and deferred revenue. Not annualised. |
-| `fcf_roce_sub_cash` | float32 | fraction | Quarterly free cash flow over total assets less cash, payables and deferred revenue. Not annualised. |
-| `income_dividend_payout_ratio` | float32 | fraction | Cash dividends paid over net income. Dividends paid are stored as a negative cash flow, so a payer with profits shows a negative value. |
-| `return_on_invested_capital` | float32 | fraction | Quarterly EBIT over invested capital. Not annualised. |
-| `asset_turnover` | float32 | ratio | Quarterly revenue over total assets. Not annualised. |
-| `inventory_turnover` | float32 | ratio | Quarterly cost of revenue over inventory. Not annualised. |
-| `days_sales_outstanding` | float32 | days | Receivables over quarterly revenue, times 365. About four times the usual figure, because the revenue covers one quarter. |
-| `days_inventory_outstanding` | float32 | days | Inventory over quarterly cost of revenue, times 365. About four times the usual figure. |
-| `days_payable_outstanding` | float32 | days | Payables over quarterly cost of revenue, times 365. About four times the usual figure. |
-| `cash_conversion_cycle` | float32 | days | Days of sales plus days of inventory minus days of payables. About four times the usual figure. |
-| `total_asset_efficiency` | float32 | ratio | Quarterly revenue over fixed assets, plus quarterly revenue over current assets. |
-| `working_capital_turnover_ratio` | float32 | ratio | Quarterly revenue over current assets minus current liabilities. |
-| `gross_operating_cycle` | float32 | days | Days of inventory plus days of sales. About four times the usual figure. |
+| `return_on_assets` | float32 | fraction | ROA. Net income of the year over average total assets. |
+| `return_on_equity` | float32 | fraction | ROE. Net income to common shareholders of the year over average shareholders' equity. |
+| `return_on_net_assets` | float32 | fraction | Net income of the year over fixed assets plus working capital, both at the last balance sheet. |
+| `roce_sub_cash` | float32 | fraction | Operating income of the year over total assets less cash, payables and deferred revenue. |
+| `roce_with_cash` | float32 | fraction | Operating income of the year over total assets less payables and deferred revenue. |
+| `fcf_roce_with_cash` | float32 | fraction | Free cash flow of the year over total assets less payables and deferred revenue. |
+| `fcf_roce_sub_cash` | float32 | fraction | Free cash flow of the year over total assets less cash, payables and deferred revenue. |
+| `income_dividend_payout_ratio` | float32 | fraction | Cash dividends paid over net income. |
+| `return_on_invested_capital` | float32 | fraction | ROIC. EBIT of the year over average invested capital. EBIT is before tax. |
+| `asset_turnover` | float32 | ratio | Revenue of the year over average total assets. |
+| `inventory_turnover` | float32 | ratio | Cost of revenue of the year over inventory at the last balance sheet. |
+| `days_sales_outstanding` | float32 | days | Receivables over revenue of the year, times 365. |
+| `days_inventory_outstanding` | float32 | days | Inventory over cost of revenue of the year, times 365. |
+| `days_payable_outstanding` | float32 | days | Payables over cost of revenue of the year, times 365. |
+| `cash_conversion_cycle` | float32 | days | Days of sales plus days of inventory minus days of payables. |
+| `total_asset_efficiency` | float32 | ratio | Revenue over fixed assets, plus revenue over current assets. |
+| `working_capital_turnover_ratio` | float32 | ratio | Revenue of the year over current assets minus current liabilities. |
+| `gross_operating_cycle` | float32 | days | Days of inventory plus days of sales. |
 | `sg_and_gross_profit_ratio` | float32 | fraction | Selling, general and administrative expense over gross profit. |
 | `depreciation_revenue_ratio` | float32 | fraction | Depreciation and amortisation over revenue. |
 | `depreciation_cfo_ratio` | float32 | fraction | Depreciation and amortisation over operating cash flow. |
 | `debt_ratio` | float32 | fraction | Total debt over total assets. |
 | `equity_multiplier` | float32 | ratio | Total assets over shareholders' equity. |
-| `interest_coverage_ratio` | float32 | ratio | EBIT over interest expense. A company with no interest expense shows a very large placeholder. |
+| `interest_coverage_ratio` | float32 | ratio | EBIT over interest expense. Blank when the company has no interest expense. |
 | `debt_to_capital` | float32 | fraction | Total debt over debt plus equity. |
-| `debt_service_coverage` | float32 | ratio | Operating income minus capital expenditure as stored, over interest expense. Spending is stored as a negative number, so it is added back and the ratio is too high. |
+| `debt_service_coverage` | float32 | ratio | Operating income less capital expenditure, over interest expense. Repayments of debt are not counted. |
 | `liabilities_equity_ratio` | float32 | ratio | Total liabilities over shareholders' equity. |
-| `debt_ebitda_ratio` | float32 | ratio | Total debt over quarterly EBITDA. About four times the usual annual figure. |
-| `debt_ebitda_minus_capex_ratio` | float32 | ratio | Total debt over quarterly EBITDA less capital expenditure. About four times the usual annual figure. |
+| `debt_ebitda_ratio` | float32 | ratio | Total debt over EBITDA of the year. |
+| `debt_ebitda_minus_capex_ratio` | float32 | ratio | Total debt over EBITDA less capital expenditure of the year. |
 | `debt_equity_ratio` | float32 | ratio | Total debt over shareholders' equity. |
 | `ebitda_interest_coverage` | float32 | ratio | EBITDA over interest expense. |
 | `ebitda_minus_capex_interest_coverage` | float32 | ratio | EBITDA less capital expenditure, over interest expense. |
 | `interest_to_cfo_plus_interest_coverage` | float32 | fraction | Interest expense over operating cash flow plus interest expense. |
 | `debt_to_total_capital` | float32 | ratio | Total debt over invested capital. |
-| `debt_cfo_ratio` | float32 | ratio | Total debt over quarterly operating cash flow. |
-| `ltdebt_cfo_ratio` | float32 | ratio | Non-current debt over quarterly operating cash flow. |
-| `ltdebt_earnings_ratio` | float32 | ratio | Non-current debt over quarterly net income. |
-| `cash_flow_to_debt_ratio` | float32 | ratio | Quarterly operating cash flow over total debt. |
+| `debt_cfo_ratio` | float32 | ratio | Total debt over operating cash flow of the year. |
+| `ltdebt_cfo_ratio` | float32 | ratio | Non-current debt over operating cash flow of the year. |
+| `ltdebt_earnings_ratio` | float32 | ratio | Non-current debt over net income of the year. |
+| `cash_flow_to_debt_ratio` | float32 | ratio | Operating cash flow of the year over total debt. |
 | `cash_flow_coverage_ratio` | float32 | ratio | Operating cash flow over interest expense. |
 | `operating_cash_flow_to_sales` | float32 | fraction | Operating cash flow over revenue. |
 | `free_cash_flow_conversion_ratio` | float32 | fraction | Free cash flow over EBITDA. |
-| `rough_dividend_payout_ratio` | float32 | fraction | Cash dividends paid over net income plus depreciation. Negative for a payer with profits, because dividends paid are stored as a negative cash flow. |
-| `dividends_cfo_ratio` | float32 | fraction | Cash dividends paid over operating cash flow. Negative for a payer with positive cash flow, because dividends paid are stored as a negative cash flow. |
+| `rough_dividend_payout_ratio` | float32 | fraction | Cash dividends paid over net income plus depreciation and amortisation. |
+| `dividends_cfo_ratio` | float32 | fraction | Cash dividends paid over operating cash flow. |
 | `preferred_cfo_ratio` | float32 | fraction | Preferred dividends over operating cash flow. |
-| `cash_flow_reinvestment_ratio` | float32 | ratio | Capital expenditure as stored (negative for spending) plus the one-week change in interpolated working capital, over operating cash flow. |
-| `free_cashflow_ps` | float32 | reporting currency per share | Quarterly free cash flow over weighted average shares. |
+| `cash_flow_reinvestment_ratio` | float32 | ratio | Capital expenditure plus the change in working capital since one year earlier, over operating cash flow of the year. |
+| `free_cashflow_ps` | float32 | reporting currency per share | Free cash flow of the year per share, on the weighted average number of shares. Adjusted for later splits. |
 | `enterprise_value` | float32 | USD | Enterprise value on the last trading day of the week. |
-| `price_to_earnings` | float32 | ratio | Market capitalisation over one quarter of net income. About four times the usual trailing-year multiple. Falls back to the vendor's multiple when both are zero. |
-| `price_to_book` | float32 | ratio | Share price at the filing over book value per share at the filing. It does not follow the weekly price: use `market_to_book_ratio` for that. |
-| `price_to_sales` | float32 | ratio | Market capitalisation over one quarter of revenue. About four times the usual trailing-year multiple. Falls back to the vendor's multiple when both are zero. |
-| `dividend_yield` | float32 | fraction | Dividends per share for one quarter over the share price at the filing. Not annualised. |
-| `market_to_book_ratio` | float32 | ratio | Market capitalisation over shareholders' equity. |
-| `ev_opinc_ratio` | float32 | ratio | Enterprise value over one quarter of operating income. |
-| `rough_ffo` | float32 | reporting currency | Net income plus depreciation and amortisation for the quarter: a rough funds-from-operations amount, not a ratio. |
+| `price_to_earnings` | float32 | ratio | P/E. Market capitalisation over net income to common shareholders of the year. Negative when the company made a loss. |
+| `price_to_book` | float32 | ratio | P/B. Market capitalisation over shareholders' equity. The same number as `market_to_book_ratio`. |
+| `price_to_sales` | float32 | ratio | P/S. Market capitalisation over revenue of the year. |
+| `dividend_yield` | float32 | fraction | Dividends per share of the year over the last closing price of the week. |
+| `market_to_book_ratio` | float32 | ratio | Market capitalisation over shareholders' equity. The same number as `price_to_book`. |
+| `ev_opinc_ratio` | float32 | ratio | Enterprise value over operating income of the year. |
+| `rough_ffo` | float32 | reporting currency | Net income plus depreciation and amortisation of the year: a rough funds-from-operations amount, not a ratio. |
 | `dividend_payout_ratio_pref` | float32 | fraction | Preferred dividends over net income. |
-| `dividend_payout_ratio` | float32 | fraction | Dividends per share over earnings per share, for the quarter. |
+| `dividend_payout_ratio` | float32 | fraction | Dividends per share over earnings per share, both of the year and in US dollars. |
 | `retention_ratio` | float32 | fraction | 1 minus `dividend_payout_ratio`. |
-| `greenblatt_earnings_yield` | float32 | fraction | One quarter of EBIT over enterprise value. Not annualised. |
-| `enterprise_value_to_revenue` | float32 | ratio | Enterprise value over one quarter of revenue. About four times the usual multiple. |
-| `enterprise_value_to_ebitda` | float32 | ratio | Enterprise value over one quarter of EBITDA. About four times the usual multiple: `evebitda_ttm` is the trailing-year version. |
-| `enterprise_value_to_ebit` | float32 | ratio | Enterprise value over one quarter of EBIT. About four times the usual multiple: `evebit_ttm` is the trailing-year version. |
+| `greenblatt_earnings_yield` | float32 | fraction | EBIT of the year over enterprise value. |
+| `enterprise_value_to_revenue` | float32 | ratio | Enterprise value over revenue of the year. |
+| `enterprise_value_to_ebitda` | float32 | ratio | Enterprise value over EBITDA of the year. |
+| `enterprise_value_to_ebit` | float32 | ratio | Enterprise value over EBIT of the year. |
 | `enterprise_value_to_invested_capital` | float32 | ratio | Enterprise value over invested capital. |
-| `enterprise_value_to_free_cash_flow` | float32 | ratio | Enterprise value over one quarter of free cash flow. About four times the usual multiple. |
+| `enterprise_value_to_free_cash_flow` | float32 | ratio | Enterprise value over free cash flow of the year. |
 | `cash_productivity_ratio` | float32 | ratio | Market capitalisation plus non-current debt minus total assets, over cash and current investments. |
 | `debt_to_market_ratio` | float32 | ratio | Total debt over market capitalisation. |
 | `net_debt_to_price_ratio` | float32 | ratio | Total debt minus cash and current investments, over market capitalisation. |
-| `cash_flow_to_price_ratio` | float32 | fraction | Quarterly operating cash flow minus capital expenditure as stored, over market capitalisation. Spending is stored as a negative number, so it is added back and the ratio is too high. |
-| `rd_to_market_ratio` | float32 | fraction | Quarterly research and development expense over market capitalisation. |
-| `book_to_market_enterprise_value_ratio` | float32 | ratio | Operating capital (invested capital plus current debt minus investments) over market capitalisation plus debt minus cash. |
-| `equity_payout_yield` | float32 | fraction | Quarterly common and preferred dividends over market capitalisation. |
-| `equity_net_payout_yield` | float32 | fraction | Quarterly dividends minus net income to common shareholders, over market capitalisation. Preferred dividends are taken off net income a second time. |
-| `ebitda_to_mev_ratio` | float32 | fraction | One quarter of EBITDA over market capitalisation plus debt minus cash. |
+| `cash_flow_to_price_ratio` | float32 | fraction | Free cash flow of the year over market capitalisation. Despite the name it is not operating cash flow. |
+| `rd_to_market_ratio` | float32 | fraction | Research and development expense of the year over market capitalisation. |
+| `book_to_market_enterprise_value_ratio` | float32 | ratio | Shareholders' equity plus net debt, over market capitalisation plus net debt. Net debt is total debt minus cash and current investments. |
+| `equity_payout_yield` | float32 | fraction | Cash dividends paid in the year over market capitalisation. |
+| `equity_net_payout_yield` | float32 | fraction | Cash dividends paid plus share buybacks minus share issues of the year, over market capitalisation. |
+| `ebitda_to_mev_ratio` | float32 | fraction | EBITDA of the year over market capitalisation plus debt minus cash and current investments. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

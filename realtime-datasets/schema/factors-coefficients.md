@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per company and week: the company's loading on each of 25 factors, from a regression over the trailing 36 weeks.
 
+{% hint style="danger" %}
+**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("factors/coefficients")` |
@@ -36,7 +40,7 @@ df["coef_intercept"].tail()  # the loading on profitability: names are shifted b
 
 Friday that ends the 36-week window.
 
-**When a row is known.** The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the factor scores behind them carry the gap-filling look-ahead described in `factors/comprehensive`.
+**When a row is known.** The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the old factor scores behind them were filled with company medians that include later weeks.
 
 **Can history change?** Yes, every refresh rebuilds the whole history. Changes to scores, prices or the company list move the factor returns and with them past estimates.
 
@@ -44,7 +48,7 @@ Friday that ends the 36-week window.
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week.
+A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week.
 
 ## Coverage
 
@@ -57,9 +61,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `coef_intercept` belongs to profitability, `coef_profitability` to value, and so on, up to `coef_inflation_persistence`, which holds the intercept. Rename the columns before using them.
-* `dividend_yield` and `price_volatility` are the same factor, so their loading is split evenly between the two. It sits in `coef_price_volatility` and `coef_short_term_reversal`.
-* 26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.
-* Four factors do not hold what their names say: see `factors/comprehensive`.
+* In the old scores `dividend_yield` was a copy of `price_volatility`, so one loading is split between the two by chance. It sits in `coef_price_volatility` and `coef_short_term_reversal`.
+* 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* In the old scores `solvency` was high for much debt, and `low_depreciation_growth`, `current_liquidity` and `low_rnd` each held the inputs of another score.
 * The factor returns are measured in the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.
 
 ## Columns

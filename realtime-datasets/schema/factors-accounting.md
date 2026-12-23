@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: 20 scores from 1 to 100 on profitability, value, leverage, cash flow, momentum, volatility, size and growth. Each score ranks the company against all others on the same date.
+  One row per company and week: 20 scores from 1 to 100 on profitability, value, debt, cash flow, momentum, volatility, size and growth. A score is the company's place among all companies of that date.
 icon: table-columns
 ---
 
@@ -8,7 +8,7 @@ icon: table-columns
 
 # Accounting and price factor scores, weekly
 
-One row per company and week: 20 scores from 1 to 100 on profitability, value, leverage, cash flow, momentum, volatility, size and growth. Each score ranks the company against all others on the same date.
+One row per company and week: 20 scores from 1 to 100 on profitability, value, debt, cash flow, momentum, volatility, size and growth. A score is the company's place among all companies of that date.
 
 | | |
 |---|---|
@@ -16,8 +16,8 @@ One row per company and week: 20 scores from 1 to 100 on profitability, value, l
 | **History** | 1998-01-09 to 2026-12-18 |
 | **Rows** | 9,494,556 |
 | **Tickers** | 21,089 |
-| **Companies and organisations (SEIDs)** | 17,969 |
-| **Rows with a SEID** | 98.9% |
+| **Companies and organisations (SEIDs)** | 18,174 |
+| **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
@@ -34,25 +34,25 @@ df[["profitability", "value", "momentum"]].tail()
 
 ## What the date means
 
-Friday that closes the week. Prices are the last of that week. Fundamentals are the newest filing made by that Friday.
+Friday that closes the week. Prices are the last of that week. Company figures are those of the newest filing made by that Friday, as first reported.
 
-**When a row is known.** After the close on `date`. Filings enter by filing date, not period end. One exception: a score that could not be calculated is filled with the company's median score over its whole history, which includes later weeks.
+**When a row is known.** By the end of that Friday. A report can come out on Friday after the close, so act on a row from the next trading day.
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.
+**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.
 
-**Can history change?** Yes, every refresh rebuilds the whole history. Scores are relative to all companies on the date, so late data or a changed company list moves everyone. Gap-filled scores change as the company's median changes.
+**Can history change?** A new week or a new filing leaves earlier scores alone. A score is a place among the companies of its date, so a row that the vendor adds or corrects later moves the others of that date a little.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Weekly prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indices, and US breakeven inflation rates from FRED. SovAI calculates the scores and the regressions.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions.
 
 ## Coverage
 
-US listed companies with weekly prices and filed fundamentals.
+US listed companies with weekly prices, including those that have left the market. Scores that need a filing are blank before the first filing and when the next report is 13 weeks overdue.
 
 ## SEID
 
@@ -60,13 +60,17 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Four names do not match their contents. `dividend_yield` is a copy of `price_volatility`. `low_depreciation_growth` holds low current liquidity, `current_liquidity` holds research intensity, and `low_rnd` holds low growth in depreciation.
-* Read the direction of each score before use. A high `solvency` score means more debt. A high `illiquidity` score means a low spread, turnover and price impact.
-* Gaps look ahead. A missing score takes the company's median over its whole history, then the last known score, then 50. Missing fundamentals in early filings are filled backwards from the first later value, and some missing as-reported values come from restated figures.
-* `cash_flow` and `solvency` each use one ratio that adds capital expenditure instead of deducting it.
-* Market value is in US dollars and fundamentals are in the reporting currency. Ratios between the two, used in `profitability`, `solvency` and `current_liquidity`, are wrong in scale for companies that do not report in US dollars.
-* Part of `earnings_consistency` counts over the previous 22 rows without stopping at the start of a company, so a company's first weeks mix in another company's earnings.
-* A small random number breaks ties. Its seed is fixed, but scores can move by a point when the company list changes.
+* High always means more of what the name says. `solvency` 100 is the least debt, `illiquidity` 100 the hardest to trade, `small_size` 100 the smallest, `low_rnd` 100 no research spending.
+* A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.
+* **A late company keeps its row.** When its next report is 13 weeks overdue, the scores that need the filing go blank until it files again. The price scores go on.
+* Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.
+* Companies with the same value share one score, the lowest place of the group. A company that pays no dividend scores 1 on `dividend_yield` (about half of them), and one that spends nothing on research scores 100 on `low_rnd` (48%).
+* **Four scores are rough for shares with large later splits:** `earnings_consistency`, `low_equity_issuance`, `illiquidity` and `dividend_yield`. The source rounds amounts per share to a thousandth and share counts to whole shares after adjusting them. In a test that gave 14,190 companies a later split, these scores moved by more than five places on 0.43%, 0.19%, 0.09% and 0.02% of rows, the other 16 by one place at most.
+* A later split can still change a past weekly return by less than 0.001 (65 companies, 175 weeks), which moves a price score by one place at most, and by more in 30 weeks of four thinly priced shares: `HSAC1`, `NTEC1`, `IMCI` and `NSTR1`. This is rounding, not a look into the future: today's returns agree with the closing prices as traded on all days tested.
+* **Set a lower limit for price or size before you form portfolios.** Shares without a real market, or under a tenth of a cent, are in the table and have rough returns. Some are quoted at 0.001 in one week and 0.98 in the next.
+* **`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.
+* **`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.
+* **Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on about 27% of rows.
 
 ## Columns
 
@@ -74,24 +78,24 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `profitability` | float32 | score (1 to 100) | Higher means more profitable: net margin, return on assets, return on equity, EBITDA over market value and earnings over market value. |
-| `value` | float32 | score (1 to 100) | Higher means cheaper on price-to-book, price-to-earnings and price-to-sales. Negative multiples (losses, negative equity) count as cheap too. |
-| `solvency` | float32 | score (1 to 100) | Higher means MORE debt and weaker interest cover, despite the name: liabilities over assets, debt over market value, debt over equity, and interest over operating profit. The score is not flipped. |
-| `cash_flow` | float32 | score (1 to 100) | Higher means stronger operating cash flow relative to assets and revenue. |
-| `illiquidity` | float32 | score (1 to 100) | Higher means a lower estimated spread, lower turnover and lower price impact over 36 weeks. The score is flipped, so a high value does not mean illiquid. |
-| `momentum_long_term` | float32 | score (1 to 100) | Higher means a stronger price trend over roughly 15 to 75 weeks, leaving out the latest 8 weeks. |
-| `momentum_medium_term` | float32 | score (1 to 100) | Higher means a stronger price trend over roughly 4 to 15 weeks, leaving out the latest 8 weeks. |
-| `short_term_reversal` | float32 | score (1 to 100) | Higher means the price fell more over the last 2 to 6 weeks. |
-| `price_volatility` | float32 | score (1 to 100) | Higher means more volatile weekly returns over 10 and 60 weeks. |
-| `dividend_yield` | float32 | score (1 to 100) | Contains no dividend data. It is a copy of `price_volatility`, built from the same inputs by mistake. |
-| `earnings_consistency` | float32 | score (1 to 100) | Higher means faster three-year growth in earnings per share and a larger share of recent changes that were increases. |
-| `small_size` | float32 | score (1 to 100) | Higher means a smaller company, by market value and enterprise value. |
-| `low_growth` | float32 | score (1 to 100) | Higher means slower three-year growth in capital expenditure, total assets and net operating assets. |
-| `low_equity_issuance` | float32 | score (1 to 100) | Higher means less growth in the share count over 35 weeks. It also counts the gap between diluted and basic shares, where a bigger gap scores higher. |
-| `bounce_dip` | float32 | score (1 to 100) | Higher means a fall over the last 13 to 26 weeks after a rise in the months before. |
-| `accrual_growth` | float32 | score (1 to 100) | Higher means faster two-year growth in accruals relative to income and assets. |
-| `low_depreciation_growth` | float32 | score (1 to 100) | Mislabelled. It holds current liquidity, flipped: higher means LESS current assets and cash relative to current liabilities and short-term debt. |
-| `current_liquidity` | float32 | score (1 to 100) | Mislabelled. It holds research intensity: higher means more research and development expense relative to revenue, assets, market value and cash flow. |
-| `low_rnd` | float32 | score (1 to 100) | Mislabelled. It holds growth in depreciation, flipped: higher means slower two-year growth in depreciation and amortisation. |
-| `momentum` | float32 | score (1 to 100) | Rank of the average of `momentum_long_term` and `momentum_medium_term`. Higher means a stronger trend. |
+| `profitability` | float32 | score (1 to 100) | 100 is the most profitable. Net income over revenue, over total assets and over equity, plus EBITDA and net income over market value. |
+| `value` | float32 | score (1 to 100) | 100 is the cheapest. Equity, net income to common shareholders and revenue, each over market value. A loss counts as expensive, not as cheap. |
+| `solvency` | float32 | score (1 to 100) | 100 is the least indebted. Liabilities over assets, debt over market value, debt over equity, and interest over EBIT and over operating income less capital expenditure. |
+| `cash_flow` | float32 | score (1 to 100) | 100 has the strongest cash flow. Operating cash flow over assets and over revenue, and free cash flow over assets. |
+| `illiquidity` | float32 | score (1 to 100) | 100 is the hardest to trade. Estimated spread, turnover and price impact, averaged over 36 weeks. The spread is estimated from how much the weekly return changes, so a volatile stock scores higher too. |
+| `momentum_long_term` | float32 | score (1 to 100) | 100 has the strongest price trend over about 15 to 75 weeks. The latest 8 weeks are left out. |
+| `momentum_medium_term` | float32 | score (1 to 100) | 100 has the strongest price trend over about 4 to 15 weeks. The latest 8 weeks are left out. |
+| `short_term_reversal` | float32 | score (1 to 100) | 100 fell the most over the last 2 to 6 weeks. |
+| `price_volatility` | float32 | score (1 to 100) | 100 has the most volatile weekly returns, over 10 and 60 weeks. |
+| `dividend_yield` | float32 | score (1 to 100) | 100 pays the highest dividend: dividends per share of the year over the share price. Companies that pay none share a score of 1. |
+| `earnings_consistency` | float32 | score (1 to 100) | 100 has the steadiest growth in earnings per share: growth over three years, and the share of filings in the last two years that raised yearly earnings. |
+| `small_size` | float32 | score (1 to 100) | 100 is the smallest company, by market value and enterprise value in US dollars. |
+| `low_growth` | float32 | score (1 to 100) | 100 has the slowest three-year growth in capital expenditure, total assets and net operating assets. |
+| `low_equity_issuance` | float32 | score (1 to 100) | 100 issued the fewest shares: growth of the share count over 35 weeks, and diluted over basic shares. |
+| `bounce_dip` | float32 | score (1 to 100) | 100 fell the most over the last 13 to 26 weeks after a rise in the months before. |
+| `accrual_growth` | float32 | score (1 to 100) | 100 has the largest two-year increase in accruals, relative to income and assets. Hard to read when income is near zero or cash flow is negative: there, more profit with the same cash can lower it. |
+| `low_depreciation_growth` | float32 | score (1 to 100) | 100 has the slowest two-year growth in depreciation, also relative to assets, enterprise value, market value and operating cash flow. |
+| `current_liquidity` | float32 | score (1 to 100) | 100 has the most current assets and cash relative to current debt and current liabilities. Blank for most banks and property companies, because they state no current assets. |
+| `low_rnd` | float32 | score (1 to 100) | 100 spends the least on research and development, relative to revenue, assets, enterprise value, market value and operating cash flow. All companies without such spending share a score of 100. |
+| `momentum` | float32 | score (1 to 100) | Rank of the average of `momentum_long_term` and `momentum_medium_term`. 100 has the strongest trend. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
