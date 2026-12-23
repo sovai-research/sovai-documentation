@@ -50,7 +50,7 @@ Study records from the ClinicalTrials.gov registry. SovAI flattens the records, 
 
 ## Coverage
 
-Studies registered on ClinicalTrials.gov, worldwide, from companies, universities, hospitals and governments. Each study has one row for its lead sponsor and one more for each company that collaborates on it. When a matched company has several listings, the row is repeated under each ticker, so count distinct `trial_id` values, not rows.
+Studies registered on ClinicalTrials.gov, worldwide, from companies, universities, hospitals and governments. Each study has one row for its lead sponsor and one more for each company that collaborates on it. Count distinct `trial_id` values, not rows.
 
 ## SEID
 
@@ -58,6 +58,7 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 
 ## Before you use it
 
+* **A read of the whole dataset (`full_history=True`) gives the listed companies only:** 110,553 of the 672,669 rows. A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=["PRIVATE"]` gives the private companies and `tickers=["GOV"]` universities, hospitals and governments (measured 2026-12-23).
 * Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.
 * The scores are in-sample. The models are retrained every week on all labelled trials and then score the same trials. Their inputs include the trial's current status and whether results were posted.
 * `success_prediction` is a relative score, not a probability. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.
