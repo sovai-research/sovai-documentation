@@ -208,11 +208,21 @@ text = """
 Read the date before you backtest: it is not the same thing in every table. Each page says what its `date`
 is and when a row is first known. The short version:
 
-* **Usable as dated, with the delay the page gives:** prices, short volume, news from 2026-06-19, wikipedia views.
-* **Dated on the event, known later:** congressional trades, lobbying, contracts, complaints, visas, trials, patents. Use the filing or publication column, or add the delay.
+* **Dated on the day it became public:** prices (after the close), congressional trades (filing day), lobbying (posting day), patents (publication or grant day),
+  insider trading (week of filing), short interest (15 to 21 days after settlement), news and Wikipedia views (a day or more after `date`).
+* **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (about 45 days). Each page gives the delay to add.
 * **Not known on their date:** accounting values and ratios. Between two filings they move in a straight line towards the next one.
 * **Restated:** contract awards show the latest state of each award; the risk indexes are rescaled over the whole history on every run; economic indicators are today's vintage. Do not treat their history as what was known then.
-* **Model outputs:** the allocation history is in-sample, so it is not a track record, and its last 96 months are forecasts.
+* **Model scores are in-sample:** breakout, bankruptcy, insider and institutional flow predictions, over-shorted, corporate risk ranks and asset allocation were fitted or ranked on the
+  history they describe. They are not a track record. The last 96 months of the allocation tables are forecasts.
+"""
+
+[[section]]
+title = "Companies that left the market"
+text = """
+Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
+corporate risk, bankruptcy, insider trading, short selling and Wikipedia views keep them too. The exceptions hold survivors only, so their history looks better than it was:
+13F holdings and government websites. Price breakout holds a company only from the time a run first scored it.
 """
 
 [[section]]
