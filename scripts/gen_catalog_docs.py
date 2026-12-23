@@ -112,6 +112,15 @@ def cell(text: Any) -> str:
     return str(text).replace("|", "\\|").replace("\n", " ").strip()
 
 
+def summary(text: Any, limit: int = 240) -> str:
+    """The page description: whole sentences up to *limit*, else whole words. Never cut inside a word."""
+    text = cell(text)
+    if len(text) <= limit:
+        return text
+    sentences = re.match(rf".{{1,{limit - 1}}}[.](?= )", text)
+    return sentences[0] if sentences else text[:limit - 3].rsplit(" ", 1)[0].rstrip(" ,;:(") + "..."
+
+
 def num(value: Any) -> str:
     return f"{value:,}" if isinstance(value, int) else "not measured"
 
@@ -202,7 +211,7 @@ def render_dataset(ds: dict[str, Any], data: dict[str, Any], problems: list[str]
     def row(label: str, value: Any) -> str:
         return f"| **{label}** | {cell(value)} |"
 
-    lines = ["---", "description: >-", f"  {cell(f['what'])[:240]}", "icon: table-columns", "---", "", MARK, "",
+    lines = ["---", "description: >-", f"  {summary(f['what'])}", "icon: table-columns", "---", "", MARK, "",
              f"# {f['title']}", "", str(f["what"]), ""]
     lines += boxes(data, [name])
     lines += ["| | |", "|---|---|", row("Call", f'`sov.data("{name}")`')]

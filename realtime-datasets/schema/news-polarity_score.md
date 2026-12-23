@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per day and statistic, and one column for each of 106 themes. The score of a headline for a theme is its sentiment (chance of positive minus chance of negative) times the chance that it is about the theme times the trust in its sour
+  One row per day and statistic, and one column for each of 106 themes.
 icon: table-columns
 ---
 
