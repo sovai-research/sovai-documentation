@@ -8,8 +8,6 @@ description: >-
 
 # Feature Importance
 
-`Tutorials` are the best documentation — [<mark style="color:blue;">`Feature Importance Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Feature%20Importance.ipynb)
-
 ### Load the data
 
 The examples use weekly accounting values of the largest companies:
