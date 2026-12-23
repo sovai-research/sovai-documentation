@@ -1,6 +1,6 @@
 {
   "normalized_schema_version": "1.1.0",
-  "source": "manifest-bundle",
+  "source": "live-serving-catalog",
   "producer_versions": {
     "manifest_version": "1.0.0",
     "index_version": "1.0.0"

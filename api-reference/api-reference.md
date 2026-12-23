@@ -32,4 +32,4 @@ The [Extensions](extensions/README.md) module adds analytics methods directly to
 
 ## Plot Library
 
-The [Plot Library](plots/README.md) contains 50+ pre-built chart types organized by dataset category.
+The [Plot Library](plots-1/README.md) contains 50+ pre-built chart types organized by dataset category.

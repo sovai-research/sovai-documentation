@@ -52,8 +52,6 @@ df_time = df_accounting.time_decomposition(method="data", ticker="AAPL", feature
 print(df_time.attrs["stats"])
 ```
 
-#### ![](../.gitbook/assets/image%20\(78\).png)
-
 ### Interactive Dashboard
 
 ```python
