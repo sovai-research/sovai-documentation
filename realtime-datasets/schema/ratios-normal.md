@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: price, volume, market capitalisation and 88 ratios and per-share or value figures on liquidity, profitability, efficiency, leverage, cash flow and valuation. Each compares the company's last reported year with 
+  One row per company and week: price, volume, market capitalisation and 88 ratios and per-share or value figures on liquidity, profitability, efficiency, leverage, cash flow and valuation.
 icon: table-columns
 ---
 

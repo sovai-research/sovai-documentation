@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per calendar day with business risk and 29 of its 30 inputs: surveys of firms, consumers and investors, credit and term spreads, housing and news sentiment. It is a part of the `risks` table; the missing input is `WEI_NEG`, which is
+  One row per calendar day with business risk and 29 of its 30 inputs: surveys of firms, consumers and investors, credit and term spreads, housing and news sentiment.
 icon: table-columns
 ---
 

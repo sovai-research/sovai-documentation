@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per day and statistic, and one column for each of 106 themes. The score of a headline for a theme is the chance that it is about the theme times the trust in its source, times 100. It shows how much of the day's news is about each t
+  One row per day and statistic, and one column for each of 106 themes. The score of a headline for a theme is the chance that it is about the theme times the trust in its source, times 100.
 icon: table-columns
 ---
 

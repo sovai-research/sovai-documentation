@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models fed with the economic indicators and their forecast
+  One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months.
 icon: table-columns
 ---
 

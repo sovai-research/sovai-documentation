@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per day and one column per government website: average daily visits over the last seven days (a 7-day average, not the visits of the day), for surviving sites only. Useful for watching demand for public services, such as tax filing,
+  One row per day and one column per government website: average daily visits over the last seven days (a 7-day average, not the visits of the day), for surviving sites only.
 icon: table-columns
 ---
 
