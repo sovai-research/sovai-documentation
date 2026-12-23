@@ -23,7 +23,7 @@ pip install "sovai[full]"
 ```python
 import sovai as sov
 
-sov.token_auth(token="add_your_subscriber_token_here")
+sov.token_auth(token="add_your_token_here")
 sov.data("bankruptcy")
 ```
 
