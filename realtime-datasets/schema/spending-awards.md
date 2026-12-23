@@ -65,7 +65,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
 | `names` | text | - | Recipient name that was matched to the company. |
-| `subsidiary` | text | - | Name of the reported parent, when the company was found through the parent. Empty otherwise. |
+| `subsidiary` | text | - | Always empty. It held the parent that the source reports, which is no longer used to find the company. |
 | `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Filled with 1.0 when there is no match. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |

@@ -15,8 +15,9 @@ All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/
 * **Every contract action is in [`spending/transactions`](../realtime-datasets/schema/spending-transactions.md).** Before, only one action per contract and fiscal year was kept, so a fiscal year held 27% to 42% of the dollars that agencies report. Now each year is within 1% of USAspending, in actions and in dollars. The page has [the table of all years](../realtime-datasets/equity-datasets/government-contracts.md#every-year-against-usaspending).
 * **More rows:** 95,450,399 actions, against 78,716,955 before.
 * **June to September 2024 are filled.** Before, they were mostly missing.
+* **`subsidiary` is now always empty.** It held the parent that the source reports, which is no longer used to find the company.
 * **The other tables keep one row per contract and fiscal year,** now in its latest state of that year. Before, it was the first action listed in the yearly file.
-* **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide. Kellogg Brown & Root, for example, stood under Halliburton (about 8,100 rows, $23.5 billion), although the two have been separate since April 2007.
+* **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide.
 
 ### **Corrected history: Turing risk index**
 
