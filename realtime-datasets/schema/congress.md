@@ -10,15 +10,11 @@ icon: table-columns
 
 One row per reported trade by a member of the US House or Senate: who traded, which stock, buy or sell, the reported amount, the trade day and the filing day.
 
-{% hint style="warning" %}
-**657 trades reported between February and September 2025 are in the table twice.** The two rows differ only in `last_modified`. Drop duplicates over all other columns before you count.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("congress")` |
 | **History** | 2014-01-03 to 2026-12-17 |
-| **Rows** | 103,779 |
+| **Rows** | 103,122 |
 | **Tickers** | 5,174 |
 | **Companies and organisations (SEIDs)** | 4,299 |
 | **Rows with a SEID** | 99.3% |

@@ -15,11 +15,11 @@ description: >-
 | [`risks/business`](../schema/risks-business.md) | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`risks/politics`](../schema/risks-politics.md) | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 
-**History.** Most inputs start later and are filled backwards before that; the VIX is real from 1990-01-02.
+**History.** A column is blank until its input has five years of its own history: `TURING_RISK` starts in 1965, `POLITICAL_RISK` in October 1990 and `VIX` in 1995.
 
-**Publication lag.** None: the row for a day is served on that day (two exports), filled with the last known inputs and completed by later runs.
+**Publication lag.** None: the row for a day is served on that day (three exports), with the figures that have entered by then. The next run adds that day's own values.
 
-**Point-in-time.** No. The whole history is rescaled on every run, so past values are not the ones that were visible at the time.
+**Point-in-time.** Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day. (Built again independently from the raw series on 23 December 2026: every column equal on every day.)
 
 **Frequency.** Daily rows. Designed to refresh once a day at 12:00 UTC.
 
@@ -29,13 +29,17 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 `Tutorials` — [<mark style="color:blue;">`Business, Political, and Market Risk Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Turing%20Risk%20Index.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>Hundreds of leading indicators.</td></tr><tr><td>Models Used</td><td>Imputation Models, Time Series Forecast Models</td></tr><tr><td>Model Outputs</td><td>Market, Business, and Political risk indicators,</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td>Input Datasets</td><td>54 series: volatility, spreads, surveys and uncertainty indexes.</td></tr><tr><td>Models Used</td><td>Value-at-risk, turbulence and recession models</td></tr><tr><td>Model Outputs</td><td>Market, Business, and Political risk indicators,</td></tr></tbody></table>
 
 ## Description
 
 One daily number for overall risk, built from three parts: market, business and political risk. The table also holds the series behind each part.
 
-These are index values, not raw data. Every series is detrended and rescaled over its whole history to the range of the VIX, so past values move a little on every run. Many inputs start long after 1960: the VIX starts on 1990-01-02. Before a series starts, its first value is carried back. Use the index to describe risk, not as a point-in-time backtest input.
+These are index values, not raw data. Each value shows where a series stood that day in its own history up to that day: 9.14 is the lowest it had been and 82.69 the highest, after its trend up to then is taken out. A column is blank until its input has five years of history.
+
+The scale and the models of each row use the past alone. A figure enters on the day it came out, where ALFRED, the archive of the St. Louis Fed, has that day; otherwise on its publisher's usual day. Five columns show what had been posted by each day. The others show today's revised figures, so a past row is not what a reader saw that day. Several of these indexes were first published years after their first date. The [column list](../schema/risks.md#before-you-use-it) names the five, every column that is revised, and the columns that have real release days.
+
+Use the total from January 1992 on. Before that it rests on few inputs.
 
 ## Data Access
 
@@ -112,6 +116,8 @@ df_risks_agg = sov.compute('risk-aggregates', df=df_risks)
 | CONSUMER\_SENTIMENT       | A score summarizing consumer confidence and economic outlook indicators.          |
 | MANUFACTURING\_SENTIMENT  | A sentiment score derived from manufacturing sector surveys.                      |
 | SERVICES\_SENTIMENT       | An index reflecting sentiment in the non-manufacturing industries.                |
+
+Blank inputs are left out of these averages, so an average can jump on the day an input starts or stops. Since 2026-09-19 `INVESTOR_SENTIMENT` rests on the ZEW survey alone.
 
 #### Pandas Plots
 

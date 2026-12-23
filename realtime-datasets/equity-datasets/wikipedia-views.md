@@ -15,7 +15,7 @@ icon: wikipedia-w
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`wikipedia/views`](../schema/wikipedia-views.md) | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,689 | 99.2% |
+| [`wikipedia/views`](../schema/wikipedia-views.md) | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,689 | 99.4% |
 
 **Publication lag.** 1 to 2 days (two exports).
 
