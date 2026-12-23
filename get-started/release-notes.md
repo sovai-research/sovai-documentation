@@ -19,6 +19,27 @@ The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-p
 * **`consumer_consent_provided` and `consumer_disputed` are back** for complaints received up to 9 December 2025. Before, both were empty in every row, because the CFPB took them out of its file.
 * **`similarity` in `complaints/private` is blank where no company was matched** (22% of the rows). Before, it showed the number of a candidate that had been turned down.
 
+### **Corrected history: corporate risk**
+
+**Live since: 2026-12-23**
+
+The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. **15 columns now run the other way.** If you use one of them, turn your signal round.
+
+* **[`corprisk/accounting`](../realtime-datasets/schema/corprisk-accounting.md), 2 columns:** `oshaughnessy_1` and `oshaughnessy_2`. High now means expensive or indebted (1) and expensive or unprofitable (2), as in `oshaughnessy_3`. Before, cheap companies scored high, and debt lowered the risk.
+* **[`corprisk/events`](../realtime-datasets/schema/corprisk-events.md), 13 columns:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. High now means many of these events, 0 means none. Before, high meant few. They still lower the overall event risk.
+
+**Old and new numbers have little in common.** Their rank correlation within a week is 0.60 on average for the accounting scores, 0.30 for the event scores and 0.42 for the overall `risk`. For `misstatement` it is 0.03: treat it as a new column. (80 Fridays from 2006 to 2025, companies in both.)
+
+Also changed:
+
+* **Every score is a place within its own week,** made from what was filed by then. Before, it was a place among all years, so new data moved old scores.
+* **Blank means unknown.** Before, a gap was filled from a later filing or with a middle value.
+* **0 in an event column means none.** Before, a company without that event got the average of its sector. Blank now means that the kind did not exist yet.
+* **A loss counts as the most expensive.** Before, a loss gave a negative P/E, which ranked next to the lowest ones.
+* **A changed number counts from the filing one year later,** when the company shows the old quarter again. Before, it counted from the old quarter itself.
+* **Fewer rows** in all tables but `corprisk/events`. Preferred shares, second share classes and other listings that file nothing themselves are out, and so are the weeks before a company's first known figure.
+* **What the scores say about failure** is now [on the page](../realtime-datasets/equity-datasets/risk-indicators.md#what-the-scores-say-about-failure), next to five simple measures.
+
 ### **Corrected history: Turing risk index**
 
 **Live since: 2026-12-23**

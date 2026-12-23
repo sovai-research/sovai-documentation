@@ -25,10 +25,10 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,718,213 | 7,546 | 96.4% |
 | [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,282,161 | 432 | 100% |
 | [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-17 | 103,122 | 4,299 | 99.3% |
-| [`corprisk/accounting`](schema/corprisk-accounting.md) | Accounting red flags, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 17,973 | 98.9% |
-| [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,461 | 99.0% |
-| [`corprisk/misstatements`](schema/corprisk-misstatements.md) | Restatement risk, weekly | 1998-01-02 to 2026-12-18 | 8,198,482 | 16,577 | 98.9% |
-| [`corprisk/risks`](schema/corprisk-risks.md) | Corporate risk scores, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 17,973 | 98.9% |
+| [`corprisk/accounting`](schema/corprisk-accounting.md) | Accounting red flags, weekly | 1998-01-02 to 2026-12-18 | 8,375,536 | 17,656 | 100% |
+| [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,692 | 99.9% |
+| [`corprisk/misstatements`](schema/corprisk-misstatements.md) | Numbers the company later reported differently, weekly | 1998-01-02 to 2026-12-18 | 7,572,392 | 16,173 | 100% |
+| [`corprisk/risks`](schema/corprisk-risks.md) | Corporate risk scores, weekly | 1998-01-02 to 2026-12-18 | 8,647,281 | 17,681 | 100% |
 | [`factors/accounting`](schema/factors-accounting.md) | Accounting and price factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 17,969 | 98.9% |
 | [`factors/alternative`](schema/factors-alternative.md) | Risk and inflation factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 17,969 | 98.9% |
 | [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
