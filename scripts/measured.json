@@ -15306,34 +15306,17 @@
     ]
    ],
    "columns_checked_on": "the whole file",
-   "constant_columns": [
-    "market_impact_percentage",
-    "percentage_shares",
-    "days_to_file",
-    "holding_period",
-    "sale_to_purchase_ratio",
-    "holding_period_pert",
-    "sale_to_purchase_ratio_pert",
-    "liquidity_situation_ratio_impact_abs_ratio",
-    "sale_press_impactperc_director_to_officer_net_ratio_pert",
-    "sale_press_impactperc_director_to_officer_abs_ratio_pert",
-    "sale_press_percshares_ten_ninety_net_ratio",
-    "sale_press_insiderscore_ten_ninety_abs_ratio",
-    "sale_press_percshares_direct_to_indirect_net_ratio_pert",
-    "sale_press_impactperc_direct_to_indirect_abs_ratio_pert",
-    "sale_press_relativesize_direct_to_indirect_abs_ratio",
-    "sale_press_relativesize_director_to_officer_abs_ratio_pert"
-   ],
+   "constant_columns": [],
    "empty_columns": [],
    "files": 1,
    "first": "2008-12-26",
    "last": "2026-12-18",
    "measured_on": "2026-12-23",
    "read_from": "file",
-   "rows": 3911282,
-   "seid_share": 0.9911,
-   "seids": 8711,
-   "tickers": 8875
+   "rows": 3781840,
+   "seid_share": 1.0,
+   "seids": 9295,
+   "tickers": 9363
   },
   "institutional/flow_prediction": {
    "columns": [
