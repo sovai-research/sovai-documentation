@@ -1,47 +1,48 @@
 title = "Factor signals, weekly"
-source = "Weekly prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indices, and US breakeven inflation rates from FRED. SovAI calculates the scores and the regressions."
-date_means = "Friday that closes the week. Prices are the last of that week. Fundamentals are the newest filing made by that Friday."
-available = "After the close on `date`. Filings enter by filing date, not period end. One exception: a score that could not be calculated is filled with the company's median score over its whole history, which includes later weeks."
-revisions = "Yes, every refresh rebuilds the whole history. Scores are relative to all companies on the date, so late data or a changed company list moves everyone. Gap-filled scores change as the company's median changes."
+source = "Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions."
+date_means = "Friday that closes the week. Prices are the last of that week. Company figures are those of the newest filing made by that Friday, as first reported."
+available = "By the end of that Friday. A report can come out on Friday after the close, so act on a row from the next trading day."
+revisions = "A new week or a new filing leaves earlier scores alone. A score is a place among the companies of its date, so a row that the vendor adds or corrects later moves the others of that date a little."
 frequency = "Weekly rows, refreshed weekly."
-coverage = "US listed companies with weekly prices and filed fundamentals."
+coverage = "US listed companies with weekly prices, including those that have left the market. Scores that need a filing are blank before the first filing and when the next report is 13 weeks overdue."
 seid = "Attached from the ticker and date."
 code = [
+  "src/selfclean/fundamentals.py",
+  "src/pipelines/sharadar/as_reported.py",
   "src/pipelines/factor_models/construction.py",
   "src/pipelines/factor_models/regression.py",
   "src/pipelines/factor_models/weekly.py",
   "src/pipelines/factor_models/fred.py",
   "src/pipelines/factor_models/contracts/schema.py",
-  "src/pipelines/sharadar/transforms.py",
 ]
 
 [columns]
 date = "Friday that closes the week."
-profitability = "Higher means more profitable: net margin, return on assets, return on equity, EBITDA over market value and earnings over market value."
-value = "Higher means cheaper on price-to-book, price-to-earnings and price-to-sales. Negative multiples (losses, negative equity) count as cheap too."
-solvency = "Higher means MORE debt and weaker interest cover, despite the name: liabilities over assets, debt over market value, debt over equity, and interest over operating profit. The score is not flipped."
-cash_flow = "Higher means stronger operating cash flow relative to assets and revenue."
-illiquidity = "Higher means a lower estimated spread, lower turnover and lower price impact over 36 weeks. The score is flipped, so a high value does not mean illiquid."
-momentum_long_term = "Higher means a stronger price trend over roughly 15 to 75 weeks, leaving out the latest 8 weeks."
-momentum_medium_term = "Higher means a stronger price trend over roughly 4 to 15 weeks, leaving out the latest 8 weeks."
-short_term_reversal = "Higher means the price fell more over the last 2 to 6 weeks."
-price_volatility = "Higher means more volatile weekly returns over 10 and 60 weeks."
-dividend_yield = "Contains no dividend data. It is a copy of `price_volatility`, built from the same inputs by mistake."
-earnings_consistency = "Higher means faster three-year growth in earnings per share and a larger share of recent changes that were increases."
-small_size = "Higher means a smaller company, by market value and enterprise value."
-low_growth = "Higher means slower three-year growth in capital expenditure, total assets and net operating assets."
-low_equity_issuance = "Higher means less growth in the share count over 35 weeks. It also counts the gap between diluted and basic shares, where a bigger gap scores higher."
-bounce_dip = "Higher means a fall over the last 13 to 26 weeks after a rise in the months before."
-accrual_growth = "Higher means faster two-year growth in accruals relative to income and assets."
-low_depreciation_growth = "Mislabelled. It holds current liquidity, flipped: higher means LESS current assets and cash relative to current liabilities and short-term debt."
-current_liquidity = "Mislabelled. It holds research intensity: higher means more research and development expense relative to revenue, assets, market value and cash flow."
-low_rnd = "Mislabelled. It holds growth in depreciation, flipped: higher means slower two-year growth in depreciation and amortisation."
-momentum = "Rank of the average of `momentum_long_term` and `momentum_medium_term`. Higher means a stronger trend."
-market_risk = "Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's market risk index over the last 36 weeks."
-business_risk = "Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's business risk index over the last 36 weeks."
-political_risk = "Higher means the stock's weekly returns moved more in step with weekly changes in SovAI's political risk index over the last 36 weeks."
-inflation_fluctuation = "Higher means the stock's weekly returns moved more in step with weekly changes in the average US breakeven inflation rate over the last 36 weeks."
-inflation_persistence = "Higher means the stock's weekly returns moved more in step with weekly changes in long-dated relative to short-dated US breakeven inflation over the last 36 weeks."
+profitability = "100 is the most profitable. Net income over revenue, over total assets and over equity, plus EBITDA and net income over market value."
+value = "100 is the cheapest. Equity, net income to common shareholders and revenue, each over market value. A loss counts as expensive, not as cheap."
+solvency = "100 is the least indebted. Liabilities over assets, debt over market value, debt over equity, and interest over EBIT and over operating income less capital expenditure."
+cash_flow = "100 has the strongest cash flow. Operating cash flow over assets and over revenue, and free cash flow over assets."
+illiquidity = "100 is the hardest to trade. Estimated spread, turnover and price impact, averaged over 36 weeks. The spread is estimated from how much the weekly return changes, so a volatile stock scores higher too."
+momentum_long_term = "100 has the strongest price trend over about 15 to 75 weeks. The latest 8 weeks are left out."
+momentum_medium_term = "100 has the strongest price trend over about 4 to 15 weeks. The latest 8 weeks are left out."
+short_term_reversal = "100 fell the most over the last 2 to 6 weeks."
+price_volatility = "100 has the most volatile weekly returns, over 10 and 60 weeks."
+dividend_yield = "100 pays the highest dividend: dividends per share of the year over the share price. Companies that pay none share a score of 1."
+earnings_consistency = "100 has the steadiest growth in earnings per share: growth over three years, and the share of filings in the last two years that raised yearly earnings."
+small_size = "100 is the smallest company, by market value and enterprise value in US dollars."
+low_growth = "100 has the slowest three-year growth in capital expenditure, total assets and net operating assets."
+low_equity_issuance = "100 issued the fewest shares: growth of the share count over 35 weeks, and diluted over basic shares."
+bounce_dip = "100 fell the most over the last 13 to 26 weeks after a rise in the months before."
+accrual_growth = "100 has the largest two-year increase in accruals, relative to income and assets. Hard to read when income is near zero or cash flow is negative: there, more profit with the same cash can lower it."
+low_depreciation_growth = "100 has the slowest two-year growth in depreciation, also relative to assets, enterprise value, market value and operating cash flow."
+current_liquidity = "100 has the most current assets and cash relative to current debt and current liabilities. Blank for most banks and property companies, because they state no current assets."
+low_rnd = "100 spends the least on research and development, relative to revenue, assets, enterprise value, market value and operating cash flow. All companies without such spending share a score of 100."
+momentum = "Rank of the average of `momentum_long_term` and `momentum_medium_term`. 100 has the strongest trend."
+market_risk = "100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's market risk index over the last 36 weeks."
+business_risk = "100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's business risk index over the last 36 weeks."
+political_risk = "100 is the stock whose weekly returns moved most in step with weekly changes in SovAI's political risk index over the last 36 weeks."
+inflation_fluctuation = "100 is the stock whose weekly returns moved most in step with weekly changes in the average US breakeven inflation rate over the last 36 weeks."
+inflation_persistence = "100 is the stock whose weekly returns moved most in step with weekly changes in long-dated relative to short-dated US breakeven inflation over the last 36 weeks."
 
 [units]
 profitability = "score (1 to 100)"
@@ -72,15 +73,19 @@ inflation_persistence = "score (1 to 100)"
 
 [endpoints."factors/accounting"]
 title = "Accounting and price factor scores, weekly"
-what = "One row per company and week: 20 scores from 1 to 100 on profitability, value, leverage, cash flow, momentum, volatility, size and growth. Each score ranks the company against all others on the same date."
+what = "One row per company and week: 20 scores from 1 to 100 on profitability, value, debt, cash flow, momentum, volatility, size and growth. A score is the company's place among all companies of that date."
 caveats = [
-  "Four names do not match their contents. `dividend_yield` is a copy of `price_volatility`. `low_depreciation_growth` holds low current liquidity, `current_liquidity` holds research intensity, and `low_rnd` holds low growth in depreciation.",
-  "Read the direction of each score before use. A high `solvency` score means more debt. A high `illiquidity` score means a low spread, turnover and price impact.",
-  "Gaps look ahead. A missing score takes the company's median over its whole history, then the last known score, then 50. Missing fundamentals in early filings are filled backwards from the first later value, and some missing as-reported values come from restated figures.",
-  "`cash_flow` and `solvency` each use one ratio that adds capital expenditure instead of deducting it.",
-  "Market value is in US dollars and fundamentals are in the reporting currency. Ratios between the two, used in `profitability`, `solvency` and `current_liquidity`, are wrong in scale for companies that do not report in US dollars.",
-  "Part of `earnings_consistency` counts over the previous 22 rows without stopping at the start of a company, so a company's first weeks mix in another company's earnings.",
-  "A small random number breaks ties. Its seed is fixed, but scores can move by a point when the company list changes.",
+  "High always means more of what the name says. `solvency` 100 is the least debt, `illiquidity` 100 the hardest to trade, `small_size` 100 the smallest, `low_rnd` 100 no research spending.",
+  "A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.",
+  "**A late company keeps its row.** When its next report is 13 weeks overdue, the scores that need the filing go blank until it files again. The price scores go on.",
+  "Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.",
+  "Companies with the same value share one score, the lowest place of the group. A company that pays no dividend scores 1 on `dividend_yield` (about half of them), and one that spends nothing on research scores 100 on `low_rnd` (48%).",
+  "**Four scores are rough for shares with large later splits:** `earnings_consistency`, `low_equity_issuance`, `illiquidity` and `dividend_yield`. The source rounds amounts per share to a thousandth and share counts to whole shares after adjusting them. In a test that gave 14,190 companies a later split, these scores moved by more than five places on 0.43%, 0.19%, 0.09% and 0.02% of rows, the other 16 by one place at most.",
+  "A later split can still change a past weekly return by less than 0.001 (65 companies, 175 weeks), which moves a price score by one place at most, and by more in 30 weeks of four thinly priced shares: `HSAC1`, `NTEC1`, `IMCI` and `NSTR1`. This is rounding, not a look into the future: today's returns agree with the closing prices as traded on all days tested.",
+  "**Set a lower limit for price or size before you form portfolios.** Shares without a real market, or under a tenth of a cent, are in the table and have rough returns. Some are quoted at 0.001 in one week and 0.98 in the next.",
+  "**`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.",
+  "**`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.",
+  "**Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on about 27% of rows.",
 ]
 example = '''
 df = sov.data("factors/accounting", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -90,13 +95,12 @@ df[["profitability", "value", "momentum"]].tail()
 [endpoints."factors/alternative"]
 title = "Risk and inflation factor scores, weekly"
 what = "One row per company and week: five scores from 1 to 100 for how closely the stock's returns moved with market, business and political risk and with US inflation expectations over the last 36 weeks."
-source = "Weekly prices of US listed companies (Sharadar), SovAI's own market, business and political risk indices, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE)."
+source = "Weekly prices of US listed companies (Sharadar), SovAI's own market, business and political risk indexes, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE)."
 date_means = "Friday that closes the week. The correlation covers the 36 weeks that end on that Friday."
 caveats = [
-  "The scores rank correlations, not betas. A high score means the stock moved with the risk index, not that it is riskier.",
-  "A week without a correlation is filled with the company's median score over its whole history, which looks ahead. A company with no correlation at all stays empty.",
-  "The risk indices are model outputs and can be revised, which changes past scores.",
-  "A small random number breaks ties. Its seed is fixed, but scores can move by a point when the company list changes.",
+  "The scores rank correlations, not betas. A high score means the stock moved with the index, not that it is riskier.",
+  "A score needs 36 weeks of returns in a row. Before that, or when a value of the index is missing in those 36 weeks, it is blank. It is also blank when the price did not move in those weeks. The two inflation scores start in September 2003.",
+  "The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.",
 ]
 example = '''
 df = sov.data("factors/alternative", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -107,12 +111,20 @@ df[["market_risk", "inflation_fluctuation"]].tail()
 title = "All factor scores with weekly returns"
 what = "One row per company and week: the 20 accounting and price scores, the five risk and inflation scores, and the stock's return for the week."
 caveats = [
-  "Four names do not match their contents. `dividend_yield` is a copy of `price_volatility`. `low_depreciation_growth` holds low current liquidity, `current_liquidity` holds research intensity, and `low_rnd` holds low growth in depreciation.",
-  "Read the direction of each score before use. A high `solvency` score means more debt. A high `illiquidity` score means a low spread, turnover and price impact.",
-  "Gaps look ahead. A missing score takes the company's median over its whole history, then the last known score, then 50. Missing fundamentals in early filings are filled backwards from the first later value, and some missing as-reported values come from restated figures.",
+  "High always means more of what the name says. `solvency` 100 is the least debt, `illiquidity` 100 the hardest to trade, `small_size` 100 the smallest, `low_rnd` 100 no research spending.",
+  "A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.",
+  "**A late company keeps its row.** When its next report is 13 weeks overdue, the scores that need the filing go blank until it files again. The price scores go on.",
   "`returns` is the return of the same week as the scores, not of the week after. Shift it forward by one week per company before testing a score.",
-  "A score of 50 can be a neutral fill rather than a measured value.",
-  "A small random number breaks ties. Its seed is fixed, but scores can move by a point when the company list changes.",
+  "Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.",
+  "Companies with the same value share one score, the lowest place of the group. A company that pays no dividend scores 1 on `dividend_yield` (about half of them), and one that spends nothing on research scores 100 on `low_rnd` (48%).",
+  "**Four scores are rough for shares with large later splits:** `earnings_consistency`, `low_equity_issuance`, `illiquidity` and `dividend_yield`. The source rounds amounts per share to a thousandth and share counts to whole shares after adjusting them. In a test that gave 14,190 companies a later split, these scores moved by more than five places on 0.43%, 0.19%, 0.09% and 0.02% of rows, the other 16 by one place at most.",
+  "A later split can still change a past weekly return by less than 0.001 (65 companies, 175 weeks), which moves a price score by one place at most, and by more in 30 weeks of four thinly priced shares: `HSAC1`, `NTEC1`, `IMCI` and `NSTR1`. This is rounding, not a look into the future: today's returns agree with the closing prices as traded on all days tested.",
+  "**Set a lower limit for price or size before you form portfolios.** Shares without a real market, or under a tenth of a cent, are in the table and have rough returns. Some are quoted at 0.001 in one week and 0.98 in the next.",
+  "**`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.",
+  "**`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.",
+  "**Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on about 27% of rows.",
+  "The five risk and inflation scores need 36 weeks of returns in a row. The two inflation scores start in September 2003.",
+  "The risk indexes are SovAI's own. Publishers revise the figures behind them, which can change past scores.",
 ]
 example = '''
 df = sov.data("factors/comprehensive", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -128,16 +140,16 @@ returns = "fraction"
 [endpoints."factors/coefficients"]
 title = "Factor loadings per company, weekly"
 what = "One row per company and week: the company's loading on each of 25 factors, from a regression over the trailing 36 weeks."
-source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week."
+source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week."
 date_means = "Friday that ends the 36-week window."
-available = "The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the factor scores behind them carry the gap-filling look-ahead described in `factors/comprehensive`."
+available = "The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the old factor scores behind them were filled with company medians that include later weeks."
 revisions = "Yes, every refresh rebuilds the whole history. Changes to scores, prices or the company list move the factor returns and with them past estimates."
 coverage = "Companies with at least 40 weeks of returns."
 caveats = [
   "The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `coef_intercept` belongs to profitability, `coef_profitability` to value, and so on, up to `coef_inflation_persistence`, which holds the intercept. Rename the columns before using them.",
-  "`dividend_yield` and `price_volatility` are the same factor, so their loading is split evenly between the two. It sits in `coef_price_volatility` and `coef_short_term_reversal`.",
-  "26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
-  "Four factors do not hold what their names say: see `factors/comprehensive`.",
+  "In the old scores `dividend_yield` was a copy of `price_volatility`, so one loading is split between the two by chance. It sits in `coef_price_volatility` and `coef_short_term_reversal`.",
+  "26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
+  "In the old scores `solvency` was high for much debt, and `low_depreciation_growth`, `current_liquidity` and `low_rnd` each held the inputs of another score.",
   "The factor returns are measured in the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.",
 ]
 example = '''
@@ -204,7 +216,7 @@ coef_inflation_persistence = "weekly return, fraction"
 [endpoints."factors/standard_errors"]
 title = "Approximate errors of the factor loadings, weekly"
 what = "One row per company and week: a rough error figure for each loading in `factors/coefficients`."
-source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week. The error is a rule of thumb, not a statistical standard error."
+source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week. The error is a rule of thumb, not a statistical standard error."
 date_means = "Friday that ends the 36-week window."
 available = "Not point-in-time. Each figure uses the company's average squared residual and largest loading over its whole history, including later weeks."
 revisions = "Yes. Every new week can change the company's figures for all past weeks."
@@ -212,7 +224,7 @@ coverage = "Companies with at least 40 weeks of returns."
 caveats = [
   "These are not regression standard errors. Each one is the square root of the company's average squared residual, times a number between 0.5 and 1 that grows with the size of the loading. Do not use them for significance tests or confidence intervals.",
   "The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `se_intercept` belongs to profitability, `se_profitability` to value, and so on, up to `se_inflation_persistence`, which holds the intercept. Rename the columns before using them.",
-  "26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
+  "26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
 ]
 example = '''
 df = sov.data("factors/standard_errors", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -278,7 +290,7 @@ se_inflation_persistence = "same as the loading"
 [endpoints."factors/t_statistics"]
 title = "Approximate t-values of the factor loadings, weekly"
 what = "One row per company and week: each loading in `factors/coefficients` divided by its figure in `factors/standard_errors`."
-source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week. The t-value divides the loading by a rule-of-thumb error."
+source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week. The t-value divides the loading by a rule-of-thumb error."
 date_means = "Friday that ends the 36-week window."
 available = "Not point-in-time. The error in the denominator uses the company's whole history, including later weeks."
 revisions = "Yes. Every new week can change the company's figures for all past weeks."
@@ -286,7 +298,7 @@ coverage = "Companies with at least 40 weeks of returns."
 caveats = [
   "These are not real t-statistics, because the errors are a rule of thumb. The usual cut-offs such as 2 have no meaning here. Use them only to compare loadings within one company.",
   "The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `tvalue_intercept` belongs to profitability, `tvalue_profitability` to value, and so on, up to `tvalue_inflation_persistence`, which holds the intercept. Rename the columns before using them.",
-  "26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
+  "26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
 ]
 example = '''
 df = sov.data("factors/t_statistics", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
@@ -352,14 +364,14 @@ tvalue_inflation_persistence = "ratio"
 [endpoints."factors/model_metrics"]
 title = "Fit of the factor regressions, weekly"
 what = "One row per company and week: how well the 25 factors explain the company's returns over the trailing 36 weeks."
-source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week."
+source = "A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week."
 date_means = "Friday that ends the 36-week window."
-available = "The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the factor scores behind them carry the gap-filling look-ahead described in `factors/comprehensive`."
+available = "The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the old factor scores behind them were filled with company medians that include later weeks."
 revisions = "Yes, every refresh rebuilds the whole history. Changes to scores, prices or the company list move the factor returns and with them past estimates."
 coverage = "Companies with at least 40 weeks of returns and 36 weeks of residuals."
 caveats = [
   "The fit is in-sample. Each week's residual comes from a regression that includes that week, so `rsquared` overstates how well the factors explain or predict returns.",
-  "26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
+  "26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.",
   "The residuals in one window come from 36 different regressions, one per week, not from a single fit. `rsquared` can be negative.",
   "`fvalue` can be infinite when the fit is almost perfect, and is 0 when `rsquared` is zero or below.",
 ]
