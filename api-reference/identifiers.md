@@ -37,6 +37,12 @@ sov.seid("FB", date="2015-06-30")                     # the company that used FB
 | `kind` | `"ticker"`, `"name"`, `"cik"`, `"lei"`, `"isin"`, `"cusip"` or `"figi"`. By default it is recognised from the way the identifier is written; a value with only digits is read as a CIK. |
 | `date` | Who used the ticker on this day. By default the company that uses it now, or else the last one that did. |
 
+A ticker can change hands. Without a date you get today's holder, and a warning names the company that had it before:
+
+> 'FB' now means PROSHARES TRUST; until 2022-06-08 it was META PLATFORMS, INC. For the company of a day, give the day: sovai.seid('FB', date='2022-06-08').
+
+`entities()` warns in the same way.
+
 ## `entities()`
 
 ```python
