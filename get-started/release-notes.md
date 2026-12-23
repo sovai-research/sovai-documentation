@@ -10,28 +10,36 @@ description: What changed in the data and in the sovai package.
 
 **Live since: date to be filled in on the day of publication**
 
-The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. "Before" always means the data served until that day.
 
 [`accounting/weekly`](../realtime-datasets/schema/accounting-weekly.md)
 
 * **What was filed, not a straight line.** Each week shows the newest filing the company had made by that Friday. Before, the weeks between two filings already moved towards the next one, which nobody could know yet.
-* **Blank instead of 0** where the filing does not state a number.
-* **`cash_operating_profit` has a corrected formula:** operating cash flow + income tax + interest expense + research and development expense. The old one counted depreciation twice, so it was too high: the new value is typically 19% lower (the median where it is positive).
-* **`total_operating_net_income` now takes off the cost of revenue.** `net_income_excluding_discontinued`, `operating_accruals` and `comprehensive_net_income` were built on the old number and are corrected too.
-* **A late company has missing weeks:** its rows stop 13 weeks after its next report was due and come back when it files.
+* **Blank where the filing does not state a number.** Before, the table showed 0 or a filled-in number.
+* **`cash_operating_profit` has a corrected formula:** operating cash flow + income tax + interest expense + research and development expense. The old one left out the cost of revenue and counted depreciation twice, so it was far too high: the new value is 79% lower at the median. Walmart in the week of 8 November 2024: $14.3 billion, before $147.7 billion.
+* **`total_operating_net_income` now takes off the cost of revenue.** `net_income_excluding_discontinued` and `operating_accruals` were built on the old number and are corrected too.
+* **`comprehensive_net_income` now adds the change in other comprehensive income.** Before, it was the same number as net income.
+* **`total_nonoperating_assets` is now cash and investments.** Before, it held long-term operating assets. With `total_operating_assets` it now adds up to total assets.
+* **`dividends_total`** is now in the reporting currency.
+* **A late company has missing weeks:** its rows stop 13 weeks after its next report was due and come back when it files. Before, those weeks were filled.
 
 [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md)
 
-* **Income and cash flow cover a year.** Before, they covered one quarter: the P/E was typically 3.8 times too high and the return on equity 3.9 times too low.
-* **Blank instead of a stand-in** where a ratio cannot be calculated.
+* **Income and cash flow cover a year.** Before, they covered one quarter: the P/E was typically 3.8 times too high and the return on equity about 4 times too low (medians, where both are positive).
+* **Dividends paid are now a positive number.** `income_dividend_payout_ratio`, `rough_dividend_payout_ratio` and `dividends_cfo_ratio` change their sign: before, a company with profits that paid dividends showed a negative ratio.
+* **Three ratios have a new meaning:** `cash_flow_reinvestment_ratio` counts capital expenditure as spending, `cash_flow_to_price_ratio` takes it off instead of adding it, and `equity_net_payout_yield` is dividends plus share buybacks minus share issues. Before, the last one was dividends minus net income.
+* **Blank instead of a stand-in** where a ratio cannot be calculated. Before, it showed 0 or a very large number.
 * **Averages:** return on assets, equity and invested capital, and asset turnover, divide by the mean of the last four quarter-ends.
 
 [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md), [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md) and the factor regressions
 
 * **`solvency` is turned round:** a high score now means little debt, as its description says.
+* **`illiquidity`:** a high score now means hard to trade. Before, it mixed a small spread and a small price impact, which are signs of easy trading, with low turnover.
+* **`value`:** a loss now counts as expensive. Before, it counted as cheap.
 * **`dividend_yield`** now ranks dividends. Before, it was a copy of `price_volatility`.
 * **`low_depreciation_growth`, `current_liquidity` and `low_rnd`** now use their own inputs. Before, each held those of another score.
-* **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one.
+* **Blank where the input is unknown.** Before, the score was 50 or the company's own median over all years, later ones included.
+* **`factors/coefficients`, `factors/standard_errors` and `factors/t_statistics`:** each column now holds the factor it is named after. Before, the names were shifted by one. Errors and t-statistics are now those of the regression; before, they were a rule of thumb.
 
 ### **Corrected history: corporate risk**
 
