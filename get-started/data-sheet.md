@@ -23,7 +23,7 @@ Counted in the served files on 2026-12-23.
 | [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 5.3 M | 6,584 | 5,348 | 99.8% | trading days |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1997-12-31 | 2026-11-30 | 1.8 M | 14,464 | 14,122 | 98.9% | monthly |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 17,973 | 98.9% | weekly |
-| [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.9 M | 8,875 | 8,711 | 99.1% | weekly |
+| [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) (`institutional/trading` and 1 more) | 2016-12-31 | 2026-09-30 | 187,374 | 4,999 | 4,033 | 99.5% | twice a quarter |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 6.5 M | 13,769 | 12,257 | 99.9% | weekly |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) (`liquidity/price_improvement` and 1 more) | 2022-11-25 | 2026-12-25 (the date is the Friday after the week it covers) | 2.4 M | 18,454 | 9,487 | 99.7% | weekly |
@@ -62,7 +62,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Financial Ratios](../realtime-datasets/equity-datasets/financial-ratios.md) (`ratios/relative`) | 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday. | No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet. |
 | [Government Contracts](../realtime-datasets/equity-datasets/government-contracts.md) (`spending/contracts`) | Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026. | Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored. |
 | [Institutional Trading](../realtime-datasets/equity-datasets/institutional-trading.md) (`institutional/trading`) | 56 days after the quarter end (one export). Funds have 45 days to file. | No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history. |
-| [Insider Flow Prediction](../realtime-datasets/equity-datasets/insider-flow-prediction.md) (`insider/trading`) | 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. In November it was 19 days, because the source was late. | Partly. Rows are dated in the week the forms were filed, but the impact columns use prices adjusted for later splits and the flow prediction is in-sample. |
+| [Insider Flow Prediction](../realtime-datasets/equity-datasets/insider-flow-prediction.md) (`insider/trading`) | 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. In November it was 19 days, because the source was late. | Yes. Every number uses filings and prices dated up to its Friday, later splits change nothing, and the flow prediction is fitted only on returns that had ended by then. |
 | [Liquidity Data](../realtime-datasets/equity-datasets/liquidity-data.md) (`liquidity/price_improvement`) | None after the date in the row: it is the Friday after the week it covers (Wednesday to Tuesday), and rows were served 2 to 4 days before it. | Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week. |
 | [Lobbying Data](../realtime-datasets/equity-datasets/lobbying-data.md) (`lobbying`) | 0 to 2 days after the filing was posted (two exports). | Yes. The date is the day the filing was posted, so it was public that day; the link to a company follows today's company list. |
 | [News Sentiment](../realtime-datasets/equity-datasets/news-sentiment.md) (`news/sentiment`) | 1 day (two exports). | Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024. |
@@ -100,7 +100,6 @@ is and when a row is first known. The short version:
 * **Restated:** contract awards show the latest state of each award; the risk indexes are rescaled over the whole history on every run; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
   * bankruptcy
-  * insider flow prediction
   * institutional flow prediction
   * over-shorted
   * corporate risk ranks

@@ -40,7 +40,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`government/traffic/domains`](schema/government-traffic-domains.md) | Government website traffic, by website | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`house/documents`](schema/house-documents.md) | House trade filings | 2014-01-02 to 2026-12-17 | 8,510 | - | - |
 | [`house/hon`](schema/house-hon.md) | House filers | no date | 531 | - | - |
-| [`insider/trading`](schema/insider-trading.md) | Insider trading signals, weekly | 2008-12-26 to 2026-12-18 | 3,911,282 | 8,711 | 99.1% |
+| [`insider/trading`](schema/insider-trading.md) | Insider trading signals, weekly | 2008-12-26 to 2026-12-18 | 3,781,840 | 9,295 | 100% |
 | [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 187,374 | 4,033 | 99.5% |
 | [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 187,374 | 4,033 | 99.5% |
 | [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,532,711 | 8,628 | 99.9% |
