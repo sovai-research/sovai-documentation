@@ -71,7 +71,7 @@ df_events_risk = sov.data("corprisk/events")
 
 **Misstatements Table**: how far 21 figures of a past quarter differ from what the company first reported. The difference counts from the company's filing for the same quarter one year later, because that report shows the old quarter again. A higher score means the later numbers look worse than the first ones.
 
-Most of it is ordinary re-reporting (a changed presentation, a sold division, a correction), not an admission of error. We compared the first with the newest number of 370,578 quarters from 2005 to 2022. In 81,720 of them revenue, net income, operating cash flow, assets or equity later changed by more than 1%. 14% of those were followed within 24 months by a filing that says the old accounts cannot be relied on (8-K item 4.02), and 3% of the quarters without such a change. It is not evidence that the company made a misstatement, whatever the table's name says.
+Most of it is ordinary re-reporting (a changed presentation, a sold division, a correction), not an admission of error. We compared the first with the newest number of about 370,000 quarters from 2005 to 2022. In about 80,000 of them revenue, net income, operating cash flow, assets or equity later changed by more than 1%, not counting numbers first reported as zero. About 13% of those were followed within 24 months by a filing that says the old accounts cannot be relied on (8-K item 4.02), and 3% of the quarters without such a change. It is not evidence that the company made a misstatement, whatever the table's name says.
 
 ```python
 import sovai as sov
