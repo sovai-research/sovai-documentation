@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per company and week: a rough error figure for each loading in `factors/coefficients`.
 
+{% hint style="warning" %}
+**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("factors/standard_errors")` |
@@ -44,7 +48,7 @@ Friday that ends the 36-week window.
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of the 25 factors in `factors/comprehensive`. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less, in the same week. The error is a rule of thumb, not a statistical standard error.
+A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week. The error is a rule of thumb, not a statistical standard error.
 
 ## Coverage
 
@@ -58,7 +62,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 * These are not regression standard errors. Each one is the square root of the company's average squared residual, times a number between 0.5 and 1 that grows with the size of the loading. Do not use them for significance tests or confidence intervals.
 * The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `se_intercept` belongs to profitability, `se_profitability` to value, and so on, up to `se_inflation_persistence`, which holds the intercept. Rename the columns before using them.
-* 26 parameters are fitted on 36 weeks. The estimates are noisy and a high fit says little.
+* 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
 
 ## Columns
 

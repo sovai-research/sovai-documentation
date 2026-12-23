@@ -17,7 +17,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -31,15 +31,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "ACCOUNTING_VALUES_AS_OF=1 (self-cleaning-new #23)",
-    "pointInTime": "Partly, until it is checked on the rebuilt files. Each row holds the newest filing made by its Friday, but later corrections in the source still flow back."
-   }
+   "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.",
+   "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "bankruptcy-predictions": {
    "endpoint": "bankruptcy",
@@ -180,7 +179,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -190,15 +189,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Partly. Filings enter in the week they were made, but gaps are filled with later values and the illiquidity factor uses share counts adjusted for later splits.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "FACTOR_MODELS_CORRECTED=1 (self-cleaning-new #32)",
-    "pointInTime": "Partly. Filings enter in the week they were made and illiquidity uses the dollars traded that day, but gaps are still filled with later values."
-   }
+   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.",
+   "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "financial-ratios": {
    "endpoint": "ratios/relative",
@@ -207,7 +205,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -3,
-    "max": 3
+    "max": 5
    },
    "exports": [
     {
@@ -221,15 +219,14 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-23"
     }
    ],
-   "pointInTime": "No. The company figures behind the ratios follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "approved 2026-12-23, not served yet: it is published after it passes the checks",
-    "change": "RATIOS_AS_OF=1 (self-cleaning-new #23)",
-    "pointInTime": "Partly, until it is checked on the rebuilt files. Each row uses the newest filing made by its Friday, but later corrections in the source still flow back."
-   }
+   "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.",
+   "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "government-contracts": {
    "endpoint": "spending/contracts",

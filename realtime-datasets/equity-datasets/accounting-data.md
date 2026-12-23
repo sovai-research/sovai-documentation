@@ -9,21 +9,17 @@ icon: abacus
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="warning" %}
-**Not point-in-time.** Between two filings the values are a straight line towards the next filing, so most weeks hold numbers nobody had yet. In `accounting/weekly`, revenue is more than 5% away from the last filing in 38% of rows and net income in 70% (measured 2026-12-23). Do not backtest on this table as if each row was known on its date.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`accounting/weekly`](../schema/accounting-weekly.md) | 1993-12-24 to 2026-12-18 | 8,529,644 | 17,121 | 98.8% |
+| [`accounting/weekly`](../schema/accounting-weekly.md) | 1993-12-24 to 2026-12-18 | 9,162,270 | 17,936 | 99.9% |
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** No. Between two filings the values follow a straight line to the next filing, so most rows already hold part of a report that was not public yet.
+**Point-in-time.** Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
-**Frequency.** Weekly rows from quarterly filings, refreshed weekly.
+**Frequency.** Weekly rows, refreshed weekly. The numbers change when the company files, usually once a quarter.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
@@ -35,9 +31,14 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-Balance sheet, income statement and cash flow values for US listed companies, spread from the quarterly filings onto a weekly grid.
+Balance sheet, income statement and cash flow values for US listed companies, on a weekly grid. Each week shows the company's newest filing.
 
-Income and cash flow items cover a single quarter. A missing value is served as 0.
+* **Only what the company had filed by that date, as first reported.** A filing counts from the first Friday on or after the day it was filed, until the next one. Later corrections do not reach back.
+* **Blank means the filing did not state it.** We do not fill blanks. A 0 is a 0 at the vendor.
+* **Income and cash flow items cover a single quarter.** The balance sheet is the one at the end of that quarter.
+* Companies that report by half-years or once a year have a balance sheet here and blanks for income and cash flow. Their yearly figures are in [Financial Ratios](financial-ratios.md).
+* **A late company has missing weeks.** Its rows stop 13 weeks after its next report was due and come back when it files.
+* **At banks, revenue is after interest expense,** and at most of them also after the provision for loan losses.
 
 ## Data Access
 
