@@ -4,7 +4,6 @@
 
 ## GET STARTED
 
-* [Blog (Screener)](https://blog.sov.ai)
 * [🚀 Quick Start](get-started/quickstart.md)
 * [Data sheet](get-started/data-sheet.md)
 * [SEID](get-started/seid.md)
@@ -166,11 +165,6 @@
 * [TS Decomposition](time-series/institutional-1.md)
 * [Time Segmentation](time-series/time-segmentation.md)
 
-## Dashboard Examples
-
-* [🔰 Bankruptcy Prediction](dashboard-examples/bankruptcy-prediction.md)
-* [🛰️ Turing Risk Index](dashboard-examples/turing-risk-index.md)
-
 ## API Reference
 
 * [API Overview](api-reference/api-reference.md)
@@ -238,6 +232,5 @@
 ## IMPORTANT LINKS
 
 * [⚙️ Main Website](https://sov.ai)
-* [🙋 Web Application](https://sov.ai/app)
 * [📤 LinkedIn](https://www.linkedin.com/company/sovai/)
-* [🟢 Buy Subscription](https://sov.ai/subscribe)
+* [🟢 Request access](https://sov.ai)
