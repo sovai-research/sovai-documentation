@@ -37,9 +37,20 @@ This data enables analysis of consumer sentiment, regulatory compliance, and pot
 ### The four scores
 
 * **`culpability_score`:** the chance that a complaint ends badly for the company: it pays or gives relief, answers late, closes without a word, or says in public that it made a mistake. Each year is scored by a model that saw only complaints settled before that year, so nothing in a row comes from later. It is blank for 2011 and 2012, because there was no earlier year to learn from. The number is on a stretched scale (the chance to the power 0.2), so use it to rank complaints and not as a percentage.
-* **`grievance_score`:** how severe the product and the issue are. All complaints with the same categories get the same score.
-* **`complaint_score`:** how severe the consumer's own text is. It is blank where there is no text, which is 90% of the rows for listed companies. The CFPB no longer publishes the texts, so new complaints have none.
+* **`grievance_score`:** how severe the product and the issue named in the row sound. All complaints about the same product and issue have the same value.
+* **`complaint_score`:** how severe the consumer's own text sounds. It is blank where there is no text, which is 90% of the rows for listed companies. The CFPB no longer publishes the texts, so new complaints have none.
 * **`total_risk_rating`:** the average of `culpability_score` and `grievance_score`.
+
+`complaint_score` comes from a language model that compares the text with 30 example sentences written by us, 15 severe and 15 less severe. `grievance_score` does the same with the product and the issue. Neither learns from how complaints ended.
+
+**Does a severe text mean money back?** No, it is the other way round. We looked at 1,091,788 complaints with a text from 2015 to 2022:
+
+| Year | Money back, fifth with the highest `complaint_score` | Money back, fifth with the lowest |
+|---|--:|--:|
+| 2015 | 2.7% | 16.0% |
+| 2022 | 1.0% | 7.4% |
+
+Most of that comes from what the complaint is about. Among complaints about the same product in the same year, the score says almost nothing about money back (rank correlation between -0.05 and -0.01). Read it as a measure of how a text sounds, not as a forecast.
 
 ## Data Access
 

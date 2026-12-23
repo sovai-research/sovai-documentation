@@ -63,8 +63,9 @@ Attached by matching the company name in the complaint to SovAI's entity list. O
 * **2011 and 2012 have no `culpability_score` and no `total_risk_rating`,** because there was no earlier year to learn from.
 * The CFPB stopped publishing the consumers' own texts between late August and mid October 2026, for the whole database. Older texts are carried over from an earlier copy that ends on 2026-04-10. Newer complaints have none.
 * `complaint_score` is blank where the complaint has no text: on 90% of the rows of `complaints/public` and 75% of those of `complaints/private`. New complaints have none.
-* `grievance_score` reads only the product and issue categories, so all complaints with the same categories get the same score.
-* `complaint_score` and `grievance_score` compare a text with 30 fixed example sentences, 15 severe and 15 less severe. They learn nothing from complaints or from how complaints ended, so they do not look ahead.
+* All complaints with the same product and issue have the same `grievance_score`.
+* **`complaint_score` measures how a text sounds. It is not a forecast.** A high score does not mean that the consumer was more likely to get money back. It is the other way round: in 2022 the fifth with the highest scores got money back in 1.0% of cases, the lowest fifth in 7.4%. Among complaints about the same product in the same year, the score says almost nothing about it.
+* `complaint_score` comes from a language model that compares the text with 30 example sentences written by us, 15 severe and 15 less severe. `grievance_score` does the same with the product and the issue named in the row. They learn nothing from complaints or from how complaints ended, so they do not look ahead.
 * The CFPB took `consumer_consent_provided` and `consumer_disputed` out of its file in 2026. We keep what it published until 9 December 2025, so complaints received after that day have neither. They are filled on 51% and 3% of the rows of `complaints/public`. Consumers were asked whether they dispute an answer only until April 2017.
 * Complaint counts follow company size and changes in how the CFPB collects complaints. Compare a company with itself or scale by its size.
 
@@ -96,7 +97,7 @@ Attached by matching the company name in the complaint to SovAI's entity list. O
 | `timely_response` | text | - | Yes when the company answered in time, otherwise No. |
 | `consumer_disputed` | text | - | Whether the consumer disputed the company's response. Asked only until April 2017, blank after that. |
 | `selected_name` | text | - | Company name used for the match. |
-| `similarity` | float64 | score (0 to 1) | How sure the match to the listed company is, from 0 to 1. Blank when the company was linked through its parent and not by its own name. |
+| `similarity` | float64 | score (0 to 1) | How sure the match to the listed company is, from 0 to 1. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
 
 Empty (checked on 42 dates spread over the history): `consumer_consent_provided`, `consumer_disputed`.
