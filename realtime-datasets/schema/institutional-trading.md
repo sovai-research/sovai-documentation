@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per stock and quarter: 110 measures of who holds the stock and how that is changing. Every value is a percentile rank from 0 to 1 across stocks in the same quarter. Columns ending in `_median` describe the typical fund that holds th
+  One row per stock and quarter: 110 measures of who holds the stock and how that is changing. Every value is a percentile rank from 0 to 1 across stocks in the same quarter.
 icon: table-columns
 ---
 
