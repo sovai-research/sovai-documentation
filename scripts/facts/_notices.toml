@@ -2,6 +2,11 @@
 # page and guide it covers, and as a line under "Known limits" on the data sheet. When the repair
 # has been published, delete the entry and run scripts/gen_catalog_docs.py: it is gone everywhere.
 
+[[notice]] # delete when the factor regressions have been re-exported with the corrected method
+id = "old-factor-regressions"
+endpoints = '^factors/(coefficients|standard_errors|t_statistics|model_metrics)$'
+text = "**Old method, will be replaced.** The four regression tables still rest on the old factor scores and on 36 weeks for 26 numbers, and in the first three the column names are shifted by one place. The scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive` are corrected; these tables follow. Do not combine the two."
+
 [[notice]] # delete when the company-news history has been rebuilt and re-exported
 id = "company-news-rebuild"
 endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'

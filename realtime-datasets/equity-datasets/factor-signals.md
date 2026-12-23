@@ -9,6 +9,10 @@ icon: wave-square
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Old method, will be replaced.** The four regression tables still rest on the old factor scores and on 36 weeks for 26 numbers, and in the first three the column names are shifted by one place. The scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive` are corrected; these tables follow. Do not combine the two.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`factors/comprehensive`](../schema/factors-comprehensive.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 98.9% |
@@ -42,7 +46,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 * **A score is a place from 1 to 100** among all companies of the same date. High always means more of what the name says: `solvency` 100 is the least debt, `value` 100 the cheapest, `illiquidity` 100 the hardest to trade.
 * **Only what was known by that date.** Company figures come from the newest filing, as first reported. Income and cash flow cover a year, by the same rule as in [Financial Ratios](financial-ratios.md).
 * **Blank means unknown.** A score needs at least half of its inputs. Nothing stands in for a missing one.
-* **Coefficients, standard errors and t-statistics** come from an ordinary least-squares fit over the last 156 weeks, and each column holds the factor it is named after.
+* **Coefficients, standard errors and t-statistics** still come from the old method: a fit over 36 weeks on the old scores, with the column names shifted by one place. They will be replaced.
 
 ***
 
@@ -126,8 +130,8 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 * [`factors/accounting`](../schema/factors-accounting.md): Accounting and price factor scores, weekly (23 columns)
 * [`factors/alternative`](../schema/factors-alternative.md): Risk and inflation factor scores, weekly (8 columns)
 * [`factors/coefficients`](../schema/factors-coefficients.md): Factor loadings per company, weekly (29 columns)
-* [`factors/standard_errors`](../schema/factors-standard_errors.md): Standard errors of the factor loadings, weekly (29 columns)
-* [`factors/t_statistics`](../schema/factors-t_statistics.md): T-statistics of the factor loadings, weekly (29 columns)
+* [`factors/standard_errors`](../schema/factors-standard_errors.md): Approximate errors of the factor loadings, weekly (29 columns)
+* [`factors/t_statistics`](../schema/factors-t_statistics.md): Approximate t-values of the factor loadings, weekly (29 columns)
 * [`factors/model_metrics`](../schema/factors-model_metrics.md): Fit of the factor regressions, weekly (10 columns)
 
 <!-- END GENERATED: COLUMNS -->
