@@ -36,9 +36,11 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 Published cells are FRED's latest revised figures, not the figures as they stood in that month. A figure for 2009 is what FRED says today about 2009. We do not serve the figures of the day. The St. Louis Fed keeps the monthly vintages of FRED-MD and FRED-QD, the two databases this panel is built from; use those when a test needs what was known on the day.
 
+**15% of the published cells came out after the date of their row:** 20,689 cells, in 173 of the 275 series. The one-month shift is not enough for them. In a test of a strategy, move each series back by its own release delay.
+
 ### How gaps are filled
 
-34% of the cells are filled, from earlier months only. A filled cell changes only when FRED revises a number it was made from. No later number is ever used for an earlier month. Months before a series begins are empty.
+34% of the cells are filled, from earlier months only: the last value that was out by that month, plus the series' average change per month so far. A filled cell changes only when FRED revises a number it was made from. No later number is ever used for an earlier month. Months before a series begins are empty.
 
 `macro/features_observed` holds the same series exactly as FRED published them, empty where FRED published no value. A cell that is empty there and not in `macro/features` is a filled one. Its numbers are FRED's latest revised figures too.
 
