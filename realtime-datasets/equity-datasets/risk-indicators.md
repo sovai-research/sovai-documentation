@@ -41,6 +41,8 @@ Risk scores for US listed companies from three sources: accounting ratios, corpo
 * **Accounting and event scores use only what was filed by that date,** as first reported. The score for changed numbers uses the newest number the vendor has for an old quarter, so it can hold a later change.
 * **Blank means unknown.** A score needs at least half of its parts, and the overall risk two of its three.
 
+**What it is good for.** The most useful part is the single filing measures: the 17 published accounting scores in [`corprisk/accounting`](../schema/corprisk-accounting.md) and the counts of company filings in [`corprisk/events`](../schema/corprisk-events.md). Each stands on the first Friday by which it was public, so you can feed them into your own model without knowing the future. The combined scores are a summary, not a signal.
+
 ## Data Access
 
 ### Accounting Risk
@@ -67,7 +69,9 @@ df_events_risk = sov.data("corprisk/events")
 
 ### Changed Numbers
 
-**Misstatements Table**: how far 21 figures of a past quarter differ from what the company first reported. The difference counts from the company's filing for the same quarter one year later, because that report shows the old quarter again. A higher score means the later numbers look worse than the first ones. The company later reported a different number: that can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the table's name says.
+**Misstatements Table**: how far 21 figures of a past quarter differ from what the company first reported. The difference counts from the company's filing for the same quarter one year later, because that report shows the old quarter again. A higher score means the later numbers look worse than the first ones.
+
+Most of it is ordinary re-reporting (a changed presentation, a sold division, a correction), not an admission of error. We compared the first with the newest number of 370,578 quarters from 2005 to 2022. In 81,720 of them revenue, net income, operating cash flow, assets or equity later changed by more than 1%. 14% of those were followed within 24 months by a filing that says the old accounts cannot be relied on (8-K item 4.02), and 3% of the quarters without such a change. It is not evidence that the company made a misstatement, whatever the table's name says.
 
 ```python
 import sovai as sov

@@ -60,6 +60,7 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 ## Before you use it
 
+* **What it is good for.** The most useful part is the single filing measures: the 17 published accounting scores in [`corprisk/accounting`](corprisk-accounting.md) and the counts of company filings in [`corprisk/events`](corprisk-events.md). Each stands on the first Friday by which it was public, so you can feed them into your own model without knowing the future. The combined scores are a summary, not a signal.
 * **Every score is a place within its own week.** 0.9 is above 90% of the companies of that date. A new week changes no earlier score.
 * **Blank means unknown.** A score needs at least half of its parts, and `risk` two of its three. Nothing stands in for a missing number.
 * **The company later reported a different number. That is all this measures.** The reason can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the name of the column or table says.
