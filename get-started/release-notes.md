@@ -16,6 +16,53 @@ description: What changed in the data and in the sovai package.
 * **`similarity` is blank where no company was matched.** Before, it said 1.0.
 * **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.
 
+### **Corrected history: corporate risk**
+
+**Live since: 2026-12-23**
+
+The whole history was built again. Column names and types stay the same. Numbers you saved before this date will differ. **15 columns now run the other way.** If you use one of them, turn your signal round.
+
+* **[`corprisk/accounting`](../realtime-datasets/schema/corprisk-accounting.md), 2 columns:** `oshaughnessy_1` and `oshaughnessy_2`. High now means expensive or indebted (1) and expensive or unprofitable (2), as in `oshaughnessy_3`. Before, cheap companies scored high, and debt lowered the risk.
+* **[`corprisk/events`](../realtime-datasets/schema/corprisk-events.md), 13 columns:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. High now means many of these events, 0 means none. Before, high meant few. They still lower the overall event risk.
+
+**Old and new numbers have little in common.** Their rank correlation within a week is 0.60 on average for the accounting scores, 0.30 for the event scores and 0.42 for the overall `risk`. For `misstatement` it is 0.03: treat it as a new column. (80 Fridays from 2006 to 2025, companies in both.)
+
+Also changed:
+
+* **Every score is a place within its own week,** made from what was filed by then. Before, it was a place among all years, so new data moved old scores.
+* **Blank means unknown.** Before, a gap was filled from a later filing or with a middle value.
+* **0 in an event column means none.** Before, a company without that event got the average of its sector. Blank now means that the kind did not exist yet.
+* **A loss counts as the most expensive.** Before, a loss gave a negative P/E, which ranked next to the lowest ones.
+* **A changed number counts from the filing one year later,** when the company shows the old quarter again. Before, it counted from the old quarter itself.
+* **Fewer rows** in all tables but `corprisk/events`. Preferred shares, second share classes and other listings that file nothing themselves are out, and so are the weeks before a company's first known figure.
+* **What the scores say about failure** is now [on the page](../realtime-datasets/equity-datasets/risk-indicators.md#what-the-scores-say-about-failure), next to five simple measures.
+
+### **Corrected history: Turing risk index**
+
+**Live since: 2026-12-23**
+
+The values of [`risks`](../realtime-datasets/schema/risks.md), `risks/market`, `risks/business` and `risks/politics` change on every date. Column names, types and dates stay the same.
+
+* **The scale uses the past alone.** Each row is placed on a scale made from the trend and range up to its own day. Before, the scale came from the whole history, so 1998 already knew 2008 and 2020. The late 1990s and the years 2001 and 2002 now score higher.
+* **A figure enters on the day it came out,** where an archive has that day, otherwise on its publisher's usual day. It stays until the next one. Before, the days between two releases already moved towards the next one.
+* **Five columns hold what had been posted by each day:** `ADS_BUSINESS_NEG`, `CFNAI_FNEG`, `WEI_NEG`, `CFSEC_NEG` and `GLOBAL_POLICY_UNC_M`. Their sources work out the whole past again at every release. Before, all of it was the latest version, which already knew what came later. The [column list](../realtime-datasets/schema/risks.md#before-you-use-it) has the day from which each one holds.
+* **The other columns still show today's revised figures.** A past row is not what a reader saw on that day.
+* **Blank instead of filler.** A column is blank until its input has five years of its own history. Before, its first value was repeated back to 1960.
+* **Two columns have ended** because their public files stopped: `NAIIM_NEG` is blank from 2026-08-29 and `AAII_NEG` from 2026-09-19.
+* **`CAPE` was wrong.** It is now built from the number Robert Shiller publishes.
+* **`MISERY_INDEX`** now adds inflation to unemployment. Before, it added the level of prices.
+* **The publisher's own headline number** replaces an average of several columns in the Federal Reserve and European Commission surveys, bond distress and several uncertainty indexes. You can check each one at its source.
+* **`CHINA_POLICY_UNC_M` is a different index,** because the old one stopped in May 2026.
+* **The recession and GARCH models** are fitted again each January on what was known by then. Before, they were fitted once on the whole history.
+
+### **Small corrections: congressional trading, complaints, Wikipedia**
+
+**Live since: 2026-12-23**
+
+* [`congress`](../realtime-datasets/schema/congress.md): 657 trades reported between February and September 2025 were in the table twice. Each one is there once now.
+* [`complaints/public`](../realtime-datasets/schema/complaints-public.md): 7,616 complaints about 16 small companies stood under a listed company that is not theirs. They are now in [`complaints/private`](../realtime-datasets/schema/complaints-private.md).
+* [`wikipedia/views`](../realtime-datasets/schema/wikipedia-views.md): 263,110 rows have the SEID of the right company now. Before, they had that of another one.
+
 ### **Corrected history: insider trading**
 
 **Live since: 2026-12-23**
