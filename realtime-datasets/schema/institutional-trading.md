@@ -36,11 +36,11 @@ df[["totalvalue", "growth_shrholders", "overweight"]].tail()
 
 The calendar quarter end that the holdings describe. It is not the filing date.
 
-**When a row is known.** About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served.
+**When a row is known.** From day 56 after `date`. `date` is the end of the quarter. A quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year, so use a row from day 56.
 
-**Publication lag.** 56 days after the quarter end (one export). Funds have 45 days to file.
+**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
 
-**Point-in-time.** No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.
+**Point-in-time.** No. Holdings carry the quarter-end date and are complete only from day 56 after it, and past flow predictions come from a model trained on the same history.
 
 **Can history change?** Yes, all of it, on every run. Late and amended filings change past quarters, and all ranks, gap filling and factor scores are recomputed over the full history.
 
@@ -61,7 +61,8 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 ## Before you use it
 
 * Survivorship bias: stocks and funds are chosen from today's reports, then followed back in time. Companies that were delisted earlier are not in the history.
-* A quarter missing between a fund's first and last report, and the quarter on either side, is filled with zero holdings. Before the filing deadline, a fund that has not reported yet looks as if it sold everything.
+* **A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.
+* Some managers file an empty report and reveal the book about a year later (Norges Bank does this in most quarters up to 2025). Those quarters are missing from the flows, and what was revealed later is not added to the old quarter.
 * All net flow, return and appreciation columns carry no information (flat at about 0.5, or numerical noise), because the source no longer gives a price per holding. The affected columns say so in their meaning.
 * `new_investments` and `divestments` are swapped: the first counts closed positions, the second opened ones. For a fund's first quarter the comparison is made with another fund's last quarter.
 * Several missing early values are filled from the same fund's later quarters or from whole-history medians, and the five statistical factors are fitted on all quarters together. Early rows therefore contain some later information.

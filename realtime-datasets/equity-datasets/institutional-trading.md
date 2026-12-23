@@ -15,9 +15,9 @@ icon: piano-keyboard
 | [`institutional/trading`](../schema/institutional-trading.md) | 2016-12-31 to 2026-09-30 | 187,374 | 4,999 | 99.5% |
 | [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md) | 2016-12-31 to 2026-09-30 | 187,374 | 4,999 | 99.5% |
 
-**Publication lag.** 56 days after the quarter end (one export). Funds have 45 days to file.
+**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
 
-**Point-in-time.** No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.
+**Point-in-time.** No. Holdings carry the quarter-end date and are complete only from day 56 after it, and past flow predictions come from a model trained on the same history.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 

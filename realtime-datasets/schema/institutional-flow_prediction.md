@@ -36,7 +36,7 @@ df.tail()
 
 The calendar quarter end that the holdings describe. It is not the filing date.
 
-**When a row is known.** About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served.
+**When a row is known.** From day 56 after `date`. `date` is the end of the quarter. A quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year, so use a row from day 56.
 
 **Can history change?** Yes, all of it, on every run. The model is refitted each time on every quarter except the newest complete one, then rescores all of history. Past values are in-sample, not what the model said at the time.
 
@@ -58,7 +58,8 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 
 * Do not backtest on served history. The model has already seen those outcomes. Record each new quarter as it arrives instead.
 * Survivorship bias: stocks and funds are chosen from today's reports, then followed back in time. Companies that were delisted earlier are not in the history.
-* A quarter missing between a fund's first and last report, and the quarter on either side, is filled with zero holdings. Before the filing deadline, a fund that has not reported yet looks as if it sold everything.
+* **A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.
+* Some managers file an empty report and reveal the book about a year later (Norges Bank does this in most quarters up to 2025). Those quarters are missing from the flows, and what was revealed later is not added to the old quarter.
 * Recent quarters whose outcome is not known yet are labelled as underperformers in training instead of being left out, which adds noise to the model.
 * For the newest quarter, each input is replaced by the average of the stock's last three quarters before scoring, to soften the effect of incomplete filings.
 

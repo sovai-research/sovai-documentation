@@ -1,6 +1,6 @@
 source = "Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by Sharadar), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns."
 date_means = "The calendar quarter end that the holdings describe. It is not the filing date."
-available = "About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served."
+available = "From day 56 after `date`. `date` is the end of the quarter. A quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year, so use a row from day 56."
 revisions = "Yes, all of it, on every run. Late and amended filings change past quarters, and all ranks, gap filling and factor scores are recomputed over the full history."
 frequency = "Quarterly rows. Refreshed twice a quarter: on the 20th of the month in which filings are due (February, May, August, November) and again on the 20th of the next month to pick up late filings."
 coverage = "The most widely held US stocks and the largest filers by number of reported positions. Stocks must have been reported in roughly the last 180 days to be included, so companies that left the market earlier are missing from history. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions."
@@ -20,7 +20,8 @@ title = "Institutional trading signals (13F), quarterly"
 what = "One row per stock and quarter: 110 measures of who holds the stock and how that is changing. Every value is a percentile rank from 0 to 1 across stocks in the same quarter. Columns ending in `_median` describe the typical fund that holds the stock; columns ending in `_std` describe how much its holders differ. Raw holdings and dollar values are not served."
 caveats = [
   "Survivorship bias: stocks and funds are chosen from today's reports, then followed back in time. Companies that were delisted earlier are not in the history.",
-  "A quarter missing between a fund's first and last report, and the quarter on either side, is filled with zero holdings. Before the filing deadline, a fund that has not reported yet looks as if it sold everything.",
+  "**A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.",
+  "Some managers file an empty report and reveal the book about a year later (Norges Bank does this in most quarters up to 2025). Those quarters are missing from the flows, and what was revealed later is not added to the old quarter.",
   "All net flow, return and appreciation columns carry no information (flat at about 0.5, or numerical noise), because the source no longer gives a price per holding. The affected columns say so in their meaning.",
   "`new_investments` and `divestments` are swapped: the first counts closed positions, the second opened ones. For a fund's first quarter the comparison is made with another fund's last quarter.",
   "Several missing early values are filled from the same fund's later quarters or from whole-history medians, and the five statistical factors are fitted on all quarters together. Early rows therefore contain some later information.",
@@ -262,7 +263,8 @@ revisions = "Yes, all of it, on every run. The model is refitted each time on ev
 caveats = [
   "Do not backtest on served history. The model has already seen those outcomes. Record each new quarter as it arrives instead.",
   "Survivorship bias: stocks and funds are chosen from today's reports, then followed back in time. Companies that were delisted earlier are not in the history.",
-  "A quarter missing between a fund's first and last report, and the quarter on either side, is filled with zero holdings. Before the filing deadline, a fund that has not reported yet looks as if it sold everything.",
+  "**A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.",
+  "Some managers file an empty report and reveal the book about a year later (Norges Bank does this in most quarters up to 2025). Those quarters are missing from the flows, and what was revealed later is not added to the old quarter.",
   "Recent quarters whose outcome is not known yet are labelled as underperformers in training instead of being left out, which adds noise to the model.",
   "For the newest quarter, each input is replaced by the average of the stock's last three quarters before scoring, to soften the effect of incomplete filings.",
 ]

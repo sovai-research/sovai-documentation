@@ -259,7 +259,7 @@
   "institutional-trading": {
    "endpoint": "institutional/trading",
    "docs": "realtime-datasets/equity-datasets/institutional-trading",
-   "publicationLag": "56 days after the quarter end (one export). Funds have 45 days to file.",
+   "publicationLag": "56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 56,
@@ -271,7 +271,7 @@
      "served": "2026-11-25"
     }
    ],
-   "pointInTime": "No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.",
+   "pointInTime": "No. Holdings carry the quarter-end date and are complete only from day 56 after it, and past flow predictions come from a model trained on the same history.",
    "pointInTimeBasis": "tested on the served files"
   },
   "insider-flow-prediction": {
