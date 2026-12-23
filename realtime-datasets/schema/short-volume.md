@@ -46,7 +46,7 @@ Daily short sale volume files published by the NYSE group and by FINRA. SovAI ad
 
 ## Coverage
 
-US listed companies, from their first week. Preferred shares of the NYSE are not covered. Each day's symbol goes to the company that held it on that day, and a company keeps one ticker, its latest, for its whole history.
+US listed companies, from their first week. Common stocks have a row in 98% of the weeks they traded. Most of the other weeks had very little trading. Preferred shares of the NYSE are mostly missing (a row in 3% of their weeks), those of Nasdaq are covered. Each day's symbol goes to the company that held it on that day, and a company keeps one ticker, its latest, for its whole history.
 
 ## SEID
 
@@ -69,7 +69,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | date | - | Friday that closes the week. |
 | `short_volume` | float64 | shares | Shares sold short during the week, summed over the venues covered. |
-| `total_volume` | float64 | shares | Shares traded during the week on the same venues. Not the volume of the whole market. |
+| `total_volume` | float64 | shares | Shares traded during the week on the same venues. Not the volume of the whole market: 51% to 61% of all trading in these shares, depending on the year. |
 | `short_volume_ratio_exchange` | float64 | fraction | Short volume over total volume, averaged first over venues and then over the days of the week. A small venue counts as much as a large one, so it differs from `short_volume` divided by `total_volume`. |
 | `retail_short_ratio` | float64 | fraction | Share of short volume on the venues SovAI groups as retail: NYSE American, NYSE National and the FINRA off-exchange facilities. Average of the daily values. |
 | `institutional_short_ratio` | float64 | fraction | Share of short volume on the venues SovAI groups as institutional: NYSE and NYSE Arca. Average of the daily values. |
