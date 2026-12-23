@@ -34,7 +34,7 @@
     }
    ],
    "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.",
-   "pointInTimeBasis": "read from the pipeline code, not tested"
+   "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "bankruptcy-predictions": {
    "endpoint": "bankruptcy",
@@ -214,7 +214,7 @@
     }
    ],
    "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.",
-   "pointInTimeBasis": "read from the pipeline code, not tested"
+   "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "government-contracts": {
    "endpoint": "spending/contracts",

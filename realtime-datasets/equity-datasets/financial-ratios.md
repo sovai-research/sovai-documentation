@@ -16,7 +16,7 @@ icon: percent
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
+**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 

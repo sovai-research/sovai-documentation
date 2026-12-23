@@ -40,7 +40,7 @@ Friday that closes the week. Prices and market values are the last of that week.
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later. (Read from the pipeline code, not tested.)
+**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.
 
 **Can history change?** Not when a company files again. A row that the vendor adds or corrects later moves the ranks of its date a little.
 
@@ -64,7 +64,8 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Blank means unknown.** A ratio that is blank in `ratios/normal` has no rank, and it does not count in the ranks of the others.
 * A rank of 1 is the highest value of the date. Companies with the same value share the average of their places.
 * A loss gives a negative `price_to_earnings`, which ranks at the low end, next to cheap companies.
-* `closeadj` and the per-share amounts depend on how many shares a company chose to have, so their ranks say little.
+* `closeadj`, `volume` and the four per-share amounts are ranked in the units of that day: as traded, not adjusted for later splits. Their ranks depend on how many shares a company chose to have, so they say little.
+* **Rounding.** The vendor rounds after adjusting for later splits, and that can move a rank a little. In a test with a made-up later split for 2,612 companies a rank moved by more than 0.05 on 0.41% of rows for `volume`, 0.09% for `dividend_yield` and 0.02% for the earnings per share, and nothing else moved (measured 2026-12-23).
 
 ## Columns
 
@@ -72,8 +73,8 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `closeadj` | float64 | percentile (0 to 1) | Percentile rank of `closeadj` among the companies with a value on `date`. 1 is the highest. Last closing price of the week, adjusted for splits, dividends and spin-offs. |
-| `volume` | float64 | percentile (0 to 1) | Percentile rank of `volume` among the companies with a value on `date`. 1 is the highest. Average daily share volume over the week. |
+| `closeadj` | float64 | percentile (0 to 1) | Percentile rank of `closeadj` among the companies with a value on `date`. 1 is the highest. Last closing price of the week as traded, not adjusted. |
+| `volume` | float64 | percentile (0 to 1) | Percentile rank of `volume` among the companies with a value on `date`. 1 is the highest. Average daily share volume over the week as traded, not adjusted. |
 | `market_cap` | float64 | percentile (0 to 1) | Percentile rank of `market_cap` among the companies with a value on `date`. 1 is the highest. Market capitalisation on the last trading day of the week. |
 | `evebit_ttm` | float64 | percentile (0 to 1) | Percentile rank of `evebit_ttm` among the companies with a value on `date`. 1 is the highest. Enterprise value over EBIT of the last twelve months, as the vendor calculates it each day. |
 | `evebitda_ttm` | float64 | percentile (0 to 1) | Percentile rank of `evebitda_ttm` among the companies with a value on `date`. 1 is the highest. Enterprise value over EBITDA of the last twelve months, as the vendor calculates it each day. |
@@ -84,9 +85,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `net_working_capital_ratio` | float64 | percentile (0 to 1) | Percentile rank of `net_working_capital_ratio` among the companies with a value on `date`. 1 is the highest. Current assets minus current liabilities, over total assets. |
 | `acid_test_ratio` | float64 | percentile (0 to 1) | Percentile rank of `acid_test_ratio` among the companies with a value on `date`. 1 is the highest. Current assets without inventory, over debt due within a year. |
 | `excess_cash_margin_ratio` | float64 | percentile (0 to 1) | Percentile rank of `excess_cash_margin_ratio` among the companies with a value on `date`. 1 is the highest. Operating cash flow minus operating income, over revenue. |
-| `earnings_per_share` | float64 | percentile (0 to 1) | Percentile rank of `earnings_per_share` among the companies with a value on `date`. 1 is the highest. Basic earnings per share of the year. |
-| `eps_usd` | float64 | percentile (0 to 1) | Percentile rank of `eps_usd` among the companies with a value on `date`. 1 is the highest. Basic earnings per share of the year, in US dollars. |
-| `eps_diluted` | float64 | percentile (0 to 1) | Percentile rank of `eps_diluted` among the companies with a value on `date`. 1 is the highest. Diluted earnings per share of the year. |
+| `earnings_per_share` | float64 | percentile (0 to 1) | Percentile rank of `earnings_per_share` among the companies with a value on `date`. 1 is the highest. Basic earnings per share of the year. Per share of that week, not adjusted for later splits. |
+| `eps_usd` | float64 | percentile (0 to 1) | Percentile rank of `eps_usd` among the companies with a value on `date`. 1 is the highest. Basic earnings per share of the year, in US dollars. Per share of that week, not adjusted for later splits. |
+| `eps_diluted` | float64 | percentile (0 to 1) | Percentile rank of `eps_diluted` among the companies with a value on `date`. 1 is the highest. Diluted earnings per share of the year. Per share of that week, not adjusted for later splits. |
 | `gross_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `gross_profit_margin` among the companies with a value on `date`. 1 is the highest. Gross profit over revenue. |
 | `operating_profit_margin` | float64 | percentile (0 to 1) | Percentile rank of `operating_profit_margin` among the companies with a value on `date`. 1 is the highest. Operating income over revenue. |
 | `ebitda_margin` | float64 | percentile (0 to 1) | Percentile rank of `ebitda_margin` among the companies with a value on `date`. 1 is the highest. EBITDA over revenue. |
@@ -136,7 +137,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `dividends_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `dividends_cfo_ratio` among the companies with a value on `date`. 1 is the highest. Cash dividends paid over operating cash flow. |
 | `preferred_cfo_ratio` | float64 | percentile (0 to 1) | Percentile rank of `preferred_cfo_ratio` among the companies with a value on `date`. 1 is the highest. Preferred dividends over operating cash flow. |
 | `cash_flow_reinvestment_ratio` | float64 | percentile (0 to 1) | Percentile rank of `cash_flow_reinvestment_ratio` among the companies with a value on `date`. 1 is the highest. Capital expenditure plus the change in working capital since one year earlier, over operating cash flow of the year. |
-| `free_cashflow_ps` | float64 | percentile (0 to 1) | Percentile rank of `free_cashflow_ps` among the companies with a value on `date`. 1 is the highest. Free cash flow of the year per share, on the weighted average number of shares. |
+| `free_cashflow_ps` | float64 | percentile (0 to 1) | Percentile rank of `free_cashflow_ps` among the companies with a value on `date`. 1 is the highest. Free cash flow of the year per share, on the weighted average number of shares. Per share of that week, not adjusted for later splits. |
 | `enterprise_value` | float64 | percentile (0 to 1) | Percentile rank of `enterprise_value` among the companies with a value on `date`. 1 is the highest. Enterprise value on the last trading day of the week. |
 | `price_to_earnings` | float64 | percentile (0 to 1) | Percentile rank of `price_to_earnings` among the companies with a value on `date`. 1 is the highest. P/E. Market capitalisation over net income to common shareholders of the year. |
 | `price_to_book` | float64 | percentile (0 to 1) | Percentile rank of `price_to_book` among the companies with a value on `date`. 1 is the highest. P/B. Market capitalisation over shareholders' equity. |

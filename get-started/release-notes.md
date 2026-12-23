@@ -30,6 +30,7 @@ The whole history was built again. Column names and types stay the same. Numbers
 * **Three ratios have a new meaning:** `cash_flow_reinvestment_ratio` counts capital expenditure as spending, `cash_flow_to_price_ratio` takes it off instead of adding it, and `equity_net_payout_yield` is dividends plus share buybacks minus share issues. Before, the last one was dividends minus net income.
 * **Blank instead of a stand-in** where a ratio cannot be calculated. Before, it showed 0 or a very large number.
 * **Averages:** return on assets, equity and invested capital, and asset turnover, divide by the mean of the last four quarter-ends.
+* **`ratios/relative` ranks price, volume and per-share amounts as traded on the day.** Before, it ranked them after adjusting for later splits, so a rank could simply show who split later.
 
 [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md), [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md) and the factor regressions
 
