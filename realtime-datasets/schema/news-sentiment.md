@@ -62,7 +62,7 @@ Listed companies whose name was found in the day's news. A company has a row onl
 
 ## SEID
 
-Attached together with the ticker by matching the company names found in articles to SovAI's entity list. For older rows it is looked up from the ticker. Empty when the company could not be placed with confidence. See [SEID](../../get-started/seid.md).
+Attached together with the ticker by matching the company names found in articles to SovAI's entity list. For older rows it is looked up from the ticker. Until the merger a blank-cheque company (SPAC) has its own company ID here; files under today's ticker give the same days to the later company. Where we have no ID for the shell, the later company's stands. Empty when the company could not be placed with confidence. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
