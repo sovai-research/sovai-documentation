@@ -31,11 +31,11 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`corprisk/risks`](schema/corprisk-risks.md) | Corporate risk scores, weekly | 1998-01-02 to 2026-12-18 | 8,647,281 | 17,681 | 100% |
 | [`factors/accounting`](schema/factors-accounting.md) | Accounting and price factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
 | [`factors/alternative`](schema/factors-alternative.md) | Risk and inflation factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
-| [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
+| [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
 | [`factors/comprehensive`](schema/factors-comprehensive.md) | All factor scores with weekly returns | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
-| [`factors/model_metrics`](schema/factors-model_metrics.md) | Fit of the factor regressions, weekly | 1999-05-14 to 2026-12-18 | 8,079,542 | 16,336 | 98.9% |
-| [`factors/standard_errors`](schema/factors-standard_errors.md) | Approximate errors of the factor loadings, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
-| [`factors/t_statistics`](schema/factors-t_statistics.md) | Approximate t-values of the factor loadings, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
+| [`factors/model_metrics`](schema/factors-model_metrics.md) | Fit of the factor regressions, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
+| [`factors/standard_errors`](schema/factors-standard_errors.md) | Standard errors of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
+| [`factors/t_statistics`](schema/factors-t_statistics.md) | T-statistics of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
 | [`government/traffic/agencies`](schema/government-traffic-agencies.md) | Government website traffic, by agency | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`government/traffic/domains`](schema/government-traffic-domains.md) | Government website traffic, by website | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`house/documents`](schema/house-documents.md) | House trade filings | 2014-01-02 to 2026-12-17 | 8,510 | - | - |

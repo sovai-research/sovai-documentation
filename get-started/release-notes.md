@@ -6,6 +6,18 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected history: factor regressions**
+
+**Live since: 2026-12-24**
+
+[`factors/coefficients`](../realtime-datasets/schema/factors-coefficients.md), [`factors/standard_errors`](../realtime-datasets/schema/factors-standard_errors.md), [`factors/t_statistics`](../realtime-datasets/schema/factors-t_statistics.md) and [`factors/model_metrics`](../realtime-datasets/schema/factors-model_metrics.md) were built again on the corrected scores. Column names and types stay the same.
+
+* **Each column holds the factor it is named after.** Before, the names in the first three tables were one place off.
+* **A factor return is one that somebody could have earned.** Companies are sorted by their scores of the Friday before. Before, they were sorted by the scores of the end of the same week.
+* **The fit uses the last 156 weeks, three years.** Before, it used 36 weeks for up to 26 numbers, which left the loadings mostly noise.
+* **Errors and t-statistics are those of the fit.** Before, they were a rule of thumb.
+* **Fewer rows:** 7,482,229 rows of 16,844 companies, from 7 January 2000. Before, there were 8,764,882 rows of 20,221 tickers. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
+
 ### **Corrected history: asset allocation**
 
 **Live since: 2026-12-24**

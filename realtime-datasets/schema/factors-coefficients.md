@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per company and week: the company's loading on each of 25 factors, from a regression over the trailing 36 weeks.
+  One row per company and week: the company's loading on each of 25 factors, from a regression over the last 156 weeks, three years.
 icon: table-columns
 ---
 
@@ -8,51 +8,47 @@ icon: table-columns
 
 # Factor loadings per company, weekly
 
-One row per company and week: the company's loading on each of 25 factors, from a regression over the trailing 36 weeks.
-
-{% hint style="danger" %}
-**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`.
-{% endhint %}
+One row per company and week: the company's loading on each of 25 factors, from a regression over the last 156 weeks, three years.
 
 | | |
 |---|---|
 | **Call** | `sov.data("factors/coefficients")` |
-| **History** | 1998-09-11 to 2026-12-18 |
-| **Rows** | 8,764,882 |
-| **Tickers** | 20,221 |
-| **Companies and organisations (SEIDs)** | 17,435 |
-| **Rows with a SEID** | 98.9% |
+| **History** | 2000-01-07 to 2026-12-18 |
+| **Rows** | 7,482,229 |
+| **Tickers** | 16,844 |
+| **Companies and organisations (SEIDs)** | 15,171 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
 ```python
 import sovai as sov
 df = sov.data("factors/coefficients", tickers=["AAPL", "MSFT"], start_date="2024-01-01")
-df["coef_intercept"].tail()  # the loading on profitability: names are shifted by one
+df[["coef_intercept", "coef_value", "coef_momentum"]].tail()
 ```
 
 ## What the date means
 
-Friday that ends the 36-week window.
+Friday that ends the 156-week window.
 
-**When a row is known.** The window ends on `date`, so the week's own return is used. The figures can be calculated at that Friday's close, but the old factor scores behind them were filled with company medians that include later weeks.
+**When a row is known.** By the end of that Friday: the window includes the week's own return.
 
-**Can history change?** Yes, every refresh rebuilds the whole history. Changes to scores, prices or the company list move the factor returns and with them past estimates.
+**Can history change?** A new week leaves earlier rows alone. A row that the vendor adds or corrects later moves the factor returns of its week, and with them the 156 fits that use that week.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-A rolling regression by SovAI. Each company's weekly return is regressed on the weekly returns of 25 factors, built from the old factor scores, not from those in `factors/comprehensive` today. A factor's return is the average return of companies scoring 90 or more minus that of companies scoring 10 or less. The scores are those of the Friday that ends the same week, so nobody could have held these groups during that week.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies from our market data vendor, SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions.
 
 ## Coverage
 
-Companies with at least 40 weeks of returns.
+US listed companies with weekly prices, including those that have left the market. Scores that need a filing are blank before the first filing and when the next report is 13 weeks overdue.
 
 ## SEID
 
@@ -60,11 +56,11 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The column names are shifted by one place. Each column holds the figure for the NEXT factor in the list: `coef_intercept` belongs to profitability, `coef_profitability` to value, and so on, up to `coef_inflation_persistence`, which holds the intercept. Rename the columns before using them.
-* In the old scores `dividend_yield` was a copy of `price_volatility`, so one loading is split between the two by chance. It sits in `coef_price_volatility` and `coef_short_term_reversal`.
-* 26 numbers are fitted on 36 weeks. The estimates are noisy and a high fit says little.
-* In the old scores `solvency` was high for much debt, and `low_depreciation_growth`, `current_liquidity` and `low_rnd` each held the inputs of another score.
-* The factor returns are measured in the same week as the scores that sort the companies. For scores built on recent prices, such as `short_term_reversal`, part of the return is mechanical.
+* For each week and factor, the factor return is the average return of the companies that scored 90 or more **the Friday before**, minus that of the companies that scored 10 or less then. So it is the return of a portfolio that one could have held. In that average a single return counts at most as much as the first or last hundredth of its week. A least-squares fit explains the company's last 156 weekly returns with those factor returns and a constant.
+* A company needs a return in that week and in at least 104 of the last 156 weeks. A company whose price did not move in them has no row.
+* A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 9 September 2005, and factors that need three years of history until January 2003.
+* **A loading is not a lasting trait of the company.** A company's loading and its loading 156 weeks later hardly agree: over all companies to 30 December 2022 the rank correlation is 0.04 for the median factor and 0.16 for the best two, `illiquidity` and `dividend_yield`. Read a loading as a description of those 156 weeks. Its 95% interval is 3.2 wide for the median factor, widest for `momentum` (6.9) and narrowest for `short_term_reversal` (1.2). For the market, business and political risk factors and the two inflation factors it is 1.9 to 2.2.
+* **Some factors move as one.** The factor returns of `momentum` are nearly those of `momentum_long_term` (correlation 0.97) and `momentum_medium_term` (0.95). `cash_flow` runs with `profitability` (0.92) and with `low_rnd` (0.91). Their single loadings cannot be told apart, only their sum.
 
 ## Columns
 
@@ -72,30 +68,30 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Friday that closes the week. |
-| `coef_intercept` | float64 | return per unit of factor return | Loading on the `profitability` factor, not the intercept: the names are shifted by one. |
-| `coef_profitability` | float64 | return per unit of factor return | Loading on the `value` factor, not `profitability`: the names are shifted by one. |
-| `coef_value` | float64 | return per unit of factor return | Loading on the `solvency` factor, not `value`: the names are shifted by one. |
-| `coef_solvency` | float64 | return per unit of factor return | Loading on the `cash_flow` factor, not `solvency`: the names are shifted by one. |
-| `coef_cash_flow` | float64 | return per unit of factor return | Loading on the `illiquidity` factor, not `cash_flow`: the names are shifted by one. |
-| `coef_illiquidity` | float64 | return per unit of factor return | Loading on the `momentum_long_term` factor, not `illiquidity`: the names are shifted by one. |
-| `coef_momentum_long_term` | float64 | return per unit of factor return | Loading on the `momentum_medium_term` factor, not `momentum_long_term`: the names are shifted by one. |
-| `coef_momentum_medium_term` | float64 | return per unit of factor return | Loading on the `short_term_reversal` factor, not `momentum_medium_term`: the names are shifted by one. |
-| `coef_short_term_reversal` | float64 | return per unit of factor return | Loading on the `price_volatility` factor, not `short_term_reversal`: the names are shifted by one. |
-| `coef_price_volatility` | float64 | return per unit of factor return | Loading on the `dividend_yield` factor, not `price_volatility`: the names are shifted by one. |
-| `coef_dividend_yield` | float64 | return per unit of factor return | Loading on the `earnings_consistency` factor, not `dividend_yield`: the names are shifted by one. |
-| `coef_earnings_consistency` | float64 | return per unit of factor return | Loading on the `small_size` factor, not `earnings_consistency`: the names are shifted by one. |
-| `coef_small_size` | float64 | return per unit of factor return | Loading on the `low_growth` factor, not `small_size`: the names are shifted by one. |
-| `coef_low_growth` | float64 | return per unit of factor return | Loading on the `low_equity_issuance` factor, not `low_growth`: the names are shifted by one. |
-| `coef_low_equity_issuance` | float64 | return per unit of factor return | Loading on the `bounce_dip` factor, not `low_equity_issuance`: the names are shifted by one. |
-| `coef_bounce_dip` | float64 | return per unit of factor return | Loading on the `accrual_growth` factor, not `bounce_dip`: the names are shifted by one. |
-| `coef_accrual_growth` | float64 | return per unit of factor return | Loading on the `low_depreciation_growth` factor, not `accrual_growth`: the names are shifted by one. |
-| `coef_low_depreciation_growth` | float64 | return per unit of factor return | Loading on the `current_liquidity` factor, not `low_depreciation_growth`: the names are shifted by one. |
-| `coef_current_liquidity` | float64 | return per unit of factor return | Loading on the `low_rnd` factor, not `current_liquidity`: the names are shifted by one. |
-| `coef_low_rnd` | float64 | return per unit of factor return | Loading on the `momentum` factor, not `low_rnd`: the names are shifted by one. |
-| `coef_momentum` | float64 | return per unit of factor return | Loading on the `market_risk` factor, not `momentum`: the names are shifted by one. |
-| `coef_market_risk` | float64 | return per unit of factor return | Loading on the `business_risk` factor, not `market_risk`: the names are shifted by one. |
-| `coef_business_risk` | float64 | return per unit of factor return | Loading on the `political_risk` factor, not `business_risk`: the names are shifted by one. |
-| `coef_political_risk` | float64 | return per unit of factor return | Loading on the `inflation_fluctuation` factor, not `political_risk`: the names are shifted by one. |
-| `coef_inflation_fluctuation` | float64 | return per unit of factor return | Loading on the `inflation_persistence` factor, not `inflation_fluctuation`: the names are shifted by one. |
-| `coef_inflation_persistence` | float64 | weekly return, fraction | Loading on the intercept, not `inflation_persistence`: the names are shifted by one. |
+| `coef_intercept` | float64 | weekly return | The constant: the part of the company's average weekly return that the factors do not explain. |
+| `coef_profitability` | float64 | return per unit of factor return | Loading on the `profitability` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_value` | float64 | return per unit of factor return | Loading on the `value` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_solvency` | float64 | return per unit of factor return | Loading on the `solvency` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_cash_flow` | float64 | return per unit of factor return | Loading on the `cash_flow` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_illiquidity` | float64 | return per unit of factor return | Loading on the `illiquidity` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_momentum_long_term` | float64 | return per unit of factor return | Loading on the `momentum_long_term` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_momentum_medium_term` | float64 | return per unit of factor return | Loading on the `momentum_medium_term` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_short_term_reversal` | float64 | return per unit of factor return | Loading on the `short_term_reversal` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_price_volatility` | float64 | return per unit of factor return | Loading on the `price_volatility` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_dividend_yield` | float64 | return per unit of factor return | Loading on the `dividend_yield` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_earnings_consistency` | float64 | return per unit of factor return | Loading on the `earnings_consistency` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_small_size` | float64 | return per unit of factor return | Loading on the `small_size` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_low_growth` | float64 | return per unit of factor return | Loading on the `low_growth` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_low_equity_issuance` | float64 | return per unit of factor return | Loading on the `low_equity_issuance` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_bounce_dip` | float64 | return per unit of factor return | Loading on the `bounce_dip` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_accrual_growth` | float64 | return per unit of factor return | Loading on the `accrual_growth` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_low_depreciation_growth` | float64 | return per unit of factor return | Loading on the `low_depreciation_growth` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_current_liquidity` | float64 | return per unit of factor return | Loading on the `current_liquidity` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_low_rnd` | float64 | return per unit of factor return | Loading on the `low_rnd` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_momentum` | float64 | return per unit of factor return | Loading on the `momentum` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_market_risk` | float64 | return per unit of factor return | Loading on the `market_risk` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_business_risk` | float64 | return per unit of factor return | Loading on the `business_risk` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_political_risk` | float64 | return per unit of factor return | Loading on the `political_risk` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_inflation_fluctuation` | float64 | return per unit of factor return | Loading on the `inflation_fluctuation` factor: how much the stock's weekly return moves with a factor return of 1. |
+| `coef_inflation_persistence` | float64 | return per unit of factor return | Loading on the `inflation_persistence` factor: how much the stock's weekly return moves with a factor return of 1. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
