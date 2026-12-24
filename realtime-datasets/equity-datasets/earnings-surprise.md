@@ -15,8 +15,18 @@ icon: users-between-lines
 **This dataset ends on 5 June 2026, because the source feed has stopped.** It is a history, not a current feed.
 {% endhint %}
 
+{% hint style="warning" %}
+**Four things to know about the numbers:**
+
+* **Results are the feed's adjusted figures, not the filed ones,** and can differ much: 13.9% by a factor of two or more, 9.8% even in sign.
+* **A blank is no signal.** 83% of the rows with a blank result belong to companies that split their shares later. Whoever sorts on blanks looks into the future.
+* **A wrong share is possible.** About 2% of the numbers with a split between the report and our copy may still be in the wrong share (our estimate).
+* **Some misses are false.** 3.2% of the results (5,405) were worked out from the statements, not taken from the release, while the estimate is an adjusted one. 54% of them miss
+  the estimate, against 34% of the others.
+{% endhint %}
+
 {% hint style="info" %}
-2,269,497 rows of 6,473 companies, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
+2,269,500 rows of 6,473 companies, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
@@ -51,17 +61,17 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 
 ## Before you use it
 
-* **Two kinds of results.** Most leave out one-off items, as the estimates do. About 3.6% are worked out from the statements instead (5,230 of the 145,375 results at companies with no later split). They are often lower, so they can show a miss that the market did not see: on ordinary report days 60% of them miss the estimate, against 32% of the others. At companies without a later split you can tell them by more than two digits after the point.
-* **Results are the vendor's adjusted figures** and can differ from the filing: one in seven is twice or half the filed figure, or more.
+* **Results worked out from the statements** often lie below the adjusted estimate. At companies without a later split you can tell them by more than two digits after the point.
 * **Rounded before a split.** A result from before a later share split is turned back from a figure that was rounded to the cent after the split, so it can be a little off: NVIDIA in May 2024 stands at 6.10, the release said $6.12.
 * **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
 * **Blanks.** Numbers are in dollars per share of that Friday. Where we cannot tell the share or the company, the number is blank: 1.4% of the results and 2.0% of the surprises.
-* **Do not use a blank as a signal.** 84% of the rows with a blank result belong to a company that split its shares later.
 * **Later filings are used for one thing,** to tell in which share a number is counted. A build that ended on 21 December 2018, 24 June 2022 or 14 November 2025 gives another result in 0.63%, 0.33% and 0.02% of the rows, always a blank or a split factor.
 * **Repeated reports.** Where a report only repeats the numbers of the one before and the filing says otherwise, it is blank (63 reports).
 * **Late, never early.** 1.8% of the reports carry a day more than a week after the first filing with results.
 * **Foreign companies.** About ten are counted per ordinary share, not per traded certificate, among them `API`, `LEGN`, `GPCR` and `RDHL`.
-* **Known error:** eight Brookfield (`BN`) reports from May 2023 to May 2025 are 1.5 times too low.
+* **Brookfield.** Eight Brookfield (`BN`) reports from May 2023 to May 2025 are blank, because the feed gives them in the wrong share.
+* **Two symbols, one report.** Where the feed keeps a report under an old and a new symbol, we show the copy with the release's number. Where the signs of the two contradict each other, the number is blank (54 reports).
+* **One symbol resolved with later filings.** In our own test for later knowledge that is `VAL` in October 2015.
 
 ## Use Cases
 
