@@ -60,6 +60,7 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 
 * `ExcessReturn`, `PriceChange` and `SPYChange` look ahead. They measure the return from the trade to the day the source calculated it, which is after the filing. Never use them as a signal or a filter in a backtest.
 * `transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.
+* **Some reports come very late and in one bundle.** On 22 December 2026 Lucy McBath reported 2,929 trades dating back to August 2019. In all, 4,547 of the 119,574 rows were filed more than a year after the trade.
 * `house` is the chamber the filing was made in, from the House Clerk's own list of filings. A filing that is newer than our copy of the list keeps the vendor's label until the next run.
 * `amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.
 * **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
