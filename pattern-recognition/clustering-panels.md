@@ -15,7 +15,7 @@ Can be used to cluster any panel dataset. It is particularly useful for financia
 
 #### Initialization
 
-The CustomDataFrame can be initialized using the `sov.data()` function:
+What `sov.data()` returns has the method `cluster()`:
 
 ```python
 import sovai as sov
@@ -27,7 +27,7 @@ df = sov.data("accounting/weekly", start_date="2018-01-01").select_stocks("mega"
 
 Basic Clustering
 
-Perform clustering on all features:
+Perform clustering on all features. This looks at all rows you pass, later dates included, so old values change when new dates come in. For a backtest pass only the rows known on the day.
 
 ```python
 df_cluster = df.cluster()

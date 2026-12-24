@@ -73,7 +73,7 @@ The data is stored in a newer layout than this version of the SDK can read. Upgr
 class DataReadError(Exception)
 ```
 
-From version 0.3.0, which is not released yet. The data exists but could not be downloaded, because of a network or storage failure. An empty DataFrame therefore always
+From version 0.3.0. The data exists but could not be downloaded, because of a network or storage failure. An empty DataFrame therefore always
 means that no rows match.
 
 ***
@@ -84,7 +84,11 @@ means that no rows match.
 class SovaiDataWarning(UserWarning)
 ```
 
-From version 0.3.0, which is not released yet. The read was answered, but not exactly as asked: a ticker is unknown, has no rows, or was found under another ticker. To turn these into errors:
+From version 0.3.0. The read was answered, but not exactly as asked: a ticker is unknown, has no rows, or was found under another ticker; a column does not exist; or the API sent a note, for example that a token without a subscription gets the free sample. The tools warn the same way when they leave a company or a column out.
+
+An argument that a dataset cannot apply is never a warning. It raises a `ValueError` that names the datasets which take it, for example for `start_date=` on a dataset without dates.
+
+To turn the warnings into errors:
 
 ```python
 # New in 0.3.0
