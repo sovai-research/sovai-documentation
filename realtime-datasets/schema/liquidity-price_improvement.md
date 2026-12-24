@@ -58,10 +58,11 @@ Every symbol in the Cboe files, including funds, preferred shares and warrants. 
 
 ## SEID
 
-Attached from the ticker and date. See [SEID](../../get-started/seid.md).
+From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
+* **71 weeks are sums of fewer days, because Cboe's files for the other days are empty.** The two weeks dated 6 and 13 March 2026 have no file at all, so they have no rows. Of the 20 files of a full week, 11 have data in the week dated 27 February 2026 and 13 in that of 20 March 2026. All 15 weeks from 18 September to 25 December 2026 lack the Friday of two to four of the four exchanges. 52 other weeks from 15 November 2024 to 4 September 2026 lack one to three files, nearly always of a Friday. Leave these weeks out when you compare totals, or use the figures per share.
 * Drop the newest week, or any row dated in the future, unless the full Wednesday-to-Tuesday week has passed.
 * Weeks with no improved shares have 0 in the totals and nothing in the two per-share columns.
 * `total_price_improvement` can be negative: 4,358 rows, the lowest -1,391,106 dollars. And 3,991 rows average more than 1 dollar a share, the highest 143.39 (`VTWG`). Cap such values.

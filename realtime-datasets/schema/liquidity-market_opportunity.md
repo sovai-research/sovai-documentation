@@ -50,7 +50,7 @@ Every symbol in the Cboe files, including funds, preferred shares and warrants. 
 
 ## SEID
 
-Attached from the ticker and date. See [SEID](../../get-started/seid.md).
+From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
