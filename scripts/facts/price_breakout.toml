@@ -12,6 +12,7 @@ caveats = [
   "The level of `prediction` is too low to read as a probability. The original training code left out cases where the stock gained 5% or more over the next 56 days, so the scores rank stocks but do not say how often they rise.",
   "`bottom_prediction` and `top_prediction` are the range of the eight models. They are not a confidence interval.",
   "The conformal interval is for the 0 or 1 outcome, not for the return. It is wide, and its lower end is often exactly 0.",
+  "**Most days before 11 May 2023 are nearly empty.** Of the 311 days in the table between 14 February 2022 and 10 May 2023, 190 hold fewer than 500 companies, half of them fewer than 27. A usual day holds about 5,000. From 11 May 2023 on every day is full.",
   "Survivorship: companies that had already stopped trading before they were ever scored are missing.",
 ]
 code = [

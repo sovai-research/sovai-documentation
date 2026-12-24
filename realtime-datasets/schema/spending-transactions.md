@@ -11,7 +11,7 @@ icon: table-columns
 Contract actions with the money each one committed or took back. One row per award and fiscal year, not one per action (see caveats).
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. The months from May to September 2024 hold only 11% to 43% of the usual number of actions, September 2025 holds 47%, and September and October 2026 hold 41% and 28%. The newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report, and a single month without other gaps 12% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
@@ -40,7 +40,7 @@ df[["transaction_description", "federal_action_obligation"]].head()
 
 The action date: the day the agency signed the contract action, either the award itself or a later change to it.
 
-**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
+**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
 **Can history change?** Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links.
 

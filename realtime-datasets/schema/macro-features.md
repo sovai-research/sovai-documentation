@@ -64,7 +64,7 @@ None. These are figures for the whole economy or for asset classes, so there is 
 * **How gaps are filled.** A missing month is the last value that was out by that month, plus the series' average change per month so far. A quarter's average counts as out only with the release of its last month. A filled cell changes only when FRED revises a number it was made from. No later number is ever used for an earlier month. This is about the filled cells, not about the published ones.
 * **Months before a series' first value are empty.** This concerns 159 of the 275 columns: 122 of them start in April or June 1959, the last in April 2000 (measured 2026-12-23).
 * Quarterly series (about half of the columns) hold the average of the quarter in the last month of that quarter. The other two months are filled. A monthly series that comes from the quarterly database is also a quarter average, so it differs from the monthly figure FRED shows.
-* **37% of the cells are not published numbers:** 34% are filled and 3% are empty (measured 2026-12-23). To see which ones, load `macro/features_observed`, the same series exactly as FRED published them, empty where FRED published no value. A cell that is empty there and not here is a filled one. Its numbers are FRED's latest revised figures too.
+* **37% of the cells are not published numbers:** 34% are filled and 3% are empty (measured 2026-12-23). To see which ones, load `macro/features_observed`, the same series exactly as FRED-MD and FRED-QD publish them, empty where they have no value. A cell that is empty there and not here is a filled one. Its numbers are FRED's latest revised figures too.
 
 ## Columns
 
@@ -279,8 +279,8 @@ None. These are figures for the whole economy or for asset classes, so there is 
 | `PPIACO` | float64 | - | Producer Price Index for All Commodities (Index 1982=100). Quarterly: the average of the quarter, other months filled. |
 | `WPSFD4111` | float64 | - | Producer Price Index by Commodity for Finished Consumer Foods (Index 1982=100). Quarterly: the average of the quarter, other months filled. |
 | `PPIIDC` | float64 | - | Producer Price Index by Commodity Industrial Commodities (Index 1982=100). Quarterly: the average of the quarter, other months filled. |
-| `WPU0531` | float64 | - | Producer Price Index by Commodity for Fuels and Related Products and Power: Natural Gas (Index 1982=100). Quarterly: the average of the quarter, other months filled. |
-| `WPU0561` | float64 | - | Producer Price Index by Commodity for Fuels and Related Products and Power: Crude Petroleum (Domestic Production) (Index 1982=100). Quarterly: the average of the quarter, other months filled. |
+| `WPU0531` | float64 | - | Producer Price Index by Commodity for Fuels and Related Products and Power: Natural Gas (Index 1982=100). Quarterly: the average of the quarter, other months filled. Inflation-adjusted: divided by core consumer prices (`PCEPILFE`, 2017 = 100), so it differs from the figure FRED shows under this code. |
+| `WPU0561` | float64 | - | Producer Price Index by Commodity for Fuels and Related Products and Power: Crude Petroleum (Domestic Production) (Index 1982=100). Quarterly: the average of the quarter, other months filled. Inflation-adjusted: divided by core consumer prices (`PCEPILFE`, 2017 = 100), so it differs from the figure FRED shows under this code. |
 | `AHETPIx` | float64 | - | Real Average Hourly Earnings of Production and Nonsupervisory Employees: Total Private (2017 Dollars per Hour), deflated by Core PCE. Quarterly: the average of the quarter, other months filled. |
 | `CES2000000008x` | float64 | - | Real Average Hourly Earnings of Production and Nonsupervisory Employees: Construction (2017 Dollars per Hour), deflated by Core PCE. Quarterly: the average of the quarter, other months filled. |
 | `CES3000000008x` | float64 | - | Real Average Hourly Earnings of Production and Nonsupervisory Employees: Manufacturing (2017 Dollars per Hour), deflated by Core PCE. Quarterly: the average of the quarter, other months filled. |
@@ -318,9 +318,9 @@ None. These are figures for the whole economy or for asset classes, so there is 
 | `TARESAx` | float64 | - | Real Assets of Households and Nonprofit Organizations excluding Real Estate Assets (Billions of 2017 Dollars), deflated by Core PCE. Quarterly: the average of the quarter, other months filled. |
 | `HNOREMQ027Sx` | float64 | - | Real Real Estate Assets of Households and Nonprofit Organizations (Billions of 2017 Dollars), deflated by Core PCE. Quarterly: the average of the quarter, other months filled. |
 | `TFAABSHNOx` | float64 | - | Real Total Financial Assets of Households and Nonprofit Organizations (Billions of 2017 Dollars), deflated by Core PCE. Quarterly: the average of the quarter, other months filled. |
-| `USSTHPI` | float64 | - | All-Transactions House Price Index for the United States (Index 1980 Q1=100). Quarterly: the average of the quarter, other months filled. |
-| `SPCS10RSA` | float64 | - | S&P/Case-Shiller 10-City Composite Home Price Index (Index January 2000 = 100). Quarterly: the average of the quarter, other months filled. |
-| `SPCS20RSA` | float64 | - | S&P/Case-Shiller 20-City Composite Home Price Index (Index January 2000 = 100). Quarterly: the average of the quarter, other months filled. |
+| `USSTHPI` | float64 | - | All-Transactions House Price Index for the United States (Index 1980 Q1=100). Quarterly: the average of the quarter, other months filled. Inflation-adjusted: divided by core consumer prices (`PCEPILFE`, 2017 = 100), so it differs from the figure FRED shows under this code. |
+| `SPCS10RSA` | float64 | - | S&P/Case-Shiller 10-City Composite Home Price Index (Index January 2000 = 100). Quarterly: the average of the quarter, other months filled. Inflation-adjusted: divided by core consumer prices (`PCEPILFE`, 2017 = 100), so it differs from the figure FRED shows under this code. |
+| `SPCS20RSA` | float64 | - | S&P/Case-Shiller 20-City Composite Home Price Index (Index January 2000 = 100). Quarterly: the average of the quarter, other months filled. Inflation-adjusted: divided by core consumer prices (`PCEPILFE`, 2017 = 100), so it differs from the figure FRED shows under this code. |
 | `EXUSEU` | float64 | - | US dollar to euro exchange rate. |
 | `USEPUINDXM` | float64 | - | US economic policy uncertainty index. |
 | `B020RE1Q156NBEA` | float64 | - | Shares of gross domestic product: Exports of goods and services (Percent). Quarterly: the average of the quarter, other months filled. |

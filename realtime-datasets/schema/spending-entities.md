@@ -11,7 +11,7 @@ icon: table-columns
 One row per company and contract recipient (it can repeat by fiscal year): name, government ID, reported parent and how sure the link is. Use it to see which units of a company sell to the government, and to check the match.
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. The months from May to September 2024 hold only 11% to 43% of the usual number of actions, September 2025 holds 47%, and September and October 2026 hold 41% and 28%. The newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report, and a single month without other gaps 12% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
