@@ -10,7 +10,7 @@ icon: users-between-lines
 {% hint style="danger" %}
 **The earnings columns look ahead.** Every week before a report already holds the result of that report. In 93% of the rows, `date_pub` is later than `date`, so the reported earnings, the estimate and the surprise were not known yet (measured 2026-12-23). For a backtest, use a row's earnings columns only from `date_pub` on.
 
-**Some losses are shown as gains.** At 12 companies, most of them no longer listed, the data source lost the minus sign, so a beat can show as a miss or the other way round. Do not use these tickers: `ACGN`, `APGN`, `CFMS`, `DBTX`, `KDNY`, `PRDS`, `PRTK`, `RADI`, `RETA`, `RTL`, `STRYQ`, `SURF`. Example: Reata (`RETA`) lost $2.03 a share in the first quarter of 2022, against an expected loss of $2.26. The table shows a gain of 2.03 against 2.26, so the beat reads as a miss.
+**Some losses are shown as gains.** At 13 companies, most of them no longer listed, the data source lost the minus sign, so a beat can show as a miss or the other way round. Do not use these tickers: `ACGN`, `APGN`, `CFMS`, `DBTX`, `KDNY`, `LMNL`, `PRDS`, `PRTK`, `RADI`, `RETA`, `RTL`, `STRYQ`, `SURF`. Example: Reata (`RETA`) lost $2.03 a share in the first quarter of 2022, against an expected loss of $2.26. The table shows a gain of 2.03 against 2.26, so the beat reads as a miss.
 
 **Some estimates lost the minus sign too.** In reports from 27 February to 28 April 2023, some estimates of loss-making companies are shown without it, so a small beat can show as a large miss. Example: Ideal Power (`IPWR`) lost $0.31 a share in the fourth quarter of 2022, against an expected loss of $0.33. The table shows an expected gain of 0.33.
 {% endhint %}
