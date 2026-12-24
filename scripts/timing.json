@@ -1,6 +1,6 @@
 {
- "measuredOn": "2026-12-23",
- "note": "There is no automatic refresh at the moment. Every lag was measured at exports started by hand between 8 October and 23 December 2026, so it shows what has happened, not a promise. In every dataset the ticker and SEID follow today's company list.",
+ "measuredOn": "2026-12-24",
+ "note": "There is no automatic refresh at the moment. Every lag was measured at exports started by hand between 8 October and 24 December 2026, so it shows what has happened, not a promise. In every dataset the ticker and SEID follow today's company list.",
  "fields": {
   "publicationLag": "Text to show: days from the date in the row to the day the row was served. Starts with 'Not measured' when it could not be measured.",
   "lagDays": "Smallest and largest number of days in `exports`. Negative: the row was served before its date.",
@@ -605,7 +605,7 @@
   "box-office-stats": {
    "endpoint": "movies/boxoffice",
    "docs": "realtime-datasets/sectorial-datasets/box-office-stats",
-   "publicationLag": "Not measured. The source stopped on 3 March 2026, before the run history begins.",
+   "publicationLag": "Not measured. Our collection of the chart stopped on 3 March 2026, before the run history begins.",
    "publicationLagMeasured": false,
    "pointInTime": "Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored.",
    "pointInTimeBasis": "read from the pipeline code, not tested"
