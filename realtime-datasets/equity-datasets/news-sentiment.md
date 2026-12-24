@@ -9,12 +9,12 @@ icon: newspaper
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="warning" %}
-**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates.
+{% hint style="danger" %}
+**Do not use the per-company news figures until they are rebuilt.** Most articles are filed under the wrong company. We checked 14 days between June 2017 and December 2026, 9.9 million article counts in all: about 5 of every 100 belong to the company they are filed under, and no more than about 8 in 100 can. Example: on 3 July 2018 A.P. Moller-Maersk (`AMKAF`) shows 11,276 articles; our corrected matching finds 28. The others are mostly stories from the news agency AP. Counts, sentiment and tone per company are averages over those articles, so they are wrong too. The figures also miss companies: on the same days about 4 in 10 of the companies really named in the news have no row at all. A rebuild with a corrected matching rule is prepared. The three tables by theme are not affected.
 {% endhint %}
 
 {% hint style="warning" %}
-**Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample.
+**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -58,6 +58,8 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 This dataset provides comprehensive news sentiment analysis, offering ticker-matched and theme-matched data on various aspects of news coverage.
 
 It covers sentiment, tone, polarity, relevance and article count. Values for a company are averages over the articles matched to it that day.
+
+**How we checked the company links.** We compared the served file with the links of a corrected rule on the same days, and allowed for what that rule misses. The corrected rule was itself checked on 6,800 mentions that language models labelled without seeing its answers: 93.4% of its links are right, and it finds 84.6% of the mentions. For days since 19 June 2026 the served links could also be scored directly: 4.7% are right, and they cover 39% of the mentions. All labellers are models of one family, so their agreement overstates certainty.
 
 ## Data Access
 
