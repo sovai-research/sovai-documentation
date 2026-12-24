@@ -18,7 +18,7 @@ One row per complaint about a listed company or one of its subsidiaries: what it
 | **Tickers** | 403 |
 | **Companies and organisations (SEIDs)** | 432 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-20, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-20, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily events. Designed to refresh once a week, on Sunday. |
 | **Filter by** | ticker, date |
 

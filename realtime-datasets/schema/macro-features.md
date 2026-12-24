@@ -16,7 +16,7 @@ One row per month and one column per economic series: 275 US series such as outp
 | **History** | 1959-02-28 to 2026-11-30 |
 | **Rows** | 814 |
 | **SEID** | This table has no `seid` column |
-| **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-11-30, fresh when checked on 2026-12-24 |
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |
 | **Filter by** | one file; filter it after loading |
 

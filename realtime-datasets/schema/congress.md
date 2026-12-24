@@ -18,7 +18,7 @@ One row per reported trade by a member of the US House or Senate: who traded, wh
 | **Tickers** | 5,174 |
 | **Companies and organisations (SEIDs)** | 4,299 |
 | **Rows with a SEID** | 99.3% |
-| **Data through** | 2026-12-17, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-17, fresh when checked on 2026-12-23 |
 | **Frequency** | Trades arrive as members file. Built to refresh daily. |
 | **Filter by** | one file; filter it after loading |
 
