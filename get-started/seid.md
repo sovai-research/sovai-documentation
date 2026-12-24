@@ -91,7 +91,7 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 * **Private organisations** get a SEID when they appear in a source with something that identifies them: a government
   identifier (UEI) for contractors, or an exact organisation name together with where it is.
 * **Most funds of one trust share one SEID.** iShares Trust is the largest case: on 18 December 2026 its SEID stands on 364 tickers in `short/volume`, `IVV`,
-  `AGG` and `IWM` among them. Some newer funds have a SEID of their own. Use the ticker for a single fund, and do not join funds on `seid`.
+  `AGG` and `IWM` among them. About 590 newer funds have a SEID of their own. Use the ticker for a single fund, and do not join funds on `seid`.
 * **People do not get one.** Names that look like a person are left empty.
 
 ## How a row is matched
@@ -127,7 +127,7 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 | the one of the studio's owner on that day: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023 | `movies/boxoffice` |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
 
-**Blank-cheque companies (SPACs).** In liquidity and company news the shell keeps its own SEID until the merger, and the company that comes out of it has another one. Haymaker 4 (`HYAC`) became
+**Blank-cheque companies (SPACs).** In the two liquidity tables the shell keeps its own SEID until the merger, and the company that comes out of it has another one. Haymaker 4 (`HYAC`) became
 Suncrete (`RMIX`) in April 2026. Tables that show the present ticker give the shell's days to the later company: in `market/prices` they stand under `RMIX`, with Suncrete's SEID. `HYAC` belongs to Haymaker 5 now.
 
 * **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
