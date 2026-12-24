@@ -19,6 +19,17 @@ The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was b
 * **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
 * **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
 
+### **Congressional trading: trades that were dropped as repeats are back**
+
+**Live since: 2026-12-24**
+
+* **13,467 trades are back in [`congress`](../realtime-datasets/schema/congress.md)** that had been dropped as repeats, for filings from January 2014 on. They are one member's equal trades in several accounts.
+* **Counts and sums per member or company go up,** most for Michael McCaul (7,925 more rows) and Ro Khanna (2,087 more).
+* **The `seid` is left blank where it is not certain.** 5.6% of the rows have none, before 0.7%. 5,864 rows lost theirs, 5,730 of them read from scanned filings, and 178 rows have another company now.
+* **The chamber comes from the House Clerk's own list.** It changed on 2,173 rows.
+* **New filings came in too:** 3,039 trades filed from 18 to 22 December 2026. 2,929 of them are in filings of one member on one day and go back to 2019.
+* **Do not drop equal rows yourself.** The source does not say which account a trade belongs to, so separate trades can look the same.
+
 ### **Corrected history: bankruptcy**
 
 **Live since: 2026-12-24**

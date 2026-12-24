@@ -241,8 +241,8 @@ text = """
 * Nothing refreshes by itself at the moment (since 2026-12-23): runs are started by hand.
 * The vendor's price, filing and ownership files change a little after the fact: of the quarterly accounts filed up to September 2024, 2.59% were added later and 0.41% changed. See [How stable is the history](history-stability.md).
 * 12.5% of company-news rows, all before 2026-06-19, have no `seid`.
-* Rows under a ticker that later moved to another company can name the wrong company in congressional trading and news.
+* Rows under a ticker that later moved to another company can name the wrong company in company news.
 * Box office stopped in March 2026 with its source.
-* [Earnings surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) is served but not counted above: it stopped at 2026-07-17, has no `seid`, and its earnings columns hold results that were not yet published.
+* [Earnings surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) is served but not counted above: it stopped at 2026-07-17, gives a `seid` only when you read by ticker, and its earnings columns hold results that were not yet published.
 * Column descriptions on these pages come from the pipeline code. Where the code does not settle a meaning, the page says so.
 """
