@@ -7,7 +7,6 @@ frequency = "Daily rows. Not currently updated: the source has published nothing
 coverage = "Films on the daily chart whose distributor is in the distributor table. Films from other distributors are left out. Parent companies can be listed outside the United States or be private."
 seid = "Attached from the ticker. Empty for private distributors and for tickers that could not be placed."
 caveats = [
-  "The dataset is not currently updated. Use it as history only.",
   "Today's owner is applied to all history. A film is linked to the company that owns its distributor now, not on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.",
   "`release_date` is one day too early for most films, because it is calculated as `date` minus `days_in_release` and the first day counts as day 1.",
   "Missing numbers are stored as 0. A 0 in `percent_yd` or `percent_lw` can mean no change or not reported.",

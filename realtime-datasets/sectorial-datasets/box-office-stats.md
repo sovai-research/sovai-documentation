@@ -9,6 +9,10 @@ icon: camera-movie
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Ends on 3 March 2026.** The source has published nothing since. Use this dataset as history only.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`movies/boxoffice`](../schema/movies-boxoffice.md) | 1997-07-01 to 2026-03-03 | 238,362 | 40 | 99.3% |
@@ -22,10 +26,6 @@ icon: camera-movie
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
-
-{% hint style="warning" %}
-This dataset is not currently updated: the data ends on 2026-03-03 because the source stopped publishing.
-{% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Box Office Movie Analysis Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Movies%20Box%20Office.ipynb)
 

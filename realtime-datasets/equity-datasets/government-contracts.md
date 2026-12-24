@@ -21,7 +21,7 @@ icon: file-signature
 | [`spending/competition`](../schema/spending-competition.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
 | [`spending/compensation`](../schema/spending-compensation.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
 
-**Publication lag.** Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026.
+**Publication lag.** About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 22 days old at the last export with new data, on 26 November 2026.
 
 **Point-in-time.** Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.
 
