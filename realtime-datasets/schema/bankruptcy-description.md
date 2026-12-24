@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per company and month with the label the models learn from: whether the company went bankrupt within the following 24 months.
 
-{% hint style="warning" %}
-**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, [leave them out](../../realtime-datasets/equity-datasets/bankruptcy-predictions.md#leave-out-blank-cheque-companies): no column marks them, but their accounts give them away. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("bankruptcy/description")` |

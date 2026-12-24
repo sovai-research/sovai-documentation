@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per company and month: how much each of the model's 143 inputs pushed the bankruptcy probability up or down. A positive value raises the risk.
 
-{% hint style="warning" %}
-**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, [leave them out](../../realtime-datasets/equity-datasets/bankruptcy-predictions.md#leave-out-blank-cheque-companies): no column marks them, but their accounts give them away. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("bankruptcy/shapleys")` |
@@ -42,7 +38,7 @@ Month end. Every row describes the calendar month that ends on `date`.
 
 **When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter in the month they were filed, not the quarter they describe.
 
-**Can history change?** A little. The values of a finished year are stored and not calculated again.
+**Can history change?** A little. The values of a finished year are stored and not calculated again (one exception: those of 2023 to 2026, once, see the release notes).
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
