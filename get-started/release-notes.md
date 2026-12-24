@@ -14,7 +14,7 @@ description: What changed in the data and in the sovai package.
 
 * **A row holds what was public on its Friday.** Before, 93% of the rows held the company's next report, half of them more than 52 days before it was out.
 * **`surprise_probability` is blank in every row.** The score was taught on those early rows, and on companies that survived.
-* **`date_pub` is the first day on which a filing shows that results were out.** It moved for 11.5% of the reports, by 2 days in the median and by at most 49 days for 95% of them.
+* **`date_pub` is the first day on which a filing shows that results were out.** It moved for 11.4% of the reports, by 2 days in the median and by at most 49 days for 95% of them.
 * **Later splits are out of the numbers.** Results above 1,000 dollars a share fell from 8,914 rows to 60.
 * **Other rows:** 2,269,961 rows of 6,477 companies, from 9 January 2015 to 5 June 2026. Before, there were 2,167,198 rows of 5,947 tickers, from 30 December 2016 to 17 July 2026.
 * **About half of the companies that later failed or were bought are missing,** as before. The page now says so first. Do not test a strategy on this set.
