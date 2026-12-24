@@ -18,7 +18,7 @@ One row per company and week: three risk scores (accounting, events, and numbers
 | **Tickers** | 17,909 |
 | **Companies and organisations (SEIDs)** | 17,681 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week on Saturday. |
 | **Filter by** | ticker, date |
 

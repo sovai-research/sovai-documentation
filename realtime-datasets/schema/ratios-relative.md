@@ -18,7 +18,7 @@ One row per company and week: each of the 91 columns of `ratios/normal` as a per
 | **Tickers** | 21,098 |
 | **Companies and organisations (SEIDs)** | 18,177 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 

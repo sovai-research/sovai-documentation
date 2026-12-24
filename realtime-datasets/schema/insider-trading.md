@@ -18,7 +18,7 @@ One row per company and week: 68 measures of insider buying, selling, grants and
 | **Tickers** | 9,363 |
 | **Companies and organisations (SEIDs)** | 9,295 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week. |
 | **Filter by** | ticker, date |
 
