@@ -13,6 +13,8 @@ icon: prescription
 |---|---|--:|--:|--:|
 | [`clinical/trials`](../schema/clinical-trials.md) | 1999-09-17 to 2026-12-18 | 672,669 | 2,849 | 99.2% |
 
+**History.** Register read on 21 December 2026, with updates to 18 December.
+
 **Publication lag.** Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export.
 
 **Point-in-time.** Partly. A trial is public from `first_posted_date`, and `success_prediction` stays as it was given. Every other field shows today's version of the record, not the version of that day.

@@ -13,7 +13,7 @@ One row per clinical trial and sponsor: the registry record (design, phase, cond
 | | |
 |---|---|
 | **Call** | `sov.data("clinical/trials")` |
-| **History** | 1999-09-17 to 2026-12-18 |
+| **History** | 1999-09-17 to 2026-12-18. Register read on 21 December 2026, with updates to 18 December |
 | **Rows** | 672,669 |
 | **Tickers** | 2,849 |
 | **Companies and organisations (SEIDs)** | 34,268 |
