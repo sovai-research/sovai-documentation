@@ -215,10 +215,11 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 **In short: what changes for a script that works today**
 
 * **Update.** 0.2.88 gives no row, or one, for a company whose ticker changed (FB, UTX, ANTM, XYZ, FISV), and none for any SEID, without an error.
-* **`sov.data()` calls stay as they are** and give the same rows, or more where rows were missing. Gaps, unknown tickers and ignored arguments now give a warning. A failed download is an error.
+* **`sov.data()` calls stay as they are** and give the same rows, or more where rows were missing. Gaps and unknown tickers now give a warning. A failed download is an error.
+* **One thing can stop a script:** an argument that a dataset cannot apply is an error now. 0.2.88 gave all rows, or none. The usual cases are dates on `spending/entities` and `spending/location`, and `tickers=` on macro, risk and market-wide news data. The message says what to do.
 * **Plots, reports and tools need `sovai[full]`.** Plain `sovai` is the data alone: 15 packages instead of 135.
 * **These tools give other numbers, because the old ones were wrong.** Run what depends on them again: `importance`, `select_features`, `orthogonalize_features`, `regime_change`, `pca_regime_change`, `change_point`,
-  `weight_optimization` (its `daily_weights` had wrong dates), `signal_evaluator`, `fractional_difference`, `anomalies("global")`, `percentile` of unknown values, and some measures of `distance`.
+  `weight_optimization` (its `daily_weights` had wrong dates), `signal_evaluator`, `fractional_difference`, `anomalies("global")`, `percentile` of unknown values, `distance(orient="time-series")` when companies start on different dates, and some of its measures.
 * **`importance("random_projection")` and `importance("sparse_projection")` raise an error:** they never looked at the data.
 * **The heavy tools use 2 processes, not every core.** Give `n_jobs=-1`, or set `SOVAI_N_JOBS`, to have all of them.
 
@@ -228,6 +229,7 @@ What is new
 * **Former tickers:** `"FB"` gives the whole history of Meta, and `"SQ"` and `"XYZ"` both that of Block. `"ALL"` is Allstate; for every company leave `tickers=` out.
 * **Dates:** a year or a month means all of it. `end_date="2024"` ended on the first of January. Every dataset has the same type of date, so any two join on `date`.
 * **`limit=`** keeps the newest rows on every dataset. It was ignored on most.
+* **`senators/transactions`** gives every trade. 0.2.88 gives the newest 5,000 of 11,820 without a word, unless you pass `limit=20000`.
 * **`market/fundprices`** has the prices of ETFs, other funds and indexes. `allocation/future` has the forecast months of the [asset rotation](../realtime-datasets/economic-datasets/asset-rotation.md), `allocation/past` the observed ones, and the charts mark the forecasts.
 * **Fresh answers:** results are kept for an hour at most, and never across a new version of the data. Before, for 12 hours.
 * **Faster:** many days or companies read several times faster, and `full_history=True` on the largest tables takes a third of the time and half the memory.

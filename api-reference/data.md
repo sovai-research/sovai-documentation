@@ -62,7 +62,10 @@ def data(
 | `by` | `by="seid"` reads `tickers` as companies in the tables that are stored by SEID (contracts, lobbying, patents, visas). **New:** use `seids=` instead. |
 | `version` | Leave out groups of columns: `"p72"` or `"sovai"`. |
 | `limit` | Keep only the newest rows. **New:** on every dataset; before, it was ignored on most. |
-| `chart`, `plot`, `frequency`, `source`, `params`, `body`, `parquet` | Passed to the API for the endpoints that support them. |
+| `frequency` | One ready-made table of every company: `"latest"`, `"previous"` or `"difference"`, and `"summary"` for `ratios/relative`. Not together with `tickers` or `seids`. |
+| `source` | `"listed"`, `"delisted"`, `"foreign"` or `"private"` organisations, in `lobbying` and `clinical/trials`. |
+| `params` | Further filters of the API, such as `{"state": "TX"}` for `senators`. |
+| `chart`, `plot`, `body`, `parquet` | Leave them out. Charts come from `sov.plot()`. |
 | `verbose` | Print each step. |
 
 **Returns.** A DataFrame indexed by `ticker` and `date`, or by `date` alone when a dataset has no tickers. An empty
@@ -72,8 +75,8 @@ frame means that no rows match. `df.attrs["sovai"]` says which dataset it came f
 most, and never across a new version of the data.
 
 **Raises.** `InvalidCredentialsError` without a valid token. `InvalidInputData` when there is no such dataset. **New:**
-`DataReadError` when the data exists but could not be downloaded; and a `SovaiDataWarning` when some companies had no rows, are unknown, or were
-found under another ticker, when an argument had no effect, or when the API sends a note with the answer. See [Error Classes](errors.md).
+`DataReadError` when the data exists but could not be downloaded; `ValueError` when a dataset cannot apply an argument, such as dates on a dataset without dates or `tickers` on one without
+companies; and a `SovaiDataWarning` when some companies had no rows, are unknown, or were found under another ticker, or when the API sends a note with the answer. See [Error Classes](errors.md).
 
 ***
 
