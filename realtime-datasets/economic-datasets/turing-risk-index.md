@@ -88,9 +88,9 @@ df_political = sov.data("risks/politics")
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
 * [`risks`](../schema/risks.md): Turing risk index, all series (60 columns)
-* [`risks/market`](../schema/risks-market.md): Market risk (60 columns)
-* [`risks/business`](../schema/risks-business.md): Business risk (60 columns)
-* [`risks/politics`](../schema/risks-politics.md): Political risk (60 columns)
+* [`risks/market`](../schema/risks-market.md): Market risk (14 columns)
+* [`risks/business`](../schema/risks-business.md): Business risk (31 columns)
+* [`risks/politics`](../schema/risks-politics.md): Political risk (14 columns)
 
 <!-- END GENERATED: COLUMNS -->
 
