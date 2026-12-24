@@ -44,6 +44,8 @@ df_last_3_years = df_last_3_years.dropna().percentile()  # rows with a gap out f
 
 <figure><img src="../.gitbook/assets/anomaly_detection_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### Local Anomalies
 
 ```python

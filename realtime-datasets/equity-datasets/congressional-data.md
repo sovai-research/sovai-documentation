@@ -44,6 +44,8 @@ df_congress = sov.data("congress")
 
 <figure><img src="../../.gitbook/assets/congressional_data_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->

@@ -55,6 +55,8 @@ df_econ = sov.data("macro/features")
 
 <figure><img src="../../.gitbook/assets/core_economic_data_1 (3).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->
