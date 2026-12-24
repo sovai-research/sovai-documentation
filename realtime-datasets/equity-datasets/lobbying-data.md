@@ -59,7 +59,7 @@ df_ticker_lobbying = sov.data("lobbying", tickers=["WFC", "EXPGY"])
 `spend` is what each report states. A plain sum is wrong in three ways, so take these steps first.
 
 1. **An amendment replaces the earlier report.** Both are in the data.
-2. **A company's own report includes what it paid its lobbying firms.** The firms report the same fees again as their income. Where a company filed its own report for a quarter, count only that.
+2. **A company's own report includes what it paid its lobbying firms.** The firms report the same fees again as their income. Where a company's own report for a quarter states an amount, count only that.
 3. **A blank means "less than $5,000".** The filer ticked a box instead of giving an amount. It is unknown and small, not zero. Show how many there are and what they could add at most.
 
 ```python
