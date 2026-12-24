@@ -61,7 +61,7 @@ It covers sentiment, tone, polarity, relevance and article count. Values for a c
 
 **Most companies have no row before their first trading day.** For most companies that went public after January 2017, earlier articles are not counted. For some, mostly foreign companies, they are, so rows can start before the shares traded in the United States. Do not read the first row as the listing date.
 
-**Article counts are far lower than in the file served before.** The old file counted many articles for companies they do not name. These false matches are gone.
+**In total, article counts are far lower than in the file served before.** The old file counted many articles for companies they do not name, and these false matches are gone. Some companies have more than before, because the old file missed them.
 
 **Do not join old and new counts into one series.** If you saved figures from the old file, replace them for all days. Every day has been matched again.
 
