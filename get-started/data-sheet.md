@@ -114,7 +114,7 @@ corporate risk, bankruptcy, insider trading and short selling keep them too. The
 ## Delivery
 
 * **Python:** `pip install sovai`, then `sov.data("<name>")`. Returns pandas or polars.
-* **Files:** Parquet on Cloudflare R2, split by ticker, by date and, where a table has one, by SEID.
+* **Files:** Parquet in our cloud storage, split by ticker, by date and, where a table has one, by SEID.
 * **Describe:** `sov.datasets()` lists what is served and when it was last built; `sov.schema("<name>")` lists the columns.
 
 ## Known limits
