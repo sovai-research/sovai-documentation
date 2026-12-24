@@ -16,9 +16,10 @@ CUSUM Change Point Detector Class
 
 Example:
 
-```
-detector = CUSUM_Detector(warmup_period=20, delta=15, threshold=30)
-data = [12.3, 14.5, 15.6, 16.8, 17.9, 20.2, 25.7, 30.2, 32.5, 32.9, 33.0, 32.2, 31.8, 30.5, 30.1]
+```python
+from sovai.extensions.cusum import CUSUM_Detector
+detector = CUSUM_Detector(warmup_period=10, delta=1, threshold=3)
+data = [12.3, 12.5, 12.1, 12.4, 12.6, 12.2, 12.5, 12.3, 12.4, 12.6, 12.4, 15.5, 15.8, 15.6, 15.9]
 pos_changes, neg_changes, change_points = detector.detect_change_points(data)
 detector.plot_change_points(data, change_points, pos_changes, neg_changes)
 ```
@@ -83,7 +84,7 @@ Detects change points in the given data using the CUSUM detector.
 
 | Parameter | Type          | Description                 |
 | --------- | ------------- | --------------------------- |
-| `data`    | `numpy array` | Data points to be analyzed. |
+| `data`    | `list` or `numpy array` | Data points to be analyzed. |
 
 **Returns**
 
@@ -124,8 +125,9 @@ A class to detect change points in sequential data using the Probabilistic Cumul
 
 Example:
 
-```
-detector = ProbCUMSUM_Detector(warmup_period=10, threshold_probability=0.001)
+```python
+from sovai.extensions.cusum import ProbCUSUM_Detector
+detector = ProbCUSUM_Detector(warmup_period=10, threshold_probability=0.001)
 data = [10.2, 11.5, 12.6, 12.8, 12.9, 13.2, 12.7, 12.5, 12.3, 12.9, 25.0, 12.2, 11.8, 10.5, 10.1]
 probabilities, change_points = detector.detect_change_points(data)
 detector.plot_change_points(data, change_points, probabilities)
@@ -189,7 +191,7 @@ Detects change points in the given data using the CUSUM detector.
 
 | Parameter | Type | Description                             |
 | --------- | ---- | --------------------------------------- |
-| `data`    | —    | numpy array Data points to be analyzed. |
+| `data`    | `list` or `numpy array` | Data points to be analyzed. |
 
 **Returns**
 
@@ -228,7 +230,9 @@ Change Point Detector using CUSUM Control Chart.
 
 Example:
 
-```
+```python
+import numpy as np
+from sovai.extensions.cusum import ChartCUSUM_Detector
 detector = ChartCUSUM_Detector(warmup_period=20, level=2, deviation_type='sqr-dev')
 np.random.seed(0)
 data = np.concatenate([np.random.normal(0, 1, 30), np.random.normal(3, 1, 30)])
@@ -297,7 +301,7 @@ Detects change points in the given data using the CUSUM detector.
 
 | Parameter | Type         | Description                          |
 | --------- | ------------ | ------------------------------------ |
-| `data`    | `np.ndarray` | The data to detect change points in. |
+| `data`    | `list` or `np.ndarray` | The data to detect change points in. |
 
 **Returns**
 
