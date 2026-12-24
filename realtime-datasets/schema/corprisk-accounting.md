@@ -18,7 +18,7 @@ One row per company and week: 17 well-known accounting and valuation scores, eac
 | **Tickers** | 17,884 |
 | **Companies and organisations (SEIDs)** | 17,656 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week on Saturday. |
 | **Filter by** | ticker, date |
 

@@ -113,29 +113,36 @@ filled["GDPC1"].tail(6)   # True in the two months between two quarterly values
 date = "Month end, one month after the month the figures describe."
 
 [endpoints."macro/returns"]
-title = "Asset class returns, monthly"
-what = "One row per month and one column per asset class: the monthly return of US bonds, equities, the dollar, commodities and real estate. It is the training target of SovAI's allocation models, not a set of investable indexes."
-date_means = "End of the month the return covers."
-available = "After the month has closed. Only finished months are served."
-revisions = "Yes. The whole table is rebuilt every month, and the bond and dollar columns are rescaled each time by a factor measured over the full history, so all their past values shift a little."
+warning = "**Do not read `macro/returns` as returns an investor could have earned.** Its columns are scaled series. `real_estate` holds house prices multiplied by ten, to January 2023, and half of it is a listed real-estate fund from June 1996. Bonds and the dollar are stretched to the volatility of equities, by factors taken from the whole history. Do not compound them, add them up or chart them as the result of an investment. The plain returns are in `macro/returns_unscaled`."
+title = "Asset class series for the allocation models, monthly and scaled"
+what = "One row per month and one column per asset class: the monthly change of US bonds, equities, the dollar, commodities and real estate, scaled for SovAI's allocation models. These are not returns an investor could have earned."
+date_means = "End of the month the value covers."
+available = "After the month has closed. Only finished months are served. House prices come out about two months late, so until January 2023 the `real_estate` value of a month was not known at the end of that month."
+revisions = "Yes. The whole table is built again at every refresh. The factors of the bond and dollar columns are measured over the full history each time, so all their past values shift a little."
 caveats = [
-  "Bonds and the dollar are multiplied so that their volatility equals that of equities over the whole sample. They are not returns anyone could have earned, and the factor uses the future.",
-  "Real estate is built from the monthly change of an index multiplied by ten, averaged with a listed real-estate fund once that fund exists. Treat its level of volatility as a modelling choice.",
+  "**To measure what a portfolio earned, use `macro/returns_unscaled`.** It holds the plain monthly returns on the same dates, one column per source, nothing scaled and nothing mixed: `bonds`, `equities`, `dollar`, `commodities_futures_long_history` (to August 2023), `commodities_index`, `real_estate_house_prices` (to January 2023) and `real_estate_fund`. Leave out the house prices: nobody could hold them.",
+  "**Bonds are multiplied by 2.51 and the dollar by 2.92** (24 December 2026), so that both move as much as equities, 20.6% a year. Plain, they move 8.2% and 7.1% a year. The factors come from the whole history, so they use later data.",
+  "**Real estate is house prices, times ten,** to May 1996: the monthly change of a US house-price index, adjusted for inflation but not for the season. The ten is a choice, not an estimate. From June 1996 it is half that and half a listed real-estate fund, and from February 2023 the fund alone. House prices are smoothed, come out about two months late and cannot be bought or sold monthly, so much of the column can be guessed from its own last value.",
+  "A factor changes no sign and no ranking inside a column. It does change the mix: a portfolio across the columns is not a portfolio anyone could hold.",
   "Equities are the price change of the NASDAQ Composite, without dividends. It is not the broad US market.",
-  "Values are empty before a series starts.",
+  "Before February 1977 there is no 30-year yield. Its return is then 1.49 times the average of the 5 and 10-year returns, a number that also comes from the whole history. This is so in both tables.",
+  "Values are empty before a series starts: bonds in January 1962, equities in February 1971, the dollar in January 1973, commodities in February 1877 and real estate in February 1953.",
 ]
 example = '''
-df = sov.data("macro/returns", start_date="2015-01-01")
+df = sov.data("macro/returns", start_date="2015-01-01")            # scaled series, not returns
 df[["bonds", "equities", "commodities"]].tail()
+
+plain = sov.data("macro/returns_unscaled", start_date="2015-01-01")  # plain monthly returns
+plain[["bonds", "equities", "real_estate_fund"]].tail()
 '''
 
 [endpoints."macro/returns".columns]
-date = "End of the month the return covers."
-bonds = "Return of US Treasury bonds: equal-weighted total return calculated from 5, 10 and 30-year yields, rescaled to the volatility of equities."
-equities = "Price return of the NASDAQ Composite index."
-dollar = "Change of the trade-weighted US dollar index (an older index joined to its successor), rescaled to the volatility of equities."
-commodities = "Return of commodities: a long historical series averaged with the S&P GSCI index where both exist, and the index alone from September 2023."
-real_estate = "Return of US real estate: ten times the change of a historical index, averaged with a listed real-estate fund where both exist, and the fund alone from February 2023."
+date = "End of the month the value covers."
+bonds = "Scaled. US Treasury bonds: total return calculated from the 5, 10 and 30-year yields in equal parts, times 2.51. Not a return an investor could have earned."
+equities = "Not scaled. Price change of the NASDAQ Composite index, without dividends."
+dollar = "Scaled. Change of the trade-weighted US dollar index (an older index to December 2019, then its successor), without interest, times 2.92. Not a return an investor could have earned."
+commodities = "Mixed, not scaled. A long history of futures returns to January 1984; then half that and half the S&P GSCI price index; the index alone from September 2023."
+real_estate = "Scaled and mixed. Ten times the monthly change of a house-price index to May 1996; then half that and half a listed real-estate fund; the fund alone from February 2023. Not a return an investor could have earned."
 
 [endpoints."macro/returns".units]
 bonds = "fraction (0.01 = 1%)"
@@ -145,7 +152,7 @@ commodities = "fraction (0.01 = 1%)"
 real_estate = "fraction (0.01 = 1%)"
 
 [endpoints."allocation/all"]
-warning = "**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. Real estate aside, the weights did no better than equal weights. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs."
+warning = "**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs."
 title = "Asset allocation weights, history and forecast"
 what = "One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months."
 date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
@@ -153,10 +160,10 @@ available = "At the end of the month, so a row can be used for the month after. 
 revisions = "Past months stay as they are, also when FRED revises the figures behind them (a weight can differ in the 16th digit). Each run adds the new month and makes the 96 forecast rows anew; those can change a lot from one run to the next."
 caveats = [
   "Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.",
-  "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.",
+  "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores of bonds, equities, the dollar and commodities say nothing, and the score of real estate repeats its own slow past.",
   "Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.",
   "Weights are the average of six months of scores, so they start in May 1986. The models need ten years of returns to train on, so the scores start in December 1985.",
-  "**What the weights earned:** real estate aside, no better than equal weights. The real-estate series contains house prices, which move slowly and so predict themselves.",
+  "**How the 8.84% is measured:** the weights of one month times the values of `macro/returns` of the next month, 486 months from June 1986 to November 2026, reset to the weights every month, before costs. A year is twelve times the average month, not compounded; compounded it is 8.91% against 8.63%. The range comes from blocks of 12 months. `macro/returns` holds scaled series, not returns an investor could have earned. With plain returns (`macro/returns_unscaled`, with the commodity index and the listed fund) it is 6.94% against 6.96%, gap -0.03 (-0.17 to 0.12), over the 366 months since June 1996.",
   "Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.",
   "Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.",
   "The method spreads the weights: every asset always gets some weight, and no weight can reach 1.",
@@ -184,7 +191,7 @@ bonds = "fraction of the portfolio"
 equities = "fraction of the portfolio"
 
 [endpoints."allocation/returns"]
-warning = "**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. Real estate aside, the weights did no better than equal weights. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs."
+warning = "**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs."
 title = "Asset class return scores, history and forecast"
 what = "One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models, trained on earlier months only and fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns."
 date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
@@ -192,11 +199,11 @@ available = "At the end of the month, so a row can be used for the month after. 
 revisions = "Past months stay as they are, also when FRED revises the figures behind them (a weight can differ in the 16th digit). Each run adds the new month and makes the 96 forecast rows anew; those can change a lot from one run to the next."
 caveats = [
   "Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.",
-  "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.",
+  "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores of bonds, equities, the dollar and commodities say nothing, and the score of real estate repeats its own slow past.",
   "Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.",
   "The scores start in December 1985, because the models need ten years of returns to train on.",
-  "**What the test shows,** over 491 months from December 1985 to October 2026, as the rank correlation of a score with the next month's return and its 95% range (from blocks of 12 months): bonds 0.02 (-0.06 to 0.10), equities 0.02 (-0.05 to 0.10), dollar 0.02 (-0.08 to 0.11), commodities 0.03 (-0.05 to 0.11), real estate 0.19 (0.09 to 0.30).",
-  "**The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 (-0.03 to 0.14) is left over the same 491 months. Against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12), over 366 months from May 1996 to October 2026.",
+  "**What the test shows,** over 491 months from December 1985 to October 2026, as the rank correlation of a score with the next month's value in `macro/returns` and its 95% range (from blocks of 12 months): bonds 0.01 (-0.07 to 0.10), equities 0.04 (-0.04 to 0.11), dollar 0.02 (-0.06 to 0.11), commodities 0.05 (-0.04 to 0.12), real estate 0.32 (0.21 to 0.41).",
+  "**The real-estate number is no gain an investor could have earned.** The series contains smoothed house prices, so one month resembles the next: its own rank correlation from month to month is 0.51. With its own last twelve months taken out, 0.05 (-0.03 to 0.15) is left.",
   "Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.",
   "Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.",
   "`real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.",

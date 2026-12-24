@@ -18,7 +18,7 @@ One row per company and week: five scores from 1 to 100 for how closely the stoc
 | **Tickers** | 21,089 |
 | **Companies and organisations (SEIDs)** | 18,174 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
