@@ -188,6 +188,9 @@ def measure(pipeline: str, bucket: str, entry: dict[str, Any]) -> dict[str, Any]
     how, uris = ("file", UNCATALOGED[name][1]) if name in UNCATALOGED else locate(pipeline, bucket, entry)
     schema = pl.scan_parquet(uris[-1], storage_options=objects._polars_storage_options(), hive_partitioning=False).collect_schema()
     names = [c for c in schema.names() if not PARTS.search(c) or (c == "year" and name in REAL_YEAR)]
+    listed = {c["name"] for c in entry.get("columns", [])}
+    if listed and listed < set(names):  # one file behind several endpoints: the API returns only the listed columns
+        names = [c for c in names if c in listed]
     got = _tree(uris, names) if how == "date tree" else _flat(uris, names)
     if got.get("seid_share") is not None:
         got["seid_share"] = round(got["seid_share"], 4)
