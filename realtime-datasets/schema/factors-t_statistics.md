@@ -44,7 +44,7 @@ Friday that ends the 156-week window.
 
 ## Source
 
-Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies from our market data vendor, SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions.
 
 ## Coverage
 
