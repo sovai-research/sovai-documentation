@@ -20,7 +20,7 @@ This dataset is not currently updated. Reads by ticker end on 2026-04-10; the de
 {% endhint %}
 
 {% hint style="info" %}
-2,167,198 rows for 5,947 tickers, from 2016-12-30 to 2026-07-17 (counted on 2026-12-23). The table has no `seid` and is not part of the [Dataset Catalog](../dataset-catalog.md).
+2,167,198 rows for 5,947 tickers, from 2016-12-30 to 2026-07-17 (counted on 2026-12-23). Only a read by ticker gives a `seid`. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
