@@ -1,5 +1,9 @@
 # Change Point Generator
 
+{% hint style="danger" %}
+**Reads later dates in version 0.2.88.** See [Time Segmentation](../../time-series/time-segmentation.md).
+{% endhint %}
+
 API reference for sovai.extensions.change\_point\_generator
 
 **Module:** `sovai.extensions.change_point_generator`

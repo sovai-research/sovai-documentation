@@ -7,6 +7,10 @@ icon: reflect-horizontal
 
 # Dimensionality Reduction
 
+{% hint style="warning" %}
+**Bring the columns to one scale first.** Version 0.2.88 does it only for some data. Otherwise the column with the largest numbers decides. Version 0.3.0, which is not released yet, always does it.
+{% endhint %}
+
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Dimensionality Reduction Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Dimensionality%20Reduction.ipynb)
 
 ### Reduction Techniques
