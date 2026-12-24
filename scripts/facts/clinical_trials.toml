@@ -15,7 +15,7 @@ history_note = "The table is filed by week, under its Friday. The newest `date` 
 what = "One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. Four columns hold model scores that have seen the outcome: do not use them as forecasts."
 caveats = [
   "**A read of the whole dataset (`full_history=True`) gives the private companies and those listed in the US today:** 176,402 of the 672,669 rows (110,553 with a version before 0.3.0, which left out the private ones). Companies listed abroad (9,115 rows) and companies no longer listed (7,485) are left out. A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=[\"GOV\"]` gives universities, hospitals and governments (measured 2026-12-23).",
-  "**Few trials from 3 October to 12 November 2025.** About 40 were submitted on a working day, against 165 to 185 in August and September. Right after it, 300 to 600 a day came in. October 2025 has 1,066 rows, the months around it about 4,000 to 4,900. The US government was closed in those weeks, which is probably why.",
+  "**Few trials from 3 October to 12 November 2025.** About 35 were submitted on a working day, against about 155 in August and September. Right after it, 230 to 530 a day came in. October 2025 has 1,066 rows, the months around it about 4,000 to 4,900. The US government was closed in those weeks, which is probably why.",
   "Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.",
   "**The four score columns have seen the outcome.** Their inputs include the trial's current status, the reason it stopped and whether results were posted, and the models score the same trials they were taught on.",
   "`success_prediction` is a relative score. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.",
@@ -23,7 +23,7 @@ caveats = [
   "`GOV` covers every unmatched sponsor that is not a company, including universities and hospitals, not only governments.",
   "Dates given only as a month are set to the first of that month. Completion dates of unfinished trials are plans.",
   "In `condition_keywords` a missing text appears as the word `nan` (240,040 rows).",
-  "**The newest weeks are nearly empty.** A trial enters only when the registry posts it, days or weeks after `date`. The newest `date` is 16 December 2026, the newest posting 18 December.",
+  "**The newest days are nearly empty.** A trial enters only when the registry posts it, days or weeks after `date`. Three rows are dated after 10 December 2026, although the newest posting is of 18 December.",
 ]
 example = '''
 df = sov.data("clinical/trials", tickers=["PFE", "LLY"], start_date="2024-01-01")
