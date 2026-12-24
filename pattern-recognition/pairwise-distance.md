@@ -7,6 +7,10 @@ description: >-
 
 # Pairwise Distance
 
+{% hint style="danger" %}
+**Do not use these distances over time in version 0.2.88:** with `orient="time-series"`, `euclidean`, `spearman` and `pec` also compare one company's revenue with another's debt, and `kl_divergence` and `hausdorff` depend on which company comes first. Version 0.3.0 repairs this and is not released yet.
+{% endhint %}
+
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Pairwise Distance Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Pairwise%20Distance.ipynb)
 
 ## Pairwise Distance Statistics Module
