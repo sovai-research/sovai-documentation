@@ -52,18 +52,18 @@ Two things to know:
 
 ## Read by SEID
 
-The contracts, lobbying, patents and visa tables can be read by SEID, which is how you reach a private organisation:
+Every dataset with a `seid` column can be read by SEID. In contracts, lobbying, patents and visas that is how you reach a private organisation:
 
 ```python
-apple = sov.data("spending/contracts", "SEID_EQK57WHPFGCCX3", by="seid", start_date="2023-01-01")
+# New in 0.3.0
+apple = sov.data("spending/contracts", seids="SEID_EQK57WHPFGCCX3", start_date="2023-01-01")
 ```
 
-A ticker works there too and is turned into its SEID. An ID that is not known returns an empty table.
+You get every row about that organisation, whatever ticker the row is filed under. An ID that is not known gives an empty table and a warning. In 0.2.88 only those four tables can be read this way, with `by="seid"`.
 
 ## Look one up
 
-Version 0.3.0 will turn any identifier into a SEID, read every dataset that has a `seid` column by SEID, and list subsidiaries. It is not
-released yet: `pip` installs 0.2.88 today, and the calls below do not work with it.
+These functions turn any identifier into a SEID and list subsidiaries. They need version 0.3.0; check yours with `sovai.__version__`.
 
 ```python
 # New in 0.3.0
@@ -105,14 +105,14 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 ## Renames, mergers and reused tickers
 
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
-* **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. The list keeps from when to when a company used a ticker.
+* **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. `sov.seid("FB")` gives today's holder and warns that Meta had it before; with a `date` it gives the company of that day. The list keeps from when to when a company used a ticker.
 * **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own.
 * **The ticker of an ID is today's.** An ID can stand for a company with another name in earlier years. `SEID_JQZ8MZ9SEN2RA5` shows DuPont (`DD`) today; before September 2017 it is
   The Dow Chemical Company, then DowDuPont. Prices, accounting and the tables made from them all use it that way, so they join. The old DuPont is `DD1`, up to 31 August 2017.
   Patents still put 487 grants of Dow from before September 2017 under today's `DOW`; that changes with their next file.
 * **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
   the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
-  From version 0.3.0, reading by the ID that replaced it finds those rows too.
+  Reading by the ID that replaced it finds those rows too (from version 0.3.0).
 
 ## Which ticker a table shows
 

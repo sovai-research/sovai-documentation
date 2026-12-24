@@ -57,4 +57,4 @@ columns = sov.schema("breakout")
 
 ### `seid()`, `entities()`, `subsidiaries()`, `parent()`
 
-From any company identifier to a SEID and back, and who owns whom. From version 0.3.0, which is not released yet. See [Company Identifiers](identifiers.md).
+From any company identifier to a SEID and back, and who owns whom. See [Company Identifiers](identifiers.md).

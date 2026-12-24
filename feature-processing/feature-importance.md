@@ -1,19 +1,21 @@
 ---
 icon: ranking-star
 description: >-
-  Rank the columns of a table by how much they help to tell groups of similar
-  rows apart.
+  Rank the columns of a table by how much of the whole table they carry, with
+  five methods.
 ---
 
 # Feature Importance
 
-{% hint style="danger" %}
-**In version 0.2.88 use only the method `shapley`.** `random_projection` (the default) and `sparse_projection` do not look at the figures: real data and random noise get the same ranking. `svd`, `ica` and `fourier` give the smallest directions of the table as much weight as the largest. `feature_importance()` is the average of all six. Version 0.3.0 repairs this and is not released yet.
+`importance()` ranks the columns by how much of the whole table they carry. A column that moves with many others scores high, and one that only follows itself scores low. The unit of a column does not matter.
+
+{% hint style="warning" %}
+**This is what the columns have in common, not what predicts a return.** The ranking uses all rows you pass, later dates included. For a backtest pass only the rows known on the day.
 {% endhint %}
 
 ### Load the data
 
-The examples use weekly accounting values of the largest companies. `shapley` stops at a blank figure, so take the columns that are at least 90% filled and the rows without a gap:
+The examples use weekly accounting values of the largest companies:
 
 ```python
 import sovai as sov
@@ -21,29 +23,57 @@ import sovai as sov
 sov.token_auth(token="your_token_here")
 
 df_mega = sov.data("accounting/weekly", start_date="2024-01-01").select_stocks("mega")
-df_full = df_mega.dropna(axis=1, thresh=int(0.9 * len(df_mega))).dropna()
 ```
 
 ### Rank the columns
 
 ```python
-importance = df_full.importance("shapley")
+# New in 0.3.0
+df_mega.importance()
 ```
 
-It clusters the rows, trains a model that predicts the cluster of a row, measures with SHAP values how much each column helped, and averages several runs.
+```
+                        feature  importance  importance_percentile
+0         cash_operating_profit       0.652                100.000
+1                  total_equity       0.651                 98.765
+2        adjusted_parent_equity       0.651                 97.531
+...
+80  net_income_discontinued_ops       0.000                  1.235
+```
 
-It ranks what tells groups of rows apart, not what predicts a return, and it uses all rows you pass, later dates included.
+`importance` is a share from 0 to 1. `importance_percentile` is the place in the ranking, from 0 to 100.
 
-### Keep the first columns
+### Methods
+
+Give the method by name: `df_mega.importance("svd")`.
+
+| Method | What it measures |
+|---|---|
+| `correlation` (default) | The mean squared correlation with the other columns. |
+| `svd` | The share of the column that the main directions of the table explain (truncated singular value decomposition). |
+| `ica` | The share that the one independent signal it follows most explains (independent component analysis). |
+| `fourier` | Like `svd`, but it also sees relations that are not straight lines. |
+| `shapley` | How much the column helps to tell groups of similar rows apart. The rows are clustered four times, a LightGBM model learns the clusters, and the SHAP values are averaged. The slowest method. |
+
+`shapley` starts two processes. `n_jobs=-1` uses every core.
+
+{% hint style="info" %}
+**Changed in version 0.3.0.** `random_projection`, the old default, and `sparse_projection` are gone and raise an error. They ranked the columns by their position, whatever their values were, and gave noise the same answer as real data. `svd`, `ica` and `fourier` give other numbers than before. If you chose columns with any of these, choose again.
+{% endhint %}
+
+### Importance of every single value
+
+`feature_importance()` returns a table of the same shape as yours: how much each value helps to tell its row from groups of other rows (mean absolute SHAP values). This looks at all rows you pass, later dates included, so old values change when new dates come in. For a backtest pass only the rows known on the day.
 
 ```python
-df_select = df_full[importance["feature"].head(25)]
+df_mega.feature_importance()
 ```
 
-### Limit the processors
+### Keep the columns that carry most
 
-`shapley` starts a process on every core. To use two, set this before you start Python:
-
-```sh
-export LOKY_MAX_CPU_COUNT=2 OMP_NUM_THREADS=1
+```python
+feature_importance = df_mega.importance()
+df_select = df_mega[feature_importance["feature"].head(25)]
 ```
+
+For the columns that are least like the others, take `tail(25)`. [Select Features](select-features.md) does the same in one call.
