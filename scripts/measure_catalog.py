@@ -56,8 +56,8 @@ FILES: dict[str, list[str]] = {
 }
 # Served by the API but not in any manifest.
 UNCATALOGED: dict[str, tuple[str, list[str]]] = {
-    "market/prices": ("sharadar", [os.environ["SOVAI_DOCS_PRICES"] + "prices.parq"]),
-    "market/closeadj": ("sharadar", [os.environ["SOVAI_DOCS_PRICES"] + "prices_closeadj.parq"]),
+    "market/prices": ("market_prices", [os.environ["SOVAI_DOCS_PRICES"] + "prices.parq"]),
+    "market/closeadj": ("market_prices", [os.environ["SOVAI_DOCS_PRICES"] + "prices_closeadj.parq"]),
 }
 SMALL_FILE = 8_000_000  # bytes; smaller files are fetched whole in one request
 SEID_LIST = os.environ["SOVAI_DOCS_SEID_LIST"]

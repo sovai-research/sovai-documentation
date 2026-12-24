@@ -1,5 +1,5 @@
 title = "Factor signals, weekly"
-source = "Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar), SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions."
+source = "Daily prices, daily valuations and quarterly fundamentals of US listed companies from our market data vendor, SovAI's own risk indexes and US breakeven inflation rates from FRED. SovAI calculates the factors and the regressions."
 date_means = "Friday that closes the week. Prices are the last of that week. Company figures are those of the newest filing made by that Friday, as first reported."
 available = "By the end of that Friday. A report can come out on Friday after the close, so act on a row from the next trading day."
 revisions = "A new week or a new filing leaves earlier scores alone. A score is a place among the companies of its date, so a row that the vendor adds or corrects later moves the others of that date a little."
@@ -8,7 +8,6 @@ coverage = "US listed companies with weekly prices, including those that have le
 seid = "Attached from the ticker and date."
 code = [
   "src/selfclean/fundamentals.py",
-  "src/pipelines/sharadar/as_reported.py",
   "src/pipelines/factor_models/construction.py",
   "src/pipelines/factor_models/regression.py",
   "src/pipelines/factor_models/weekly.py",
@@ -95,7 +94,7 @@ df[["profitability", "value", "momentum"]].tail()
 [endpoints."factors/alternative"]
 title = "Risk and inflation factor scores, weekly"
 what = "One row per company and week: five scores from 1 to 100 for how closely the stock's returns moved with market, business and political risk and with US inflation expectations over the last 36 weeks."
-source = "Weekly prices of US listed companies (Sharadar), SovAI's own market, business and political risk indexes, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE)."
+source = "Weekly prices of US listed companies from our market data vendor, SovAI's own market, business and political risk indexes, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE)."
 date_means = "Friday that closes the week. The correlation covers the 36 weeks that end on that Friday."
 caveats = [
   "The scores rank correlations, not betas. A high score means the stock moved with the index, not that it is riskier.",

@@ -1,5 +1,5 @@
 title = "Bankruptcy predictions"
-source = "Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models."
+source = "Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models."
 date_means = "Month end. Every row describes the calendar month that ends on `date`."
 available = "After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter on the month they were filed, not the quarter they describe."
 revisions = "Yes. The whole history is rescored by one fixed set of trained models, and those models were fitted on data that includes earlier months. Past probabilities are therefore in-sample, not what the model said at the time. The CNN, encoder and fundamental members are carried from earlier runs and are not rescored."
@@ -62,7 +62,7 @@ caveats = [
   "The values explain the small reference LightGBM model, not the full ensemble.",
   "`base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.",
 ]
-glossaries = ["sharadar"]
+glossaries = ["market_data"]
 glossary_prefix = "SHAP contribution of: "
 example = '''
 df = sov.data("bankruptcy/shapleys", tickers=["MSFT"], start_date="2025-01-01")
