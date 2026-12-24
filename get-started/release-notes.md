@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: earnings surprise**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-24**
 
 [`earnings/surprise`](../realtime-datasets/equity-datasets/earnings-surprise.md) was built again. Column names and types stay the same.
 
