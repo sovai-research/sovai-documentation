@@ -10,7 +10,7 @@ icon: rotate
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**No forecasting skill found.** Each past month comes from a model trained on earlier months only. Tested on 491 months, the scores do not predict next month's returns, and the weights earned what equal weights earned. The last 96 rows are forecasts, and no column marks them.
+**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on 491 months, the scores do not predict next month's returns, and the weights earned what equal weights earned. The last 96 rows are forecasts, and no column marks them.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -20,7 +20,7 @@ icon: rotate
 
 **Publication lag.** 21 to 25 days after the month end (two exports).
 
-**Point-in-time.** Partly. Each past month comes from a model trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
+**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
 
 **Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
 
@@ -38,12 +38,12 @@ Monthly weights and return scores for five asset classes: bonds, equities, commo
 
 The table has two parts:
 
-* **Past months, up to the newest month in `macro/features`.** For each one a model was trained on the returns of earlier months only, with the economic figures that were out by the end of that month. The row can be used for the month after.
+* **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the economic figures that were out by the end of that month. A row is ready when its month is over.
 * **Forecasts, the 96 months after that.** They are made new at every run.
 
 ### Does it predict returns?
 
-No. Tested from December 1985 to October 2026, this is the rank correlation of the score with the next month's return:
+No. The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. For the month after, the scores show no forecasting skill. Tested from December 1985 to October 2026, this is the rank correlation of the score with the next month's return:
 
 | Asset | Rank correlation | 95% range |
 |---|--:|---|

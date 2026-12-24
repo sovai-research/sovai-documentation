@@ -12,7 +12,7 @@ description: What changed in the data and in the sovai package.
 
 The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) was made anew. Column names, types and units stay the same.
 
-* **Each month comes from a model trained on earlier months only.** Before, one model was trained on all months and then described those same months.
+* **Each month comes from models trained on earlier months only.** Before, one model was trained on all months and then described those same months.
 * **Months before December 1985 (scores) and May 1986 (weights) are gone,** because no model could have been trained by then. `allocation/all` has 583 rows, before 901. `allocation/returns` has 588, before 906.
 * **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
 * **The new history shows no forecasting skill:** the weights earned what equal weights earned.

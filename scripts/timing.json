@@ -509,7 +509,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. Each past month comes from a model trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts.",
+   "pointInTime": "Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts.",
    "pointInTimeBasis": "each month was made again from earlier months"
   },
   "core-economic-data": {
