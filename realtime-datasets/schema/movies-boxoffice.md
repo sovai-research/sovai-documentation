@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per film and day: ticket sales, number of theatres and days since release, linked to the listed parent of the film's distributor.
 
-{% hint style="danger" %}
-**Do not use this dataset for totals, or by company, until the repaired file is out.** Whole studios are missing, because films of a distributor that is not on our list were left out. The largest is Walt Disney itself: for 2019 `DIS` holds US$0.48 billion and lacks another US$3.94 billion, with Avengers: Endgame, Frozen II and Toy Story 4. In all, US$56.6 billion of ticket sales are missing next to the US$189.2 billion served (`gross` added up as served, previews twice), and only 60% of the chart of 2019 is there. The 28,600 Paramount rows (`PARA`) carry the `seid` of another company, the one that holds this symbol today, and so do the rows of about a dozen smaller symbols that were used again. The repair has started.
-{% endhint %}
-
 {% hint style="warning" %}
 **Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only.
 {% endhint %}
@@ -22,15 +18,15 @@ One row per film and day: ticket sales, number of theatres and days since releas
 |---|---|
 | **Call** | `sov.data("movies/boxoffice")` |
 | **History** | 1997-07-01 to 2026-03-03 |
-| **Rows** | 238,362 |
-| **Tickers** | 40 |
-| **Companies and organisations (SEIDs)** | 293 |
-| **Rows with a SEID** | 99.3% |
+| **Rows** | 297,895 |
+| **Tickers** | 44 |
+| **Companies and organisations (SEIDs)** | 285 |
+| **Rows with a SEID** | 92.5% |
 | **Data through** | 2026-03-03, stale when checked on 2026-12-23 |
 | **Frequency** | Daily rows. Not currently updated: our collection of the chart ended on 2026-03-03. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -50,27 +46,27 @@ The day of the box office chart: the day the tickets were sold.
 
 **Point-in-time.** Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. (Read from the pipeline code, not tested.)
 
-**Can history change?** The film figures are stored as first collected and are not updated. The link from distributor to ticker and `seid` can change, and a change applies to all past rows.
+**Can history change?** The film figures are stored as first collected and are not updated. The owner of a distributor can be corrected in our table, and a correction then changes past rows.
 
 ## Source
 
-A public daily box office chart, joined to a hand-kept table that links each film distributor to a parent company and ticker.
+A public daily box office chart, joined to our own table of film distributors: who owned each one, from which day to which, and where that was read.
 
 ## Coverage
 
-Films on the daily chart whose distributor is in the distributor table. Films from other distributors are left out: 59,533 of the chart's 297,895 rows, with Walt Disney, Fox Searchlight, DreamWorks, Focus Features and United Artists among them. Parent companies can be listed outside the United States or be private.
+The whole daily chart as we collected it, from 1 July 1997 to 3 March 2026: 297,895 rows and US$242.3 billion of ticket sales without the preview evenings. No film is left out. 72,781 rows (US$17.8 billion) are `Private`, because the distributor had no listed owner on that day. 3,228 rows (US$0.8 billion) have an empty `ticker`, because the owner is not known: 95 distributor names, and 554 rows where the chart names none.
 
 ## SEID
 
-Attached from the ticker as it is held today, so a symbol that was used again names the wrong company, `PARA` above all. 96.7% of the `Private` rows have one too, of 254 different organisations. With package 0.2.88 a call by SEID returns nothing for this dataset. See [SEID](../../get-started/seid.md).
+From the name of the distributor and the day: the listed owner of that day, or the distributor itself when it had none. 73.6% of the `Private` rows have one, of 246 organisations. Rows without a known owner have none. With package 0.2.88 a call by SEID returns nothing for this dataset. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* **Do not add the table up as the whole box office.** The share of the chart that is served runs from 60% (2019) to 84% a year.
+* **Ask for the owner of the day.** A film stands under the company that owned its distributor on `date`, so one studio has several tickers. Warner Bros. is under `TWX1` to 10 January 2001, `TWX` to 13 June 2018, `T` to 7 April 2022 and `WBD` since then. 20th Century Fox is under `DIS` since 20 March 2019. Lionsgate is under `LGF.A`, then `LION2`, then `LION`. Use `distributor` to follow one studio through time.
+* **Paramount:** ask for `PSKY` (from 1997 to 2005, and since 4 December 2019) and `VIAB` (2 January 2006 to 3 December 2019). `PARA` and `VIA` return nothing for now.
 * **Preview evenings are counted twice.** The row with `days_in_release` = 0 holds the preview, and the film's first day holds it again: Spider-Man: No Way Home has 50.0 million on 16 December 2021 and 122.0 million on 17 December, the 50 million included. Add up `gross` only where `days_in_release` is above 0, or take the film's last `total_gross`.
-* **One company can stand under several tickers.** Sony is under `SONY`, `SNE` and `6758`. Some tickers are old symbols, such as `LGF.A`, `RGC`, `RLJE` and `CIDM`.
-* **Titles are those of the chart.** Long ones are cut after about 25 characters, and 134 titles hold broken characters where an accent stood.
-* A later owner is applied to all history. A film is linked to the company that stands beside its distributor in our list, not to the owner on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.
+* **Titles are those of the chart.** Long ones are cut after about 25 characters, and two titles hold a broken character where an accent stood.
+* For 274 small distributors marked `Private` (0.25% of the ticket sales) the only source is an old list that was not checked again.
 * `release_date` is one day too early for most films, because it is calculated as `date` minus `days_in_release` and the first day counts as day 1.
 * Missing numbers are stored as 0. A 0 in `percent_yd` or `percent_lw` can mean no change or not reported.
 * Tickers follow the home exchange, so some are not US symbols (for example a number for a Tokyo listing).
@@ -81,10 +77,10 @@ Attached from the ticker as it is held today, so a symbol that was used again na
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
-| `ticker` | text | - | Ticker of the distributor's parent company on its home exchange, or the word `Private` when the parent is not listed. |
+| `ticker` | text | - | Ticker of the listed company that owned the distributor on `date`, on its home exchange. `Private` when it had no listed owner, empty when the owner is not known. |
 | `date` | datetime | - | Day of the box office chart. |
 | `title` | text | - | Title of the film. |
-| `distributor` | text | - | Name of the film's distributor, cut after 12 characters when longer. |
+| `distributor` | text | - | Name of the film's distributor, cut after 12 characters when longer. Empty on 554 rows. |
 | `gross` | int64 | - | Ticket sales of the film on that day. |
 | `percent_yd` | float64 | fraction | Change in ticket sales from the day before, as a fraction (0.12 = 12% more). 0 when not reported. |
 | `percent_lw` | float64 | fraction | Change in ticket sales from the same day one week earlier, as a fraction (0.12 = 12% more). 0 when not reported. |
@@ -92,7 +88,7 @@ Attached from the ticker as it is held today, so a symbol that was used again na
 | `per_theater` | float64 | - | Ticket sales per theatre on that day. |
 | `total_gross` | int64 | - | Ticket sales of the film from release up to and including that day. |
 | `days_in_release` | int64 | days | Number of days the film has been in theatres, counting the first day as 1. |
-| `parent company` | text | - | Parent company of the distributor, as of today. |
+| `parent company` | text | - | Company that owned the distributor on `date`. |
 | `distributor address` | text | - | Address of the distributor. |
 | `distributorwebsite` | text | - | Website of the distributor. |
 | `release_date` | datetime | - | Calculated start of the release: `date` minus `days_in_release`. Usually one day before the real first day. |

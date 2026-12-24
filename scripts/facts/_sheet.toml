@@ -160,7 +160,7 @@ match = "by company name"
 name = "Box office"
 main = "movies/boxoffice"
 refresh = "stopped, our collection ended on 2026-03-03"
-match = "from the distributor's ticker"
+match = "by distributor name and date"
 
 [[dataset]]
 name = "Turing risk index"

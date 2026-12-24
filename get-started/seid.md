@@ -139,7 +139,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | 97.3% (93.3 to 99.0) |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 432 | by company name | 100% in the sample (97.5 to 100) |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.4% | 7,546 | by company name | not checked |
-| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 293 | from the distributor's ticker | not checked |
+| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 92.5% | 285 | by distributor name and date | not checked |
 
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
 organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In company news, the
@@ -154,7 +154,6 @@ checked yet.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
   91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling.
-* **Box office.** The `seid` comes from the ticker as it is held today. The 28,600 Paramount rows (`PARA`) name the company that holds this symbol now, and so do the rows of about a dozen smaller symbols.
 * **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
 * **Lobbying clients that share a client number.** 48,347 rows, about 3%, name the wrong organisation. The cause is fixed; the served rows change at the next export.
 * **Several rows for one SEID in prices.** `market/prices` and `market/closeadj` have one row per share, not per company: Alphabet's `GOOG` and `GOOGL` carry one SEID, and so do
