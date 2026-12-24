@@ -46,7 +46,7 @@ The report date: the day the member's disclosure was filed. The day of the trade
 
 ## Source
 
-Stock trades that members of the US House and Senate report under the STOCK Act, collected by QuiverQuant. SovAI takes QuiverQuant's full history and its latest filings, puts both into one layout, drops exact repeats and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset.
+Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, drops exact repeats and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset.
 
 ## Coverage
 

@@ -44,7 +44,7 @@ The calendar quarter end that the holdings describe. It is not the filing date.
 
 ## Source
 
-Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by Sharadar), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns.
+Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by our market data vendor), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns.
 
 ## Coverage
 
