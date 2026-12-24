@@ -45,6 +45,7 @@ One row per company and week, dated on the Friday: the last earnings report that
 * **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,505 reports of 1,183 companies have no such filing and are left out.
 * **Foreign companies are largely missing.** Most of them report on Form 6-K, which does not count here: 4,139 of the reports left out are of 425 foreign companies. Argenx (`ARGX`) and Centogene (`CNTG`) are not in the table at all. Nor is the US company Forbes Energy (`FLSS`).
 * **Ten companies listed in the US are missing,** because we have no SEC figures for them: Ternium (`TX`), Tenaris (`TS`), Preferred Bank (`PFBC`), First Bank (`FRBA`), TowneBank (`TOWN`), BBVA Argentina (`BBAR`), Santander Mexico (`BSMX`), OFS Credit (`OCCI`), Harmony Gold (`HMY`) and IsoEnergy (`ISOU`).
+* **Six companies start only with their new share.** After a bankruptcy or a merger there are no rows for the years before: Denbury (`DEN`, from February 2021), Parker Drilling (`PKDC`, from August 2019), Penn Virginia (`ROCC`), Midstates Petroleum (`AMPY`), Swift Energy (`SBOW`) and Mast Therapeutics (`SVRA`), the last four from 2017.
 
 ## Data Access
 
@@ -68,7 +69,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 | `actual_earning_result` | float64 | Earnings per share in that report, in dollars per share of that Friday. |
 | `estimated_earning` | float64 | The vendor's estimate for that report, in dollars per share of that Friday. See below. |
 | `date_pub` | text | First day on which a filing shows that results were out. Always before `date`. |
-| `seid` | text | Permanent ID of the security on that Friday. See [Company IDs](../../get-started/seid.md). |
+| `seid` | text | Permanent ID of the company that holds the ticker today, the same on all rows of a ticker. See [Company IDs](../../get-started/seid.md). |
 
 ## Before you use it
 
