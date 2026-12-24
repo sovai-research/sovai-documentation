@@ -55,6 +55,10 @@ df_mega = df_risk.select_stocks("mega")
 
 This method filters stocks based on market capitalization category. In this example, it selects only mega-cap stocks.
 
+{% hint style="warning" %}
+`select_stocks()`, `filter()` and `merge_data()` use the figures of today, also for the years before. They are for finding companies now, not for a backtest, which would then know who grew.
+{% endhint %}
+
 #### 3. Apply Custom Queries
 
 ```python
