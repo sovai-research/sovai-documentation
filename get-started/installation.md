@@ -54,4 +54,4 @@ python -m ipykernel install --user --name yourenvname --display-name "display-na
 
 `pip` installs everything that is needed. The full list is on [PyPI](https://pypi.org/project/sovai/).
 
-From version 0.3.0, `pip install sovai` brings only what is needed to read data, 15 packages instead of 135. Plots, reports and the analysis methods need `sovai[full]`.
+From version 0.3.0, which is not released yet, `pip install sovai` brings only what is needed to read data, 15 packages instead of 135. Plots, reports and the analysis methods need `sovai[full]`.

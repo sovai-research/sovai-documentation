@@ -8,23 +8,23 @@ icon: table-columns
 
 # Asset class return scores, history and forecast
 
-One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns.
+One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models, trained on earlier months only, with small exceptions listed below, and fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns.
 
-{% hint style="warning" %}
-**In-sample history plus forecasts, not a track record.** The models were fitted on the same months they describe. Rows dated after the newest month in `macro/features` are forecasts, and no column marks them.
+{% hint style="danger" %}
+**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | | |
 |---|---|
 | **Call** | `sov.data("allocation/returns")` |
-| **History** | 1959-06-30 to 2034-11-30 |
-| **Rows** | 906 |
+| **History** | 1985-12-31 to 2034-11-30 |
+| **Rows** | 588 |
 | **SEID** | This table has no `seid` column |
-| **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-11-30, fresh when checked on 2026-12-24 |
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -38,13 +38,13 @@ df[["equities", "bonds", "commodities"]].tail(12)
 
 Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast.
 
-**When a row is known.** Only the forecast rows, and only from the day of the run that made them. Past rows were not available at their date: they are the fit of the current model to history.
+**When a row is known.** At the end of the month, so a row can be used for the month after. Forecast rows: only from the day of the run that made them.
 
-**Can history change?** Yes. The models are fitted again on the full history at every run, and every row is replaced, past and forecast.
+**Can history change?** Past months stay as they are, also when FRED revises the figures behind them (a weight can differ in the 16th digit). Each run adds the new month and makes the 96 forecast rows anew; those can change a lot from one run to the next.
 
 ## Source
 
-US economic series from the public FRED-MD (monthly) and FRED-QD (quarterly) databases. Asset returns are built from Treasury yields, the trade-weighted dollar index and the NASDAQ Composite from FRED, a listed real-estate fund and a commodity index from Yahoo Finance, and two long historical series for commodities and real estate. SovAI fills gaps, forecasts the series and fits the allocation models.
+US economic series from the public FRED-MD (monthly) and FRED-QD (quarterly) databases. Asset returns are built from Treasury yields, the trade-weighted dollar index and the NASDAQ Composite from FRED, a listed real-estate fund and a commodity index, and two long historical series for commodities and real estate. SovAI fills gaps, forecasts the series and fits the allocation models.
 
 ## Coverage
 
@@ -56,13 +56,15 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Past rows are in-sample. The models that produce them were trained on the same months, so a backtest on them shows a good fit, not skill.
-* Rows with a date in the future are forecasts. No column marks them.
-* The inputs are ranked over the whole sample, forecast months included, so past rows depend on the future in a second way.
-* The economic inputs are revised figures with filled gaps. See `macro/features`.
-* The target for a row is the return in the month that ends on its `date`, so a past row does not predict the month that follows it.
+* Each score is the average of ten machine-learning models, trained on the returns of earlier months only (with the small exceptions below) and on the economic figures that were out by the end of the month.
+* The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores of bonds, equities, the dollar and commodities say nothing, and the score of real estate repeats its own slow past.
+* **Three things still know later years.** First, the economic figures are FRED's latest revised numbers, not the first releases. Second, before February 1977 there is no 30-year yield, so that part of the bond return is estimated from the 5 and 10-year returns, with a ratio measured over the whole history. It moves the bond training values up to November 1979 by up to 0.08 standard deviations. In the three months we tested, the bond score moved by up to 0.04. Third, the model's settings, and the factor of ten for house prices, were chosen by people who had seen the later years.
+* The scores start in December 1985, because the models need ten years of returns to train on.
+* **What the test shows,** over 491 months from December 1985 to October 2026, as the rank correlation of a score with the next month's value in `macro/returns` and its 95% range (from blocks of 12 months): bonds 0.01 (-0.07 to 0.10), equities 0.04 (-0.04 to 0.11), dollar 0.02 (-0.06 to 0.11), commodities 0.05 (-0.04 to 0.12), real estate 0.32 (0.21 to 0.41).
+* **The real-estate number is no gain an investor could have earned.** The series contains smoothed house prices, so one month resembles the next: its own rank correlation from month to month is 0.51. With its own last twelve months taken out, 0.05 (-0.03 to 0.15) is left.
+* Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.
 * Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.
-* Scores exist for months before all five asset returns do. Those rows are the model run backwards, with no return to check it against.
+* `real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.
 
 ## Columns
 

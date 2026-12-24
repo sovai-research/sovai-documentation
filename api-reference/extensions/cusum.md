@@ -4,6 +4,8 @@ API reference for sovai.extensions.cusum
 
 **Module:** `sovai.extensions.cusum`
 
+Three detectors that find the point where the level of a series changes. `data` has to be a numpy array with at least `warmup_period` values.
+
 ## Classes
 
 ### `CUSUM_Detector`
@@ -16,9 +18,14 @@ CUSUM Change Point Detector Class
 
 Example:
 
-```
-detector = CUSUM_Detector(warmup_period=20, delta=15, threshold=30)
-data = [12.3, 14.5, 15.6, 16.8, 17.9, 20.2, 25.7, 30.2, 32.5, 32.9, 33.0, 32.2, 31.8, 30.5, 30.1]
+```python
+import numpy as np
+from sovai.extensions.cusum import CUSUM_Detector
+
+rng = np.random.default_rng(0)
+data = np.concatenate([rng.normal(0, 1, 30), rng.normal(3, 1, 30)])  # the level rises after 30 values
+
+detector = CUSUM_Detector(warmup_period=20, delta=1, threshold=10)
 pos_changes, neg_changes, change_points = detector.detect_change_points(data)
 detector.plot_change_points(data, change_points, pos_changes, neg_changes)
 ```
@@ -124,9 +131,13 @@ A class to detect change points in sequential data using the Probabilistic Cumul
 
 Example:
 
-```
-detector = ProbCUMSUM_Detector(warmup_period=10, threshold_probability=0.001)
-data = [10.2, 11.5, 12.6, 12.8, 12.9, 13.2, 12.7, 12.5, 12.3, 12.9, 25.0, 12.2, 11.8, 10.5, 10.1]
+```python
+import numpy as np
+from sovai.extensions.cusum import ProbCUSUM_Detector
+
+data = np.array([10.2, 11.5, 12.6, 12.8, 12.9, 13.2, 12.7, 12.5, 12.3, 12.9, 25.0, 12.2, 11.8, 10.5, 10.1])
+
+detector = ProbCUSUM_Detector(warmup_period=10, threshold_probability=0.001)
 probabilities, change_points = detector.detect_change_points(data)
 detector.plot_change_points(data, change_points, probabilities)
 ```
@@ -228,7 +239,10 @@ Change Point Detector using CUSUM Control Chart.
 
 Example:
 
-```
+```python
+import numpy as np
+from sovai.extensions.cusum import ChartCUSUM_Detector
+
 detector = ChartCUSUM_Detector(warmup_period=20, level=2, deviation_type='sqr-dev')
 np.random.seed(0)
 data = np.concatenate([np.random.normal(0, 1, 30), np.random.normal(3, 1, 30)])

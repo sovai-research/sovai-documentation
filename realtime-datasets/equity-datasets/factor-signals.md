@@ -9,23 +9,15 @@ icon: wave-square
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="danger" %}
-**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`.
-{% endhint %}
-
-{% hint style="danger" %}
-**Do not use: old method, will be replaced.** The column names in `factors/model_metrics` are right, but the values come from the same old fits as the factor loadings. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`factors/comprehensive`](../schema/factors-comprehensive.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
 | [`factors/accounting`](../schema/factors-accounting.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
 | [`factors/alternative`](../schema/factors-alternative.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
-| [`factors/coefficients`](../schema/factors-coefficients.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
-| [`factors/standard_errors`](../schema/factors-standard_errors.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
-| [`factors/t_statistics`](../schema/factors-t_statistics.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
-| [`factors/model_metrics`](../schema/factors-model_metrics.md) | 1999-05-14 to 2026-12-18 | 8,079,542 | 18,740 | 98.9% |
+| [`factors/coefficients`](../schema/factors-coefficients.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
+| [`factors/standard_errors`](../schema/factors-standard_errors.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
+| [`factors/t_statistics`](../schema/factors-t_statistics.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
+| [`factors/model_metrics`](../schema/factors-model_metrics.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
@@ -35,7 +27,7 @@ icon: wave-square
 
 **Frequency.** Weekly rows, refreshed weekly.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -50,7 +42,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 * **A score is a place from 1 to 100** among all companies of the same date. High always means more of what the name says: `solvency` 100 is the least debt, `value` 100 the cheapest, `illiquidity` 100 the hardest to trade.
 * **Only what was known by that date.** Company figures come from the newest filing, as first reported. Income and cash flow cover a year, by the same rule as in [Financial Ratios](financial-ratios.md).
 * **Blank means unknown.** A score needs at least half of its inputs. Nothing stands in for a missing one.
-* **Do not use the coefficients, standard errors, t-statistics and model metrics yet.** They still come from the old method, and the columns of the first three are one place off. They will be replaced.
+* **Coefficients, standard errors and t-statistics** come from an ordinary least-squares fit over the last 156 weeks, and each column holds the factor it is named after.
 
 ***
 
@@ -66,6 +58,8 @@ df_factor_comp = sov.data("factors/comprehensive",tickers=["MSFT","TSLA"])
 ```
 
 <figure><img src="../../.gitbook/assets/factor_signals_1 (2).png" alt=""><figcaption></figcaption></figure>
+
+Pictures are from 2024 and show the layout, not today's values.
 
 #### Accounting Factors
 
@@ -87,7 +81,7 @@ df_factor_alt = sov.data("factors/alternative",tickers=["MSFT","TSLA"])
 
 #### Coefficients Factors
 
-The loading of each company on each factor. The columns are one place off: see the box at the top of this page.
+The loading of each company on each factor, from its last 156 weekly returns.
 
 <pre class="language-python"><code class="lang-python">import sovai as sov
 <strong>df_factor_coeff = sov.data("factors/coefficients",tickers=["MSFT","TSLA"])
@@ -95,7 +89,7 @@ The loading of each company on each factor. The columns are one place off: see t
 
 #### Standard Errors Factors
 
-A rough error for each loading. It is a rule of thumb, not a standard error of the fit, and the columns are one place off.
+The standard error of each loading, from the same fit.
 
 ```python
 import sovai as sov
@@ -104,7 +98,7 @@ df_factor_std_err = sov.data("factors/standard_errors",tickers=["MSFT","TSLA"])
 
 #### T-Statistics Factors
 
-Each loading divided by its rough error. It says nothing about significance, and the columns are one place off.
+Each loading divided by its standard error.
 
 ```python
 import sovai as sov
@@ -113,7 +107,7 @@ df_factor_t_stat = sov.data("factors/t_statistics",tickers=["MSFT","TSLA"])
 
 #### Model Metrics
 
-How well the old fit describes each company's returns: R-squared, AIC, BIC and others.
+How well the fit describes each company's returns: R-squared, AIC, BIC and others. It says nothing about prediction.
 
 ```python
 import sovai as sov
@@ -134,8 +128,8 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 * [`factors/accounting`](../schema/factors-accounting.md): Accounting and price factor scores, weekly (23 columns)
 * [`factors/alternative`](../schema/factors-alternative.md): Risk and inflation factor scores, weekly (8 columns)
 * [`factors/coefficients`](../schema/factors-coefficients.md): Factor loadings per company, weekly (29 columns)
-* [`factors/standard_errors`](../schema/factors-standard_errors.md): Approximate errors of the factor loadings, weekly (29 columns)
-* [`factors/t_statistics`](../schema/factors-t_statistics.md): Approximate t-values of the factor loadings, weekly (29 columns)
+* [`factors/standard_errors`](../schema/factors-standard_errors.md): Standard errors of the factor loadings, weekly (29 columns)
+* [`factors/t_statistics`](../schema/factors-t_statistics.md): T-statistics of the factor loadings, weekly (29 columns)
 * [`factors/model_metrics`](../schema/factors-model_metrics.md): Fit of the factor regressions, weekly (10 columns)
 
 <!-- END GENERATED: COLUMNS -->

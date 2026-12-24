@@ -6,6 +6,39 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected history: factor regressions**
+
+**Live since: 2026-12-24**
+
+[`factors/coefficients`](../realtime-datasets/schema/factors-coefficients.md), [`factors/standard_errors`](../realtime-datasets/schema/factors-standard_errors.md), [`factors/t_statistics`](../realtime-datasets/schema/factors-t_statistics.md) and [`factors/model_metrics`](../realtime-datasets/schema/factors-model_metrics.md) were built again on the corrected scores. Column names and types stay the same.
+
+* **Each column holds the factor it is named after.** Before, the names in the first three tables were one place off.
+* **A factor return is one that somebody could have earned.** Companies are sorted by their scores of the Friday before. Before, they were sorted by the scores of the end of the same week.
+* **The fit uses the last 156 weeks, three years.** Before, it used 36 weeks for up to 26 numbers, which left the loadings mostly noise.
+* **Errors and t-statistics are those of the fit.** Before, they were a rule of thumb.
+* **Fewer rows:** 7,482,229 rows of 16,844 companies, from 7 January 2000. Before, there were 8,764,882 rows of 20,221 tickers. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
+
+### **Corrected history: asset allocation**
+
+**Live since: 2026-12-24**
+
+The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) was made anew. Column names, types and units stay the same.
+
+* **Each month comes from models trained on earlier months only,** with [small exceptions](../realtime-datasets/economic-datasets/asset-rotation.md#what-to-know-before-you-use-it). Before, one model was trained on all months and then described those same months.
+* **The tables get shorter,** because no model could have been trained before that. `allocation/all` starts in May 1986 and has 583 rows, before 901. `allocation/returns` starts in December 1985 and has 588, before 906.
+* **The months that stay have other values.** The new scores correlate 0.02 to 0.34 with those served until now.
+* **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
+* **The new history shows no gain that an investor could have earned.** The page of the dataset has the figures.
+* **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
+
+### **Economic indicators: gaps filled from earlier months only**
+
+**Live since: 2026-12-24**
+
+* **[`macro/features`](../realtime-datasets/schema/macro-features.md):** gaps are now filled from earlier months only. Before, a filled month was guessed from values on both sides of it. 76,819 filled cells have a new value, by 0.05 standard deviations on average.
+* **Published numbers are unchanged,** 139,972 cells. They are now exactly FRED's latest revised figures; before, rounding put them off by at most 1 in 100,000.
+* **7,059 cells before a series' first value are now empty.** Before, they held a filled value.
+
 ### **Corrected history: short selling**
 
 **Live since: 2026-12-23**
@@ -147,6 +180,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 * **Patents**: the full-text `description` column is left out unless you ask for it with `columns=`.
 * **Speed**: DTW distance is exact and about five times faster. Clustering of large companies finishes in under a minute.
 * **Install**: `sovai[full]` now brings everything the SEC and feature-extraction tools need.
+* **Known errors**: several analysis methods give wrong results in this version, for example feature importance, signal evaluation and weight optimization. [See the list](../api-reference/extensions/pandas-extensions.md).
 
 ### **Sovai 0.2.87**
 
@@ -158,7 +192,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 
 **Release Date: October 5, 2026**
 
-* **Storage**: all data is read from Cloudflare R2.
+* **Storage**: all data is read from our new cloud storage.
 * **Discovery**: `sov.datasets()` lists what is served, `sov.schema()` lists the columns.
 * **SEID**: government tables can be read by company ID with `by="seid"`. See [SEID](seid.md).
 * **Login**: the token is sent in a header, not in the address, and a busy server no longer gives an empty table.

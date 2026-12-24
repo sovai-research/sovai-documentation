@@ -80,6 +80,7 @@ df_short_volume = sov.data("short/volume", full_history=True)
 You can also retrieve data for specific tickers across these datasets. For example:
 
 ```python
+import sovai as sov
 df_ticker_over_shorted = sov.data("short/over_shorted", tickers=["AAPL", "MSFT"])
 df_ticker_short_volume = sov.data("short/volume", tickers=["AAPL", "MSFT"])
 ```

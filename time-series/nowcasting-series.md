@@ -14,7 +14,7 @@ description: >-
 This module demonstrates how to use the `sovai` library for nowcasting financial data, particularly focusing on accounting data for mega-cap stocks.
 
 {% hint style="warning" %}
-**`nowcast_data` does not work with pandas 3 yet**, neither in 0.2.88 nor in 0.3.0. Install it with `pip install "sovai[full]" "pandas<3"`.
+**`nowcast_data` does not work with pandas 3 in version 0.2.88.** Install it with `pip install "sovai[full]" "pandas<3"`.
 {% endhint %}
 
 ### Setup
@@ -56,6 +56,8 @@ df_accounting.nowcast_plot("total_revenue")
 ```
 
 <figure><img src="../.gitbook/assets/nowcasting_series_1 (2).png" alt=""><figcaption></figcaption></figure>
+
+Pictures are from 2024 and show the layout, not today's values.
 
 ### Notes
 

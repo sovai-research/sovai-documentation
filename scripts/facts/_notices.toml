@@ -2,30 +2,20 @@
 # page and guide it covers, and as a line under "Known limits" on the data sheet. When the repair
 # has been published, delete the entry and run scripts/gen_catalog_docs.py: it is gone everywhere.
 
-[[notice]] # delete when the factor regressions have been re-exported with the corrected method
-id = "old-factor-regressions"
-endpoints = '^factors/(coefficients|standard_errors|t_statistics)$'
-text = "**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`."
-
-[[notice]] # delete when the factor regressions have been re-exported with the corrected method
-id = "old-factor-fit"
-endpoints = '^factors/model_metrics$'
-text = "**Do not use: old method, will be replaced.** The column names in `factors/model_metrics` are right, but the values come from the same old fits as the factor loadings. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical."
-
 [[notice]] # delete when the scores have been made again from what was known at registration, and re-exported
 id = "clinical-scores"
 endpoints = '^clinical/'
 text = "**Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected."
 
+[[notice]] # delete when the company news has been rebuilt with the corrected matching rule and re-exported
+id = "company-news-names"
+endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
+text = "**Do not use the per-company news figures until they are rebuilt.** Most articles are filed under the wrong company. We checked 14 days between June 2017 and December 2026, 9.9 million article counts in all: about 5 of every 100 belong to the company they are filed under, and no more than about 8 in 100 can. Example: on 3 July 2018 A.P. Moller-Maersk (`AMKAF`) shows 11,276 articles; our corrected matching finds 28. The others are mostly stories from the news agency AP. Counts, sentiment and tone per company are averages over those articles, so they are wrong too. The figures also miss companies: on the same days about 4 in 10 of the companies really named in the news have no row at all. A rebuild with a corrected matching rule is prepared. The three tables by theme are not affected."
+
 [[notice]] # delete when the company-news history has been rebuilt and re-exported
 id = "company-news-rebuild"
 endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
-text = "**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates."
-
-[[notice]] # delete when the news matching has been changed to strict names and re-exported
-id = "company-news-names"
-endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
-text = "**Many articles are linked to the wrong company.** A company whose name is also an ordinary word picks up articles that use the word. On the day checked, 15 December 2026, only about 3% of the links passed a strict test of the name; for companies such as Apple and Nvidia 94% and 93% did. Use well-known, distinctive names, or filter on `match_quality` and check a sample."
+text = "**Do not compare counts or averages across 19 June 2026.** Another source and method begin on that day, and the file changes. All article counts together are 80,021 on 18 June and 868,649 on 19 June. Amazon goes from 6 to 915 articles a day, Microsoft from 60 to 635 (average of the 90 days before and of all days since). 226 companies with news on at least 30 of the 90 days before have no rows after 18 June. Only days from 19 June 2026 on can be compared with each other. The days from 20 September 2024 to 18 June 2026 are also thin: a typical one covers about 3,300 companies, against 10,100 before and 16,700 after. 88 of them are fuller, and 15 June to 1 July 2025 is missing because the source published nothing."
 
 [[notice]] # delete when the spending history has been rebuilt with every transaction
 id = "spending-incomplete"

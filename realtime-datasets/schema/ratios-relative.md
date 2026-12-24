@@ -18,7 +18,7 @@ One row per company and week: each of the 91 columns of `ratios/normal` as a per
 | **Tickers** | 21,098 |
 | **Companies and organisations (SEIDs)** | 18,177 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
@@ -48,7 +48,7 @@ Friday that closes the week. Prices and market values are the last of that week.
 
 ## Source
 
-Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar). SovAI calculates the ratios from the company's filings as first reported and the market value of the week.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies from our market data vendor. SovAI calculates the ratios from the company's filings as first reported and the market value of the week.
 
 ## Coverage
 

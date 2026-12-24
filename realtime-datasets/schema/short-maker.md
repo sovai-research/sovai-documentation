@@ -18,7 +18,7 @@ The same data as `short/over_shorted` under a second name. One row per company a
 | **Tickers** | 16,833 |
 | **Companies and organisations (SEIDs)** | 14,957 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
@@ -42,7 +42,7 @@ Friday that closes the week. Short interest is not the position on that Friday. 
 
 ## Source
 
-Short interest from FINRA's own files since 29 December 2017. Before that, and where FINRA does not list a company, from a WRDS short interest file that ends in May 2024. Prices, ratios and fundamentals come from Sharadar through SovAI's `ratios/normal` and `accounting/weekly` datasets. SovAI works out the shares, the percentage and the days to cover, and fits the model.
+Short interest from FINRA's own files since 29 December 2017. Before that, and where FINRA does not list a company, from an older short interest file of another source, which ends in May 2024. Prices, ratios and fundamentals come from our market data vendor through SovAI's `ratios/normal` and `accounting/weekly` datasets. SovAI works out the shares, the percentage and the days to cover, and fits the model.
 
 ## Coverage
 
@@ -64,7 +64,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * Three of the model's 113 inputs, `dividend_yield`, `dividend_payout_ratio` and `retention_ratio`, use dividends per share that the vendor rounds to a tenth of a cent after later splits. So very small old dividends are less exact for companies that split later.
 * The first score is of 1 January 1999, because the vendor's market values start on 4 December 1998. In that first quarter the model had only four weeks to learn from, and it has five full years from 2004 on. Take the early scores with care.
 * Which company a figure belongs to is confirmed by FINRA's own files since 29 December 2017. For the years before, it rests on symbols, CUSIP numbers and merger dates. Where these do not name one company, the company has no row.
-* Before 29 December 2017 the short interest of small companies that later failed is missing more often than that of others. Counted on five days in June (2006, 2010, 2014, 2018 and 2022), companies that failed within the next three years have a row 6.3 points less often than companies of the same day and size that did not. The gap was 0.6 points in 2018 and 0.1 in 2022, so it comes from the years before. The WRDS file has no figure for them, nor for most companies traded off the exchanges, and we do not fill it.
+* Before 29 December 2017 the short interest of small companies that later failed is missing more often than that of others. Counted on five days in June (2006, 2010, 2014, 2018 and 2022), companies that failed within the next three years have a row 6.3 points less often than companies of the same day and size that did not. The gap was 0.6 points in 2018 and 0.1 in 2022, so it comes from the years before. The older file has no figure for them, nor for most companies traded off the exchanges, and we do not fill it.
 * The vendor's market value does not fit the day for a few companies with many reverse splits and share issues, such as DRYS, TOPS, SHIP, ORIG and ROSGQ. Their share count and `short_percentage` can be far off before the last of these events.
 * Before October 2014 the price vendor raised the earlier volume of some companies at a spin-off or a special dividend. SovAI takes this out for 119 companies where it is proven. For 420 others, all before October 2014, it could not be tested (1.7% of rows). There `volume` can be too high and `days_to_cover` too low, typically by 1.3 times and in some cases by much more.
 * Volumes come from a source that keeps few digits after a very large reverse split. For such companies the volume of the years before the split, and days to cover with it, are approximate.

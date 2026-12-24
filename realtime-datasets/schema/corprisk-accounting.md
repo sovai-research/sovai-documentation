@@ -18,7 +18,7 @@ One row per company and week: 17 well-known accounting and valuation scores, eac
 | **Tickers** | 17,884 |
 | **Companies and organisations (SEIDs)** | 17,656 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week on Saturday. |
 | **Filter by** | ticker, date |
 
@@ -44,7 +44,7 @@ The Friday that ends the week the row describes.
 
 ## Source
 
-Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
+Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies from our market data vendor. SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
 
 ## Coverage
 

@@ -15,8 +15,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | Name | What it is | History | Rows | SEIDs | Rows with a SEID |
 |---|---|---|--:|--:|--:|
 | [`accounting/weekly`](schema/accounting-weekly.md) | Accounting values, weekly | 1993-12-24 to 2026-12-18 | 9,162,270 | 17,711 | 99.9% |
-| [`allocation/all`](schema/allocation-all.md) | Asset allocation weights, history and forecast | 1959-11-30 to 2034-11-30 | 901 | - | - |
-| [`allocation/returns`](schema/allocation-returns.md) | Asset class return scores, history and forecast | 1959-06-30 to 2034-11-30 | 906 | - | - |
+| [`allocation/all`](schema/allocation-all.md) | Asset allocation weights, history and forecast | 1986-05-31 to 2034-11-30 | 583 | - | - |
+| [`allocation/returns`](schema/allocation-returns.md) | Asset class return scores, history and forecast | 1985-12-31 to 2034-11-30 | 588 | - | - |
 | [`bankruptcy`](schema/bankruptcy.md) | Bankruptcy probability, monthly | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,122 | 98.9% |
 | [`bankruptcy/description`](schema/bankruptcy-description.md) | Bankruptcy training labels, monthly | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,122 | 98.9% |
 | [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1997-12-31 to 2026-11-30 | 1,856,930 | 14,232 | 99.7% |
@@ -31,11 +31,11 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`corprisk/risks`](schema/corprisk-risks.md) | Corporate risk scores, weekly | 1998-01-02 to 2026-12-18 | 8,647,281 | 17,681 | 100% |
 | [`factors/accounting`](schema/factors-accounting.md) | Accounting and price factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
 | [`factors/alternative`](schema/factors-alternative.md) | Risk and inflation factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
-| [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
+| [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
 | [`factors/comprehensive`](schema/factors-comprehensive.md) | All factor scores with weekly returns | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
-| [`factors/model_metrics`](schema/factors-model_metrics.md) | Fit of the factor regressions, weekly | 1999-05-14 to 2026-12-18 | 8,079,542 | 16,336 | 98.9% |
-| [`factors/standard_errors`](schema/factors-standard_errors.md) | Approximate errors of the factor loadings, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
-| [`factors/t_statistics`](schema/factors-t_statistics.md) | Approximate t-values of the factor loadings, weekly | 1998-09-11 to 2026-12-18 | 8,764,882 | 17,435 | 98.9% |
+| [`factors/model_metrics`](schema/factors-model_metrics.md) | Fit of the factor regressions, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
+| [`factors/standard_errors`](schema/factors-standard_errors.md) | Standard errors of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
+| [`factors/t_statistics`](schema/factors-t_statistics.md) | T-statistics of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
 | [`government/traffic/agencies`](schema/government-traffic-agencies.md) | Government website traffic, by agency | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`government/traffic/domains`](schema/government-traffic-domains.md) | Government website traffic, by website | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`house/documents`](schema/house-documents.md) | House trade filings | 2014-01-02 to 2026-12-17 | 8,510 | - | - |
@@ -47,7 +47,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,385,867 | 9,487 | 99.7% |
 | [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,439 | 56,918 | 97.8% |
 | [`macro/features`](schema/macro-features.md) | US economic indicators, monthly panel | 1959-02-28 to 2026-11-30 | 814 | - | - |
-| [`macro/returns`](schema/macro-returns.md) | Asset class returns, monthly | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
+| [`macro/returns`](schema/macro-returns.md) | Asset class series for the allocation models, monthly and scaled | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
 | [`market/closeadj`](schema/market-closeadj.md) | Daily adjusted closing prices | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
 | [`market/prices`](schema/market-prices.md) | Daily stock prices and volume | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
 | [`movies/boxoffice`](schema/movies-boxoffice.md) | Box office, daily by film | 1997-07-01 to 2026-03-03 | 238,362 | 293 | 99.3% |

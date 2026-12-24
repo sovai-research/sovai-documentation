@@ -1,16 +1,19 @@
 ---
 icon: ranking-star
 description: >-
-  The feature importance module in the sovai library offers multiple
-  unsupervised algorithms to quantify the significance of each feature in
-  financial datasets.
+  Rank the columns of a table by how much they help to tell groups of similar
+  rows apart.
 ---
 
 # Feature Importance
 
+{% hint style="danger" %}
+**In version 0.2.88 use only the method `shapley`.** `random_projection` (the default) and `sparse_projection` do not look at the figures: real data and random noise get the same ranking. `svd`, `ica` and `fourier` give the smallest directions of the table as much weight as the largest. `feature_importance()` is the average of all six. Version 0.3.0 repairs this and is not released yet.
+{% endhint %}
+
 ### Load the data
 
-The examples use weekly accounting values of the largest companies:
+The examples use weekly accounting values of the largest companies. `shapley` stops at a blank figure, so take the columns that are at least 90% filled and the rows without a gap:
 
 ```python
 import sovai as sov
@@ -18,77 +21,29 @@ import sovai as sov
 sov.token_auth(token="your_token_here")
 
 df_mega = sov.data("accounting/weekly", start_date="2024-01-01").select_stocks("mega")
+df_full = df_mega.dropna(axis=1, thresh=int(0.9 * len(df_mega))).dropna()
 ```
 
-### Feature Importance Methods
-
-The module supports several methods for calculating feature importance:
-
-#### Random Projection
+### Rank the columns
 
 ```python
-df_mega.importance("random_projection")
+importance = df_full.importance("shapley")
 ```
 
-<figure><img src="../.gitbook/assets/feature_importance_1 (2).png" alt=""><figcaption></figcaption></figure>
+It clusters the rows, trains a model that predicts the cluster of a row, measures with SHAP values how much each column helped, and averages several runs.
 
-Reflects how much each feature contributes to the variance in the randomly projected space.
+It ranks what tells groups of rows apart, not what predicts a return, and it uses all rows you pass, later dates included.
 
-#### Random Fourier Features
+### Keep the first columns
 
 ```python
-df_mega.importance("fourier")
+df_select = df_full[importance["feature"].head(25)]
 ```
 
-Indicates how strongly each feature influences the approximation of non-linear relationships in the Fourier-transformed space.
+### Limit the processors
 
-#### Independent Component Analysis (ICA)
+`shapley` starts a process on every core. To use two, set this before you start Python:
 
-```python
-df_mega.importance("ica")
+```sh
+export LOKY_MAX_CPU_COUNT=2 OMP_NUM_THREADS=1
 ```
-
-Based on the magnitude of each feature's contribution to the extracted independent components, representing underlying independent signals in the data.
-
-#### Truncated Singular Value Decomposition (SVD)
-
-```python
-df_mega.importance("svd")
-```
-
-Determined by each feature's influence on the principal singular vectors, which represent directions of maximum variance in the data.
-
-#### Sparse Random Projection
-
-```python
-df_mega.importance("sparse_projection")
-```
-
-Based on how much each feature contributes to the variance in the sparsely projected space, similar to standard Random Projection but with improved computational efficiency.
-
-#### Clustered SHAP Ensemble
-
-```python
-df_mega.importance("shapley")
-```
-
-Iteratively applies clustering, uses XGBoost to predict cluster membership, calculates SHAP values, and averages results across multiple runs to determine feature importance in identifying natural data structures.
-
-### Global Feature Importance
-
-To calculate global feature importance across all methods:
-
-```python
-df_mega.feature_importance()
-```
-
-### Feature Selection
-
-Example of selecting top features based on importance scores:
-
-```python
-feature_importance = df_mega.importance("sparse_projection")
-df_select = df_mega[feature_importance["feature"].head(25)]
-```
-
-<figure><img src="../.gitbook/assets/feature_importance_2 (2).png" alt=""><figcaption></figcaption></figure>

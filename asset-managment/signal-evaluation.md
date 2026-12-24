@@ -8,6 +8,10 @@ description: >-
 
 # Signal Evaluation
 
+{% hint style="danger" %}
+**Do not trust the figures of `signal_evaluator()` in version 0.2.88.** A short position whose price fell counts as a losing trade. "Max drawdown", and with it "Calmar ratio", is the largest gap between two weekly returns. "Omega ratio" is the number of good weeks over bad ones. "Weekly turnover" is the mean size of a weekly return. A missing return counts as 0. Version 0.3.0 repairs this and is not released yet.
+{% endhint %}
+
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Signal Evaluation Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/studies/Signal%20Evaluation.ipynb)
 
 ### Key Features
@@ -28,14 +32,20 @@ To use the Signal Evaluator, you first need to prepare your signal data. The mod
 # Authenticate
 sov.token_auth(token="your_authentication_token")
 
-# Prepare your signal data: one column, indexed by ticker and date
-df_signal = sov.data("factors/comprehensive", columns=["business_risk"], start_date="2015-01-01").select_stocks("mega")
+# The 100 largest companies in the first week of 2010, those bought or failed since included
+size = sov.data("ratios/normal", columns=["market_cap"], start_date="2010-01-01", end_date="2010-01-08")
+largest = size["market_cap"].groupby("ticker").first().nlargest(100).index.tolist()
+
+# Your signal: one column, indexed by ticker and date, on a scale from 0 to 100
+df_signal = sov.data("factors/comprehensive", tickers=largest, columns=["business_risk"],
+                     start_date="2010-01-01", end_date="2022-12-31")
 
 # Initialize the Signal Evaluator
 <a data-footnote-ref href="#user-content-fn-1">evaluator</a> = df_signal.signal_evaluator()
 </code></pre>
 
-Give it several years of history. With data from 2023 only, the stress plot and the drawdown table fail.
+* **Give it several years of history, with weeks before and after January 2022.** The drawdown table splits there and fails without one of the two. The stress plot fails with data from 2023 only.
+* **Choose your companies by their size at the start.** `select_stocks("mega")` takes the companies that are largest today, for all years. That picks the winners afterwards.
 
 ## Available Analyses and Visualizations
 
@@ -45,8 +55,6 @@ This visualization helps in understanding the overall effectiveness of the signa
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-2">evaluator</a>.performance_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_1 (2).png" alt=""><figcaption></figcaption></figure>
 
 This plot provides a comprehensive view of the signal's performance over time. It includes:
 
@@ -61,8 +69,6 @@ This helps in understanding how different levels of the signal correspond to fut
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-3">evaluator</a>.signal_decile_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/signal_evaluation_2 (2).png" alt=""><figcaption></figcaption></figure>
-
 This plot breaks down the signal's performance by strength, showing:
 
 * Cumulative returns for each signal decile
@@ -72,8 +78,6 @@ This plot breaks down the signal's performance by strength, showing:
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-4">evaluator</a>.stress_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_3 (2).png" alt=""><figcaption></figcaption></figure>
 
 This visualization shows how the signal performs during various historical market stress events, helping to assess:
 
@@ -85,8 +89,6 @@ This visualization shows how the signal performs during various historical marke
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-5">evaluator</a>.drawdown_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_4 (2).png" alt=""><figcaption></figcaption></figure>
 
 This plot visualizes the drawdowns of the strategy over time, helping to understand:
 
@@ -101,8 +103,6 @@ This plot helps in understanding the risk profile of the strategy and the likeli
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-6">evaluator</a>.distribution_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/signal_evaluation_5 (2).png" alt=""><figcaption></figcaption></figure>
-
 This histogram shows the distribution of strategy returns, typically including:
 
 * Mean return
@@ -115,8 +115,6 @@ This histogram shows the distribution of strategy returns, typically including:
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-7">evaluator</a>.returns_heatmap_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/signal_evaluation_6 (2).png" alt=""><figcaption></figcaption></figure>
-
 This heatmap displays strategy returns across different months and years, useful for identifying:
 
 * Seasonal patterns in performance
@@ -127,8 +125,6 @@ This heatmap displays strategy returns across different months and years, useful
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-8">evaluator</a>.signal_correlation_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_7 (2).png" alt=""><figcaption></figcaption></figure>
 
 This plot shows the autocorrelation of the signal over time, providing insights into:
 
@@ -141,8 +137,6 @@ This plot shows the autocorrelation of the signal over time, providing insights 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-9">evaluator</a>.turnover_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/signal_evaluation_8 (2).png" alt=""><figcaption></figcaption></figure>
-
 This visualization depicts portfolio turnover over time, separated into long and short positions. It helps in assessing:
 
 * Trading costs
@@ -153,10 +147,6 @@ This visualization depicts portfolio turnover over time, separated into long and
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-10">evaluator</a>.performance_table
 </code></pre>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_9 (2).png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_10 (2).png" alt=""><figcaption></figcaption></figure>
 
 This comprehensive table presents key performance statistics, including:
 
@@ -171,8 +161,6 @@ This comprehensive table presents key performance statistics, including:
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-11">evaluator</a>.drawdown_table
 </code></pre>
-
-<figure><img src="../.gitbook/assets/signal_evaluation_11 (2).png" alt=""><figcaption></figcaption></figure>
 
 This table provides detailed information about the worst drawdown periods, including:
 
