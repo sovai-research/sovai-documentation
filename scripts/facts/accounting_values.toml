@@ -1,5 +1,5 @@
 title = "Accounting values, weekly"
-source = "Quarterly fundamentals of US listed companies (Sharadar), taken from the filings as first reported. SovAI adds 14 derived measures and puts each filing on a weekly grid."
+source = "Quarterly fundamentals of US listed companies from our market data vendor, taken from the filings as first reported. SovAI adds 14 derived measures and puts each filing on a weekly grid."
 date_means = "A Friday. The row holds the numbers of the company's newest filing made by that Friday, as the company first reported them. It is not the end of the quarter the numbers cover: that was weeks or months earlier."
 available = "By the end of that Friday. A filing counts from the first Friday on or after the day it was filed. A report can come out on Friday after the market has closed, so act on a row from the next trading day."
 revisions = "Not when a company files again: a new filing starts new rows and leaves the old ones alone, and an amended report counts from its own filing date. Only a change in the vendor's own record of the past changes a row."
@@ -21,10 +21,9 @@ caveats = [
   "When two filings fall in one week, the row shows the later one. A late paper for an older period does not replace a newer one.",
   "There is no filing date column. A new filing shows as a change in the values from one week to the next.",
 ]
-glossaries = ["sharadar"]
+glossaries = ["market_data"]
 code = [
   "src/selfclean/fundamentals.py",
-  "src/pipelines/sharadar/as_reported.py",
   "src/pipelines/accounting_values/stages/step1_fetch.py",
   "src/pipelines/accounting_values/stages/step2_normalize.py",
   "src/pipelines/accounting_values/stages/step4_export.py",

@@ -48,7 +48,7 @@ Friday that closes the week. Prices and market values are the last of that week.
 
 ## Source
 
-Daily prices, daily valuations and quarterly fundamentals of US listed companies (Sharadar). SovAI calculates the ratios from the company's filings as first reported and the market value of the week.
+Daily prices, daily valuations and quarterly fundamentals of US listed companies from our market data vendor. SovAI calculates the ratios from the company's filings as first reported and the market value of the week.
 
 ## Coverage
 
