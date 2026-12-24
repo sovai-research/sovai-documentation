@@ -29,7 +29,7 @@ icon: users-between-lines
 {% endhint %}
 
 {% hint style="info" %}
-2,269,500 rows of 6,473 companies, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
+2,269,500 rows of 6,473 tickers, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
@@ -67,12 +67,14 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 * **Results worked out from the statements** often lie below the adjusted estimate. At companies without a later split you can tell them by more than two digits after the point.
 * **Lost minus signs.** The data source lost the minus sign at some loss-making companies, most of which ended in 2023. We do not turn signs back, because the sign of an estimate cannot be
   proven. 467 reports of 117 companies are blank for this (0.26% of rows).
-  * At 21 symbols, which stand for 22 companies, every number is blank, also the few that may be right: `ACGN`, `ADMP`, `AMRS`, `APGN`, `AZYO`, `BVXV`, `CFMS`, `DBTX`, `DRTT`, `LMNL`,
-    `LOV` (two companies), `MGTA`, `OIG`, `PRDS`, `PRTK`, `RADI`, `RETA`, `RTL`, `SLGG`, `STRYQ`, `SURF`. At `KDNY`, `OFC` and `YELL` only the losses shown as gains are blank.
+  * At 22 companies every number that the feed gives under the symbol concerned is blank, also the few that may be right: `ACGN`, `AMRSQ`, `APGN`, `CFMS`, `DBTX`, `DMKPQ`, `DNTH`, `DRTTF`,
+    `ELUT`, `LMNL`, `LOV1`, `LOVLY`, `OIGBQ`, `PRDS`, `PRTK`, `RADI`, `RETA`, `RTL`, `SCNI`, `STRYQ`, `SUPA`, `SURF`. Eight of them also have
+    reports from an earlier or later symbol, and those are not blank: `ACGN`, `DMKPQ`, `DNTH`, `ELUT`, `OIGBQ`, `RTL`, `SCNI`, `SUPA`.
+  * At `CDP`, `KDNY` and `YELLQ` only the losses shown as gains are blank.
   * In reports from 27 February to 28 April 2023 the estimate alone is blank in 77 reports, so surprises of loss-making companies are thinner there. A few of these estimates may have been right.
   * In 102 other reports (0.06% of rows) a loss stands against an estimated gain of about the same size. Some of these estimates have surely lost their minus sign, others are real. We cannot tell
     them apart and left them in.
-* **HeadHunter.** Nine estimates of HeadHunter (`HHR`) from September 2019 to August 2021 are blank, because the feed gives them in rubles and the results in dollars.
+* **HeadHunter.** Ten of the eleven estimates of HeadHunter (`HHR`) are blank, because the feed gives them in rubles and the results in dollars.
 * **The first weeks are thin.** The feed begins in January 2015, so a company enters with its first report. There are 27 companies on 9 January 2015 and about 3,200 from the summer on.
 * **Rounded before a split.** A result from before a later share split is turned back from a figure that was rounded to the cent after the split, so it can be a little off: NVIDIA in May 2024 stands at 6.10, the release said $6.12.
 * **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
@@ -81,7 +83,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 * **Repeated reports.** Where a report only repeats the numbers of the one before and the filing says otherwise, it is blank (63 reports).
 * **Late, never early.** 1.8% of the reports carry a day more than a week after the first filing with results.
 * **Foreign companies.** About ten are counted per ordinary share, not per traded certificate, among them `API`, `LEGN`, `GPCR` and `RDHL`.
-* **Brookfield.** Eight Brookfield (`BN`) reports from May 2023 to May 2025 are blank, because the feed gives them in the wrong share.
+* **Brookfield.** Ten Brookfield (`BN`) reports from March 2023 to August 2025 are blank, nine of them because we cannot tell in which share the feed gives them.
 * **Two symbols, one report.** Where the feed keeps a report under an old and a new symbol, we show the copy with the release's number. Where the signs of the two contradict each other, the number is blank (54 reports).
 
 ## Use Cases

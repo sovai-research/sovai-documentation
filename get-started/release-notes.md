@@ -16,7 +16,7 @@ description: What changed in the data and in the sovai package.
 * **`surprise_probability` is blank in every row.** The score was taught on those early rows, and on companies that survived.
 * **`date_pub` is the first day on which a filing shows that results were out.** It differs from the feed's own report day for 11.1% of the reports, by 1 day in the median and by at most 48 days for 95% of them.
 * **Later splits are out of the numbers.** Results above 1,000 dollars a share fell from 8,914 rows to 43, all of them losses.
-* **Other rows:** 2,269,500 rows of 6,473 companies, from 9 January 2015 to 5 June 2026. Before, there were 2,167,198 rows of 5,947 tickers, from 30 December 2016 to 17 July 2026.
+* **Other rows:** 2,269,500 rows of 6,473 tickers, from 9 January 2015 to 5 June 2026. Before, there were 2,167,198 rows of 5,947 tickers, from 30 December 2016 to 17 July 2026.
 * **About half of the companies that later failed or were bought are missing,** as before. The page now says so first. Do not test a strategy on this set.
 
 ### **Congressional trading: trades that were dropped as repeats are back**
