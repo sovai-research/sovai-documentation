@@ -11,7 +11,7 @@ icon: piano-keyboard
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**Do not test a strategy over all companies with this table yet.** It holds about 5,000 tickers: those with the most holdings on record since 2013, out of the ones that funds reported in the last 180 days. Two groups are missing. Companies that nobody reports any more have no rows for any year, such as VMware, Celgene, Xilinx and Skechers. Most companies listed since 2024 are missing too: of the 106 that 200 or more funds held on 30 September 2026, 38 are in the table. Figma, Medline and Chime are not. A corrected history is being prepared.
+**Do not test a strategy over all companies with this table yet.** It holds about 5,000 tickers: those with the most holdings on record since 2013, out of the ones that funds reported in the last 180 days. Two groups are missing. Companies that nobody reports any more have no rows for any year, such as VMware, Celgene, Xilinx and Skechers. Most companies listed since 2024 are missing too: of the 106 that 200 or more funds held on 30 September 2026, 38 are in the table. Figma, Medline and Chime are not. A few companies that are gone run on instead, because a fund still names them: Time Warner (`TWX`), Twitter (`TWTR`) and Activision (`ATVI`) have rows up to 30 September 2026. A corrected history is being prepared.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
