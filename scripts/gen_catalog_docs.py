@@ -327,7 +327,7 @@ def render_sheet(data: dict[str, Any], problems: list[str]) -> str:
     for section in sheet["section"]:
         lines += ["", f"## {section['title']}", "", section["text"].strip()]
         if section["title"] == "Known limits":
-            lines += [f"* {n['text']}" for n in data["notices"]]
+            lines += [f"* {n['text'].replace('](../../', '](../')}" for n in data["notices"]]  # one folder less deep
     return "\n".join(lines) + "\n"
 
 
