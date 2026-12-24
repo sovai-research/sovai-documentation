@@ -105,7 +105,7 @@ name = "Congressional trading"
 main = "congress"
 also = ["house/documents", "house/hon", "senators", "senators/transactions/scanned"]
 refresh = "daily"
-match = "from the ticker"
+match = "from the ticker and date"
 
 [[dataset]]
 name = "Government contracts"
@@ -231,7 +231,7 @@ corporate risk, bankruptcy, insider trading and short selling keep them too. The
 title = "Delivery"
 text = """
 * **Python:** `pip install sovai`, then `sov.data("<name>")`. Returns pandas or polars.
-* **Files:** Parquet on Cloudflare R2, split by ticker, by date and, where a table has one, by SEID.
+* **Files:** Parquet in our cloud storage, split by ticker, by date and, where a table has one, by SEID.
 * **Describe:** `sov.datasets()` lists what is served and when it was last built; `sov.schema("<name>")` lists the columns.
 """
 

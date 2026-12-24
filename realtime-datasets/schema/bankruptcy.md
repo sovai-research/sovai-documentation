@@ -48,7 +48,7 @@ Month end. Every row describes the calendar month that ends on `date`.
 
 ## Source
 
-Daily prices, valuation ratios and quarterly fundamentals of US listed companies (Sharadar). Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and Sharadar's bankruptcy and liquidation events. SovAI builds the monthly features and scores them with its own models, one set for each calendar year.
+Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models, one set for each calendar year.
 
 ## Coverage
 

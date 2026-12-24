@@ -46,7 +46,7 @@ The day of the box office chart: the day the tickets were sold.
 
 ## Source
 
-The daily box office chart of Box Office Mojo, joined to a hand-kept table that links each film distributor to a parent company and ticker.
+A public daily box office chart, joined to a hand-kept table that links each film distributor to a parent company and ticker.
 
 ## Coverage
 
@@ -63,7 +63,7 @@ Attached from the ticker. Empty for private distributors and for tickers that co
 * `release_date` is one day too early for most films, because it is calculated as `date` minus `days_in_release` and the first day counts as day 1.
 * Missing numbers are stored as 0. A 0 in `percent_yd` or `percent_lw` can mean no change or not reported.
 * Tickers follow the home exchange, so some are not US symbols (for example a number for a Tokyo listing).
-* The data does not state the currency or the territory of the ticket sales. They are the figures on Box Office Mojo's daily chart.
+* The data does not state the currency or the territory of the ticket sales. They are the figures of the public daily chart.
 * Long distributor names are cut short in the `distributor` column.
 
 ## Columns
