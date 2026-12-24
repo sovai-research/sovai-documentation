@@ -14,11 +14,12 @@ description: What changed in the data and in the sovai package.
 
 **Live since: date to be filled in on the day of publication**
 
-* **N-NEW trades in [`congress`](../realtime-datasets/schema/congress.md) that had no `seid` have one now.** 5.2% of the rows have no `seid`, before 5.6%.
-* **Paper filings, no company before:** N-PAPER of them stand under a symbol that the company had given up by then or did not have yet, such as `FB` for Meta after June 2022. We read the pages, and the name on the paper fits. `tickers="META"` gives 770 trades now, before 671.
-* **Paper filings, wrong company before:** N-CHANGED trades moved to the company that the page names. Some Fiserv trades of 2017 to 2021 stood under Expro, and some Willis Towers Watson trades of 2016 to 2018 under Weight Watchers.
-* **Mergers:** 44 trades are dated up to seven days after the last trading day of a company, for example at the closing of a merger. They stand under that company, not under its successor.
-* **Still blank:** about 3,900 trades from paper filings with an old or misread symbol. We prefer a blank to a wrong company.
+* **N-NEW trades in [`congress`](../realtime-datasets/schema/congress.md) that had no `seid` have one now, and N-CHANGED stand under another company.** 5.2% of the rows have no `seid`, before 5.6%.
+* **Paper filings:** a scan can show a symbol that the company had given up by then or did not have yet. We read these pages, and the name on the paper decides. `tickers="META"` gives 770 trades now, before 671, because `FB` after June 2022 is Meta too. Fiserv trades of 2017 to 2021 stood under Expro, and Willis Towers Watson trades of 2016 to 2018 under Weight Watchers.
+* **Tyco International:** 23 trades up to September 2016 stood under Johnson Controls, with which it merged then.
+* **Mergers:** N-CLOSING trades are dated up to seven days after the last trading day of a company, for example at the closing of a merger. They stand under that company, not under its successor.
+* **N-LOST trades lost their `seid`:** the paper shows a bond or a fund, not the company with that symbol.
+* **Still blank:** about 3,700 trades from paper filings with an old or misread symbol. We prefer a blank to a wrong company.
 
 ### **Corrected history: box office**
 
