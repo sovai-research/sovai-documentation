@@ -507,10 +507,14 @@
     {
      "newestRow": "2026-11-30",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-24"
     }
    ],
-   "pointInTime": "No. Past weights come from models trained on the whole history, and the last 96 months are forecasts.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts.",
+   "pointInTimeBasis": "each month was made again from earlier months"
   },
   "core-economic-data": {
    "endpoint": "macro/features",
@@ -529,9 +533,13 @@
     {
      "newestRow": "2026-11-30",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-24"
     }
    ],
-   "pointInTime": "No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.",
+   "pointInTime": "No. Published cells are FRED's latest revised figures, not the figures as they stood in that month, and the one-month shift is a rule, not the real release date. Gaps are filled from earlier months only.",
    "pointInTimeBasis": "tested on the served files"
   },
   "government-traffic": {
