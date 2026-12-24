@@ -51,7 +51,9 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 
 ## Before you use it
 
+* **Two kinds of results.** Most leave out one-off items, as the estimates do. About 3.6% are worked out from the statements instead (5,230 of the 145,375 results at companies with no later split). They are often lower, so they can show a miss that the market did not see: on ordinary report days 60% of them miss the estimate, against 32% of the others. At companies without a later split you can tell them by more than two digits after the point.
 * **Results are the vendor's adjusted figures** and can differ from the filing: one in seven is twice or half the filed figure, or more.
+* **Rounded before a split.** A result from before a later share split is turned back from a figure that was rounded to the cent after the split, so it can be a little off: NVIDIA in May 2024 stands at 6.10, the release said $6.12.
 * **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
 * **Blanks.** Numbers are in dollars per share of that Friday. Where we cannot tell the share or the company, the number is blank: 1.4% of the results and 2.0% of the surprises.
 * **Do not use a blank as a signal.** 84% of the rows with a blank result belong to a company that split its shares later.
