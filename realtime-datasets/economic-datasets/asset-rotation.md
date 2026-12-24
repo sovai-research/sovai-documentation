@@ -102,7 +102,7 @@ df_forecast = sov.data("allocation/future")
 df_scores_ahead = sov.data("allocation/returns/future")
 ```
 
-**Use package 0.3.0 or later here.** Version 0.2.88 gives past months only for `allocation/future`, without an error, and its forecast chart is nearly empty. Update with `pip install -U sovai`.
+Package 0.2.88 gives the whole table for `allocation/future`, as for `allocation/all`: the past months, and the 96 forecast months as its last rows.
 
 ## Columns
 

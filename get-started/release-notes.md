@@ -16,7 +16,8 @@ description: What changed in the data and in the sovai package.
 
 * **[`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) end at the last observed month,** 30 November 2026. Before, both ran on to November 2034: the last 96 rows were forecasts, and no column said so. They have 487 and 492 rows now, before 583 and 588. No past month changed.
 * **The forecasts are in `allocation/future` (weights) and `allocation/returns/future` (scores, new).** Both have a column `is_forecast`.
-* **Do you use package 0.2.88? Update to 0.3.0:** `pip install -U sovai`. Otherwise `allocation/future` gives past months only, without an error, and the forecast chart is nearly empty.
+* **If you call the API without the package, you get the new tables from this day on.**
+* **Package 0.2.88 gets the same answer as before:** both tables with the 96 forecast months at the end, and `allocation/future` is the whole of `allocation/all`.
 * **If you saved one of these tables for a backtest,** drop the rows after the last observed month. They had not happened yet.
 
 ### **Corrected history: box office**

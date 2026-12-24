@@ -168,7 +168,7 @@ caveats = [
   "Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.",
   "The method spreads the weights: every asset always gets some weight, and no weight can reach 1.",
   "`real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.",
-  "**For the forecast, use package 0.3.0 or later.** Version 0.2.88 reads `allocation/future` from this table, so it now gives past months only, without an error, and its forecast chart is nearly empty. Update with `pip install -U sovai`.",
+  "Package 0.2.88 still gets the table with the 96 forecast months as its last rows, for `allocation/all`, `allocation/past` and `allocation/future` alike.",
   "`allocation/past` gives the same months as this table, with the column `is_forecast`.",
 ]
 example = '''
