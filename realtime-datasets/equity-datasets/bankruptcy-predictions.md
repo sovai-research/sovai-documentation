@@ -70,6 +70,9 @@ We took every month end from January 2001 to December 2020, with outcomes closed
 * **Most of the skill comes from well-known measures.** A plain average of the six simple ranks reaches 0.891, so the model adds 0.017. From 2001 to 2005 it adds nothing to that average (0.893 against 0.890); from 2016 to 2020 it adds 0.037.
 * **`probability_light` alone ranks a little better** (0.917) than `probability` (0.909).
 * **Among companies of the same size** `probability` reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
+* **Blank-cheque companies hardly matter in these years.** [Without them](#leave-out-blank-cheque-companies) the result is 0.910, against 0.898 for the plain average of the six ranks.
+* **After 2020 no lead is shown.** For month ends from January 2021 to November 2022, with failures counted to 31 December 2022 and without blank-cheque companies, the score reaches 0.892
+  (95% interval 0.852 to 0.926), market value alone 0.880 and the plain average of the six ranks 0.905. Only 77 companies failed.
 * **The worst tenth of each month** holds 65% of the failing company months in the same frame.
 
 **Single months can jump.** Among companies with both scores, Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of their rows (1,164 of 1,288,529). One month alone says little; look at several.
