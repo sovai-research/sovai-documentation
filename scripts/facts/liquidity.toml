@@ -17,6 +17,7 @@ date = "Friday three days after the Tuesday that ends the measured week."
 
 [endpoints."liquidity/price_improvement"]
 title = "Price improvement on Cboe exchanges, weekly"
+warning = "**Weekly totals cannot be compared across weeks.** Cboe's own files for a Friday are often empty: 149 of the 424 since 4 November 2024, which touches 68 of 111 weeks. There were almost none from late October 2025 to early September 2026, but every week since the one dated 18 September 2026 lacks the Friday of two to four exchanges, about 12% to 22% of a week's shares (our estimate). A fall in `shares` or `total_price_improvement` can be a missing file. Use the figures per share."
 what = "One row per symbol and week: how much better than the quoted price orders were filled on Cboe's four US equity exchanges, in total and per share."
 date_means = "A Friday, but the week it describes runs from Wednesday to Tuesday and ends three days earlier. The row dated Friday the 18th covers Wednesday the 9th to Tuesday the 15th."
 available = "Cboe publishes each day's file the next evening, so a full week is known on the Wednesday after it ends, two days before `date`. A complete row is safe to use from its `date`."
@@ -24,6 +25,7 @@ revisions = "The newest row can be incomplete: it may cover only part of its wee
 caveats = [
   "Drop the newest week, or any row dated in the future, unless the full Wednesday-to-Tuesday week has passed.",
   "Weeks with no improved shares have 0 in the totals and nothing in the two per-share columns.",
+  "`total_price_improvement` can be negative: 4,358 rows, the lowest -1,391,106 dollars. And 3,991 rows average more than 1 dollar a share, the highest 143.39 (`VTWG`). Cap such values.",
   "`price_improvement_per_share` treats a quiet exchange-day like a busy one. Use `average_price_improvement` for the size-weighted figure.",
 ]
 example = '''
@@ -52,8 +54,8 @@ revisions = "Older rows are frozen. Recent weeks are recalculated at each refres
 caveats = [
   "Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. No rows for the four weeks dated 5 to 26 April 2024, for the 14 weeks dated 31 July to 30 October 2026, and for 13 and 20 November 2026. Since 25 November 2026 every window is captured on the day it appears.",
   "The words retail, institutional and algorithmic refer to groups of exchanges chosen by SovAI, not to who placed the orders. The groups overlap.",
-  "Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A symbol with no activity on all four exchanges shows 8, not 0.",
-  "A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks.",
+  "Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A quiet symbol shows 2 or 3 for each exchange that lists it, so 3 to 8, not 0.",
+  "A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks. So the three ratio columns are not the quotient of the two pressures on 117,385 rows (`retail_institute_ratio`), 92,706 (`algo_institute_ratio`) and 134,261 (`retail_algo_ratio`).",
   "`rolling_daily_vol` averages the last four rows, not the last four weeks. In the first rows after a gap it reaches back across the gap, for example into July 2026. `buy_pressure_log` uses it too.",
   "`average_daily_vol` covers Cboe's exchanges only. It is much smaller than the stock's total daily volume.",
 ]
@@ -66,7 +68,7 @@ df[["missed_liquid_pct", "exhausted_liquid_pct"]].tail()
 missed_liquidity = "Cboe's 'Missed Liquidity' volume for the five-day window, summed over its four US equity exchanges."
 exhausted_liquidity = "Cboe's 'Exhausted Liquidity' volume for the window, summed over the four exchanges."
 routed_liquidity = "Cboe's 'Routed Liquidity' volume for the window, summed over the four exchanges."
-volume_opportunity = "Cboe's 'Volume Opportunity' for the window, summed over the four exchanges. It equals missed plus exhausted plus routed liquidity."
+volume_opportunity = "Cboe's 'Volume Opportunity' for the window, summed over the four exchanges. Close to missed plus exhausted plus routed liquidity: equal on 14% of the rows, otherwise up to 16 shares apart, because small numbers are altered."
 average_daily_vol = "Average daily volume traded on Cboe's four US equity exchanges. Not the volume of the whole market."
 rolling_daily_vol = "Average of `average_daily_vol` over the company's last four rows."
 buy_pressure_log = "Log of the ratio of log missed liquidity to log exhausted liquidity, scaled up for more heavily traded stocks. Above 0 when missed liquidity is larger than exhausted liquidity. Not a measure of buy orders."

@@ -10,8 +10,12 @@ icon: table-columns
 
 One row per film and day: ticket sales, number of theatres and days since release, linked to the listed parent of the film's distributor.
 
+{% hint style="danger" %}
+**Do not use this dataset for totals, or by company, until the repaired file is out.** Whole studios are missing, because films of a distributor that is not on our list were left out. The largest is Walt Disney itself: for 2019 `DIS` holds US$0.48 billion and lacks another US$3.94 billion, with Avengers: Endgame, Frozen II and Toy Story 4. In all, US$56.6 billion of ticket sales are missing next to the US$189.2 billion served, and only 60% of the chart of 2019 is there. The 28,600 Paramount rows (`PARA`) carry the `seid` of another company, the one that holds this symbol today, and so do the rows of about a dozen smaller symbols that were used again. The repair has started.
+{% endhint %}
+
 {% hint style="warning" %}
-**Ends on 3 March 2026.** The source has published nothing since. Use this dataset as history only.
+**Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only.
 {% endhint %}
 
 | | |
@@ -23,7 +27,7 @@ One row per film and day: ticket sales, number of theatres and days since releas
 | **Companies and organisations (SEIDs)** | 293 |
 | **Rows with a SEID** | 99.3% |
 | **Data through** | 2026-03-03, stale when checked on 2026-12-23 |
-| **Frequency** | Daily rows. Not currently updated: the source has published nothing since 2026-03-03. |
+| **Frequency** | Daily rows. Not currently updated: our collection of the chart ended on 2026-03-03. |
 | **Filter by** | one file; filter it after loading |
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
@@ -42,7 +46,7 @@ The day of the box office chart: the day the tickets were sold.
 
 **When a row is known.** Not before the day after `date`, because the figures cover the full day. The table does not record when each chart was published.
 
-**Publication lag.** Not measured. The source stopped on 3 March 2026, before the run history begins.
+**Publication lag.** Not measured. Our collection of the chart stopped on 3 March 2026, before the run history begins.
 
 **Point-in-time.** Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. (Read from the pipeline code, not tested.)
 
@@ -54,15 +58,18 @@ A public daily box office chart, joined to a hand-kept table that links each fil
 
 ## Coverage
 
-Films on the daily chart whose distributor is in the distributor table. Films from other distributors are left out. Parent companies can be listed outside the United States or be private.
+Films on the daily chart whose distributor is in the distributor table. Films from other distributors are left out: 59,533 of the chart's 297,895 rows, with Walt Disney, Fox Searchlight, DreamWorks, Focus Features and United Artists among them. Parent companies can be listed outside the United States or be private.
 
 ## SEID
 
-Attached from the ticker. Empty for private distributors and for tickers that could not be placed. See [SEID](../../get-started/seid.md).
+Attached from the ticker as it is held today, so a symbol that was used again names the wrong company, `PARA` above all. 96.7% of the `Private` rows have one too, of 254 different organisations. With package 0.2.88 a call by SEID returns nothing for this dataset. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Today's owner is applied to all history. A film is linked to the company that owns its distributor now, not on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.
+* **Do not add the table up as the whole box office.** The share of the chart that is served runs from 60% (2019) to 84% a year.
+* **One company can stand under several tickers.** Sony is under `SONY`, `SNE` and `6758`. Some tickers are old symbols, such as `LGF.A`, `RGC`, `RLJE` and `CIDM`.
+* **Titles are those of the chart.** Long ones are cut after about 25 characters, and 134 titles hold broken characters where an accent stood.
+* A later owner is applied to all history. A film is linked to the company that stands beside its distributor in our list, not to the owner on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.
 * `release_date` is one day too early for most films, because it is calculated as `date` minus `days_in_release` and the first day counts as day 1.
 * Missing numbers are stored as 0. A 0 in `percent_yd` or `percent_lw` can mean no change or not reported.
 * Tickers follow the home exchange, so some are not US symbols (for example a number for a Tokyo listing).
