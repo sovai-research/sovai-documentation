@@ -12,17 +12,29 @@ description: What changed in the data and in the sovai package.
 
 * **`grant_length` in [`patents/grants`](../realtime-datasets/schema/patents-grants.md) is now blank on every grant that is not a design patent,** about 91% of the rows. Before, it showed 20 there, which no document prints. Design patents keep their 14 or 15 years. Nothing else changes.
 
+### **Corrected history: factor regressions**
+
+**Live since: 2026-12-24**
+
+[`factors/coefficients`](../realtime-datasets/schema/factors-coefficients.md), [`factors/standard_errors`](../realtime-datasets/schema/factors-standard_errors.md), [`factors/t_statistics`](../realtime-datasets/schema/factors-t_statistics.md) and [`factors/model_metrics`](../realtime-datasets/schema/factors-model_metrics.md) were built again on the corrected scores. Column names and types stay the same.
+
+* **Each column holds the factor it is named after.** Before, the names in the first three tables were one place off.
+* **A factor return is one that somebody could have earned.** Companies are sorted by their scores of the Friday before. Before, they were sorted by the scores of the end of the same week.
+* **The fit uses the last 156 weeks, three years.** Before, it used 36 weeks for up to 26 numbers, which left the loadings mostly noise.
+* **Errors and t-statistics are those of the fit.** Before, they were a rule of thumb.
+* **Fewer rows:** 7,482,229 rows of 16,844 companies, from 7 January 2000. Before, there were 8,764,882 rows of 20,221 tickers. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
+
 ### **Corrected history: asset allocation**
 
 **Live since: 2026-12-24**
 
 The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) was made anew. Column names, types and units stay the same.
 
-* **Each month comes from models trained on earlier months only.** Before, one model was trained on all months and then described those same months.
+* **Each month comes from models trained on earlier months only,** with [small exceptions](../realtime-datasets/economic-datasets/asset-rotation.md#what-to-know-before-you-use-it). Before, one model was trained on all months and then described those same months.
 * **The tables get shorter,** because no model could have been trained before that. `allocation/all` starts in May 1986 and has 583 rows, before 901. `allocation/returns` starts in December 1985 and has 588, before 906.
 * **The months that stay have other values.** The new scores correlate 0.02 to 0.34 with those served until now.
 * **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
-* **The new history shows no forecasting skill** in any of the five asset classes: the weights earned what equal weights earned, 6.38% a year against 6.38%, before costs, over the 486 months to October 2026.
+* **The new history shows no gain that an investor could have earned.** The page of the dataset has the figures.
 * **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
 
 ### **Economic indicators: gaps filled from earlier months only**

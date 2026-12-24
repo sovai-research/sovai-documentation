@@ -17,7 +17,7 @@ One row per complaint about a company that has no listed ticker, such as private
 | **Rows** | 1,718,213 |
 | **Companies and organisations (SEIDs)** | 7,546 |
 | **Rows with a SEID** | 96.4% |
-| **Data through** | 2026-12-19, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-19, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily events. Designed to refresh once a week, on Sunday. |
 | **Filter by** | date |
 
