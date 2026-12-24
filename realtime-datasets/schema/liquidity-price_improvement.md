@@ -42,7 +42,7 @@ A Friday, but the week it describes runs from Wednesday to Tuesday and ends thre
 
 **Point-in-time.** Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.
 
-**Can history change?** The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen.
+**Can history change?** The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The row of 25 December 2026 holds two trading days, 16 and 17 December. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen.
 
 ## Source
 
