@@ -119,9 +119,10 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 
 | The `ticker` on an old row is | Tables |
 |---|---|
-| the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views`, `movies/boxoffice` |
+| the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views` |
 | the one of the day: ask for `SQ` before the change and `XYZ` after it | `liquidity/price_improvement`, `liquidity/market_opportunity` |
 | an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns) |
+| the one of the studio's owner on that day: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023 | `movies/boxoffice` |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
 
 * **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
@@ -159,7 +160,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | 97.3% (93.3 to 99.0) |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 432 | by company name | 100% in the sample (97.5 to 100) |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.4% | 7,546 | by company name | not checked |
-| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 293 | from the distributor's ticker | not checked |
+| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 92.5% | 285 | by distributor name and date | not checked |
 
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
 organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In company news, the
@@ -177,7 +178,6 @@ checked yet.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
   91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling.
-* **Box office.** The `seid` comes from the ticker as it is held today. The 28,600 Paramount rows (`PARA`) name the company that holds this symbol now, and so do the rows of about a dozen smaller symbols.
 * **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
 * **Lobbying clients that share a client number.** 48,347 rows, about 3%, name the wrong organisation. The cause is fixed; the served rows change at the next export.
 * **Several rows for one SEID in prices.** `market/prices` and `market/closeadj` have one row per share, not per company: Alphabet's `GOOG` and `GOOGL` carry one SEID, and so do
