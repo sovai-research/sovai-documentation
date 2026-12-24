@@ -49,7 +49,7 @@ Files that start with `_` are shared:
 | `_sheet.toml` | Rows and text of the data sheet. |
 | `_seid_quality.toml` | Share of SEID matches that are right, per dataset, from a checked sample. Empty means "not measured yet". |
 | `_unsettled.toml` | Columns whose meaning the code does not settle. The page says "Not documented yet." |
-| `_keys.toml`, `_sharadar.toml`, `_fred.toml` | Column glossaries used by several pipelines. |
+| `_keys.toml`, `_market_data.toml`, `_fred.toml` | Column glossaries used by several pipelines. |
 
 After any change run `python scripts/gen_catalog_docs.py`. To count the served files again run
 `python scripts/measure_catalog.py [name]` (needs read access to the serving buckets).

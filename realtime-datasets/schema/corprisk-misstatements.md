@@ -44,7 +44,7 @@ The Friday that ends the week. A difference counts from the company's filing for
 
 ## Source
 
-Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
+Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies from our market data vendor. SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks.
 
 ## Coverage
 

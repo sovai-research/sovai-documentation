@@ -44,7 +44,7 @@ Friday that closes the week. The correlation covers the 36 weeks that end on tha
 
 ## Source
 
-Weekly prices of US listed companies (Sharadar), SovAI's own market, business and political risk indexes, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE).
+Weekly prices of US listed companies from our market data vendor, SovAI's own market, business and political risk indexes, and US breakeven inflation rates from FRED (T5YIFR, T5YIE and T10YIE).
 
 ## Coverage
 

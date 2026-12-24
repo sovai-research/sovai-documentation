@@ -63,13 +63,13 @@ os.environ["EDGAR_IDENTITY"] = "Your Name your.email@company.com"
 nflx_filing = sov.sec_filing("NFLX", "10-Q", "2022-06-06")
 ```
 
-This creates a filing object for nflx Inc.'s 10-Q filing dated June 6, 2022.
+A date gives you the first filing of the 90 days that start on that day. Here it is Netflix's 10-Q for the quarter that ended on June 30, 2022, filed on July 21, 2022. If there is none in those 90 days you get the company's newest filing, so check `nflx_filing.filing_date`.
 
 #### Displays the full report
 
 The filing object provides several attributes and methods for analysis:
 
-```
+```python
 nflx_filing.report
 ```
 
@@ -92,7 +92,7 @@ nflx_filing.cash_flow_statement
 
 Allows you to perform time-series analysis with fact-level financial data.
 
-```
+```python
 nflx_filing.sampled_facts
 ```
 
@@ -102,7 +102,7 @@ nflx_filing.sampled_facts
 
 It self-selects facts that have increased/decreased the most over a lookback period that is controlled with a slider at the top, you can also add other facts from the select bar.
 
-```
+```python
 nflx_filing.plot_facts
 ```
 

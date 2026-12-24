@@ -47,11 +47,11 @@ The trading day of the prices.
 
 ## Source
 
-Sharadar daily equity prices. SovAI publishes the provider's figures unchanged, apart from sorting and number formats.
+Daily equity prices from our market data vendor. SovAI publishes the vendor's figures unchanged, apart from sorting and number formats.
 
 ## Coverage
 
-Stocks in Sharadar's US equity price table. When you ask for tickers, stocks with fewer than 30 price rows are left out.
+Stocks in the US equity price table of our market data vendor. When you ask for tickers, stocks with fewer than 30 price rows are left out.
 
 ## SEID
 

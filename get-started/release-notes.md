@@ -171,6 +171,7 @@ Check your code
 * **Patents**: the full-text `description` column is left out unless you ask for it with `columns=`.
 * **Speed**: DTW distance is exact and about five times faster. Clustering of large companies finishes in under a minute.
 * **Install**: `sovai[full]` now brings everything the SEC and feature-extraction tools need.
+* **Known errors**: several analysis methods give wrong results in this version, for example feature importance, signal evaluation and weight optimization. Version 0.3.0 repairs them: update, and run what depends on them again.
 
 ### **Sovai 0.2.87**
 
@@ -182,7 +183,7 @@ Check your code
 
 **Release Date: October 5, 2026**
 
-* **Storage**: all data is read from Cloudflare R2.
+* **Storage**: all data is read from our new cloud storage.
 * **Discovery**: `sov.datasets()` lists what is served, `sov.schema()` lists the columns.
 * **SEID**: government tables can be read by company ID with `by="seid"`. See [SEID](seid.md).
 * **Login**: the token is sent in a header, not in the address, and a busy server no longer gives an empty table.

@@ -1,10 +1,10 @@
 title = "Daily stock prices"
-source = "Sharadar daily equity prices. SovAI publishes the provider's figures unchanged, apart from sorting and number formats."
+source = "Daily equity prices from our market data vendor. SovAI publishes the vendor's figures unchanged, apart from sorting and number formats."
 date_means = "The trading day of the prices."
 available = "After the market close. The provider delivers the day's prices early the next morning UTC, and the pipeline is designed to run at 10:30 UTC, so Monday's prices can be used from Tuesday before the US open."
 revisions = "Yes. The complete price history is replaced at every refresh. A new split or stock dividend changes the prices and the volume of all earlier days for that stock; a cash dividend or spinoff changes `closeadj`. Only `closeunadj` stays as it was traded."
 frequency = "One row per stock and trading day. Designed to refresh from Tuesday to Saturday, after each US trading day."
-coverage = "Stocks in Sharadar's US equity price table. When you ask for tickers, stocks with fewer than 30 price rows are left out."
+coverage = "Stocks in the US equity price table of our market data vendor. When you ask for tickers, stocks with fewer than 30 price rows are left out."
 seid = "From the ticker and the date: the company the share belongs to. The table is filed by ticker. One company can have several rows a day, one for each class of its shares and each preferred share, all under one SEID: Alphabet has `GOOG` and `GOOGL`, Berkshire Hathaway `BRK.A` and `BRK.B`. On 2026-12-18, 463 companies had more than one row, together 1,139. So join on `ticker` and `date` to keep one line per share, and choose one ticker per company before you join on `seid`. Five tickers have no SEID on some or all of their rows (2,991 rows)."
 caveats = [
   "Adjusted prices are not the prices seen at the time. Do not use the level of `close` or `closeadj` in a rule such as a minimum price; use `closeunadj` for that.",
@@ -15,13 +15,6 @@ caveats = [
   "Without tickers and without dates you get only the latest day. Give a `start_date` or tickers to get history.",
   "A ticker that disappears from the provider's file keeps its last published prices in ticker requests, and those are then no longer adjusted for new events.",
   "Prices of ETFs, other funds and indexes are in a table of their own, from version 0.3.0 of the package: `sov.data(\"market/fundprices\", tickers=[\"SPY\", \"^GSPC\"])`. Its `seid` is that of the trust that runs the fund, not of the fund, and it is empty for an index.",
-]
-code = [
-  "src/pipelines/sharadar/tables.py",
-  "src/pipelines/sharadar/transforms.py",
-  "src/pipelines/sharadar/contracts/legacy.py",
-  "src/pipelines/sharadar/stages/step2_build.py",
-  "src/pipelines/sharadar/stages/step3_publish.py",
 ]
 
 [columns]
