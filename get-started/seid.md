@@ -59,7 +59,11 @@ Every dataset with a `seid` column can be read by SEID. In contracts, lobbying, 
 apple = sov.data("spending/contracts", seids="SEID_EQK57WHPFGCCX3", start_date="2023-01-01")
 ```
 
-You get every row that carries this ID, whatever ticker the row is filed under. One case to know is company news: rows up to 18 June 2026 got their ID from the ticker, and `FB` belongs to a fund now, so 3,422 of the 3,607 rows of Meta in `news/daily` carry the fund's ID. Ask for `META` there, which gives all of them (checked on 24 December 2026). An ID that is not known gives an empty table and a warning. In 0.2.88 only those four tables can be read this way, with `by="seid"`.
+You get every row that carries this ID, whatever ticker the row is filed under. One case to know is company news: rows up to 18 June 2026 got their ID from the ticker, and `FB` belongs to a fund now, so 3,422 of the 3,607 rows of Meta in `news/daily` carry the fund's ID. Ask for `META` there, which gives all of them (checked on 24 December 2026). An ID that is not known gives an empty table and a warning.
+
+In `market/prices`, `market/closeadj` and `earnings/surprise` a few listings are not found by ID yet, because the company list lacks their ticker: 34 of 6,188 tickers in prices. [Which ones, and what you get instead](../realtime-datasets/schema/market-prices.md#before-you-use-it).
+
+In 0.2.88 only contracts, lobbying, patents and visas can be read by SEID, with `by="seid"`.
 
 ## Look one up
 
