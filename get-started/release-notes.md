@@ -19,6 +19,7 @@ description: What changed in the data and in the sovai package.
 * **Tyco International:** 23 trades up to September 2016 stood under Johnson Controls, with which it merged then.
 * **Mergers:** N-CLOSING trades are dated up to seven days after the last trading day of a company, for example at the closing of a merger. They stand under that company, not under its successor.
 * **N-LOST trades lost their `seid`:** the paper shows a bond or a fund, not the company with that symbol.
+* **Same company, new ID:** N-MERGED trades, because two records of one company were merged into one.
 * **Still blank:** about 3,700 trades from paper filings with an old or misread symbol. We prefer a blank to a wrong company.
 
 ### **Corrected history: box office**
