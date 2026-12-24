@@ -19,6 +19,17 @@ The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-p
 * **`consumer_consent_provided` and `consumer_disputed` are back** for complaints received up to 9 December 2025. Before, both were empty in every row, because the CFPB took them out of its file.
 * **`similarity` in `complaints/private` is blank where no company was matched** (22% of the rows). Before, it showed the number of a candidate that had been turned down.
 
+### **Congressional trading: trades that were dropped as repeats are back**
+
+**Live since: 2026-12-24**
+
+* **13,467 trades are back in [`congress`](../realtime-datasets/schema/congress.md)** that had been dropped as repeats, for filings from January 2014 on. They are one member's equal trades in several accounts.
+* **Counts and sums per member or company go up,** most for Michael McCaul (7,925 more rows) and Ro Khanna (2,087 more).
+* **The `seid` is left blank where it is not certain.** 5.6% of the rows have none, before 0.7%. 5,864 rows lost theirs, 5,730 of them read from scanned filings, and 178 rows have another company now.
+* **The chamber comes from the House Clerk's own list.** It changed on 2,173 rows.
+* **New filings came in too:** 3,039 trades filed from 18 to 22 December 2026. 2,929 of them are in filings of one member on one day and go back to 2019.
+* **Do not drop equal rows yourself.** The source does not say which account a trade belongs to, so separate trades can look the same.
+
 ### **Corrected history: bankruptcy**
 
 **Live since: 2026-12-24**

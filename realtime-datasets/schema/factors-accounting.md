@@ -40,7 +40,7 @@ Friday that closes the week. Prices are the last of that week. Company figures a
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.
+**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).
 
 **Can history change?** A new week or a new filing leaves earlier scores alone. A score is a place among the companies of its date, so a row that the vendor adds or corrects later moves the others of that date a little.
 
@@ -68,6 +68,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Four scores are rough for shares with large later splits:** `earnings_consistency`, `low_equity_issuance`, `illiquidity` and `dividend_yield`. The source rounds amounts per share to a thousandth and share counts to whole shares after adjusting them. In a test that gave 14,190 companies a later split, these scores moved by more than five places on 0.43%, 0.19%, 0.09% and 0.02% of rows, the other 16 by one place at most.
 * A later split can still change a past weekly return by less than 0.001 (65 companies, 175 weeks), which moves a price score by one place at most, and by more in 30 weeks of four thinly priced shares: `HSAC1`, `NTEC1`, `IMCI` and `NSTR1`. This is rounding, not a look into the future: today's returns agree with the closing prices as traded on all days tested.
 * **Set a lower limit for price or size before you form portfolios.** Shares without a real market, or under a tenth of a cent, are in the table and have rough returns. Some are quoted at 0.001 in one week and 0.98 in the next.
+* **Mergers with blank-cheque companies look ahead.** In the same weeks as in [`accounting/weekly`](accounting-weekly.md) (2,752 rows there) the scores that need a filing are those of the business before the day of the merger. Leave such a company out until then.
 * **`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.69 between the two.
 * **`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.
 * **A low `illiquidity` before October 2014 can hint at a spin-off that came later.** In those years the price vendor raised the earlier volume of some companies when they later spun off a business or paid a special dividend. It is not taken out here. For 133 proven events the score is 4 to 5 places too low on average before the event, and 28 at most (measured on 2001 to 2005 and 2008 to 2012, about 1% of the rows).
