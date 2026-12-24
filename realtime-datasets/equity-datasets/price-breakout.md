@@ -53,6 +53,8 @@ df_breakout = sov.data("breakout")
 
 <figure><img src="../../.gitbook/assets/price_breakout_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### Full history
 
 ```python
@@ -84,8 +86,6 @@ Visualize breakout predictions using the SDK's plotting capabilities:
 sov.plot("breakout", chart_type="predictions", df=df_msft)
 ```
 
-<figure><img src="../../.gitbook/assets/price_breakout_3 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### Prediction Accuracy
 
 Compare the scores with what happened. Leave out the newest 56 trading days first, because their outcome is not known yet, and remember that the older history is in-sample:
@@ -93,8 +93,6 @@ Compare the scores with what happened. Leave out the newest 56 trading days firs
 ```python
 sov.plot("breakout", chart_type="accuracy", df=df_msft)
 ```
-
-<figure><img src="../../.gitbook/assets/price_breakout_4 (2).png" alt=""><figcaption></figcaption></figure>
 
 ## Columns
 
