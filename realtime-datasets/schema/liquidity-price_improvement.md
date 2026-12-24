@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per symbol and week: how much better than the quoted price orders were filled on Cboe's four US equity exchanges, in total and per share.
 
+{% hint style="warning" %}
+**Weekly totals cannot be compared across weeks.** Cboe's own files for a Friday are often empty: 149 of the 424 since 4 November 2024, which touches 68 of 111 weeks. There were almost none from late October 2025 to early September 2026, but every week since the one dated 18 September 2026 lacks the Friday of two to four exchanges, about 12% to 22% of a week's shares (our estimate). A fall in `shares` or `total_price_improvement` can be a missing file. Use the figures per share.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("liquidity/price_improvement")` |
@@ -60,6 +64,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 * Drop the newest week, or any row dated in the future, unless the full Wednesday-to-Tuesday week has passed.
 * Weeks with no improved shares have 0 in the totals and nothing in the two per-share columns.
+* `total_price_improvement` can be negative: 4,358 rows, the lowest -1,391,106 dollars. And 3,991 rows average more than 1 dollar a share, the highest 143.39 (`VTWG`). Cap such values.
 * `price_improvement_per_share` treats a quiet exchange-day like a busy one. Use `average_price_improvement` for the size-weighted figure.
 
 ## Columns

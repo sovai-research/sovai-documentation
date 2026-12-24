@@ -11,7 +11,7 @@ icon: file-signature
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report, and a single month without other gaps 12% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -41,9 +41,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-This dataset provides comprehensive information about government contracts, including details on transactions, product specifications, entities, locations, competition, and compensation.
-
-It offers investors valuable insights into companies' relationships with government agencies, allowing for risk assessment, comparative analysis, and informed decision-making in the context of government spending and contracts.
+Contracts of the US federal agencies since October 2007, in eight tables: awards, actions, terms, products, recipients, places, competition and officer pay. Each recipient is linked to a company where one fits.
 
 ## Data Access
 
@@ -82,7 +80,7 @@ df_product = sov.data("spending/product", tickers=["MSFT","TSLA"])
 
 #### Entity Specification
 
-Data about the entities involved in contracts, such as recipient unique identifiers, recipient names, parent company details, and matching information with other datasets like Bloomberg.
+Data about the entities involved in contracts, such as recipient unique identifiers, recipient names, parent company and how sure the match is.
 
 ```python
 import sovai as sov
@@ -113,7 +111,7 @@ Data about the compensation of highly compensated officers in recipient organiza
 
 ```python
 import sovai as sov
-df_compensation = sov.data("spending/compensation")
+df_compensation = sov.data("spending/compensation", tickers=["LMT"])
 ```
 
 ## Columns
@@ -135,7 +133,7 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Cases
 
-* **Revenue exposure**: see how much of a company's business comes from the government, and which agencies pay it.
+* **Agencies**: see which agencies buy from a company. The amounts are incomplete (see the box above), so they do not show how much of its business comes from the government.
 * **New awards**: follow award dates and amounts by company or by agency.
 * **Competition**: see how many offers a contract drew.
 * **Private suppliers**: `seid` identifies contractors that are not listed, so you can follow them by name change and owner.
