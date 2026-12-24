@@ -70,7 +70,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |
 | `product_or_service_code_description` | text | - | Kind of product or service bought, from the government's product and service codes. |
-| `naics_code` | text | - | Industry code (NAICS) of the contract, stored as a number. |
+| `naics_code` | text | - | Industry code (NAICS) of the contract, stored as text in two forms: 82% of the rows end in `.0`, such as `541512.0`, the others have six digits. Cut the `.0` off before you filter. |
 | `naics_description` | text | - | Name of the industry for `naics_code`. |
 | `country_of_product_or_service_origin` | text | - | Country the product or service comes from. |
 | `place_of_manufacture` | text | - | Whether the product was made in the US, and if not, which exception was used. |

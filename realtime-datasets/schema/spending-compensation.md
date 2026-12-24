@@ -54,7 +54,8 @@ Matched by name and government identifier (UEI), because the source does not car
 
 ## Before you use it
 
-* The officer columns are empty on most rows. Drop empty rows first.
+* The officer columns are filled on 8.6% of the rows. Drop empty rows first. 65 rows show pay above 1 billion dollars, the highest 33 trillion. These are mistakes of the filers.
+* Always pass a ticker or dates. Without them you get the newest day only.
 * The same officers repeat on every award of a recipient. There is no award key here, so remove duplicates before you count.
 * The year the pay relates to is not given.
 * `date` is the date of the contract action, not of the pay report, and not the day the row became public.

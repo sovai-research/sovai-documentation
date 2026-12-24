@@ -52,10 +52,10 @@ Matched by name and government identifier (UEI), because the source does not car
 
 ## Before you use it
 
-* Pass tickers only, no dates. The table has no `date` column, and a request with a date returns nothing.
+* Pass tickers only, no dates. The table has no `date` column, and with package 0.2.88 a request with a date returns nothing.
 * A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.
 * The link is today's. It does not say when the company bought the recipient.
-* `similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.
+* `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.
 
 ## Columns
 
@@ -67,7 +67,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `recipient_parent_name` | text | - | Name of the recipient's parent company, as the source writes it today. It is not always the parent of that day. |
 | `subsidiary` | text | - | Always empty. It held the parent that the source reports, which is no longer used to find the company. |
 | `names` | text | - | Recipient name that was matched to the company. |
-| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Filled with 1.0 when there is no match. |
+| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

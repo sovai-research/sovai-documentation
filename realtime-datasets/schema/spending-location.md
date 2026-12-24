@@ -53,7 +53,7 @@ Matched by name and government identifier (UEI), because the source does not car
 
 ## Before you use it
 
-* Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, and a request with a date returns nothing.
+* Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, and with package 0.2.88 a request with a date returns nothing.
 * `action_date` is not the day the row became public. Using it directly looks ahead by weeks, and by about three months for the Defense Department.
 * Later changes of address or place of work are not picked up until the history is rebuilt.
 * The place of work is the main one only. A contract can be carried out in several places.

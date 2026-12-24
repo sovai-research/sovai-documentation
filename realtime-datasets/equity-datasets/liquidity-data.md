@@ -1,13 +1,17 @@
 ---
 description: >-
-  Various dataset that could help with the assesment of security liquidity to
-  inform trading decisions.
+  Weekly price improvement and missed liquidity on Cboe's four US stock
+  exchanges, per symbol.
 icon: water
 ---
 
 # Liquidity Data
 
 <!-- BEGIN GENERATED: FACTS -->
+
+{% hint style="warning" %}
+**Weekly totals cannot be compared across weeks.** Cboe's own files for a Friday are often empty: 149 of the 424 since 4 November 2024, which touches 68 of 111 weeks. There were almost none from late October 2025 to early September 2026, but every week since the one dated 18 September 2026 lacks the Friday of two to four exchanges, about 12% to 22% of a week's shares (our estimate). A fall in `shares` or `total_price_improvement` can be a missing file. Use the figures per share.
+{% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
@@ -26,21 +30,21 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Liquidity Data Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Liquidity%20Data.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>Public Data from Financial Intermediaries</td></tr><tr><td><strong>Models Used</strong></td><td>Aggregate Calculations</td></tr><tr><td><strong>Model Outputs</strong></td><td>Price Improvement, Market Opportunity</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>Public market statistics of Cboe</td></tr><tr><td><strong>Models Used</strong></td><td>Aggregate Calculations</td></tr><tr><td><strong>Model Outputs</strong></td><td>Price Improvement, Market Opportunity</td></tr></tbody></table>
 
 ***
 
 ## Description
 
-This dataset provides comprehensive liquidity metrics for various stocks, including price improvement data and market making opportunities.&#x20;
+Two weekly tables per symbol, added up over Cboe's four US stock exchanges (BZX, BYX, EDGX and EDGA): how much better than the quote orders were filled, and how much liquidity was missed, exhausted or routed away.
 
-It offers investors valuable insights into execution quality, liquidity risk, and market microstructure, enabling more informed trading decisions and strategy development across different market conditions and participant types.
+Other exchanges and off-exchange trading are not in them, and nothing shows which broker or investor placed an order.
 
 ## Data Access
 
 #### Price Improvement Dataset
 
-The latest Price Improvement dataset provides information on price improvements for various stocks, offering insights into trading execution quality.
+The newest week: money saved against the quoted price, in total and per share.
 
 ```python
 import sovai as sov
@@ -49,7 +53,7 @@ df_improve = sov.data("liquidity/price_improvement")
 
 #### Market Opportunity Dataset
 
-The latest Market Opportunity dataset offers information on market making opportunities and liquidity provision for different stocks.
+The newest week: Cboe's missed, exhausted and routed liquidity, with our ratios.
 
 ```python
 import sovai as sov
@@ -89,15 +93,9 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Cases
 
-* Execution Quality Analysis: Evaluate the execution quality of trades using price improvement data.
-* Market Making Strategies: Develop market making strategies based on liquidity provision opportunities.
-* Liquidity Analysis: Assess the liquidity of a stock by analyzing various liquidity metrics.
-* Trading Strategy Development: Incorporate liquidity data into quantitative trading strategies.
-* Market Microstructure Analysis: Study market microstructure using detailed liquidity and price improvement data.
-* Performance Benchmarking: Compare execution quality across different brokers or trading venues.
-* Risk Management: Assess liquidity risk and potential transaction costs for large orders.
-* Regulatory Compliance: Monitor best execution practices and demonstrate compliance with regulatory requirements.
+* **Which stocks get better prices:** compare `average_price_improvement` between symbols in the same week.
+* **Where liquidity was missed:** compare `missed_liquid_pct` and `exhausted_liquid_pct` between symbols in the same week.
 
-These datasets form a comprehensive toolkit for liquidity analysis, enabling detailed examination of price improvements, liquidity provision, and related metrics across different market participants.
+What it cannot do: compare brokers or exchanges with each other, or show that an order was well executed. The table is one sum over four exchanges.
 
 ***

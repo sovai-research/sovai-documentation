@@ -70,7 +70,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |
 | `extent_competed` | text | - | How far the contract was open to competition, for example full and open competition or not competed. |
-| `number_of_offers_received` | float64 | offers | Number of offers the agency received. |
+| `number_of_offers_received` | float64 | offers | Number of offers the agency received. 999 on 1,857,540 rows is a filler, not a count, and 45% of the rows are empty. Take both out before you average. |
 | `solicitation_procedures` | text | - | How the agency asked for offers, for example negotiated proposal or only one source. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day the agency signed the contract action. Not public until weeks later. |

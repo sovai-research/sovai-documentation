@@ -127,7 +127,7 @@ df_product = sov.data("spending/product", tickers=["MSFT","TSLA"])
 
 #### Entity Specification
 
-Data about the entities involved in contracts, such as recipient unique identifiers, recipient names, parent company details, and matching information with other datasets like Bloomberg.
+Data about the entities involved in contracts, such as recipient unique identifiers, recipient names, parent company and how sure the match is.
 
 ```python
 import sovai as sov
@@ -158,7 +158,7 @@ Data about the compensation of highly compensated officers in recipient organiza
 
 ```python
 import sovai as sov
-df_compensation = sov.data("spending/compensation")
+df_compensation = sov.data("spending/compensation", tickers=["LMT"])
 ```
 
 ## Columns
@@ -180,7 +180,7 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Cases
 
-* **Revenue exposure**: see how much of a company's business comes from the government, and which agencies pay it.
+* **Agencies**: see which agencies buy from a company. The amounts are incomplete (see the box above), so they do not show how much of its business comes from the government.
 * **New awards**: follow award dates and amounts by company or by agency.
 * **Competition**: see how many offers a contract drew.
 * **Private suppliers**: `seid` identifies contractors that are not listed, so you can follow them by name change and owner.

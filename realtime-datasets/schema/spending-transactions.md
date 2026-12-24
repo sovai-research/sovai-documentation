@@ -59,8 +59,10 @@ Matched by name and government identifier (UEI), because the source does not car
 * A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above $5 billion.
 * **Past totals keep moving.** Agencies correct old actions for years, so the sum of a past year can differ from the one you saved.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
-* `federal_action_obligation` is money committed, not money paid.
-* Rows with `PRIVATE` as ticker are recipients with no listed company. Some early ones did belong to a listed company, but the business is known only under a later owner or name. We do not guess.
+* **The number of actions jumps in October 2014,** from 2.5 million in fiscal year 2014 to 4.4 million in 2015, at USAspending as well. Do not read a trend in the number of rows across it.
+* `federal_action_obligation` is money committed on the day of the action, not money paid. It can be negative.
+* Rows with `PRIVATE` as ticker are recipients with no listed company. Some early ones may have belonged to a listed company, but the business is known only under a later owner or name. We do not guess.
+* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update.
 * Always pass a ticker. The tables are very large.
 
 ## Columns

@@ -56,9 +56,9 @@ Matched by name and government identifier (UEI), because the source does not car
 
 * Do not backtest on this table. It is restated to the latest state, and value, end dates and `date` all carry later knowledge.
 * `total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. Add up `spending/transactions` by `contract_award_unique_key` instead.
-* `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent.
+* `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars. Take values above 100 billion and below zero out before you add up.
 * `time_to_start_performance` is negative when the latest action is a change made after the work began.
-* `similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.
+* `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.
 
 ## Columns
 
@@ -66,7 +66,7 @@ Matched by name and government identifier (UEI), because the source does not car
 |---|---|---|---|
 | `names` | text | - | Recipient name that was matched to the company. |
 | `subsidiary` | text | - | Always empty. It held the parent that the source reports, which is no longer used to find the company. |
-| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Filled with 1.0 when there is no match. |
+| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |
 | `potential_total_value_of_award` | float64 | US dollars | Most the award can be worth if every option is used. |
