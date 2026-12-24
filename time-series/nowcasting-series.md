@@ -57,6 +57,8 @@ df_accounting.nowcast_plot("total_revenue")
 
 <figure><img src="../.gitbook/assets/nowcasting_series_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ### Notes
 
 * The `sovai` library provides methods for data retrieval, stock selection, and nowcasting.

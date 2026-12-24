@@ -45,6 +45,8 @@ dist_matrix = df_slice.distance()
 
 <figure><img src="../.gitbook/assets/pairwise_distance_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ### Distance Calculation Methods
 
 #### 1. Cross-Sectional Distance

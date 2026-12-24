@@ -53,6 +53,8 @@ df_accounting = sov.data("accounting/weekly", tickers=["MSFT", "TSLA", "META"])
 
 <figure><img src="../../.gitbook/assets/accounting_data_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### Latest Data
 
 ```python
@@ -76,12 +78,6 @@ import sovai as sov
 sov.report("accounting", report_type="balance_sheet", ticker="MSFT")
 ```
 
-<figure><img src="../../.gitbook/assets/accounting_data_2 (2).png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../../.gitbook/assets/accounting_data_3 (3).png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../../.gitbook/assets/accounting_data_4 (2).png" alt=""><figcaption></figcaption></figure>
-
 ## Plots
 
 ### Tree Plot
@@ -90,8 +86,6 @@ sov.report("accounting", report_type="balance_sheet", ticker="MSFT")
 import sovai as sov
 sov.plot("accounting", chart_type="balance", ticker="MSFT")
 ```
-
-<figure><img src="../../.gitbook/assets/accounting_data_5 (2).png" alt=""><figcaption></figcaption></figure>
 
 ## Columns
 
