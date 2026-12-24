@@ -46,7 +46,7 @@ The report date: the day the member's disclosure was filed. The day of the trade
 
 ## Source
 
-Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, counts a trade that is in both once, and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset.
+Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, counts a trade that is in both once, and adds the reporting delay, a biography link and the SEID. The chamber of each filing comes from the House Clerk's own list of filings.
 
 ## Coverage
 
@@ -54,17 +54,19 @@ Trades by members of the House and the Senate that the source ties to a ticker. 
 
 ## SEID
 
-Attached from the ticker and date through SovAI's security master. It is empty when no company we know held that symbol on the day of the trade, unless the filing itself names the company. The ticker stays as the source gives it. See [SEID](../../get-started/seid.md).
+Attached from the ticker and date through SovAI's security master. It is empty when no company we know held that symbol on the day of the trade, unless the filing itself names the company. A blank means "not certain", not "no company": 5.6% of the rows have none, 11.0% of those from scanned filings (Michael McCaul 19.0%, Ro Khanna 4.5%) and about 1% of the others. The ticker stays as the source gives it, so join on `seid`, not on `ticker`. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * `ExcessReturn`, `PriceChange` and `SPYChange` look ahead. They measure the return from the trade to the day the source calculated it, which is after the filing. Never use them as a signal or a filter in a backtest.
 * `transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.
-* `house` is the chamber the filing was made in.
+* `house` is the chamber the filing was made in, from the House Clerk's own list of filings. A filing that is newer than our copy of the list keeps the vendor's label until the next run.
 * `amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.
 * **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
-* An amended filing brings the same trade again under its later filing day. This concerns at most 752 rows (0.6%). We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
-* **Nearly half of the rows (56,076 of 119,633) come from scanned filings,** almost all of Ro Khanna (30,024 rows) and Michael McCaul (24,558 rows), who file on paper only. In a scan the ticker is read by machine. In (to be filled in) of 200 scanned rows compared with the paper the company was wrong; some of these lines are bonds or private funds and not shares. The [guide](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) shows how to leave the scans out.
+* An amended filing brings the same trade again under its later filing day. This concerns at most about 700 rows (0.6%). We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
+* **Nearly half of the rows (56,079 of 119,574) come from scanned filings,** almost all of Ro Khanna (30,024 rows) and Michael McCaul (24,560 rows), who file on paper only. In a scan the ticker and the dates are read by machine. We compared 200 scanned rows that have a SEID with the paper: in 2 the company was wrong (1.0%, 95% range 0.1% to 3.6%), both of the 73 rows of McCaul, none of the 121 of Khanna. In 200 rows from text filings and the Senate none was wrong. The [guide](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) shows how to leave the scans out.
+* **The ticker of a scanned row is wrong more often than its SEID:** in 118 of the 2,651 rows of 12 scans that we read against the paper (4.5%; McCaul about 8%, Khanna 1.5%). Some of these lines are bonds or private funds and not shares. Dates on scanned rows can be off by some days; how often, we have not measured.
+* Dow Chemical before September 2017 stands under the SEID of DuPont de Nemours, as in our other tables.
 * The source loaded four House filings of 2025 twice and read some lines differently the second time. We keep what stands in either version, so about 22 trades (an estimate) stand in the table twice, once with a different date, size or ticker.
 * The source has a history feed and a feed of new filings. A trade that is in both is served once.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.

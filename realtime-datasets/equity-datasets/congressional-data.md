@@ -48,13 +48,13 @@ Pictures are from 2024 and show the layout, not today's values.
 
 #### Leave out the filings on paper
 
-Nearly half of the rows come from filings that were handed in on paper and scanned, almost all of Ro Khanna and Michael McCaul. The ticker on such a row is read by machine and can be wrong. This line leaves them out:
+Nearly half of the rows come from filings that were handed in on paper and scanned, almost all of Ro Khanna and Michael McCaul. The ticker on such a row is read by machine and was wrong in 4.5% of the rows we checked. The company behind `seid` was wrong in 1.0%, so join on `seid`. This line leaves the scans out:
 
 ```python
 text_only = df_congress[~((df_congress["house"] == "Representatives") & df_congress["TickerType"].isna())]
 ```
 
-It removes all 56,076 scanned rows, and with them 11,111 rows from filings in text form, 10,354 of them filed before 2018. No row of Khanna or McCaul is left, because they file on paper only.
+It keeps 52,103 of 119,574 rows. It removes all 56,079 scanned rows, and with them 11,392 rows from filings in text form, 10,462 of them filed before 2018. No row of Khanna or McCaul is left, because they file on paper only.
 
 #### Keep the repeats
 
