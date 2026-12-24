@@ -57,7 +57,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * The fit is in-sample: it says how well the factors describe the same 156 weeks, not how well they predict.
-* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the 95% interval of a loading is 3.2 wide for the median factor, and 1.9 to 2.2 for the market, business and political risk factors and the two inflation factors.
+* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the 95% interval of a loading is 3.2 wide for the median factor, widest for `momentum` (6.9) and narrowest for `short_term_reversal` (1.2). For the market, business and political risk factors and the two inflation factors it is 1.9 to 2.2.
 
 ## Columns
 

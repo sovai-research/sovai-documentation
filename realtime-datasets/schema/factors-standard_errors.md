@@ -57,8 +57,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 ## Before you use it
 
 * These are the ordinary least-squares standard errors. They assume that the errors have the same spread in every week and do not depend on each other, which weekly stock returns only roughly do.
-* A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 2005, and factors that need three years of history in the first years.
-* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the 95% interval of a loading is 3.2 wide for the median factor, and 1.9 to 2.2 for the market, business and political risk factors and the two inflation factors.
+* The spread of weekly returns is uneven. A robust error is about 17% larger at the median, so a t-statistic of 2.0 is worth about 1.7.
+* A factor with a return in fewer than 104 of those weeks is left out of the fit, and its column is blank: the inflation factors before 9 September 2005, and factors that need three years of history until January 2003.
+* Up to 26 numbers are fitted on 156 weeks. The estimates are noisy: the 95% interval of a loading is 3.2 wide for the median factor, widest for `momentum` (6.9) and narrowest for `short_term_reversal` (1.2). For the market, business and political risk factors and the two inflation factors it is 1.9 to 2.2.
 
 ## Columns
 
