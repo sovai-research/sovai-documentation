@@ -7,7 +7,7 @@ description: What changed in the data and in the sovai package.
 ## Data
 
 {% hint style="info" %}
-**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it.
+**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
 ### **Corrected history: earnings surprise**
