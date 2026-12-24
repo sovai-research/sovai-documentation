@@ -1,37 +1,49 @@
 ---
 description: >-
-  Weekly score for the next earnings surprise, with reported and expected earnings
-  per share.
+  History to June 2026: the last earnings report our source holds for each week,
+  with the result, the estimate and the difference, in dollars per share.
 icon: users-between-lines
 ---
 
 # Earnings Surprise
 
 {% hint style="danger" %}
-**The earnings columns look ahead.** Every week before a report already holds the result of that report. In 93% of the rows, `date_pub` is later than `date`, so the reported earnings, the estimate and the surprise were not known yet (measured 2026-12-23). For a backtest, use a row's earnings columns only from `date_pub` on.
+**Half of the companies that failed or were bought are missing. Do not test a strategy on this set.** We looked at the last Friday of June in 2017 to 2022. Of the companies that failed within the next three years, 47% are in the data, against 68% of companies of the same size that are still there. Of those bought it is 52%, against 83%.
+{% endhint %}
 
-**Some losses are shown as gains.** At 13 companies, most of them no longer listed, the data source lost the minus sign, so a beat can show as a miss or the other way round. Do not use these tickers: `ACGN`, `APGN`, `CFMS`, `DBTX`, `KDNY`, `LMNL`, `PRDS`, `PRTK`, `RADI`, `RETA`, `RTL`, `STRYQ`, `SURF`. Example: Reata (`RETA`) lost $2.03 a share in the first quarter of 2022, against an expected loss of $2.26. The table shows a gain of 2.03 against 2.26, so the beat reads as a miss.
-
-**Some estimates lost the minus sign too.** In reports from 27 February to 28 April 2023, some estimates of loss-making companies are shown without it, so a small beat can show as a large miss. Example: Ideal Power (`IPWR`) lost $0.31 a share in the fourth quarter of 2022, against an expected loss of $0.33. The table shows an expected gain of 0.33.
+{% hint style="danger" %}
+**This dataset ends on 5 June 2026, because the source feed has stopped.** It is a history, not a current feed.
 {% endhint %}
 
 {% hint style="warning" %}
-This dataset is not currently updated. Reads by ticker end on 2026-04-10; the default read (no tickers) ends on 2026-07-17.
+**Know this about the numbers:**
+
+* **A row shows the last report our source holds, not always the last public one.** In 1.8% of the weeks (41,230 rows of 2,216 companies) the filing of a later quarter was already public.
+* **A week without a row does not mean that the company had not reported.** It means that our source has no report from the 182 days before whose day a filing proves.
+* **Results are the feed's adjusted figures, not the filed ones,** and can differ much: 13.9% by a factor of two or more, 9.6% even in sign.
+* **A blank is no signal.** 78% of the rows with a blank result belong to companies that split their shares later, against 16% of all rows. Blanks are also more common at companies that ended: 3.7%
+  of their rows, against 1.1% at the others. Whoever sorts on blanks looks into the future.
+* **Some misses are false.** About 3% of the results are worked out from the financial statements instead of taken from the company's earnings release. They include one-off items
+  that the estimate leaves out, so they miss the estimate more often: 54% of the time, against 32% for the other results.
+* **Cap extreme surprises.** In 832 reports (0.5%) the surprise is larger than the share price. Some are real crashes, others stand in an older share (`ACON`, May 2025).
+* **The source tells some losses as gains.** We leave those numbers blank. About 100 single estimates may still have the wrong sign.
+* **A wrong share is possible.** About 2% of the numbers with a split between the report and our copy may still be in the wrong share (our estimate).
 {% endhint %}
 
 {% hint style="info" %}
-2,167,198 rows for 5,947 tickers, from 2016-12-30 to 2026-07-17 (counted on 2026-12-23). Only a read by ticker gives a `seid`. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
+2,269,781 rows of 6,474 tickers, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>Public filings, news, analyst reports</td></tr><tr><td><strong>Models Used</strong></td><td>Parsing, Regex</td></tr><tr><td><strong>Model Outputs</strong></td><td>Standardized Rows</td></tr></tbody></table>
-
 ## Description
 
-One row per company and week (dated on the Friday): the earnings report that comes next, with the reported and the expected earnings per share, and a model score for the surprise.
+One row per company and week, dated on the Friday: the last earnings report that our source holds and that a filing shows was out by then, with the result, the estimate and the difference between them.
 
-The score, `surprise_probability`, comes from two LightGBM models and compares companies within one week. Despite the name it is not a probability: it runs from about -0.51 to 0.51, and higher means that a positive surprise is more likely. The models are fitted again on the whole history at every run, so past scores are in-sample.
+* **When a report enters.** The feed gives no hour, so a report enters on the next trading day. A row holds a report only if it was public before that week's last trading day, so `date_pub`, the day of that filing, is always before `date`.
+* **How long it stays.** A report counts for at most 182 days.
+* **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,505 reports of 1,183 companies have no such filing and are left out.
+* **Foreign companies are largely missing.** Most of them report on Form 6-K, which does not count here: 4,139 of the reports left out are of 425 foreign companies. Argenx (`ARGX`) and Centogene (`CNTG`) are not in the table at all. Nor is the US company Forbes Energy (`FLSS`).
 
 ## Data Access
 
@@ -40,29 +52,51 @@ import sovai as sov
 df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 ```
 
-<figure><img src="../../.gitbook/assets/earnings_surprise_1 (2).png" alt=""><figcaption></figcaption></figure>
-
-Pictures are from 2024 and show the layout, not today's values.
+* **Ask by ticker, not by SEID.** With package 0.2.88 a call with a SEID returns nothing; the ticker works, and its rows show the `seid`.
+* **Some tickers are left out of a list without a word.** Package 0.2.88 does not know 364 of the 4,285 companies of the newest week, mostly young or renamed ones such as `VMRK`. To get every company, give no tickers but a `start_date`, and filter the table yourself.
+* **Without tickers and without dates** you get the newest week only, 5 June 2026.
 
 ## Data Dictionary
 
 | Column | Type | Meaning |
 |---|---|---|
-| `ticker` | text | Exchange ticker of the company. |
+| `ticker` | text | The company's ticker today. |
 | `date` | datetime | Friday that ends the week. |
-| `surprise_probability` | float64 | Score from about -0.51 to 0.51, compared with all companies in the same week. Higher means that a positive surprise is more likely. |
-| `eps_surprise` | float64 | Reported minus expected earnings per share, in the report on `date_pub`. |
-| `actual_earning_result` | float64 | Reported earnings per share, in the report on `date_pub`. |
-| `estimated_earning` | float64 | Expected earnings per share before that report. |
-| `date_pub` | text | Day of the report that the row describes. Usually later than `date`. |
+| `surprise_probability` | float64 | Blank in every row. The score is no longer calculated, because a model taught on this feed learns from the companies that survived. |
+| `eps_surprise` | float64 | Result less estimate, in dollars per share of that Friday. |
+| `actual_earning_result` | float64 | Earnings per share in that report, in dollars per share of that Friday. |
+| `estimated_earning` | float64 | The vendor's estimate for that report, in dollars per share of that Friday. See below. |
+| `date_pub` | text | First day on which a filing shows that results were out. Always before `date`. |
+| `seid` | text | Permanent ID of the security on that Friday. See [Company IDs](../../get-started/seid.md). |
 
-A few rows hold impossible values (earnings per share in the millions). Filter them out before you calculate averages.
+## Before you use it
 
-***
+* **Results worked out from the statements** often lie below the adjusted estimate. At companies without a later split you can tell them by more than two digits after the point.
+* **Lost minus signs.** The data source lost the minus sign at some loss-making companies, most of which ended in 2023. We do not turn signs back, because the sign of an estimate cannot be
+  proven. 467 reports of 117 companies are blank for this (0.26% of rows).
+  * At 22 companies every number that the feed gives under the symbol concerned is blank, also the few that may be right: `ACGN`, `AMRSQ`, `APGN`, `CFMS`, `DBTX`, `DMKPQ`, `DNTH`, `DRTTF`,
+    `ELUT`, `LMNL`, `LOV1`, `LOVLY`, `OIGBQ`, `PRDS`, `PRTK`, `RADI`, `RETA`, `RTL`, `SCNI`, `STRYQ`, `SUPA`, `SURF`. Eight of them also have
+    reports from an earlier or later symbol, and those are not blank: `ACGN`, `DMKPQ`, `DNTH`, `ELUT`, `OIGBQ`, `RTL`, `SCNI`, `SUPA`.
+  * At `CDP`, `KDNY` and `YELLQ` only the losses shown as gains are blank.
+  * In reports from 27 February to 28 April 2023 the estimate alone is blank in 77 reports, so surprises of loss-making companies are thinner there. A few of these estimates may have been right.
+  * In 102 other reports (0.06% of rows) a loss stands against an estimated gain of about the same size. Some of these estimates have surely lost their minus sign, others are real. We cannot tell
+    them apart and left them in.
+* **HeadHunter.** Ten of the eleven estimates of HeadHunter (`HHR`) are blank, because the feed gives them in rubles and the results in dollars.
+* **The first weeks are thin.** The feed begins in January 2015, so a company enters with its first report. There are 27 companies on 9 January 2015 and about 3,200 from the summer on.
+* **Rounded before a split.** A result from before a later share split is turned back from a figure that was rounded to the cent after the split, so it can be a little off: NVIDIA in May 2024 stands at 6.10, the release said $6.12.
+* **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
+* **Blanks.** Numbers are in dollars per share of that Friday. Where we cannot tell the share or the company, the number is blank: 1.7% of the results, 2.2% of the estimates and 2.3% of the surprises. The same holds where the source lost a minus sign.
+* **Later filings are used for one thing,** to tell in which share a number is counted. Builds that ended on six earlier days, from September 2016 to November 2024, give another result in 0.2% to 0.6% of the rows, and in 1.5% for the earliest day. It is always a blank or a split factor, except `VAL` in October 2015.
+* **Three companies with blanks by mistake.** The source has a result, the table does not: `MIC2` (November 2021 to April 2022), `UTSI` (June to November 2015) and `MAIR` (from May 2026), 52 rows.
+* **Repeated reports.** Where a report only repeats the numbers of the one before and the filing says otherwise, it is blank (63 reports).
+* **Late, never early.** 1.8% of the reports carry a day more than a week after the first filing with results.
+* **Foreign companies.** About ten are counted per ordinary share, not per traded certificate, among them `API`, `LEGN`, `GPCR` and `RDHL`.
+* **Brookfield.** Ten Brookfield (`BN`) reports from March 2023 to August 2025 are blank, nine of them because we cannot tell in which share the feed gives them.
+* **Two symbols, one report.** Where the feed keeps a report under an old and a new symbol, we show the copy with the release's number. Where the signs of the two contradict each other, the number is blank (54 reports).
 
 ## Use Cases
 
-* **Risk Management:** Assess the risk associated with investments by monitoring the frequency and magnitude of earnings surprises, identifying companies with unstable earnings.
-* **Event-Driven Investment Strategies:** Develop strategies around earnings report dates.
+* **Company profile:** how often, and by how much, a company missed or beat the estimate.
+* **After a report:** put the result, the estimate and the day they were public beside prices, news or filings of the same company.
 
 ***
