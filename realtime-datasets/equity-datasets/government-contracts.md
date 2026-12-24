@@ -100,8 +100,6 @@ import sovai as sov
 df_location = sov.data("spending/location", tickers=["MSFT","TSLA"])
 ```
 
-<figure><img src="../../.gitbook/assets/government_contracts_5.png" alt=""><figcaption></figcaption></figure>
-
 #### Competition Data:
 
 Data related to the competition aspect of contracts, such as the extent of competition, number of offers received, and solicitation procedures.
@@ -111,8 +109,6 @@ import sovai as sov
 df_competition = sov.data("spending/competition", tickers=["MSFT","TSLA"])
 ```
 
-<figure><img src="../../.gitbook/assets/government_contracts_5.png" alt=""><figcaption></figcaption></figure>
-
 #### Compensation Data
 
 Data about the compensation of highly compensated officers in recipient organization, where the recipient reports it; few do.
@@ -121,8 +117,6 @@ Data about the compensation of highly compensated officers in recipient organiza
 import sovai as sov
 df_compensation = sov.data("spending/compensation")
 ```
-
-<figure><img src="../../.gitbook/assets/government_contracts_5.png" alt=""><figcaption></figcaption></figure>
 
 ## Columns
 
