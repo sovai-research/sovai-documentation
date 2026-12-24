@@ -58,10 +58,10 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 
 ## Before you use it
 
-* A filing that reports no amount is given a `spend` of 5,000 dollars. A `spend` of exactly 5,000 can therefore be a fill-in, not a reported figure.
-* Adding up `spend` can count the same money twice. A company that lobbies through an outside firm can report the cost as its own expense while the firm reports it as income. Use `transaction_type` to keep one side.
-* An amendment is a row of its own next to the report it corrects. Adding both counts the quarter twice. Keep the newest filing per client, registrant and quarter.
-* `similarity` is 1.0 on rows with no match. Look at `ticker` and `source` first: 1.0 next to `PRIVATE` does not mean a certain match.
+* A blank `spend` is not zero. The filer ticked "less than $5,000" instead of giving an amount. On the 25 half-year forms of 2008 without an amount the box means "less than $10,000". A sum skips blanks without saying so: count them next to the sum.
+* Adding up `spend` can count the same money twice. An organisation that files its own report must include what it paid its lobbying firms, and each firm reports the same fee as income. The [guide](../equity-datasets/lobbying-data.md#how-to-add-up-amounts) shows how to keep one side.
+* An amendment is a row of its own next to the report it replaces. Adding both counts the quarter twice. Drop a report when a later amendment has the same `client_id`, `registrant_id` and `quarter`. Two plain reports for the same quarter are a different case: often the second belongs to the next quarter and carries the wrong label.
+* Filers round amounts of $5,000 or more to the nearest $10,000.
 * Company links use today's names and today's knowledge of who owns whom, also for old filings.
 * Details of the client and the registrant are as they stood when the filing was fetched, not when it was filed.
 * Without `tickers`, a request returns only filings linked to a listed company. Pass `source="private"` for filings with no listed company.
@@ -71,13 +71,13 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
 | `subsidiary` | text | - | Name of the company or subsidiary the client was matched to. The client's own name when there is no match. |
-| `similarity` | float64 | 0 to 1 | How close the client name is to the matched name, from 0 to 1. Filled with 1.0 when there is no match. |
+| `similarity` | float64 | 0 to 1 | How close the client name is to the matched name, from 0 to 1. Blank when no company was matched. |
 | `source` | text | - | Which list the match came from: listed, delisted, foreign, or private when there is no listed company. |
 | `filing_id` | text | - | The LDA service's ID of the filing. One per row. |
 | `client` | text | - | Name of the client the lobbying was done for, as filed. |
 | `client_description` | text | - | What the client does, in the filer's words. |
-| `spend` | float64 | US dollars | Amount reported for the period: the lobbying firm's income from the client or, if none is given, the filer's own lobbying expenses. Set to 5,000 when the filing gives no amount. |
-| `transaction_type` | text | - | What `spend` is. lobbying_income: fees a firm received, also used when the filing names no expense method. direct_lobbying_expense, ngo_lobbying_expense and indirect_lobbying_expense: the filer's own expenses under LDA reporting methods A, B and C. |
+| `spend` | float64 | US dollars | Amount reported for the period: the lobbying firm's income from the client or, if none is given, the filer's own lobbying expenses. Blank when the filer ticked "less than $5,000" instead of giving an amount ("less than $10,000" on the half-year forms of 2008). |
+| `transaction_type` | text | - | What `spend` is. lobbying_income: fees a lobbying firm received from the client; also an own report that ticks the income box, or gives neither an amount nor a method. The other four are an organisation's own expenses: direct_lobbying_expense by the definition of the Lobbying Disclosure Act (method A), ngo_lobbying_expense by the tax rules for charities (method B), indirect_lobbying_expense by the tax rules for lobbying costs a business cannot deduct (method C), lobbying_expense when the report names no method (rare). Methods B and C can include lobbying of states and the public. |
 | `filing_type` | text | - | Type of report as the LDA service labels it, for example an amendment or a termination. |
 | `lobby_description` | list(string) | - | List: what was lobbied on, one text per activity. |
 | `issue_codes` | list(string) | - | List: the issue areas lobbied on, each as code and name. |

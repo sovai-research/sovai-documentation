@@ -54,7 +54,54 @@ import sovai as sov
 df_ticker_lobbying = sov.data("lobbying", tickers=["WFC", "EXPGY"])
 ```
 
-This documentation provides a clear guide on how to access the dataset, and can be easily extended or modified as needed for additional details.
+## How to add up amounts
+
+`spend` is what each report states. A plain sum is wrong in three ways, so take these steps first.
+
+1. **An amendment replaces the earlier report.** Both are in the data.
+2. **A company's own report includes what it paid its lobbying firms.** The firms report the same fees again as their income. Where a company filed its own report for a quarter, count only that.
+3. **A blank means "less than $5,000".** The filer ticked a box instead of giving an amount. It is unknown and small, not zero. Show how many there are and what they could add at most.
+
+```python
+import sovai as sov
+
+df = sov.data("lobbying", tickers=["WFC", "MSFT", "PFE"], start_date="2023-01-01").reset_index()
+
+# 1. Drop a report when a later amendment covers the same client, filer and quarter.
+key = ["client_id", "registrant_id", "quarter"]
+amended = df["date_time"].where(df["filing_type"].str.contains("Amendment"))
+last_amendment = amended.groupby([df[k] for k in key]).transform("max")
+df = df[~(df["date_time"] < last_amendment)]
+
+# 2. Where the company filed its own report, leave out its firms' fees.
+own = df["transaction_type"] != "lobbying_income"
+has_own = own.groupby([df["ticker"], df["quarter"]]).transform("any")
+df = df[own | ~has_own]
+
+# 3. Blanks are unknown amounts below $5,000. Count them, do not call them zero.
+spend = df.groupby(["ticker", "quarter"])["spend"].agg(
+    reported="sum", blanks=lambda x: x.isna().sum())
+spend["at_most"] = spend["reported"] + 5000 * spend["blanks"]
+spend.tail()
+```
+
+`reported` is the sum of the stated amounts, and `at_most` adds $5,000 for every blank. On the listed companies of 2020 and 2021 the three steps turn a plain sum of $3.65 billion into $2.67 billion.
+
+* **It is still an estimate.** Filers round to the nearest $10,000. A subsidiary may file its own report while the parent's firms report for the whole group; step 2 works on `ticker`, so it then leaves out too much.
+* **Private organisations** all have the ticker `PRIVATE`. Use `seid` in place of `ticker` in steps 2 and 3.
+* **The half-year forms of 2008** have no `quarter`, so the steps leave them out. A blank there means "less than $10,000".
+
+#### What the amount stands for
+
+| `transaction_type` | Whose money it is |
+|---|---|
+| `lobbying_income` | Fees a lobbying firm received from the client. Also an own report that ticks the income box, or gives neither an amount nor a method |
+| `direct_lobbying_expense` | The organisation's own expenses, by the definition of the Lobbying Disclosure Act (method A) |
+| `ngo_lobbying_expense` | The organisation's own expenses, by the tax rules for charities (method B) |
+| `indirect_lobbying_expense` | The organisation's own expenses, by the tax rules for lobbying costs that a business cannot deduct (method C) |
+| `lobbying_expense` | The organisation's own expenses, with no method named in the report. Rare |
+
+Methods B and C can include lobbying of states and of the public, so do not compare their amounts one to one with method A. If you join our rows to the LDA service itself: it writes the method letter small until December 2021 and as a capital since January 2022, so compare without regard to case.
 
 ## Columns
 

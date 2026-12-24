@@ -6,6 +6,19 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected amounts: lobbying**
+
+**Live since: date to be filled in on the day of publication**
+
+The reports in [`lobbying`](../realtime-datasets/schema/lobbying.md) are the same. Column names and types stay the same.
+
+* **An amount the filer left blank is now blank.** The form lets a filer tick "less than $5,000" instead of giving an amount. Before, such rows showed 5,000 dollars, which nobody had reported. That was 14.2% of the rows of listed companies and 27.2% of the private ones. Reports that really state $5,000 keep it.
+* **Sums get a little smaller:** $37.63 billion over all rows of listed companies, before $37.86 billion.
+* **Own reports are labelled as expenses in every year.** Before, `transaction_type` called nearly all own reports of 2008 to 2021 `lobbying_income`.
+* **A fifth value in `transaction_type`:** `lobbying_expense`, for the few own reports that name no method.
+* **`similarity` is blank where no company was matched.** Before, it was 1.0, which read as a perfect match.
+* **New in the guide:** [how to add up amounts](../realtime-datasets/equity-datasets/lobbying-data.md#how-to-add-up-amounts) without counting the same money twice.
+
 ### **Corrected history: factor regressions**
 
 **Live since: 2026-12-24**
