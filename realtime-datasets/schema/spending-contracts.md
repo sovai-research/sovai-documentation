@@ -61,6 +61,7 @@ Matched by name and government identifier (UEI), because the source does not car
 * One row per award and fiscal year, in its latest state of that year. For amounts per company or per month use `spending/transactions`, which has every action.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
 * **The newest three months are too low.** The Defense Department signs about 70% of all contract actions and publishes them 90 days late. When a month ends, about 28% of its actions are public; three months later it is 98%. A drop at the end of the data is that delay, not a fall in spending.
+* A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above $5 billion.
 * `recipient_name` and `recipient_parent_name` are the names of today. USAspending writes a new name or a new parent back to a recipient's first award, so an old row can show a name that did not exist yet. `ticker` and `seid` name the company of that day, as far as it is known.
 * Some early rows stand under `PRIVATE` although the business belonged to a listed company, because it is known only under a later owner or name. We do not guess.
 * `source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.

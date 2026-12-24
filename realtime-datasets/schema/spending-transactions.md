@@ -56,6 +56,7 @@ Matched by name and government identifier (UEI), because the source does not car
 
 * **Keep the negative amounts when you add up.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.
 * **The newest three months are too low.** The Defense Department signs about 70% of all contract actions and publishes them 90 days late. When a month ends, about 28% of its actions are public; three months later it is 98%. A drop at the end of the data is that delay, not a fall in spending.
+* A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above $5 billion.
 * **Past totals keep moving.** Agencies correct old actions for years, so the sum of a past year can differ from the one you saved.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
 * `federal_action_obligation` is money committed, not money paid.
