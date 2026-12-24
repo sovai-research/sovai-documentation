@@ -11,7 +11,7 @@ icon: table-columns
 One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months.
 
 {% hint style="danger" %}
-**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
+**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. Real estate aside, the weights did no better than equal weights. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | | |
@@ -64,7 +64,7 @@ None. These are figures for the whole economy or for asset classes, so there is 
 * The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.
 * Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.
 * Weights are the average of six months of scores, so they start in May 1986. The models need ten years of returns to train on, so the scores start in December 1985.
-* **What the weights earned:** 6.38% a year against 6.38% for equal weights, over 486 months from May 1986 to October 2026, before costs. The difference is 0.00 points, with a 95% range of -0.12 to 0.11 (from blocks of 12 months).
+* **What the weights earned:** real estate aside, no better than equal weights. The real-estate series contains house prices, which move slowly and so predict themselves.
 * Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.
 * Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.
 * The method spreads the weights: every asset always gets some weight, and no weight can reach 1.
