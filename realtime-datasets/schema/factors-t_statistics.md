@@ -13,16 +13,16 @@ One row per company and week: each loading in `factors/coefficients` divided by 
 | | |
 |---|---|
 | **Call** | `sov.data("factors/t_statistics")` |
-| **History** | 1998-09-11 to 2026-12-18 |
-| **Rows** | 8,764,882 |
-| **Tickers** | 20,221 |
-| **Companies and organisations (SEIDs)** | 17,435 |
-| **Rows with a SEID** | 98.9% |
+| **History** | 2000-01-07 to 2026-12-18 |
+| **Rows** | 7,482,229 |
+| **Tickers** | 16,844 |
+| **Companies and organisations (SEIDs)** | 15,171 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 

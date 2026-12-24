@@ -14,10 +14,10 @@ icon: wave-square
 | [`factors/comprehensive`](../schema/factors-comprehensive.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
 | [`factors/accounting`](../schema/factors-accounting.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
 | [`factors/alternative`](../schema/factors-alternative.md) | 1998-01-09 to 2026-12-18 | 9,494,556 | 21,089 | 99.9% |
-| [`factors/coefficients`](../schema/factors-coefficients.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
-| [`factors/standard_errors`](../schema/factors-standard_errors.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
-| [`factors/t_statistics`](../schema/factors-t_statistics.md) | 1998-09-11 to 2026-12-18 | 8,764,882 | 20,221 | 98.9% |
-| [`factors/model_metrics`](../schema/factors-model_metrics.md) | 1999-05-14 to 2026-12-18 | 8,079,542 | 18,740 | 98.9% |
+| [`factors/coefficients`](../schema/factors-coefficients.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
+| [`factors/standard_errors`](../schema/factors-standard_errors.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
+| [`factors/t_statistics`](../schema/factors-t_statistics.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
+| [`factors/model_metrics`](../schema/factors-model_metrics.md) | 2000-01-07 to 2026-12-18 | 7,482,229 | 16,844 | 100% |
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
@@ -27,7 +27,7 @@ icon: wave-square
 
 **Frequency.** Weekly rows, refreshed weekly.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 

@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: factor regressions**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-24**
 
 [`factors/coefficients`](../realtime-datasets/schema/factors-coefficients.md), [`factors/standard_errors`](../realtime-datasets/schema/factors-standard_errors.md), [`factors/t_statistics`](../realtime-datasets/schema/factors-t_statistics.md) and [`factors/model_metrics`](../realtime-datasets/schema/factors-model_metrics.md) were built again on the corrected scores. Column names and types stay the same.
 
