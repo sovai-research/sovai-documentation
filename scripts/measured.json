@@ -485,16 +485,19 @@
    "constant_columns": [
     "version"
    ],
-   "empty_columns": [],
+   "empty_columns": [
+    "probability_convolution",
+    "probability_encoder"
+   ],
    "files": 1,
-   "first": "1997-12-31",
+   "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 1840715,
-   "seid_share": 0.9891,
-   "seids": 14122,
-   "tickers": 14464
+   "rows": 1871339,
+   "seid_share": 1.0,
+   "seids": 16840,
+   "tickers": 17058
   },
   "bankruptcy/description": {
    "columns": [
@@ -523,14 +526,14 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1997-12-31",
+   "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 1840715,
-   "seid_share": 0.9891,
-   "seids": 14122,
-   "tickers": 14464
+   "rows": 1871339,
+   "seid_share": 1.0,
+   "seids": 16840,
+   "tickers": 17058
   },
   "bankruptcy/shapleys": {
    "columns": [
@@ -1128,17 +1131,20 @@
     ]
    ],
    "columns_checked_on": "the whole file",
-   "constant_columns": [],
+   "constant_columns": [
+    "sharefactor",
+    "version"
+   ],
    "empty_columns": [],
    "files": 1,
-   "first": "1997-12-31",
+   "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 1856930,
-   "seid_share": 0.9969,
-   "seids": 14232,
-   "tickers": 14705
+   "rows": 1871339,
+   "seid_share": 1.0,
+   "seids": 16840,
+   "tickers": 17058
   },
   "breakout": {
    "columns": [
