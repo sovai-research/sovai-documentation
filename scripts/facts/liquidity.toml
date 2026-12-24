@@ -20,7 +20,7 @@ title = "Price improvement on Cboe exchanges, weekly"
 what = "One row per symbol and week: how much better than the quoted price orders were filled on Cboe's four US equity exchanges, in total and per share."
 date_means = "A Friday, but the week it describes runs from Wednesday to Tuesday and ends three days earlier. The row dated Friday the 18th covers Wednesday the 9th to Tuesday the 15th."
 available = "Cboe publishes each day's file the next evening, so a full week is known on the Wednesday after it ends, two days before `date`. A complete row is safe to use from its `date`."
-revisions = "The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen."
+revisions = "The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The row of 25 December 2026 holds two trading days, 16 and 17 December. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen."
 caveats = [
   "Drop the newest week, or any row dated in the future, unless the full Wednesday-to-Tuesday week has passed.",
   "Weeks with no improved shares have 0 in the totals and nothing in the two per-share columns.",
@@ -48,9 +48,9 @@ title = "Market maker opportunity on Cboe exchanges, weekly"
 what = "One row per symbol and week: Cboe's figures for the liquidity its exchanges missed, exhausted and routed away, with SovAI's ratios on top."
 date_means = "In general a Friday, for the five-trading-day window that ended on the Tuesday before it. Some older rows carry another weekday, and some older weeks hold two rows for a symbol from overlapping windows."
 available = "Cboe publishes a rolling window that ends the previous day, so a window ending on Tuesday is known on Wednesday, two days before `date`."
-revisions = "Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly."
+revisions = "Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly. The newest row (25 December 2026) comes from the window 14 to 18 December, not from the full week 16 to 22 December; the next refresh replaces it."
 caveats = [
-  "Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. The three longest gaps: no rows between 29 March and 3 May 2024, between 24 July and 6 November 2026, and between 6 and 27 November 2026.",
+  "Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. No rows for the four weeks dated 5 to 26 April 2024, for the 14 weeks dated 31 July to 30 October 2026, and for 13 and 20 November 2026. Since 25 November 2026 every window is captured on the day it appears.",
   "The words retail, institutional and algorithmic refer to groups of exchanges chosen by SovAI, not to who placed the orders. The groups overlap.",
   "Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A symbol with no activity on all four exchanges shows 8, not 0.",
   "A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks.",

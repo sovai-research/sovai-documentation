@@ -9,6 +9,10 @@ icon: seal-exclamation
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, leave them out; the tables have no column that marks them. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`bankruptcy`](../schema/bankruptcy.md) | 1998-02-28 to 2026-11-30 | 1,871,339 | 17,058 | 100% |
@@ -68,7 +72,7 @@ We took every month end from January 2001 to December 2020, with outcomes closed
 * **Among companies of the same size** `probability` reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
 * **The worst tenth of each month** holds 65% of the failing company months in the same frame.
 
-**Single months can jump.** Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of rows (1,164 of 1,288,529). One month alone says little; look at several.
+**Single months can jump.** Among companies with both scores, Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of their rows (1,164 of 1,288,529). One month alone says little; look at several.
 
 ## Data Access
 
@@ -226,7 +230,7 @@ df_bankrupt = df_bankrupt.drop(columns=["probability_convolution", "probability_
 
     Perform principal component analysis for dimensionality reduction.
 
-**For more advanced applications, see the tutotrial.**
+**For more advanced applications, see the tutorial.**
 
 ## Columns
 
