@@ -234,6 +234,7 @@ What is new
 * **Unknown stays unknown:** no tool, chart or report turns an empty cell into a number, or leaves a company out, without a warning.
 * **Works again:** `frame.filter(["market_cap > 10b", "debt_ratio < 0.5"])`, `frame.merge_data("market_cap")`, weight optimization on a fresh install, and every chart and report, each run on live data.
 * **pandas 2 and 3**, Python 3.10 to 3.13.
+* **Licence:** the package is proprietary from this version on. The terms are in its `LICENSE` file.
 
 Check your code
 
