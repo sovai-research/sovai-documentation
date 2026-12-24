@@ -33,6 +33,8 @@ Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automati
 
 A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year.
 
+**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, leave them out; the tables have no column that marks them. The results below end in 2020, when they were 1% of the rows.
+
 **Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,123 rows); of 2007 it said 2.8% and 4.5% failed (65,598 rows).
 
 `probability` is the average of two models:
@@ -68,7 +70,7 @@ We took every month end from January 2001 to December 2020, with outcomes closed
 * **Among companies of the same size** `probability` reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
 * **The worst tenth of each month** holds 65% of the failing company months in the same frame.
 
-**Single months can jump.** Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of rows (1,164 of 1,288,529). One month alone says little; look at several.
+**Single months can jump.** Among companies with both scores, Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of their rows (1,164 of 1,288,529). One month alone says little; look at several.
 
 ## Data Access
 
@@ -226,7 +228,7 @@ df_bankrupt = df_bankrupt.drop(columns=["probability_convolution", "probability_
 
     Perform principal component analysis for dimensionality reduction.
 
-**For more advanced applications, see the tutotrial.**
+**For more advanced applications, see the tutorial.**
 
 ## Columns
 
