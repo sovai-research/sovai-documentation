@@ -15,8 +15,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | Name | What it is | History | Rows | SEIDs | Rows with a SEID |
 |---|---|---|--:|--:|--:|
 | [`accounting/weekly`](schema/accounting-weekly.md) | Accounting values, weekly | 1993-12-24 to 2026-12-18 | 9,162,270 | 17,711 | 99.9% |
-| [`allocation/all`](schema/allocation-all.md) | Asset allocation weights, history and forecast | 1959-11-30 to 2034-11-30 | 901 | - | - |
-| [`allocation/returns`](schema/allocation-returns.md) | Asset class return scores, history and forecast | 1959-06-30 to 2034-11-30 | 906 | - | - |
+| [`allocation/all`](schema/allocation-all.md) | Asset allocation weights, history and forecast | 1986-05-31 to 2034-11-30 | 583 | - | - |
+| [`allocation/returns`](schema/allocation-returns.md) | Asset class return scores, history and forecast | 1985-12-31 to 2034-11-30 | 588 | - | - |
 | [`bankruptcy`](schema/bankruptcy.md) | Bankruptcy probability, monthly | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,122 | 98.9% |
 | [`bankruptcy/description`](schema/bankruptcy-description.md) | Bankruptcy training labels, monthly | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,122 | 98.9% |
 | [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1997-12-31 to 2026-11-30 | 1,856,930 | 14,232 | 99.7% |
