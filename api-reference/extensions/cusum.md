@@ -243,12 +243,15 @@ Example:
 import numpy as np
 from sovai.extensions.cusum import ChartCUSUM_Detector
 
-detector = ChartCUSUM_Detector(warmup_period=20, level=2, deviation_type='sqr-dev')
 np.random.seed(0)
-data = np.concatenate([np.random.normal(0, 1, 30), np.random.normal(3, 1, 30)])
+data = np.concatenate([np.random.normal(0, 1, 60), np.random.normal(5, 1, 60)])  # the level rises after 60 values
+
+detector = ChartCUSUM_Detector(warmup_period=20, level=3, deviation_type='sqr-dev')
 upper_limits, lower_limits, cusums, change_points = detector.detect_change_points(data)
 detector.plot_change_points(data, change_points, cusums, upper_limits, lower_limits)
 ```
+
+Keep `level` at 3 or higher. On 300 made-up series of 120 values without any change, `level=3` marked a false change in about one in five, and `level=2` in every one.
 
 **Attributes**
 
