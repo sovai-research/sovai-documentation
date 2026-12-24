@@ -44,6 +44,16 @@ import sovai as sov
 df_movies = sov.data("movies/boxoffice")
 ```
 
+#### Adding up ticket sales
+
+Previews stand in the table twice, once on their own evening and once in the film's first day. Leave the rows with `days_in_release` = 0 out:
+
+```python
+days = df_movies[df_movies["days_in_release"] > 0]
+days.groupby("title")["gross"].sum().nlargest(5)      # by film; add "release_date" for titles used twice
+days.groupby("ticker")["gross"].sum().nlargest(5)     # by owner on the day
+```
+
 <figure><img src="../../.gitbook/assets/box_office_stats_1 (2).png" alt=""><figcaption></figcaption></figure>
 
 Pictures are from 2024 and show the layout, not today's values.
