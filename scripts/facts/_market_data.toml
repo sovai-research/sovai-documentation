@@ -1,4 +1,4 @@
-# Sharadar field names: daily prices, daily valuations and quarterly fundamentals, plus the
+# Market data fields: daily prices, daily valuations and quarterly fundamentals, plus the
 # monthly features built from them (src/pipelines/vertex_bankruptcy/stages/_features.py).
 # Money and share amounts from the income statement and cash flow statement cover one fiscal
 # quarter. Returns, turnover and averages cover the last four quarters. Units describe the field itself, not a SHAP value computed for it.

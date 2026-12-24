@@ -48,7 +48,7 @@ A Friday. The row holds the numbers of the company's newest filing made by that 
 
 ## Source
 
-Quarterly fundamentals of US listed companies (Sharadar), taken from the filings as first reported. SovAI adds 14 derived measures and puts each filing on a weekly grid.
+Quarterly fundamentals of US listed companies from our market data vendor, taken from the filings as first reported. SovAI adds 14 derived measures and puts each filing on a weekly grid.
 
 ## Coverage
 
