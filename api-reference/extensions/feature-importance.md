@@ -1,5 +1,9 @@
 # Feature Importance
 
+{% hint style="danger" %}
+**Gives wrong results in version 0.2.88.** Only the method `shapley` can be used. See [Feature Importance](../../feature-processing/feature-importance.md).
+{% endhint %}
+
 API reference for sovai.extensions.feature\_importance
 
 **Module:** `sovai.extensions.feature_importance`
