@@ -180,7 +180,6 @@ match = "none"
 [[dataset]]
 name = "Asset allocation"
 main = "allocation/all"
-ends_note = " (the last 96 months are forecasts)"
 also = ["allocation/returns"]
 refresh = "monthly"
 match = "none"
@@ -217,7 +216,7 @@ is and when a row is first known. The short version:
   * price breakout
   * institutional flow prediction
 
-  In asset allocation the last 96 months are forecasts.
+  The forecast months of asset allocation are no history at all. They have a table of their own, `allocation/future`.
 """
 
 [[section]]

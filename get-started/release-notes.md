@@ -10,6 +10,16 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Asset rotation: the forecast months have a table of their own**
+
+**Live since: date to be filled in on the day of publication**
+
+* **[`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) end at the last observed month,** 30 November 2026. Before, both ran on to November 2034: the last 96 rows were forecasts, and no column said so. They have 487 and 492 rows now, before 583 and 588. No past month changed.
+* **The forecasts are in `allocation/future` (weights) and `allocation/returns/future` (scores, new).** Both have a column `is_forecast`.
+* **If you call the API without the package, you get the new tables from this day on.**
+* **Package 0.2.88 gets the same answer as before:** both tables with the 96 forecast months at the end, and `allocation/future` is the whole of `allocation/all`.
+* **If you saved one of these tables for a backtest,** drop the rows after the last observed month. They had not happened yet.
+
 ### **Corrected history: box office**
 
 **Live since: 2026-12-24**
