@@ -11,7 +11,7 @@ icon: table-columns
 One row per lobbying report: who paid, which firm did the work, how much, on which issues, before which government bodies and by which lobbyists.
 
 {% hint style="danger" %}
-**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. Before January 2022 every report says `lobbying_income` in `transaction_type`, also where an organisation paid for its own lobbying (156,349 reports). For those years use `performing_own_lobbying`. A corrected file is being prepared.
+**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. A corrected file is being prepared.
 {% endhint %}
 
 | | |
