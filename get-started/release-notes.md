@@ -16,6 +16,19 @@ description: What changed in the data and in the sovai package.
 
 * **`grant_length` in [`patents/grants`](../realtime-datasets/schema/patents-grants.md) is now blank on every grant that is not a design patent,** about 91% of the rows. Before, it showed 20 there, which no document prints. Design patents keep their 14 or 15 years. Nothing else changes.
 
+### **Corrected history: box office**
+
+**Live since: 2026-12-24**
+
+The history of [`movies/boxoffice`](../realtime-datasets/schema/movies-boxoffice.md) was built again. Column names and types stay the same. It still ends on 3 March 2026.
+
+* **No film is left out any more.** The table has 297,895 rows, before 238,362, and `gross` adds up to US$245.9 billion, before US$189.2 billion. Before, a film was dropped when its distributor was not on our list. Walt Disney, Fox Searchlight, DreamWorks, Focus Features and United Artists are back.
+* **Disney in 2019:** US$4.37 billion, before 0.48.
+* **A film stands under the owner of its day.** Before, today's owner was applied to all years, which looks ahead in a backtest. Warner Bros. is now under `TWX1`, `TWX`, `T` and, since 8 April 2022, `WBD`. So `WBD` returns 2,545 rows, before 39,218: that is meant.
+* **Paramount has its own `seid` again.** Before, 28,600 rows carried that of another company. Ask for `SKYD` and `VIAB`; `PSKY` and `PARA` return nothing for now.
+* **Unknown owners stay empty.** 3,228 rows have no `ticker` and no `seid`, so 92.5% of the rows have a SEID, before 99.3%. The rows without an owner were simply missing before.
+* **Accents are back** in the titles of more than 130 films.
+
 ### **Corrected history: earnings surprise**
 
 **Live since: 2026-12-24**
