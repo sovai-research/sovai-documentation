@@ -19,6 +19,24 @@ The reports in [`lobbying`](../realtime-datasets/schema/lobbying.md) are the sam
 * **`similarity` is blank where no company was matched.** Before, it was 1.0, which read as a perfect match.
 * **New in the guide:** [how to add up amounts](../realtime-datasets/equity-datasets/lobbying-data.md#how-to-add-up-amounts) without counting the same money twice.
 
+### **Corrected history: earnings surprise**
+
+**Live since: 2026-12-24**
+
+[`earnings/surprise`](../realtime-datasets/equity-datasets/earnings-surprise.md) was built again. Column names and types stay the same.
+
+* **A row holds only what was public on its Friday.** Before, 93% of the rows held the company's next report, half of them more than 52 days before it was out. In 1.8% of the weeks a later quarter was public already, but our source lacks it.
+* **The newest week is 5 June 2026, no longer 17 July.** The last six weeks held no result, only estimates for reports to come. The source feed has stopped, so no new weeks follow.
+* **`surprise_probability` is blank in every row.** The score was taught on those early rows, and on companies that survived.
+* **`date_pub` is the first day on which a filing shows that results were out.** It differs from the feed's own report day for 11.1% of the reports, by 1 day in the median and by at most 48 days for 95% of them.
+* **Later splits are out of the numbers.** Results above 1,000 dollars a share fell from 8,914 rows to 43, all of them losses.
+* **417,427 rows are new.** 306,769 of them lie before 30 December 2016, where the old table began. The new one begins on 9 January 2015. 655 tickers are new.
+* **289,104 rows up to 5 June 2026 are gone.** 99% of them showed a report that was not out yet. A row now needs a report from the 182 days before that a filing shows was out, and these weeks have none.
+* **128 tickers are gone.** 90 of them are companies that now stand under the ticker they have today, with 23,941 of their 30,368 old rows: `EQR` under `VMRK`, `PLCE` under `PLCEQ`, `ANSS` under `ANSS1`, `GAMB` under `GRSD`. The other 38 are gone for good, because no filing that we count shows their reports, or the source's later copy lacks them: Argenx (`ARGX`, 17 results), Kubient (`KBNT`, 11) and Cyanotech (`CYAN`, 6) among them.
+* **The time before a bankruptcy or merger is gone for a few companies,** such as Denbury, Parker Drilling, Penn Virginia, Midstates and Core Scientific.
+* **In all** there are 2,269,781 rows of 6,474 tickers. Before, there were 2,167,198 rows of 5,947 tickers.
+* **About half of the companies that later failed or were bought are missing.** Before, it was 63% of those that failed and 52% of those bought. Do not test a strategy on this set.
+
 ### **Congressional trading: trades that were dropped as repeats are back**
 
 **Live since: 2026-12-24**
