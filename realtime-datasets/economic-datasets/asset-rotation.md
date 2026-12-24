@@ -10,7 +10,7 @@ icon: rotate
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
+**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. Real estate aside, the weights did no better than equal weights. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -55,7 +55,7 @@ No. The models are trained to explain the return of the month that ends on a row
 
 **The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 is left (-0.03 to 0.14) over the same 491 months. Against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12), over 366 months from May 1996 to October 2026.
 
-**The weights earned what equal weights earned:** 6.38% a year against 6.38%, over 486 months from May 1986 to October 2026, before costs. The difference is 0.00 points (-0.12 to 0.11).
+**Real estate aside, the weights did no better than equal weights.** What they gain with real estate comes from the same slow house prices.
 
 ### What to know before you use it
 
