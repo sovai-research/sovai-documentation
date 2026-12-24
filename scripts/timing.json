@@ -57,9 +57,13 @@
     {
      "newestRow": "2026-11-30",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.",
+   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.",
    "pointInTimeBasis": "tested on the served files"
   },
   "employee-visa": {
@@ -235,7 +239,7 @@
   "government-contracts": {
    "endpoint": "spending/contracts",
    "docs": "realtime-datasets/equity-datasets/government-contracts",
-   "publicationLag": "Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026.",
+   "publicationLag": "About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 22 days old at the last export with new data, on 26 November 2026.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 22,
@@ -248,11 +252,15 @@
     }
    ],
    "sourceDelay": {
-    "from": "contract action",
-    "to": "first reported",
-    "medianDays": 20,
-    "p90Days": 92,
-    "rows": "official archive"
+    "from": "end of the month of the contract action",
+    "to": "public",
+    "shareOfActionsPublic": {
+     "monthEnd": 0.28,
+     "oneMonthLater": 0.3,
+     "twoMonthsLater": 0.32,
+     "threeMonthsLater": 0.98
+    },
+    "rows": "derived from the first-report day of 2.6 million sampled records, fiscal years 2023 to 2025, and the 90-day Defense rule"
    },
    "pointInTime": "Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.",
    "pointInTimeBasis": "tested on the served files"
