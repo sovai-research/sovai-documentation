@@ -90,8 +90,8 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
   whatever number of share classes or foreign listings it has.
 * **Private organisations** get a SEID when they appear in a source with something that identifies them: a government
   identifier (UEI) for contractors, or an exact organisation name together with where it is.
-* **Funds share the SEID of their trust.** All funds of iShares Trust have one SEID: on 18 December 2026 these are 364 tickers in `short/volume`, `IVV`,
-  `AGG` and `IWM` among them. Use the ticker for a single fund, and do not join funds on `seid`.
+* **Most funds of one trust share one SEID.** iShares Trust is the largest case: on 18 December 2026 its SEID stands on 364 tickers in `short/volume`, `IVV`,
+  `AGG` and `IWM` among them. Some newer funds have a SEID of their own. Use the ticker for a single fund, and do not join funds on `seid`.
 * **People do not get one.** Names that look like a person are left empty.
 
 ## How a row is matched
