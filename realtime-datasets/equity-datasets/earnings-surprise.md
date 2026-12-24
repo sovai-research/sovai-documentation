@@ -8,7 +8,7 @@ icon: users-between-lines
 # Earnings Surprise
 
 {% hint style="danger" %}
-**Half of the companies that failed or were bought are missing. Do not test a strategy on this set.** Of the companies that failed later, 48% are in the data, against 67% of similar companies. Of those bought later it is 53%, against 81%.
+**Half of the companies that failed or were bought are missing. Do not test a strategy on this set.** We looked at the last Friday of June in 2017 to 2022. Of the companies that failed within the next three years, 47% are in the data, against 68% of companies of the same size that are still there. Of those bought it is 52%, against 83%.
 {% endhint %}
 
 {% hint style="danger" %}
@@ -48,6 +48,10 @@ One row per company and week, dated on the Friday: the last earnings report that
 import sovai as sov
 df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 ```
+
+* **Ask by ticker, not by SEID.** With package 0.2.88 a call with a SEID returns nothing; the ticker works, and its rows show the `seid`.
+* **Some tickers are left out of a list without a word.** Package 0.2.88 does not know 362 of the 4,283 companies of the newest week, mostly young or renamed ones such as `VMRK`. To get every company, give no tickers but a `start_date`, and filter the table yourself.
+* **Without tickers and without dates** you get the newest week only, 5 June 2026.
 
 ## Data Dictionary
 

@@ -13,11 +13,15 @@ description: What changed in the data and in the sovai package.
 [`earnings/surprise`](../realtime-datasets/equity-datasets/earnings-surprise.md) was built again. Column names and types stay the same.
 
 * **A row holds what was public on its Friday.** Before, 93% of the rows held the company's next report, half of them more than 52 days before it was out.
+* **The newest week is 5 June 2026, no longer 17 July.** The last six weeks held no result, only estimates for reports to come. The source feed has stopped, so no new weeks follow.
 * **`surprise_probability` is blank in every row.** The score was taught on those early rows, and on companies that survived.
 * **`date_pub` is the first day on which a filing shows that results were out.** It differs from the feed's own report day for 11.1% of the reports, by 1 day in the median and by at most 48 days for 95% of them.
 * **Later splits are out of the numbers.** Results above 1,000 dollars a share fell from 8,914 rows to 43, all of them losses.
-* **Other rows:** 2,269,500 rows of 6,473 tickers, from 9 January 2015 to 5 June 2026. Before, there were 2,167,198 rows of 5,947 tickers, from 30 December 2016 to 17 July 2026.
-* **About half of the companies that later failed or were bought are missing,** as before. The page now says so first. Do not test a strategy on this set.
+* **417,146 rows are new.** 306,769 of them lie before 30 December 2016, where the old table began. The new one begins on 9 January 2015. 654 tickers are new.
+* **289,104 rows up to 5 June 2026 are gone.** 99% of them showed a report that was not out yet. A row now needs a report from the 182 days before that a filing shows was out, and these weeks have none.
+* **128 tickers are gone.** At least 81 of them are companies that now stand under the ticker they have today: `EQR` under `VMRK`, `PLCE` under `PLCEQ`, `ANSS` under `ANSS1`. For the other 47 (8,187 rows), such as `KODK`, `ARGX` and `CSRA`, REASON FROM OPS.
+* **In all** there are 2,269,500 rows of 6,473 tickers. Before, there were 2,167,198 rows of 5,947 tickers.
+* **About half of the companies that later failed or were bought are missing.** Before, it was 63% of those that failed and 52% of those bought. Do not test a strategy on this set.
 
 ### **Congressional trading: trades that were dropped as repeats are back**
 
