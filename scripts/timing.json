@@ -37,7 +37,7 @@
      "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.",
+   "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "bankruptcy-predictions": {
@@ -63,7 +63,7 @@
      "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.",
+   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the served files"
   },
   "employee-visa": {
@@ -102,7 +102,7 @@
   "congressional-data": {
    "endpoint": "congress",
    "docs": "realtime-datasets/equity-datasets/congressional-data",
-   "publicationLag": "1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.",
+   "publicationLag": "1 to 6 days after the report was filed (four exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 1,
@@ -120,6 +120,10 @@
     {
      "newestRow": "2026-12-17",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-22",
+     "served": "2026-12-24"
     }
    ],
    "sourceDelay": {
@@ -203,7 +207,7 @@
      "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.",
+   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "financial-ratios": {
@@ -233,7 +237,7 @@
      "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.",
+   "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "government-contracts": {
