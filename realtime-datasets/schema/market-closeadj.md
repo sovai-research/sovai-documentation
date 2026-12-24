@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per stock and trading day with a single value: the closing price adjusted for splits, dividends and spinoffs. It is the `closeadj` column of `market/prices`, for work that needs only total returns.
 
+{% hint style="warning" %}
+**Check `ticker` in what you get back.** For a ticker that package 0.2.88 does not know, this call returns every company instead of an empty table. `XYZ` (Block) is one of them: ask for `SQ`, its former ticker, or read `closeadj` from `market/prices`, where `XYZ` works.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("market/closeadj")` |
