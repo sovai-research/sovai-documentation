@@ -17,14 +17,14 @@ One row per month and one column per asset class: the suggested weight of the do
 | | |
 |---|---|
 | **Call** | `sov.data("allocation/all")` |
-| **History** | 1959-11-30 to 2034-11-30 |
-| **Rows** | 901 |
+| **History** | 1986-05-31 to 2034-11-30 |
+| **Rows** | 583 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 

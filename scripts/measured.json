@@ -383,11 +383,11 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1959-11-30",
+   "first": "1986-05-31",
    "last": "2034-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 901
+   "rows": 583
   },
   "allocation/returns": {
    "columns": [
@@ -420,11 +420,11 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1959-06-30",
+   "first": "1985-12-31",
    "last": "2034-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 906
+   "rows": 588
   },
   "bankruptcy": {
    "columns": [

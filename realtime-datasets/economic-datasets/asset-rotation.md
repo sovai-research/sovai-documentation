@@ -15,8 +15,8 @@ icon: rotate
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`allocation/all`](../schema/allocation-all.md) | 1959-11-30 to 2034-11-30 | 901 | - | - |
-| [`allocation/returns`](../schema/allocation-returns.md) | 1959-06-30 to 2034-11-30 | 906 | - | - |
+| [`allocation/all`](../schema/allocation-all.md) | 1986-05-31 to 2034-11-30 | 583 | - | - |
+| [`allocation/returns`](../schema/allocation-returns.md) | 1985-12-31 to 2034-11-30 | 588 | - | - |
 
 **Publication lag.** 21 to 25 days after the month end (two exports).
 
@@ -24,7 +24,7 @@ icon: rotate
 
 **Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 

@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: asset allocation**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-24**
 
 The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) was made anew. Column names, types and units stay the same.
 
@@ -18,6 +18,7 @@ The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md)
 * **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
 * **The new history shows no forecasting skill** in any of the five asset classes: the weights earned what equal weights earned, 6.38% a year against 6.38%, before costs, over the 486 months to October 2026.
 * **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
+
 ### **Economic indicators: gaps filled from earlier months only**
 
 **Live since: 2026-12-24**

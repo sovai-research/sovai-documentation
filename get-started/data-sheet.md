@@ -42,7 +42,7 @@ Counted in the served files between 2026-12-23 and 2026-12-24.
 | [Box office](../realtime-datasets/schema/movies-boxoffice.md) (`movies/boxoffice`) | 1997-07-01 | 2026-03-03 | 238,362 | 40 | 293 | 99.3% | stopped, the source has published nothing since 2026-03-03 |
 | [Turing risk index](../realtime-datasets/schema/risks.md) (`risks` and 3 more) | 1960-01-01 (each column is blank until it starts; the total starts in 1965) | 2026-12-23 | 24,464 | - | - | - | daily |
 | [US economic indicators](../realtime-datasets/schema/macro-features.md) (`macro/features` and 1 more) | 1959-02-28 | 2026-11-30 | 814 | - | - | - | monthly |
-| [Asset allocation](../realtime-datasets/schema/allocation-all.md) (`allocation/all` and 1 more) | 1959-11-30 | 2034-11-30 (the last 96 months are forecasts) | 901 | - | - | - | monthly |
+| [Asset allocation](../realtime-datasets/schema/allocation-all.md) (`allocation/all` and 1 more) | 1986-05-31 | 2034-11-30 (the last 96 months are forecasts) | 583 | - | - | - | monthly |
 | [Government website traffic](../realtime-datasets/schema/government-traffic-domains.md) (`government/traffic/domains` and 1 more) | 2017-04-25 | 2026-12-20 | 3,518 | - | - | - | daily |
 
 ## Publication lag and point-in-time
