@@ -23,6 +23,19 @@ The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was b
 * **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
 * **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
 
+### **Corrected history: box office**
+
+**Live since: 2026-12-24**
+
+The history of [`movies/boxoffice`](../realtime-datasets/schema/movies-boxoffice.md) was built again. Column names and types stay the same. It still ends on 3 March 2026.
+
+* **No film is left out any more.** The table has 297,895 rows, before 238,362, and `gross` adds up to US$245.9 billion, before US$189.2 billion. Before, a film was dropped when its distributor was not on our list. Walt Disney, Fox Searchlight, DreamWorks, Focus Features and United Artists are back.
+* **Disney in 2019:** US$4.37 billion, before 0.48.
+* **A film stands under the owner of its day.** Before, today's owner was applied to all years, which looks ahead in a backtest. Warner Bros. is now under `TWX1`, `TWX`, `T` and, since 8 April 2022, `WBD`. So `WBD` returns 2,545 rows, before 39,218: that is meant.
+* **Paramount has its own `seid` again.** Before, 28,600 rows carried that of another company. Ask for `SKYD` and `VIAB`; `PSKY` and `PARA` return nothing for now.
+* **Unknown owners stay empty.** 3,228 rows have no `ticker` and no `seid`, so 92.5% of the rows have a SEID, before 99.3%. The rows without an owner were simply missing before.
+* **Accents are back** in the titles of more than 130 films.
+
 ### **Corrected history: earnings surprise**
 
 **Live since: 2026-12-24**
