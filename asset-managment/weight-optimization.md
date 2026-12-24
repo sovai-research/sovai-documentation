@@ -21,7 +21,7 @@ description: >-
 * Daily weight tracking
 
 {% hint style="warning" %}
-**Version 0.2.88 needs an older cvxpy.** A fresh install brings one that does not work with it, and the module fails to load. Install it with `pip install "sovai[full]" "pandas<3" "cvxpy-base<1.7"`. Version 0.3.0 does not need this.
+**Version 0.2.88 needs an older cvxpy.** A fresh install brings one that does not work with it, and the module fails to load. Install it with `pip install "sovai[full]" "pandas<3" "cvxpy-base<1.7"`. Version 0.3.0, which is not released yet, does not need this.
 {% endhint %}
 
 ### Usage
