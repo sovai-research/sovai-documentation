@@ -10,7 +10,7 @@ icon: rotate
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on 491 months, the scores do not predict next month's returns, and the weights earned what equal weights earned. The last 96 rows are forecasts, and no column marks them.
+**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned, over 486 months. The last 96 rows are forecasts, and no column marks them.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -43,7 +43,7 @@ The table has two parts:
 
 ### Does it predict returns?
 
-No. The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. For the month after, the scores show no forecasting skill. Tested from December 1985 to October 2026, this is the rank correlation of the score with the next month's return:
+No. The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. For the month after, the scores show no forecasting skill. This is the rank correlation of the score with the next month's return, over 491 months from December 1985 to October 2026. The 95% ranges here and below come from blocks of 12 months.
 
 | Asset | Rank correlation | 95% range |
 |---|--:|---|
@@ -53,9 +53,9 @@ No. The models are trained to explain the return of the month that ends on a row
 | Commodities | 0.03 | -0.05 to 0.11 |
 | Real estate | 0.19 | 0.09 to 0.30 |
 
-**The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 is left (-0.03 to 0.14), and against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12).
+**The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 is left (-0.03 to 0.14) over the same 491 months. Against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12), over 366 months from May 1996 to October 2026.
 
-**The weights earned what equal weights earned:** 6.38% a year against 6.38%, from May 1986 to October 2026, before costs. The difference is 0.00 points (-0.12 to 0.11).
+**The weights earned what equal weights earned:** 6.38% a year against 6.38%, over 486 months from May 1986 to October 2026, before costs. The difference is 0.00 points (-0.12 to 0.11).
 
 ### What to know before you use it
 

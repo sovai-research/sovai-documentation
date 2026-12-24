@@ -141,7 +141,7 @@ commodities = "fraction (0.01 = 1%)"
 real_estate = "fraction (0.01 = 1%)"
 
 [endpoints."allocation/all"]
-warning = "**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on 491 months, the scores do not predict next month's returns, and the weights earned what equal weights earned. The last 96 rows are forecasts, and no column marks them."
+warning = "**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned, over 486 months. The last 96 rows are forecasts, and no column marks them."
 title = "Asset allocation weights, history and forecast"
 what = "One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months."
 date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
@@ -152,7 +152,7 @@ caveats = [
   "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.",
   "Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.",
   "Weights are the average of six months of scores, so they start in May 1986. The models need ten years of returns to train on, so the scores start in December 1985.",
-  "**What the weights earned:** 6.38% a year against 6.38% for equal weights, May 1986 to October 2026, before costs. The difference is 0.00 points, with a 95% range of -0.12 to 0.11.",
+  "**What the weights earned:** 6.38% a year against 6.38% for equal weights, over 486 months from May 1986 to October 2026, before costs. The difference is 0.00 points, with a 95% range of -0.12 to 0.11 (from blocks of 12 months).",
   "Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.",
   "Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.",
   "The method spreads the weights: every asset always gets some weight, and no weight can reach 1.",
@@ -180,7 +180,7 @@ bonds = "fraction of the portfolio"
 equities = "fraction of the portfolio"
 
 [endpoints."allocation/returns"]
-warning = "**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on 491 months, the scores do not predict next month's returns, and the weights earned what equal weights earned. The last 96 rows are forecasts, and no column marks them."
+warning = "**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned, over 486 months. The last 96 rows are forecasts, and no column marks them."
 title = "Asset class return scores, history and forecast"
 what = "One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models, trained on earlier months only and fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns."
 date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
@@ -191,8 +191,8 @@ caveats = [
   "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.",
   "Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.",
   "The scores start in December 1985, because the models need ten years of returns to train on.",
-  "**What the test shows,** December 1985 to October 2026, as the rank correlation of a score with the next month's return and its 95% range: bonds 0.02 (-0.06 to 0.10), equities 0.02 (-0.05 to 0.10), dollar 0.02 (-0.08 to 0.11), commodities 0.03 (-0.05 to 0.11), real estate 0.19 (0.09 to 0.30).",
-  "**The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 (-0.03 to 0.14) is left, and against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12).",
+  "**What the test shows,** over 491 months from December 1985 to October 2026, as the rank correlation of a score with the next month's return and its 95% range (from blocks of 12 months): bonds 0.02 (-0.06 to 0.10), equities 0.02 (-0.05 to 0.10), dollar 0.02 (-0.08 to 0.11), commodities 0.03 (-0.05 to 0.11), real estate 0.19 (0.09 to 0.30).",
+  "**The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 (-0.03 to 0.14) is left over the same 491 months. Against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12), over 366 months from May 1996 to October 2026.",
   "Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.",
   "Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.",
   "`real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.",
