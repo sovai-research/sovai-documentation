@@ -3,11 +3,14 @@ source = "A public daily box office chart, joined to a hand-kept table that link
 date_means = "The day of the box office chart: the day the tickets were sold."
 available = "Not before the day after `date`, because the figures cover the full day. The table does not record when each chart was published."
 revisions = "The film figures are stored as first collected and are not updated. The link from distributor to ticker and `seid` can change, and a change applies to all past rows."
-frequency = "Daily rows. Not currently updated: the source has published nothing since 2026-03-03."
-coverage = "Films on the daily chart whose distributor is in the distributor table. Films from other distributors are left out. Parent companies can be listed outside the United States or be private."
-seid = "Attached from the ticker. Empty for private distributors and for tickers that could not be placed."
+frequency = "Daily rows. Not currently updated: our collection of the chart ended on 2026-03-03."
+coverage = "Films on the daily chart whose distributor is in the distributor table. Films from other distributors are left out: 59,533 of the chart's 297,895 rows, with Walt Disney, Fox Searchlight, DreamWorks, Focus Features and United Artists among them. Parent companies can be listed outside the United States or be private."
+seid = "Attached from the ticker as it is held today, so a symbol that was used again names the wrong company, `PARA` above all. 96.7% of the `Private` rows have one too, of 254 different organisations. With package 0.2.88 a call by SEID returns nothing for this dataset."
 caveats = [
-  "Today's owner is applied to all history. A film is linked to the company that owns its distributor now, not on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.",
+  "**Do not add the table up as the whole box office.** The share of the chart that is served runs from 60% (2019) to 84% a year.",
+  "**One company can stand under several tickers.** Sony is under `SONY`, `SNE` and `6758`. Some tickers are old symbols, such as `LGF.A`, `RGC`, `RLJE` and `CIDM`.",
+  "**Titles are those of the chart.** Long ones are cut after about 25 characters, and 134 titles hold broken characters where an accent stood.",
+  "A later owner is applied to all history. A film is linked to the company that stands beside its distributor in our list, not to the owner on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.",
   "`release_date` is one day too early for most films, because it is calculated as `date` minus `days_in_release` and the first day counts as day 1.",
   "Missing numbers are stored as 0. A 0 in `percent_yd` or `percent_lw` can mean no change or not reported.",
   "Tickers follow the home exchange, so some are not US symbols (for example a number for a Tokyo listing).",

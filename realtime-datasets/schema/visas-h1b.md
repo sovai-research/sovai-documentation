@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per labor condition application: which employer wants to hire a foreign worker, for which job, where, at what pay, and how the Department of Labor decided. It shows where companies plan to hire skilled staff and what they offer.
 
+{% hint style="danger" %}
+**Do not use `predicted_pay` and `wage_potential_increase` on rows where `wage_rate_of_pay_to` is 0.** There the employer gave no upper end, and both columns count it as zero: `predicted_pay` is half the pay offered and `wage_potential_increase` is minus the whole pay. That is so on 1,456,318 rows, 15% of all: 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. Use `wage_rate_of_pay_from` there. A corrected file is prepared.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("visas/h1b")` |
@@ -80,10 +84,10 @@ Matched by name, because the files carry no company ID. The employer name is cle
 | `similarity` | float64 | 0 to 1 | How close the employer name is to the matched name, from 0 to 1. Blank on `PRIVATE` rows, where no company was matched. |
 | `source` | text | - | Which list the match came from: listed, delisted, foreign, or private when there is no listed company. |
 | `case_number` | text | - | The department's number for the application. One per row. |
-| `case_status` | text | - | Latest status of the case, in lower case: certified, denied, withdrawn or certified-withdrawn (certified first, withdrawn later). |
+| `case_status` | text | - | Latest status of the case, in lower case: certified, denied, withdrawn or certified-withdrawn (certified first, withdrawn later). 16 rows hold a rarer status, such as rejected. |
 | `date` | datetime | - | Day the department received the application. Not public on that day. |
 | `decision_date` | datetime | - | Day the department decided the case. Not public on that day. |
-| `visa_class` | text | - | Visa the worker would hold, in lower case: H-1B, H-1B1 Chile, H-1B1 Singapore or E-3 Australian. |
+| `visa_class` | text | - | Visa the worker would hold, in lower case: H-1B, H-1B1 Chile, H-1B1 Singapore or E-3 Australian. Six rows hold the unanswered form text `select visa classification`. |
 | `begin_date` | datetime | - | First day of the employment asked for. |
 | `end_date` | datetime | - | Last day of the employment asked for. |
 | `employer_address1` | text | - | Street address of the employer. |

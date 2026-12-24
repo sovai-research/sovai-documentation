@@ -1,13 +1,17 @@
 ---
 description: >-
-  A dataset with daily updated predictions of price breaking upwards for US
-  Equities.
+  A daily score from past prices for whether a US share will be higher in 56
+  trading days.
 icon: chart-line-up
 ---
 
 # Price Breakout
 
 <!-- BEGIN GENERATED: FACTS -->
+
+{% hint style="danger" %}
+**Do not test a strategy on this history.** The scores up to 7 April 2026 come from models that were taught on the same history. And companies that stopped trading later are mostly missing: of 6,101 common stocks that traded in the first week of July 2023 with enough price history, 1,144 (19%) have no row, and they have nearly all stopped trading since.
+{% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
@@ -88,7 +92,7 @@ sov.plot("breakout", chart_type="predictions", df=df_msft)
 
 ### Prediction Accuracy
 
-Compare the scores with what happened. Leave out the newest 56 trading days first, because their outcome is not known yet, and remember that the older history is in-sample:
+Compare the scores with what happened. Leave out the last 56 rows of the company first, because their outcome is not known yet, and remember that the older history is in-sample. Run it in a notebook: in a plain script it starts a small web server and waits until you stop it.
 
 ```python
 sov.plot("breakout", chart_type="accuracy", df=df_msft)
@@ -106,22 +110,5 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Case
 
-• Portfolio optimization:
-
-* Identify potential new additions to diversified stock portfolios
-* Rebalance existing holdings based on breakout predictions
-
-• Risk management:
-
-* Use confidence intervals and standard deviations to assess potential downside risk
-* Implement more precise hedging strategies based on predicted price movements
-
-• Sector and market analysis:
-
-* Identify trends across industry sectors or the broader market
-* Compare breakout potentials across different stock categories (e.g., large-cap vs. small-cap)
-
-• Market timing:
-
-* Use aggregate predictions across multiple stocks to gauge overall market sentiment
-* Time entry and exit points for broader market positions
+* **Describe, don't predict:** the score sums up a share's own price history in one number. It is not offered as a forecast, and it is no basis for hedging or for timing the market.
+* **Compare models:** `standard_deviation` shows for which shares the eight models disagree most.
