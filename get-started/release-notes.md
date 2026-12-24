@@ -23,7 +23,7 @@ The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was b
   * 290,740 are of shares with less than about two years of daily prices on that day. The score needs that much, so a share gets its first row after about two years of trading.
   * 117,755 stand under the company's present symbol now.
   * 65,396 are of warrants, rights, units, preferred shares and notes. These are no longer scored.
-  * The other 3,023 are mostly days for which we hold no price.
+  * The other 3,023 are mostly days that our price file lacks.
 * **These companies and funds have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its notes), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), GAMCO Global Gold, Natural Resources & Income Trust (`GGN-PB`, 208), Northwest Biotherapeutics (`NWBO`, 201), Trailblazer Merger I (`TBMC`, 143), Spring Valley Acquisition II (`SVII`, 133), Haymaker Acquisition 4 (`HYAC`, 97), Ellsworth Growth & Income Fund (`ECF-PA`, 90), CN Healthy Food Tech (`UCFI`, 79), Legato Merger III (`LEGT`, 38) and Distoken Acquisition (`DIST`, 20).
 * **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
 * **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
