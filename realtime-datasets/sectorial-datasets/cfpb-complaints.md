@@ -10,7 +10,7 @@ icon: star-sharp-half-stroke
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="warning" %}
-**The scores jump on 24 April 2017 and on 25 August 2023, and some large banks stand in the table of unlisted companies.** On these two days the CFPB changed its list of products and issues. The average `culpability_score` of TransUnion falls from 0.97 to 0.46 at the first and from 0.42 to 0.07 at the second (28 days before and after). `grievance_score` and `total_risk_rating` move too. The jumps come from the new list, not from the companies. Compare companies on the same day, not one company across these days. Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right.
+**Some large banks stand in the table of unlisted companies.** Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
