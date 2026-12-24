@@ -82,5 +82,5 @@ This advanced usage allows for specifying the amount of variance to be explained
 
 ### Performance Considerations
 
-* PCA and truncated SVD take a second or less. UMAP is the slowest: about 8 seconds for 7,500 rows on four cores.
+* PCA and truncated SVD take a second or less. UMAP is the slowest: about 8 seconds for 7,500 rows on four cores. On a busy machine the example above can take a few minutes (we saw 191 seconds).
 * Consider using a smaller number of components or a subset of your data if performance is a concern.

@@ -59,7 +59,7 @@ Every dataset with a `seid` column can be read by SEID. In contracts, lobbying, 
 apple = sov.data("spending/contracts", seids="SEID_EQK57WHPFGCCX3", start_date="2023-01-01")
 ```
 
-You get every row about that organisation, whatever ticker the row is filed under. An ID that is not known gives an empty table and a warning. In 0.2.88 only those four tables can be read this way, with `by="seid"`.
+You get every row that carries this ID, whatever ticker the row is filed under. One case to know is company news: rows up to 18 June 2026 got their ID from the ticker, and `FB` belongs to a fund now, so 3,422 of the 3,607 rows of Meta in `news/daily` carry the fund's ID. Ask for `META` there, which gives all of them (checked on 24 December 2026). An ID that is not known gives an empty table and a warning. In 0.2.88 only those four tables can be read this way, with `by="seid"`.
 
 ## Look one up
 
@@ -123,7 +123,7 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 |---|---|
 | the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views` |
 | the one of the day: ask for `SQ` before the change and `XYZ` after it | `liquidity/price_improvement`, `liquidity/market_opportunity` |
-| an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns) |
+| an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns). The ID on these older rows can be that of a later holder of the ticker |
 | the one of the studio's owner on that day: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023 | `movies/boxoffice` |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
 
