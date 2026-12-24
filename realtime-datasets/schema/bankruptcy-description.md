@@ -13,16 +13,16 @@ One row per company and month with the label the models learn from: whether the 
 | | |
 |---|---|
 | **Call** | `sov.data("bankruptcy/description")` |
-| **History** | 1997-12-31 to 2026-11-30 |
-| **Rows** | 1,840,715 |
-| **Tickers** | 14,464 |
-| **Companies and organisations (SEIDs)** | 14,122 |
-| **Rows with a SEID** | 98.9% |
+| **History** | 1998-02-28 to 2026-11-30 |
+| **Rows** | 1,871,339 |
+| **Tickers** | 17,058 |
+| **Companies and organisations (SEIDs)** | 16,840 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows, refreshed once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 

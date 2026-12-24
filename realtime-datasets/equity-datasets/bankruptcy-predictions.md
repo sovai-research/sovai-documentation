@@ -11,9 +11,9 @@ icon: seal-exclamation
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`bankruptcy`](../schema/bankruptcy.md) | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,464 | 98.9% |
-| [`bankruptcy/shapleys`](../schema/bankruptcy-shapleys.md) | 1997-12-31 to 2026-11-30 | 1,856,930 | 14,705 | 99.7% |
-| [`bankruptcy/description`](../schema/bankruptcy-description.md) | 1997-12-31 to 2026-11-30 | 1,840,715 | 14,464 | 98.9% |
+| [`bankruptcy`](../schema/bankruptcy.md) | 1998-02-28 to 2026-11-30 | 1,871,339 | 17,058 | 100% |
+| [`bankruptcy/shapleys`](../schema/bankruptcy-shapleys.md) | 1998-02-28 to 2026-11-30 | 1,871,339 | 17,058 | 100% |
+| [`bankruptcy/description`](../schema/bankruptcy-description.md) | 1998-02-28 to 2026-11-30 | 1,871,339 | 17,058 | 100% |
 
 **Publication lag.** 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.
 
@@ -23,7 +23,7 @@ icon: seal-exclamation
 
 **Frequency.** Monthly rows, refreshed once a month.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -193,6 +193,7 @@ Leverage advanced computational tools for deeper analysis. Every SovAI DataFrame
 ```python
 import sovai as sov
 df_bankrupt = sov.data("bankruptcy", start_date="2020-01-01", tickers=["MSFT", "TSLA", "META", "AAPL", "NVDA"])
+df_bankrupt = df_bankrupt.drop(columns=["probability_convolution", "probability_encoder"])  # always empty
 ```
 
 *   **Distance Matrix:**

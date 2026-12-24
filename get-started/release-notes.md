@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: bankruptcy**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-24**
 
 The whole history of [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md), [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md) and [`bankruptcy/description`](../realtime-datasets/schema/bankruptcy-description.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
 
