@@ -9,6 +9,14 @@ description: >-
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Neutralize Features Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Feature%20Neutralization.ipynb)
 
+{% hint style="danger" %}
+**Know this before you use version 0.2.88.**
+
+* `orthogonalize_features()` gives every column the same tiny spread, so all figures come out close to zero, and `method="qr"` turns some columns upside down. Version 0.3.0 repairs this and is not released yet.
+* `neutralize_features()` with `pca` or `svd` keeps one single series: every column of the answer follows it.
+* Both stop at a blank figure, except `gram_schmidt`.
+{% endhint %}
+
 ## Feature Neutralization
 
 All these methods return the same number of columns as the input DataFrame. They transform the data while maintaining the original dimensionality, which is crucial for many financial applications where each feature represents a specific economic or financial metric.
@@ -18,23 +26,20 @@ All these methods return the same number of columns as the input DataFrame. They
 
 #### Data Loading and Preparation
 
-First, we load the necessary library and authenticate. Then we load the accounting data for mega-cap stocks from 2018 onwards.
+The example uses six columns of the largest companies, without the weeks that have a gap.
 
 ```python
 import sovai as sov
 
 sov.token_auth(token="your_token_here")
 
-# Load weekly accounting data
-df_accounting = sov.data("accounting/weekly")
-
-# Select mega-cap stocks from 2018 onwards
-df_mega = df_accounting.select_stocks("mega").date_range("2018-01-01")
+columns = ["total_revenue", "total_assets", "total_debt", "net_income", "ebit", "operating_cash_flow"]
+df_mega = sov.data("accounting/weekly", columns=columns, start_date="2018-01-01").select_stocks("mega").dropna()
 ```
 
 #### Orthogonalization
 
-Orthogonalization transforms a set of features into a new set of uncorrelated (perpendicular) features while preserving the original information content. We demonstrate two methods: Gram-Schmidt and QR decomposition.
+Orthogonalization transforms a set of features into a new set of uncorrelated (perpendicular) features. We demonstrate two methods: Gram-Schmidt and QR decomposition.
 
 1. Gram-Schmidt method:
 
@@ -54,7 +59,7 @@ df_orthogonalized_qr = df_mega.orthogonalize_features(method='qr')
 
 #### Neutralization
 
-Neutralization reduces the influence of common factors across features, typically by removing one or more principal components, leaving only the unique aspects of each feature. We demonstrate three methods: PCA, SVD, and Iterative Regression.
+Neutralization reduces the influence of common factors across features, typically by removing one or more principal components, leaving only the unique aspects of each feature. We demonstrate two methods: PCA and SVD.
 
 1. PCA method:
 
