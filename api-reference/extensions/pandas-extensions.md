@@ -1,5 +1,21 @@
 # Pandas Extensions
 
+{% hint style="danger" %}
+**These methods give wrong or misleading results in version 0.2.88.** Version 0.3.0 repairs them and is not released yet.
+
+* `importance()`, `select_features()`, `feature_importance()`: see [Feature Importance](../../feature-processing/feature-importance.md).
+* `orthogonalize_features()`: see [Neutralize Features](../../feature-processing/neutralize-features.md).
+* `weight_optimization()`: see [Weight Optimization](../../asset-managment/weight-optimization.md).
+* `signal_evaluator()`: see [Signal Evaluation](../../asset-managment/signal-evaluation.md).
+* `change_point()`, `regime_change()`, `pca_regime_change()`: they read later dates. See [Time Segmentation](../../time-series/time-segmentation.md).
+* `anomalies("global")`: see [Anomaly Detection](../../pattern-recognition/anomaly-detection.md).
+* `distance(orient="time-series")` with some metrics: see [Pairwise Distance](../../pattern-recognition/pairwise-distance.md).
+* `fractional_difference()`: gives the oldest value the weight that belongs to the newest.
+* `percentile()`: turns a blank figure into 0.5. `percentile(on="ticker")` and `Reactive_Trend` in `time_decomposition()` read later dates.
+* `calculate_returns(log=True)`: gives plain returns.
+* `cointegration()`: is no test for cointegration.
+{% endhint %}
+
 API reference for sovai.extensions.pandas\_extensions
 
 **Module:** `sovai.extensions.pandas_extensions`
