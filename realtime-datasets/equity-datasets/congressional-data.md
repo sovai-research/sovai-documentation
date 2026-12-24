@@ -48,7 +48,7 @@ Pictures are from 2024 and show the layout, not today's values.
 
 #### Leave out the filings on paper
 
-Nearly half of the rows come from filings that were handed in on paper and scanned, almost all of Ro Khanna and Michael McCaul. The ticker on such a row is read by machine and was wrong in 4.5% of the rows we checked. The company behind `seid` was wrong in 1.0%, so join on `seid`. This line leaves the scans out:
+Nearly half of the rows come from filings that were handed in on paper and scanned, almost all of Ro Khanna and Michael McCaul. The ticker on such a row is read by machine and was wrong in 4.5% of the rows we checked. The company behind `seid` was wrong in 1.0%, so join on `seid`. Michael McCaul's filings are the most affected, often with a bond or a fund under a company's `seid`. We are correcting them. This line leaves the scans out:
 
 ```python
 text_only = df_congress[~((df_congress["house"] == "Representatives") & df_congress["TickerType"].isna())]
