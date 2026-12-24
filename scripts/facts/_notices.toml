@@ -15,9 +15,19 @@ text = "**Do not compare counts or averages across 19 June 2026.** Another sourc
 [[notice]] # delete when the spending history has been rebuilt with every transaction
 id = "spending-incomplete"
 endpoints = '^spending/'
-text = "**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. The months from May to September 2024 hold only 11% to 43% of the usual number of actions, September 2025 holds 47%, and September and October 2026 hold 41% and 28%. The newest action is from 4 November 2026. Do not add up amounts as total spending."
+text = "**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report, and a single month without other gaps 12% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending."
 
 [[notice]] # delete when wikipedia has been rebuilt with the pages of companies that no longer trade, each under its own SEID
 id = "wikipedia-gone-companies"
 endpoints = '^wikipedia/'
 text = "**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table."
+
+[[notice]] # delete when the box office source delivers again and the data has been refreshed
+id = "boxoffice-ends"
+endpoints = '^movies/'
+text = "**Ends on 3 March 2026.** The source has published nothing since. Use this dataset as history only."
+
+[[notice]] # delete when a served column marks these companies, or they are out of the ranking
+id = "bankruptcy-spacs"
+endpoints = '^bankruptcy(/|$)'
+text = "**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, leave them out; the tables have no column that marks them. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them."

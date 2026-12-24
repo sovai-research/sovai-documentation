@@ -18,7 +18,7 @@ One row per symbol and week: Cboe's figures for the liquidity its exchanges miss
 | **Tickers** | 16,575 |
 | **Companies and organisations (SEIDs)** | 8,628 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-25, fresh when checked on 2026-12-21 |
+| **Data through** | the week dated 2026-12-25, as it stood on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
@@ -38,7 +38,7 @@ In general a Friday, for the five-trading-day window that ended on the Tuesday b
 
 **When a row is known.** Cboe publishes a rolling window that ends the previous day, so a window ending on Tuesday is known on Wednesday, two days before `date`.
 
-**Can history change?** Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly.
+**Can history change?** Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly. The newest row (25 December 2026) comes from the window 14 to 18 December, not from the full week 16 to 22 December; the next refresh replaces it.
 
 ## Source
 
@@ -54,7 +54,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. The three longest gaps are 105, 35 and 21 days.
+* Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. No rows for the four weeks dated 5 to 26 April 2024, for the 14 weeks dated 31 July to 30 October 2026, and for 13 and 20 November 2026. Since 25 November 2026 every window is captured on the day it appears.
 * The words retail, institutional and algorithmic refer to groups of exchanges chosen by SovAI, not to who placed the orders. The groups overlap.
 * Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A symbol with no activity on all four exchanges shows 8, not 0.
 * A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks.
