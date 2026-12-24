@@ -48,7 +48,7 @@ Trading day. The scores on a row use prices and volume up to and including that 
 
 ## Source
 
-Daily prices, share volume, splits and dividends of US listed companies (Sharadar). SovAI scores them with eight sets of its own LightGBM models, fitted anew for every quarter.
+Daily prices, share volume, splits and dividends of US listed companies from our market data vendor. SovAI scores them with eight sets of its own LightGBM models, fitted anew for every quarter.
 
 ## Coverage
 

@@ -1,4 +1,4 @@
-source = "Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by Sharadar), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns."
+source = "Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by our market data vendor), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns."
 date_means = "The calendar quarter end that the holdings describe. It is not the filing date."
 available = "About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served."
 revisions = "Yes, all of it, on every run. Late and amended filings change past quarters, and all ranks, gap filling and factor scores are recomputed over the full history."

@@ -1,5 +1,5 @@
 title = "Price breakout scores, daily"
-source = "Daily prices, share volume, splits and dividends of US listed companies (Sharadar). SovAI scores them with eight sets of its own LightGBM models, fitted anew for every quarter."
+source = "Daily prices, share volume, splits and dividends of US listed companies from our market data vendor. SovAI scores them with eight sets of its own LightGBM models, fitted anew for every quarter."
 date_means = "Trading day. The scores on a row use prices and volume up to and including that day's close."
 available = "The scores can be calculated after the close on `date`. `target` and `future_returns` are outcomes: they are known only 56 trading days later and must never be used as inputs."
 revisions = "Hardly. The models of a quarter are stored and never fitted again, so a refresh repeats the old scores and adds days. A price that the vendor corrects later can still move the scores of that company. The outcomes are filled in 56 trading days after the row."
