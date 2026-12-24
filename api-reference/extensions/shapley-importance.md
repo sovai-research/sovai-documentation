@@ -25,7 +25,12 @@ def simulation_task(df, i, clustering_method, kmeans_random_state, lgbm_random_s
 ### `run_simulations_frame()`
 
 ```python
-def run_simulations_frame(df, num_simulations = 4, clustering_method = 'KMEANS')
+def run_simulations_frame(
+    df,
+    num_simulations = 4,
+    clustering_method = 'KMEANS',
+    n_jobs = None,
+)
 ```
 
 ***

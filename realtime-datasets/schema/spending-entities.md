@@ -52,7 +52,7 @@ Matched by name and government identifier (UEI), because the source does not car
 
 ## Before you use it
 
-* Pass tickers only, no dates. The table has no `date` column, and with package 0.2.88 a request with a date returns nothing.
+* Pass tickers only, no dates. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.
 * A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.
 * The link is today's. It does not say when the company bought the recipient.
 * `similarity` says nothing on `PRIVATE` rows. It is 1.0 there, or the value of a name comparison.
