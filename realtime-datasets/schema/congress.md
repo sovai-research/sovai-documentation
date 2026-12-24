@@ -46,7 +46,7 @@ The report date: the day the member's disclosure was filed. The day of the trade
 
 ## Source
 
-Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, drops exact repeats and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset.
+Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, counts a trade that is in both once, and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset.
 
 ## Coverage
 
@@ -62,7 +62,9 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 * `transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.
 * `house` is the member's current chamber. Trades a senator made while still in the House are labelled Senate.
 * `amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.
-* Two identical trades by one member on one day, with every column equal, are kept as one row.
+* **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
+* A trade that a member reports again in an amended filing stands twice, under two filing days. We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
+* House filings on paper are read from scans by the source. Some trade dates and tickers are misread.
 * The source has a history feed and a feed of new filings. A trade that is in both is served once.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.
 * `days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.

@@ -6,6 +6,14 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Congressional trading: trades that were dropped as repeats are back**
+
+**Live since: date to be filled in on the day of publication**
+
+* **13,472 trades are back in [`congress`](../realtime-datasets/schema/congress.md)** that had been dropped as repeats, for filings from January 2014 on. They are one member's equal trades in several accounts.
+* **Counts and sums per member or company go up,** most for Michael McCaul (7,928 more rows) and Ro Khanna (2,087 more).
+* **Do not drop equal rows yourself.** The source does not say which account a trade belongs to, so separate trades can look the same.
+
 ### **Corrected history: asset allocation**
 
 **Live since: 2026-12-24**
