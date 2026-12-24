@@ -8,7 +8,7 @@ icon: users-between-lines
 # Earnings Surprise
 
 {% hint style="danger" %}
-**About half of the companies that later failed or were bought are missing. Do not test a strategy on this set.** Three years before, 48% of those that failed are in the data against 67% of similar companies that are still there, and 53% against 81% for those that were bought.
+**Half of the companies that later failed or were bought are missing, because the vendor's feed lacks them. Do not test a strategy on this set.** Three years before the event, 48% of the companies that failed are here, against 67% of similar companies that are still listed. For companies that were bought it is 53% against 81%.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -16,7 +16,7 @@ icon: users-between-lines
 {% endhint %}
 
 {% hint style="info" %}
-2,271,364 rows of 6,483 companies, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
+2,269,961 rows of 6,477 companies, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
@@ -25,9 +25,9 @@ icon: users-between-lines
 
 One row per company and week, dated on the Friday: the last earnings report that was public by then, with the result, the estimate and the difference between them.
 
-* **When a report enters.** The feed gives no hour, so a report enters on the next trading day. A row holds the last report that was public before that week's last trading day, so `date_pub` is always before `date`.
+* **When a report enters.** The feed gives no hour, so a report enters on the next trading day. A row holds the last report that was public before that week's last trading day, so `date_pub`, the day of that filing, is always before `date`.
 * **How long it stays.** A report counts for at most 182 days.
-* **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,444 reports of 1,172 companies have no such filing and are left out.
+* **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,493 reports of 1,191 companies have no such filing and are left out.
 
 ## Data Access
 
@@ -42,7 +42,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 |---|---|---|
 | `ticker` | text | The company's ticker today. |
 | `date` | datetime | Friday that ends the week. |
-| `surprise_probability` | float64 | Blank in every row. The score is no longer calculated: it was taught on rows that looked ahead and on companies that survived. |
+| `surprise_probability` | float64 | Blank in every row. The score is no longer calculated, because a model taught on this feed learns from the companies that survived. |
 | `eps_surprise` | float64 | Result less estimate, in dollars per share of that Friday. |
 | `actual_earning_result` | float64 | Earnings per share in the last public report, in dollars per share of that Friday. |
 | `estimated_earning` | float64 | The vendor's estimate for that report, in dollars per share of that Friday. See below. |
@@ -51,8 +51,9 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 
 ## Before you use it
 
-* **The estimate is not the one of that day.** It is the vendor's figure in the first copy we kept. Of 135,162 past estimates, 608 changed between April and July 2026.
-* **Blanks.** The result is blank on 1.05% of the rows, the estimate on 1.44% and the surprise on 1.51%. A blank result belongs nine times in ten to a company that split its shares later, so do not use the blank as a signal.
+* **The estimate is not always the one of that day.** It is the vendor's figure as we first copied it. For reports before April 2026 that is not the estimate of the day. Of 135,162 past estimates, 608 changed between April and July 2026.
+* **Blanks.** The result is blank on 1.11% of the rows, the estimate on 1.49% and the surprise on 1.56%. A blank result belongs nine times in ten to a company that split its shares later, so do not use the blank as a signal.
+* **Later splits are used for one thing only:** to tell in which share an old number is counted. Built again with nothing later than 21 December 2018, 24 June 2022 or 14 November 2025, the surprise differs on 0.27%, 0.13% and 0.001% of the rows.
 * **A surprise of exactly 0 is real.** The estimate was met to the cent on 6.1% of the rows.
 
 ## Use Cases

@@ -33,7 +33,7 @@ def filter(
 ) -> CustomDataFrame
 ```
 
-Keep the companies whose newest figures meet every condition. This works from version 0.3.0; in 0.2.88 the file behind it is no longer available.
+Keep the companies whose newest figures meet every condition. This works from version 0.3.0, which is not released yet; in 0.2.88 the file behind it is no longer available.
 
 ```python
 # New in 0.3.0
@@ -59,7 +59,7 @@ large_low_debt = breakout.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 def merge_data(self, column: str) -> CustomDataFrame
 ```
 
-Add one column: each company's newest figure from `accounting/weekly` or `ratios/normal`, for example `"market_cap"`. This works from version 0.3.0; in 0.2.88
+Add one column: each company's newest figure from `accounting/weekly` or `ratios/normal`, for example `"market_cap"`. This works from version 0.3.0, which is not released yet; in 0.2.88
 the file behind it is no longer available. The figure is today's, so do not use it to select companies in a backtest.
 
 ***

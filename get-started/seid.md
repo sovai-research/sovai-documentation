@@ -62,8 +62,8 @@ A ticker works there too and is turned into its SEID. An ID that is not known re
 
 ## Look one up
 
-Version 0.3.0 turns any identifier into a SEID, reads every dataset that has a `seid` column by SEID, and lists subsidiaries. Check your
-version with `sovai.__version__`.
+Version 0.3.0 will turn any identifier into a SEID, read every dataset that has a `seid` column by SEID, and list subsidiaries. It is not
+released yet: `pip` installs 0.2.88 today, and the calls below do not work with it.
 
 ```python
 # New in 0.3.0
