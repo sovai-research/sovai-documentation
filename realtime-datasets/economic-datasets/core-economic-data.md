@@ -9,6 +9,10 @@ icon: apartment
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="danger" %}
+**Do not read `macro/returns` as returns an investor could have earned.** Its columns are scaled series. `real_estate` holds house prices multiplied by ten, to January 2023, and half of it is a listed real-estate fund from June 1996. Bonds and the dollar are stretched to the volatility of equities, by factors taken from the whole history. Do not compound them, add them up or chart them as the result of an investment. The plain returns are in `macro/returns_unscaled`.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`macro/features`](../schema/macro-features.md) | 1959-02-28 to 2026-11-30 | 814 | - | - |
@@ -57,6 +61,18 @@ df_econ = sov.data("macro/features")
 
 Pictures are from 2024 and show the layout, not today's values.
 
+#### Asset Classes
+
+Two tables hold the monthly change of US bonds, equities, the dollar, commodities and real estate, from the month each series starts.
+
+```python
+import sovai as sov
+df_plain = sov.data("macro/returns_unscaled")   # plain monthly returns, one column per source
+df_scaled = sov.data("macro/returns")           # scaled for the allocation models, not returns
+```
+
+Use `macro/returns_unscaled` to measure what a portfolio earned. Its columns are `bonds`, `equities`, `dollar`, `commodities_futures_long_history` (to August 2023), `commodities_index`, `real_estate_house_prices` (to January 2023) and `real_estate_fund`. All are fractions: 0.01 is 1%. Leave out the house prices, because nobody could hold them.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->
@@ -64,7 +80,7 @@ Pictures are from 2024 and show the layout, not today's values.
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
 * [`macro/features`](../schema/macro-features.md): US economic indicators, monthly panel (276 columns)
-* [`macro/returns`](../schema/macro-returns.md): Asset class returns, monthly (6 columns)
+* [`macro/returns`](../schema/macro-returns.md): Asset class series for the allocation models, monthly and scaled (6 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

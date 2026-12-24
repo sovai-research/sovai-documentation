@@ -5,7 +5,7 @@
     "manifest_version": "1.0.0",
     "index_version": "1.0.0"
   },
-  "bundle_sha256": "a29a11b31c6276a4d583344ddbcb0dc20922ca044d8251215ada23c273b1bb03",
+  "bundle_sha256": "3e7387c37e684625f673f33f48a4512ef7a3be9b9f9766ec928c5b3b4b9b45aa",
   "pipeline_count": 25,
   "datasets": [
     {
@@ -32,567 +32,567 @@
         {
           "name": "cash_short_term",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_working_capital",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_nonoperating_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_operating_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "accounts_receivable",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_equiv_usd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_equivalents",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_investments",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "intangible_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "inventory_amount",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "non_current_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "non_current_investments",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "property_plant_equipment_net",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tax_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_investments",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "accum_other_comp_income",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "adjusted_parent_equity",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "book_equity_value",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "equity_usd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "retained_earnings",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_equity",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "accounts_payable",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "bank_deposits",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_debt",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_liabilities",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_usd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "deferred_revenue",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "non_current_debt",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "non_current_liabilities",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tax_liabilities",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_debt",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_liabilities",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "capital_expenditures",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "depreciation_amortization",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_acquisitions_disposals",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_business",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_common",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_debt",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_dividends",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_financing",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_fx",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_investing",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_cash_flow_operating",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_accruals",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_cash_flow",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "stock_based_compensation",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_accruals",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cost_of_revenue",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividends_total",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "interest_expense",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_expenses",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "preferred_dividends",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "research_development_expenses",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "selling_general_admin_expenses",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tax_expenses",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_operating_profit",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "comprehensive_net_income",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "consolidated_income",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebit",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebit_usd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "gross_profit",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_income",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_income_common_stock",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_income_common_stock_usd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_income_discontinued_ops",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_income_excluding_discontinued",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_income_non_controlling_int",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_income",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "revenue_usd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_operating_net_income",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_revenue",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tangible_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "working_capital",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "free_cash_flow",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "invested_capital",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "earnings_before_tax",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -617,16 +617,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9882095899899223,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 9162270,
+      "seid_coverage": 0.9998857270086998,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T08:59:02.114929+00:00",
+        "observed_at": "2026-12-23T23:58:42.087428+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "64423c71152e"
+        "detail": "d7457f3588c9"
       }
     },
     {
@@ -691,16 +691,16 @@
           "allocation/past"
         ]
       },
-      "row_count": 901,
+      "row_count": 583,
       "seid_coverage": null,
       "master_vintage": null,
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-11-30",
-        "observed_at": "2026-12-21T07:40:03.027550+00:00",
+        "observed_at": "2026-12-24T00:48:40.322534+00:00",
         "tolerance_days": 45,
         "publish_lag_days": 0,
-        "detail": "5c33f3a25d86"
+        "detail": "012ddd0ea49b"
       }
     },
     {
@@ -762,16 +762,16 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 906,
+      "row_count": 588,
       "seid_coverage": null,
       "master_vintage": null,
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-11-30",
-        "observed_at": "2026-12-21T07:40:03.517613+00:00",
+        "observed_at": "2026-12-24T00:48:40.690973+00:00",
         "tolerance_days": 45,
         "publish_lag_days": 0,
-        "detail": "5c33f3a25d86"
+        "detail": "012ddd0ea49b"
       }
     },
     {
@@ -2932,16 +2932,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9672319079245433,
-      "master_vintage": null,
+      "row_count": 1718213,
+      "seid_coverage": 0.9638345187703736,
+      "master_vintage": "2026-12-23-seid-v5-2-name-reviews",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-19",
-        "observed_at": "2026-12-21T12:47:31.592760+00:00",
+        "observed_at": "2026-12-23T19:41:32.574887+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "15854a483130"
+        "detail": "2df1f8a71785"
       }
     },
     {
@@ -3147,16 +3147,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
+      "row_count": 18282161,
       "seid_coverage": 1.0,
-      "master_vintage": null,
+      "master_vintage": "2026-12-23-seid-v5-2-name-reviews",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-20",
-        "observed_at": "2026-12-21T12:47:26.952189+00:00",
+        "observed_at": "2026-12-23T19:41:27.715327+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "15854a483130"
+        "detail": "2df1f8a71785"
       }
     },
     {
@@ -3302,16 +3302,16 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 104722,
-      "seid_coverage": 0.9908328717938925,
-      "master_vintage": null,
+      "row_count": 103122,
+      "seid_coverage": 0.992901611683249,
+      "master_vintage": "2026-12-23-seid-v5-2-name-reviews",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-17",
-        "observed_at": "2026-12-21T06:49:42.438412+00:00",
+        "observed_at": "2026-12-23T19:56:27.393480+00:00",
         "tolerance_days": 45,
         "publish_lag_days": 0,
-        "detail": "9614df611713"
+        "detail": "4ac730992b65"
       }
     },
     {
@@ -3489,16 +3489,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9889443226918507,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 8375536,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T11:44:56.714566+00:00",
+        "observed_at": "2026-12-23T22:41:21.025762+00:00",
         "tolerance_days": 10,
         "publish_lag_days": 0,
-        "detail": "9c661263e202"
+        "detail": "3d3202a36612"
       }
     },
     {
@@ -3830,16 +3830,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9902426809375269,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 2096580,
+      "seid_coverage": 0.9999246391742743,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T11:44:58.635656+00:00",
+        "observed_at": "2026-12-23T22:41:23.399500+00:00",
         "tolerance_days": 10,
         "publish_lag_days": 0,
-        "detail": "9c661263e202"
+        "detail": "3d3202a36612"
       }
     },
     {
@@ -4059,16 +4059,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9890744408538068,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 7572392,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T11:45:00.570114+00:00",
+        "observed_at": "2026-12-23T22:41:25.967424+00:00",
         "tolerance_days": 10,
         "publish_lag_days": 0,
-        "detail": "9c661263e202"
+        "detail": "3d3202a36612"
       }
     },
     {
@@ -4169,16 +4169,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9889443226918507,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 8647281,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T11:44:53.780609+00:00",
+        "observed_at": "2026-12-23T22:41:17.789414+00:00",
         "tolerance_days": 10,
         "publish_lag_days": 0,
-        "detail": "9c661263e202"
+        "detail": "3d3202a36612"
       }
     },
     {
@@ -4205,140 +4205,140 @@
         {
           "name": "profitability",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "value",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "solvency",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "illiquidity",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "momentum_long_term",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "momentum_medium_term",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "short_term_reversal",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_volatility",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividend_yield",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "earnings_consistency",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "small_size",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_growth",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_equity_issuance",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "bounce_dip",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "accrual_growth",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_depreciation_growth",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_liquidity",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_rnd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "momentum",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -4364,15 +4364,15 @@
         "aliases": []
       },
       "row_count": 9494556,
-      "seid_coverage": 0.988952300665771,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "seid_coverage": 0.9999350153919783,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:39:12.483482+00:00",
+        "observed_at": "2026-12-24T00:55:20.579023+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "5073def18276"
+        "detail": "9efaca0d03e4"
       }
     },
     {
@@ -4453,15 +4453,15 @@
         "aliases": []
       },
       "row_count": 9494556,
-      "seid_coverage": 0.988952300665771,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "seid_coverage": 0.9999350153919783,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:39:16.111367+00:00",
+        "observed_at": "2026-12-24T00:55:23.806953+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "5073def18276"
+        "detail": "9efaca0d03e4"
       }
     },
     {
@@ -4502,7 +4502,7 @@
         {
           "name": "coef_value",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -4523,35 +4523,35 @@
         {
           "name": "coef_illiquidity",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_momentum_long_term",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_momentum_medium_term",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_short_term_reversal",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_price_volatility",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -4565,49 +4565,49 @@
         {
           "name": "coef_earnings_consistency",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_small_size",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_low_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_low_equity_issuance",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_bounce_dip",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_accrual_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_low_depreciation_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -4628,42 +4628,42 @@
         {
           "name": "coef_momentum",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_market_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_business_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_political_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_inflation_fluctuation",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "coef_inflation_persistence",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -4688,16 +4688,16 @@
         ],
         "aliases": []
       },
-      "row_count": 8764882,
-      "seid_coverage": 0.9891876467931913,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 7482229,
+      "seid_coverage": 0.9999643154466403,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:39:21.964587+00:00",
+        "observed_at": "2026-12-24T00:55:30.414518+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "5073def18276"
+        "detail": "9efaca0d03e4"
       }
     },
     {
@@ -4724,182 +4724,182 @@
         {
           "name": "profitability",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "value",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "solvency",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "illiquidity",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "momentum_long_term",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "momentum_medium_term",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "short_term_reversal",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_volatility",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividend_yield",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "earnings_consistency",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "small_size",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_growth",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_equity_issuance",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "bounce_dip",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "accrual_growth",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_depreciation_growth",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_liquidity",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "low_rnd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "momentum",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "market_risk",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "business_risk",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "political_risk",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "inflation_fluctuation",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "inflation_persistence",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "returns",
           "dtype": "Float32",
-          "nullable": true,
+          "nullable": false,
           "description": "",
           "unit": ""
         },
@@ -4925,15 +4925,15 @@
         "aliases": []
       },
       "row_count": 9494556,
-      "seid_coverage": 0.988952300665771,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "seid_coverage": 0.9999350153919783,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:39:19.066811+00:00",
+        "observed_at": "2026-12-24T00:55:27.147413+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "5073def18276"
+        "detail": "9efaca0d03e4"
       }
     },
     {
@@ -5027,16 +5027,16 @@
         ],
         "aliases": []
       },
-      "row_count": 8079542,
-      "seid_coverage": 0.9893825664870608,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 7482229,
+      "seid_coverage": 0.9999643154466403,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:39:31.033217+00:00",
+        "observed_at": "2026-12-24T00:55:40.703760+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "5073def18276"
+        "detail": "9efaca0d03e4"
       }
     },
     {
@@ -5077,7 +5077,7 @@
         {
           "name": "se_value",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5098,35 +5098,35 @@
         {
           "name": "se_illiquidity",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_momentum_long_term",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_momentum_medium_term",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_short_term_reversal",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_price_volatility",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5140,49 +5140,49 @@
         {
           "name": "se_earnings_consistency",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_small_size",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_low_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_low_equity_issuance",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_bounce_dip",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_accrual_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_low_depreciation_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5203,42 +5203,42 @@
         {
           "name": "se_momentum",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_market_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_business_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_political_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_inflation_fluctuation",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "se_inflation_persistence",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5263,16 +5263,16 @@
         ],
         "aliases": []
       },
-      "row_count": 8764882,
-      "seid_coverage": 0.9891876467931913,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 7482229,
+      "seid_coverage": 0.9999643154466403,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:39:24.935604+00:00",
+        "observed_at": "2026-12-24T00:55:34.047907+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "5073def18276"
+        "detail": "9efaca0d03e4"
       }
     },
     {
@@ -5313,7 +5313,7 @@
         {
           "name": "tvalue_value",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5334,35 +5334,35 @@
         {
           "name": "tvalue_illiquidity",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_momentum_long_term",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_momentum_medium_term",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_short_term_reversal",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_price_volatility",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5376,49 +5376,49 @@
         {
           "name": "tvalue_earnings_consistency",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_small_size",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_low_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_low_equity_issuance",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_bounce_dip",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_accrual_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_low_depreciation_growth",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5439,42 +5439,42 @@
         {
           "name": "tvalue_momentum",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_market_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_business_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_political_risk",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_inflation_fluctuation",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tvalue_inflation_persistence",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5499,16 +5499,16 @@
         ],
         "aliases": []
       },
-      "row_count": 8764882,
-      "seid_coverage": 0.9891876467931913,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 7482229,
+      "seid_coverage": 0.9999643154466403,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:39:28.027583+00:00",
+        "observed_at": "2026-12-24T00:55:37.398050+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "5073def18276"
+        "detail": "9efaca0d03e4"
       }
     },
     {
@@ -5548,10 +5548,10 @@
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-20",
-        "observed_at": "2026-12-23T08:09:03.600631+00:00",
+        "observed_at": "2026-12-23T17:31:03.314231+00:00",
         "tolerance_days": 4,
         "publish_lag_days": 0,
-        "detail": "9f7b57509ac8"
+        "detail": "d2c2d803643a"
       }
     },
     {
@@ -5591,10 +5591,10 @@
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-20",
-        "observed_at": "2026-12-23T08:09:02.820139+00:00",
+        "observed_at": "2026-12-23T17:31:02.441464+00:00",
         "tolerance_days": 4,
         "publish_lag_days": 0,
-        "detail": "9f7b57509ac8"
+        "detail": "d2c2d803643a"
       }
     },
     {
@@ -5770,14 +5770,14 @@
         {
           "name": "market_impact_percentage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "percentage_shares",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5819,91 +5819,91 @@
         {
           "name": "relative_transaction_size",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "holding_period",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_to_purchase_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "holding_period_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_to_purchase_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "derivative_nonderivative_value_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "long_term_alignment_ratio_relativesize_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "relative_transaction_size_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "derivative_nonderivative_impact_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tenpercent_nintypercent_impactperc_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "none_to_manager_shares_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tenpercent_nintypercent_percshares_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "direct_indirect_value_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -5917,161 +5917,161 @@
         {
           "name": "director_officer_impactperc_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "director_officer_shares_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "director_officer_occurrences_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "both_to_all_value_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "both_to_all_percshares_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "none_to_manager_percshares_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_purchase_ratio_impactperc_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_purchase_ratio_insiderscore_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "willing_acquisitions_ratio_occurrences_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "liquidity_situation_ratio_impact_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "liquidity_situation_ratio_percshares_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impactperc_director_to_officer_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_shares_director_to_officer_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impactperc_director_to_officer_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_value_director_to_officer_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impact_ten_ninety_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_percshares_ten_ninety_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impact_ten_ninety_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_insiderscore_ten_ninety_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impact_direct_to_indirect_net_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_percshares_direct_to_indirect_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impactperc_direct_to_indirect_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_relativesize_direct_to_indirect_abs_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -6085,154 +6085,154 @@
         {
           "name": "derivative_nonderivative_value_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "derivative_nonderivative_occurrences_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tenpercent_nintypercent_impact_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tenpercent_nintypercent_percshares_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tenpercent_nintypercent_value_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "tenpercent_nintypercent_percshares_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "direct_indirect_percshares_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "director_officer_impact_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "director_officer_percshares_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "both_to_all_impact_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "both_to_all_percshares_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "none_to_manager_percshares_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_purchase_ratio_value_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "willing_acquisitions_ratio_occurrences_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "long_term_alignment_ratio_occurrences_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "liquidity_situation_ratio_value_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_relativesize_director_to_officer_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_value_ten_ninety_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impact_ten_ninety_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_occurrences_ten_ninety_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_impact_direct_to_indirect_net_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sale_press_occurrences_direct_to_indirect_abs_ratio_pert",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -6264,16 +6264,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.991116979036541,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 3781840,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T12:03:46.536154+00:00",
+        "observed_at": "2026-12-23T22:00:17.796381+00:00",
         "tolerance_days": 10,
         "publish_lag_days": 0,
-        "detail": "f247a675044c"
+        "detail": "04b2588e5d82"
       }
     },
     {
@@ -8124,42 +8124,42 @@
         {
           "name": "PERMIT",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PERMITNE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PERMITMW",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PERMITS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PERMITW",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ACOGNO",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -8173,7 +8173,7 @@
         {
           "name": "ANDENOx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -8411,7 +8411,7 @@
         {
           "name": "TWEXAFEGSMTHx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -8607,7 +8607,7 @@
         {
           "name": "UMCSENTx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -8635,1050 +8635,1050 @@
         {
           "name": "VIXCLSx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GDPC1",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PCECC96",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PCDGx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PCESVx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PCNDx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GPDIC1",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "FPIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "Y033RC1Q027SBEAx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PNFIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PRFIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "A014RE1Q156NBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GCEC1",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "A823RL1Q225SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "FGRECPTx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "SLCEx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "EXPGSC1",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "IMPGSC1",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DPIC96",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "OUTNFB",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "OUTBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "OUTMS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "IPB51110SQ",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "IPB51220SQ",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TCU",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USPRIV",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USEHS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USINFO",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USPBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USLAH",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USSERV",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USMINE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CES9091000001",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CES9092000001",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CES9093000001",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CIVPART",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "UNRATESTx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "UNRATELTx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS14000012",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS14000025",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS14000026",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS13023621",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS13023557",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS13023705",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS13023569",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LNS12032194",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HOABS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HOAMS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HOANBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "AWHNONAG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HWIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HOUST5F",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RSAFSx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ACOGNOx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "INVCQRMTSPL",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PCECTPI",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PCEPILFE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GDPCTPI",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GPDICTPI",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "IPDBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DGDSRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DDURRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DSERRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DNDGRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DHCERG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DMOTRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DFDHRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DREQRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DODGRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DFXARG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DCLORG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DGOERG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DONGRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DHUTRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DHLCRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DTRSRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DRCARG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DFSARG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DIFSRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DOTSRG3Q086SBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CPILFESL",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PPIACO",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "WPSFD4111",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "PPIIDC",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "WPU0531",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "WPU0561",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "AHETPIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CES2000000008x",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CES3000000008x",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "COMPRMS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "COMPRNFB",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RCPHBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "OPHMFG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "OPHNFB",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "OPHPBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ULCBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ULCMFG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ULCNFB",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "UNLPNBS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MORTGAGE30US",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "BAA10YM",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MORTG10YRx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TB6M3Mx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GS1TB3Mx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GS10TB3Mx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CPF3MTB3Mx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "BOGMBASEREALx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "M1REAL",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "BUSLOANSx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CONSUMERx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NONREVSLx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "REALLNx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "REVOLSLx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TOTALSLx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "DRIWCIL",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TABSHNOx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TLBSHNOx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "LIABPIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TNWBSHNOx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NWPIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TARESAx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HNOREMQ027Sx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TFAABSHNOx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USSTHPI",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "SPCS10RSA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "SPCS20RSA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "EXUSEU",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "USEPUINDXM",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "B020RE1Q156NBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "B021RE1Q156NBEA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GFDEGDQ188S",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GFDEBTNx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HWIURATIOx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CONSPIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CP3M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "COMPAPFF",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NIKKEI225",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NASDAQCOM",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CUSR0000SEHC",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TLBSNNCBx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TLBSNNCBBDIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TTAABSNNCBx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TNWMVBSNNCBx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TNWMVBSNNCBBDIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TLBSNNBx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TLBSNNBBDIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TABSNNBx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TNWBSNNBx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TNWBSNNBBDIx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CNCFx",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         }
@@ -9698,10 +9698,10 @@
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-11-30",
-        "observed_at": "2026-12-21T07:40:01.576687+00:00",
+        "observed_at": "2026-12-24T00:48:39.048448+00:00",
         "tolerance_days": 45,
         "publish_lag_days": 0,
-        "detail": "5c33f3a25d86"
+        "detail": "012ddd0ea49b"
       }
     },
     {
@@ -9763,16 +9763,16 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 2040,
+      "row_count": 1798,
       "seid_coverage": null,
       "master_vintage": null,
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-31",
-        "observed_at": "2026-12-21T07:40:02.518793+00:00",
+        "watermark": "2026-11-30",
+        "observed_at": "2026-12-24T00:48:40.016603+00:00",
         "tolerance_days": 45,
         "publish_lag_days": 0,
-        "detail": "5c33f3a25d86"
+        "detail": "012ddd0ea49b"
       }
     },
     {
@@ -9905,15 +9905,15 @@
         "aliases": []
       },
       "row_count": 238362,
-      "seid_coverage": 0.992951896694943,
-      "master_vintage": null,
+      "seid_coverage": 0.9930106308891518,
+      "master_vintage": "2026-12-23-seid-v5-1-name-reviews",
       "freshness": {
-        "verdict": "fresh",
+        "verdict": "stale",
         "watermark": "2026-03-03",
-        "observed_at": "2026-11-25T21:16:01.683173+00:00",
+        "observed_at": "2026-12-23T18:21:29.648987+00:00",
         "tolerance_days": 7,
         "publish_lag_days": 0,
-        "detail": "ccfa27c6be74"
+        "detail": "605569d2bedc"
       }
     },
     {
@@ -13778,469 +13778,469 @@
         {
           "name": "market_cap",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "evebit_ttm",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "evebitda_ttm",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "quick_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_cash_flow_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_working_capital_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "acid_test_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "excess_cash_margin_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "earnings_per_share",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "eps_usd",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "eps_diluted",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "gross_profit_margin",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_profit_margin",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda_margin",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_profit_margin",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_equity",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_net_assets",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "roce_sub_cash",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "roce_with_cash",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "fcf_roce_with_cash",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "fcf_roce_sub_cash",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "income_dividend_payout_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_invested_capital",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "asset_turnover",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "inventory_turnover",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_sales_outstanding",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_inventory_outstanding",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_payable_outstanding",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_conversion_cycle",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_asset_efficiency",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "working_capital_turnover_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "gross_operating_cycle",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sg_and_gross_profit_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "depreciation_revenue_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "depreciation_cfo_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "equity_multiplier",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "interest_coverage_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_to_capital",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_service_coverage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "liabilities_equity_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_ebitda_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_ebitda_minus_capex_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_equity_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda_interest_coverage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda_minus_capex_interest_coverage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "interest_to_cfo_plus_interest_coverage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_to_total_capital",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_cfo_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ltdebt_cfo_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ltdebt_earnings_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow_to_debt_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow_coverage_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_cash_flow_to_sales",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "free_cash_flow_conversion_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "rough_dividend_payout_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividends_cfo_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "preferred_cfo_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow_reinvestment_ratio",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "free_cashflow_ps",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_to_earnings",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_to_book",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_to_sales",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -14268,7 +14268,7 @@
         {
           "name": "rough_ffo",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -14419,16 +14419,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9889443226918507,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 9515654,
+      "seid_coverage": 0.9999346340251548,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T09:21:39.585663+00:00",
+        "observed_at": "2026-12-24T00:17:58.380232+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "f55c68b4afe3"
+        "detail": "64e40eda9484"
       }
     },
     {
@@ -14469,623 +14469,623 @@
         {
           "name": "market_cap",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "evebit_ttm",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "evebitda_ttm",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "current_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "quick_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_cash_flow_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_working_capital_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "acid_test_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "excess_cash_margin_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "earnings_per_share",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "eps_usd",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "eps_diluted",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "gross_profit_margin",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_profit_margin",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda_margin",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_profit_margin",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_assets",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_equity",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_net_assets",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "roce_sub_cash",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "roce_with_cash",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "fcf_roce_with_cash",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "fcf_roce_sub_cash",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "income_dividend_payout_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "return_on_invested_capital",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "asset_turnover",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "inventory_turnover",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_sales_outstanding",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_inventory_outstanding",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_payable_outstanding",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_conversion_cycle",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_asset_efficiency",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "working_capital_turnover_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "gross_operating_cycle",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "sg_and_gross_profit_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "depreciation_revenue_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "depreciation_cfo_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "equity_multiplier",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "interest_coverage_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_to_capital",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_service_coverage",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "liabilities_equity_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_ebitda_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_ebitda_minus_capex_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_equity_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda_interest_coverage",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda_minus_capex_interest_coverage",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "interest_to_cfo_plus_interest_coverage",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_to_total_capital",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_cfo_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ltdebt_cfo_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ltdebt_earnings_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow_to_debt_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow_coverage_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "operating_cash_flow_to_sales",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "free_cash_flow_conversion_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "rough_dividend_payout_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividends_cfo_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "preferred_cfo_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow_reinvestment_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "free_cashflow_ps",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_to_earnings",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_to_book",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "price_to_sales",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividend_yield",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "market_to_book_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ev_opinc_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "rough_ffo",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividend_payout_ratio_pref",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "dividend_payout_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "retention_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "greenblatt_earnings_yield",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value_to_revenue",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value_to_ebitda",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value_to_ebit",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value_to_invested_capital",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "enterprise_value_to_free_cash_flow",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_productivity_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "debt_to_market_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "net_debt_to_price_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "cash_flow_to_price_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "rd_to_market_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "book_to_market_enterprise_value_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "equity_payout_yield",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "equity_net_payout_yield",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ebitda_to_mev_ratio",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -15110,16 +15110,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9889443226918507,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 9515654,
+      "seid_coverage": 0.9999346340251548,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T09:21:42.854413+00:00",
+        "observed_at": "2026-12-24T00:18:01.883400+00:00",
         "tolerance_days": 14,
         "publish_lag_days": 0,
-        "detail": "f55c68b4afe3"
+        "detail": "64e40eda9484"
       }
     },
     {
@@ -15139,91 +15139,91 @@
         {
           "name": "VIX",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "EWMA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GARCH",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ENSEMBLE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RECESSION_6",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RECESSION_12",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RECESSION_24",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TURBULENCE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "SYSTEMIC",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CAPE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MARKET_RISK",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -15237,315 +15237,315 @@
         {
           "name": "ADS_BUSINESS_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CREDIT_SPREAD",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TERM_SPREAD",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NEWS_SENT_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CORP_BOND_DISTRESS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NAIIM_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "AAII_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "WEI_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ATLANTA_UNC",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CFSEC_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CFNAI_FNEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "BUILDING_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CONSUMER_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "INDUSTRY_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAIN_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RETAIL_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "SERVICES_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAN_NY_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAN_PHIL_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MICS_ICS_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MICS_ICC_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MICS_ICE_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NEW_TRUCKS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NEW_HOMES",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MISERY_INDEX",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HOUSING_AFFORD_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NONMAN_OUTLOOK_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAN_TEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ZEW_SENT_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ZEW_ACTUAL_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "BUSINESS_RISK",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "US_POLICY_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "UK_POLICY_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CHINA_POLICY_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "US_MARKET_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "US_POLICY_VOL_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GLOBAL_POLICY_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "US_SOVEREIGN_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GEO_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GEO_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GEO_EQUAL_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "WEB_SEARCH_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "THINKTANK_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "POLITICAL_RISK",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TURING_RISK",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         }
@@ -15559,16 +15559,16 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 24462,
+      "row_count": 24464,
       "seid_coverage": null,
       "master_vintage": null,
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-21",
-        "observed_at": "2026-12-21T13:06:41.770047+00:00",
+        "watermark": "2026-12-23",
+        "observed_at": "2026-12-23T22:23:08.385964+00:00",
         "tolerance_days": 4,
         "publish_lag_days": 0,
-        "detail": "ecdf31fbeea9"
+        "detail": "305c7076a5a5"
       }
     },
     {
@@ -15588,210 +15588,210 @@
         {
           "name": "ADS_BUSINESS_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CREDIT_SPREAD",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TERM_SPREAD",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NEWS_SENT_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CORP_BOND_DISTRESS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NAIIM_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "AAII_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ATLANTA_UNC",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CFSEC_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CFNAI_FNEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "BUILDING_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CONSUMER_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "INDUSTRY_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAIN_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RETAIL_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "SERVICES_INDEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAN_PHIL_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MICS_ICS_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MICS_ICC_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MICS_ICE_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NEW_TRUCKS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NEW_HOMES",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MISERY_INDEX",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HOUSING_AFFORD_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "NONMAN_OUTLOOK_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAN_NY_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MAN_TEX_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ZEW_SENT_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ZEW_ACTUAL_NEG",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "BUSINESS_RISK",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         }
@@ -15805,16 +15805,16 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 24462,
+      "row_count": 24464,
       "seid_coverage": null,
       "master_vintage": null,
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-21",
-        "observed_at": "2026-12-21T13:06:43.863441+00:00",
+        "watermark": "2026-12-23",
+        "observed_at": "2026-12-23T22:23:10.248138+00:00",
         "tolerance_days": 4,
         "publish_lag_days": 0,
-        "detail": "ecdf31fbeea9"
+        "detail": "305c7076a5a5"
       }
     },
     {
@@ -15834,91 +15834,91 @@
         {
           "name": "VIX",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "HS",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "EWMA",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GARCH",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "ENSEMBLE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RECESSION_6",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RECESSION_12",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "RECESSION_24",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "TURBULENCE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "SYSTEMIC",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CAPE",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "MARKET_RISK",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         }
@@ -15932,16 +15932,16 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 24462,
+      "row_count": 24464,
       "seid_coverage": null,
       "master_vintage": null,
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-21",
-        "observed_at": "2026-12-21T13:06:42.779143+00:00",
+        "watermark": "2026-12-23",
+        "observed_at": "2026-12-23T22:23:09.291831+00:00",
         "tolerance_days": 4,
         "publish_lag_days": 0,
-        "detail": "ecdf31fbeea9"
+        "detail": "305c7076a5a5"
       }
     },
     {
@@ -15961,91 +15961,91 @@
         {
           "name": "US_POLICY_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "UK_POLICY_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "CHINA_POLICY_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "US_MARKET_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "US_POLICY_VOL_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GLOBAL_POLICY_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "US_SOVEREIGN_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GEO_UNC_D",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GEO_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "GEO_EQUAL_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "WEB_SEARCH_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "THINKTANK_UNC_M",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "POLITICAL_RISK",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         }
@@ -16059,16 +16059,16 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 24462,
+      "row_count": 24464,
       "seid_coverage": null,
       "master_vintage": null,
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-21",
-        "observed_at": "2026-12-21T13:06:44.932016+00:00",
+        "watermark": "2026-12-23",
+        "observed_at": "2026-12-23T22:23:11.208034+00:00",
         "tolerance_days": 4,
         "publish_lag_days": 0,
-        "detail": "ecdf31fbeea9"
+        "detail": "305c7076a5a5"
       }
     },
     {
@@ -16244,14 +16244,14 @@
         {
           "name": "over_shorted",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "over_shorted_chg",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -16265,42 +16265,42 @@
         {
           "name": "number_of_shares",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "short_percentage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "short_prediction",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_to_cover",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "market_cap",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_revenue",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -16333,12 +16333,12 @@
         "aliases": []
       },
       "row_count": null,
-      "seid_coverage": 0.9996204982845163,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:49:28.600784+00:00",
+        "observed_at": "2026-12-23T23:39:29.973970+00:00",
         "tolerance_days": 21,
         "publish_lag_days": 0,
         "detail": "fe9716c18ba5"
@@ -16368,14 +16368,14 @@
         {
           "name": "over_shorted",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "over_shorted_chg",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -16389,42 +16389,42 @@
         {
           "name": "number_of_shares",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "short_percentage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "short_prediction",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "days_to_cover",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "market_cap",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_revenue",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -16457,12 +16457,12 @@
         "aliases": []
       },
       "row_count": null,
-      "seid_coverage": 0.9996204982845163,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:49:28.600784+00:00",
+        "observed_at": "2026-12-23T23:39:35.565995+00:00",
         "tolerance_days": 21,
         "publish_lag_days": 0,
         "detail": "fe9716c18ba5"
@@ -16553,12 +16553,12 @@
         "aliases": []
       },
       "row_count": null,
-      "seid_coverage": 0.9996268906379576,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "seid_coverage": 0.9999571501552856,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-18",
-        "observed_at": "2026-12-21T10:49:24.723625+00:00",
+        "observed_at": "2026-12-23T23:39:38.866373+00:00",
         "tolerance_days": 21,
         "publish_lag_days": 0,
         "detail": "fe9716c18ba5"
@@ -18054,16 +18054,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9915286378982893,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 14672847,
+      "seid_coverage": 0.9937787806279177,
+      "master_vintage": "2026-12-23-seid-v5-1-name-reviews",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-12-19",
-        "observed_at": "2026-12-21T08:12:03.715662+00:00",
+        "observed_at": "2026-12-23T18:43:47.036576+00:00",
         "tolerance_days": 7,
         "publish_lag_days": 0,
-        "detail": "12b0cef6d2d9"
+        "detail": "8cfb32c6158f"
       }
     }
   ]
