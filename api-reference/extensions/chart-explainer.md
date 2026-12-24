@@ -1,7 +1,7 @@
 # Chart Explainer
 
 {% hint style="info" %}
-The explanations come from Google Gemini. In 0.2.88 they no longer work, because the service that handed out access is gone. From version 0.3.0 they use your own key: set the environment variable `GEMINI_API_KEY`. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
+The explanations come from Google Gemini. In 0.2.88 they no longer work, because the service that handed out access is gone. From version 0.3.0, which is not released yet, they use your own key: set the environment variable `GEMINI_API_KEY`. The functions whose name ends in `_async`, and `get_ephemeral_token()`, are not in 0.3.0.
 {% endhint %}
 
 

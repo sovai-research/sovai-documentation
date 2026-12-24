@@ -57,6 +57,6 @@ A few rows hold impossible values (earnings per share in the millions). Filter t
 ## Use Cases
 
 * **Risk Management:** Assess the risk associated with investments by monitoring the frequency and magnitude of earnings surprises, identifying companies with unstable earnings.
-* **Event-Driven Investment Strategies:** Develop strategies around earnings report dates, capitalizing on anticipated surprises to execute buy or sell orders based on expected market reactions.
+* **Event-Driven Investment Strategies:** Develop strategies around earnings report dates.
 
 ***
