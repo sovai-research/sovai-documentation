@@ -28,16 +28,33 @@ Hu-Friedy, a maker of dental instruments, is an example:
 * **A fund is not an owner.** When a fund of KKR, Blackstone, Carlyle or Apollo holds the business, there is no listed owner,
   although the investment house is listed itself. A listed holding that includes the business in its accounts, such as
   Berkshire Hathaway, is an owner.
-* **Only while it is listed.** Before the first and after the last trading day of a company, it is not a listed owner.
+* **Only while it is listed.** Before the first and after the last trading day of a company, it is not a listed owner. Its rows
+  then go to the listed company that bought it, or to nobody.
+
+## `ticker` and `seid`
 
 `ticker` is the listed owner. `seid` is the owner's too, or that of the business itself when it has its own
 [SEID](seid.md). For the listed company use `ticker`, for exactly one organisation use `seid`.
 
+A row without a listed owner has the ticker `PRIVATE`, and you can still find it by `seid`. It holds the SEID of the business itself.
+When the business was once listed, that is the SEID it had then. A spelling that no source knows can have a SEID of its own.
+
+## How the owner is found
+
+The first of these that gives an answer decides:
+
+1. **A reviewed list** of 244 names, checked one by one.
+2. **Its own listing.** A business that was listed under this name on that day is its own owner.
+3. **A dated source that names the owner,** mostly Exhibit 21, the list of subsidiaries in a company's annual report to the SEC.
+4. **The chain of buyers.** When a listed company was bought, its business goes to the buyer, and from there to the buyer's buyer.
+5. **Otherwise there is no listed owner in the row.** An owner that is not known is never filled with the owner of today, because
+   that would bring later knowledge into the past.
+
 ## The day of a takeover
 
-The day on which the deal was completed belongs to the **buyer**. The last row of the seller is from the day before. For
-a spin-off it is the day the shares were handed out, for a new listing the first trading day. Where only the last trading day of
-the bought company is known, the buyer starts one day later. The day of a deal is compared with the date of the row:
+The new owner starts **on the day the deal was completed**, where a document gives that day. Otherwise it starts on the day after the last
+trading day of the bought company, so the change can be up to three days off. For a spin-off it is the day the shares were handed out, for a
+new listing the first trading day. That day is compared with the date of the row:
 
 | Dataset | Date that decides |
 |---|---|
@@ -50,27 +67,49 @@ the bought company is known, the buyer starts one day later. The day of a deal i
 
 ## How far this goes
 
-The owner follows the date for **165 businesses** that changed hands, each with a source for every date. For all other names
-`ticker` is the company the name belongs to today, also in years when another company owned it. A company that was
-bought can still be the owner of rows after its last trading day. An independent AI reviewer drew 40 of the periods at random and
-found no wrong owner (95% interval: 0% to 8.8% wrong), one date that was three days off and one that could not be confirmed.
+The owner follows the date for **about 15,800 names**: every name in these six datasets that belongs to a company which was bought, delisted or
+spun off, as far as SovAI's company list knows it. For all other names `ticker` is the company the name belongs to today. That includes a subsidiary that
+was sold from one company to another and was never listed itself, unless it is on the reviewed list.
+
+Share of rows with a listed owner:
+
+| Dataset | Before | Now |
+|---|---|---|
+| Government contracts | 37.8% | 37.6% |
+| Work visas | 37.8% | 37.2% |
+| Patent applications | 58.2% | 58.4% |
+| Patent grants | 59.0% | 59.2% |
+| Clinical trials | 18.9% | 18.7% |
+
+Lobbying and complaints have one table for listed companies and one for the others. There, rows move from one table to the other.
+
+Know these limits:
+
+* **Some owners of today rest on an old proof.** Of the 1,710 periods that run to today, 221 have no proof from the last two years.
+* **New deals come with the next version of the list.** This one ends on 23 December 2026.
+* **Names are read by rule.** Two companies with nearly the same name can be taken for one. (To be filled in: the result of the last
+  independent check.)
 
 ## What an empty owner means
 
-When no listed company is the owner, `ticker` is `PRIVATE`. `seid` is then the ID of the business itself, or empty when it
-has none. Complaints without a listed owner are in `complaints/private`, which has no `ticker`. The datasets do not say
-why there is no owner. For the 165 businesses the owner list does, in the column `reason`:
+The datasets do not say why there is no owner. The owner list does, in the column `reason`:
 
-| `reason` | What it means |
-|---|---|
-| `no listed owner` | A private company, a fund or a state owned the business, or its owner was not listed then. |
-| `owner not in our master` | A listed company owned it, but SovAI's company list has no usable record of that company. `company` gives its name. |
-| `changed in this month, day unknown` | The sources give only the month of the deal. The days in between have no owner. |
-| `not checked before this day` | Earlier than the first day for which a source shows an owner. |
-| `not confirmed` | A later time for which no source was found. |
+| `reason` | What it means | Names |
+|---|---|---|
+| `no listed owner` | A private company, a fund or a state owned the business, or its owner was not listed then. | 486 |
+| `later owner not confirmed` | An earlier owner is known. No source shows who owned the business on these days. | 8,409 |
+| `no source for this name` | The name looks like part of a company that was listed once, but no source lists it there. | 3,400 |
+| `buyer not in our master` | The buyer is known, but has no usable record in SovAI's company list. For example a private company or a fund. | 2,948 |
+| `no buyer known` | The company left the exchange, and no source names a buyer. For example after a bankruptcy. | 2,174 |
+| `changed between two filings, day unknown` | One annual report lists the business, the next one does not, or lists it under somebody else. | 532 |
+| `not checked before this day` | Earlier than the first day for which a source shows an owner. | 113 |
+| `owner not in our master` | A listed company owned it, but SovAI's company list has no usable record of that company. | 111 |
+| `two answers` | Two companies name the business as theirs on the same day. | 17 |
+| `changed in this month, day unknown` | The sources give only the month of the deal. | 16 |
+| `not confirmed` | A later time for which no source was found. | 2 |
 
-Only the first one says that there was no listed owner. The other four mean **not known**. An unknown owner stays empty: it is never
-filled with the owner of today, because that would bring later knowledge into the past.
+**Only the first one says that there was no listed owner.** All others mean that the owner is not known, or not in SovAI's list. A name can have several
+of them, one per period.
 
 ## Look the reason up
 
@@ -90,5 +129,5 @@ owners.filter(pl.col("name").str.contains("(?i)hu-friedy")).select("company", "t
 ```
 
 One row is one period. `valid_from` and `valid_to` both belong to it, and an empty one means open. `source_from` and `source_to` say
-where the dates come from. `datasets` is filled for five names that two companies share: those periods hold for the datasets named
-there, and in the other datasets the rows stay as they were.
+where the dates come from, and `basis` which rule decided. `datasets` is filled when a period holds only for the datasets named there. On a
+day that no period covers, the rows stay with the company the name belongs to today.

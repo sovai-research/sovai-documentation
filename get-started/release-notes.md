@@ -10,13 +10,15 @@ description: What changed in the data and in the sovai package.
 
 **Live since: date to be filled in on the day of publication**
 
-For 165 businesses that changed hands, `ticker` and `seid` now follow the owner on the day of the row. Column names and types stay the same.
-[Who owns a row](owners.md) has the rules.
+`ticker` and `seid` now follow the owner on the day of the row, for about 15,800 names that belong to a company which was bought, delisted or spun off.
+Column names and types stay the same. [Who owns a row](owners.md) has the rules and the limits.
 
 * **Before, a row carried one company for all years.** Contracts of Hu-Friedy from 2015 to 2026 all stood under STERIS, which owned it from June 2021 to May 2024. Now its rows
   stand under Cantel Medical from October 2019, under STERIS from June 2021, and under no listed company before and after.
-* **More rows have the ticker `PRIVATE`.** Of the 257,269 contract awards of these businesses, 204,829 have a listed owner, before 257,203. In the other years a private company or a fund owned
-  the business, or the owner is not known. In visas and patents more rows have a listed owner than before.
+* **An owner that is not known stays empty.** The ticker is then `PRIVATE`. The share of rows with a listed owner changes little: contracts from 37.8% to 37.6%, work visas
+  from 37.8% to 37.2%, patent grants from 59.0% to 59.2%.
+* **Rows of a company that is no longer listed can still be found.** They keep its `seid`, also without a listed owner.
+* **Rows move between `lobbying/public` and `lobbying/private`,** and between `complaints/public` and `complaints/private`, because their owner was listed on that day, or was not.
 * **You can look the reason up** when there is no owner.
 
 ### **Corrected history: bankruptcy**
