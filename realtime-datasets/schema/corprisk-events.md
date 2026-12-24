@@ -18,7 +18,7 @@ One row per company and week in which the company had at least one reported even
 | **Tickers** | 17,925 |
 | **Companies and organisations (SEIDs)** | 17,692 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week on Saturday. |
 | **Filter by** | ticker, date |
 
