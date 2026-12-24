@@ -23,6 +23,27 @@ The whole history of [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md), 
 * **Withdrawn, because they came from the old model:** `bankruptcy/daily`, `bankruptcy/versions` and `bankruptcy/shapleys/tickers`, and all charts except `line`, `shapley`, `stack`, `box`, `waterfall` and `compare`. A call answers with the reason (status 410). Use `bankruptcy` and `bankruptcy/shapleys`.
 * **What the ranking is worth** is now [on the page](../realtime-datasets/equity-datasets/bankruptcy-predictions.md#how-good-is-the-ranking).
 
+### **Corrected history: asset allocation**
+
+**Live since: 2026-12-24**
+
+The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) was made anew. Column names, types and units stay the same.
+
+* **Each month comes from models trained on earlier months only.** Before, one model was trained on all months and then described those same months.
+* **The tables get shorter,** because no model could have been trained before that. `allocation/all` starts in May 1986 and has 583 rows, before 901. `allocation/returns` starts in December 1985 and has 588, before 906.
+* **The months that stay have other values.** The new scores correlate 0.02 to 0.34 with those served until now.
+* **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
+* **The new history shows no forecasting skill** in any of the five asset classes: the weights earned what equal weights earned, 6.38% a year against 6.38%, before costs, over the 486 months to October 2026.
+* **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
+
+### **Economic indicators: gaps filled from earlier months only**
+
+**Live since: 2026-12-24**
+
+* **[`macro/features`](../realtime-datasets/schema/macro-features.md):** gaps are now filled from earlier months only. Before, a filled month was guessed from values on both sides of it. 76,819 filled cells have a new value, by 0.05 standard deviations on average.
+* **Published numbers are unchanged,** 139,972 cells. They are now exactly FRED's latest revised figures; before, rounding put them off by at most 1 in 100,000.
+* **7,059 cells before a series' first value are now empty.** Before, they held a filled value.
+
 ### **Corrected history: short selling**
 
 **Live since: 2026-12-23**

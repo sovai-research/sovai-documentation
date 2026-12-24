@@ -216,7 +216,8 @@ is and when a row is first known. The short version:
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
   * price breakout
   * institutional flow prediction
-  * asset allocation, where the last 96 months are forecasts
+
+  In asset allocation the last 96 months are forecasts.
 """
 
 [[section]]
