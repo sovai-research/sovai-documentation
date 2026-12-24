@@ -51,6 +51,8 @@ df_change.attrs['stats']  # View additional statistics
 
 <figure><img src="../.gitbook/assets/time_segmentation_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### Visualization
 
 ```python

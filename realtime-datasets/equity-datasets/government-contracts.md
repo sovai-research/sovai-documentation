@@ -99,6 +99,8 @@ df_contracts = sov.data("spending/contracts", tickers=["MSFT","TSLA"])
 
 <figure><img src="../../.gitbook/assets/government_contracts_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### Transactions Data:
 
 Every contract action: the money it committed or took back, what it is for, and when the record was last changed.
@@ -107,8 +109,6 @@ Every contract action: the money it committed or took back, what it is for, and 
 import sovai as sov
 df_transactions = sov.data("spending/transactions", tickers=["MSFT","TSLA"])
 ```
-
-<figure><img src="../../.gitbook/assets/government_contracts_2 (2).png" alt=""><figcaption></figcaption></figure>
 
 #### Product Specifications
 
@@ -130,8 +130,6 @@ import sovai as sov
 df_entities = sov.data("spending/entities", tickers=["MSFT","TSLA"])
 ```
 
-<figure><img src="../../.gitbook/assets/government_contracts_4 (2).png" alt=""><figcaption></figcaption></figure>
-
 #### Location Data
 
 Data about the geographical locations associated with contracts, such as recipient country, address, city, county, state, and zip code, as well as the primary place of performance details.
@@ -140,8 +138,6 @@ Data about the geographical locations associated with contracts, such as recipie
 import sovai as sov
 df_location = sov.data("spending/location", tickers=["MSFT","TSLA"])
 ```
-
-<figure><img src="../../.gitbook/assets/government_contracts_5.png" alt=""><figcaption></figcaption></figure>
 
 #### Competition Data:
 
@@ -152,8 +148,6 @@ import sovai as sov
 df_competition = sov.data("spending/competition", tickers=["MSFT","TSLA"])
 ```
 
-<figure><img src="../../.gitbook/assets/government_contracts_5.png" alt=""><figcaption></figcaption></figure>
-
 #### Compensation Data
 
 Data about the compensation of highly compensated officers in recipient organization, where the recipient reports it; few do.
@@ -162,8 +156,6 @@ Data about the compensation of highly compensated officers in recipient organiza
 import sovai as sov
 df_compensation = sov.data("spending/compensation")
 ```
-
-<figure><img src="../../.gitbook/assets/government_contracts_5.png" alt=""><figcaption></figcaption></figure>
 
 ## Columns
 

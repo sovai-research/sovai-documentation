@@ -56,6 +56,8 @@ df_bankrupt = sov.data('bankruptcy', tickers=["MSFT","TSLA","META"])
 
 <figure><img src="../../.gitbook/assets/bankruptcy_predictions_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 **Specific Dates**
 
 ```python
@@ -154,8 +156,6 @@ import sovai as sov
 df= sov.plot("bankruptcy", chart_type="line", tickers=["DDD"])
 ```
 
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_7 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **PCA Statistical Similarity**
 
 ```python
@@ -192,8 +192,6 @@ import sovai as sov
 sov.plot("bankruptcy", chart_type="confusion_global")
 ```
 
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_11 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Threshold Plots**
 
 ```python
@@ -201,16 +199,12 @@ import sovai as sov
 sov.plot("bankruptcy", chart_type="classification_global")
 ```
 
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_12 (3).png" alt=""><figcaption></figcaption></figure>
-
 ### **Lift Curve**
 
 ```python
 import sovai as sov
 sov.plot("bankruptcy", chart_type="lift_global")
 ```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_13 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### Global Explainability
 
