@@ -14,13 +14,13 @@ description: What changed in the data and in the sovai package.
 
 **Live since: date to be filled in on the day of publication**
 
-`ticker` and `seid` now follow the owner on the day of the row, for about 15,800 names that belong to a company which was bought, delisted or spun off.
+`ticker` and `seid` now follow the owner on the day of the row, for about 15,600 names that belong to a company which was bought, delisted or spun off.
 Column names and types stay the same. [Who owns a row](owners.md) has the rules and the limits.
 
 * **Before, a row carried one company for all years.** Contracts of Hu-Friedy from 2015 to 2026 all stood under STERIS, which owned it from June 2021 to May 2024. Now its rows
   stand under Cantel Medical from October 2019, under STERIS from June 2021, and under no listed company before and after.
 * **An owner that is not known stays empty.** The ticker is then `PRIVATE`. The share of rows with a listed owner changes little: contracts from 37.8% to 37.6%, work visas
-  from 37.8% to 37.2%, patent grants from 59.0% to 59.2%.
+  from 37.8% to 37.3%, patent grants from 59.0% to 59.1%.
 * **Rows of a company that is no longer listed can still be found.** They keep its `seid`, also without a listed owner.
 * **Rows move between `lobbying/public` and `lobbying/private`,** and between `complaints/public` and `complaints/private`, because their owner was listed on that day, or was not.
 * **You can look the reason up** when there is no owner.
