@@ -128,7 +128,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 99.5% | 4,033 | from the ticker and date | not checked |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 100% | 14,957 | from the ticker and date | not checked |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
-| [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026, against ticker history |
+| [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026 have the SEID that fits their ticker. Most articles behind them are about other companies: see the warning on the page |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.4% | 3,633 | from the ticker and date, then Wikidata identifiers | not checked |
 | [Congressional trading](../realtime-datasets/schema/congress.md) | 99.3% | 4,299 | from the ticker | 96.7% of rows, against ticker history |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
