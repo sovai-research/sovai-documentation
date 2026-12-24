@@ -18,6 +18,13 @@ The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md)
 * **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
 * **The new history shows no forecasting skill** in any of the five asset classes: the weights earned what equal weights earned, 6.38% a year against 6.38%, before costs, over the 486 months to October 2026.
 * **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
+### **Economic indicators: gaps filled from earlier months only**
+
+**Live since: 2026-12-24**
+
+* **[`macro/features`](../realtime-datasets/schema/macro-features.md):** gaps are now filled from earlier months only. Before, a filled month was guessed from values on both sides of it. 76,819 filled cells have a new value, by 0.05 standard deviations on average.
+* **Published numbers are unchanged,** 139,972 cells. They are now exactly FRED's latest revised figures; before, rounding put them off by at most 1 in 100,000.
+* **7,059 cells before a series' first value are now empty.** Before, they held a filled value.
 
 ### **Corrected history: short selling**
 
