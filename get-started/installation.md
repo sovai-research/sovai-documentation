@@ -58,7 +58,7 @@ python -m ipykernel install --user --name yourenvname --display-name "display-na
 
 ## Dependencies
 
-`pip` installs everything that is needed. The data package brings 15 other packages (17 on Python 3.10). The full package brings about 160 and takes about 1.4 GB. The lists are on [PyPI](https://pypi.org/project/sovai/).
+`pip` installs everything that is needed. The data package brings about 15 other packages. The full package brings about 160 and takes about 1.4 GB. The lists are on [PyPI](https://pypi.org/project/sovai/).
 
 {% hint style="info" %}
 This page describes version 0.3.0. Up to version 0.2.88, `pip install sovai` brought 135 packages. If your code uses one of them, such as `skfolio` or `s3fs`, install it yourself or take `sovai[full]`.

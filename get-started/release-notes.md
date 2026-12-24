@@ -223,14 +223,14 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 
 ### **Sovai 0.3.0**
 
-**Not released yet (checked on December 24, 2026)**
+**Release Date: December 24, 2026**
 
 **In short: what changes for a script that works today**
 
 * **Update.** 0.2.88 gives no row, or one, for a company whose ticker changed (FB, UTX, ANTM, XYZ, FISV), and none for any SEID, without an error.
 * **`sov.data()` calls stay as they are** and give the same rows, or more where rows were missing. Gaps and unknown tickers now give a warning. A failed download is an error.
 * **One thing can stop a script:** an argument that a dataset cannot apply is an error now. 0.2.88 gave all rows, or none. The usual cases are dates on `spending/entities` and `spending/location`, and `tickers=` on macro, risk and market-wide news data. The message is a `ValueError` that names the datasets which take the argument.
-* **Plots, reports and tools need `sovai[full]`.** Plain `sovai` is the data alone: 15 packages instead of 135.
+* **Plots, reports and tools need `sovai[full]`.** Plain `sovai` is the data alone: about 15 packages instead of 135.
 * **`sov.sec_search()` needs one more line:** `pip install 'edgar-tool>=2'`. That program has a licence of its own (GPLv3) and is no longer part of `sovai[full]`.
 * **These tools give other numbers, because the old ones were wrong.** Run what depends on them again: `importance`, `select_features`, `orthogonalize_features`, `regime_change`, `pca_regime_change`, `change_point`,
   `weight_optimization` (its `daily_weights` had wrong dates), `signal_evaluator`, `fractional_difference`, `anomalies("global")`, `percentile` of unknown values, `distance(orient="time-series")` when companies start on different dates, and some of its measures.
@@ -262,7 +262,7 @@ Check your code
 * `frame.cointegration()` warns that it is no test for cointegration.
 * `frame.filter()` no longer reads conditions in plain words.
 * The bankruptcy charts and reports speak of a "Bankruptcy score", not a probability: the order of the companies holds, the percentage does not. Column names stay.
-* `sov.plot("earnings/surprise", chart_type="tree")` raises an error that says why: it showed `surprise_probability`, which is no longer calculated. In 0.2.88 it fails with "403 Forbidden".
+* `sov.plot("earnings/surprise", chart_type="tree")` raises an error that says why: it showed `surprise_probability`, which is no longer calculated. In 0.2.88 it fails with "403 Forbidden". `chart_type="line"` shows the reported surprise.
 * `sovai.extensions.pfa_feature_selector` and `sovai.extensions.cum_sum_torch` were unused and are removed.
 * `sov.explain()`, `sov.sec_graph()` and `sov.code()` are experimental: a language model writes what they say. The first two need your own key.
 

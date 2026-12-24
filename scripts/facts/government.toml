@@ -192,7 +192,7 @@ date_means = "There is no date. It is a lookup table."
 available = "Not dated, so it cannot be used as a point-in-time signal. Take the timing from the tables that have a `date`."
 revisions = "New recipients are added as they appear. Changes to a recipient already in the table, such as a new name or parent, wait for a full rebuild of the history."
 caveats = [
-  "Pass tickers only, no dates. The table has no `date` column, and a date does not filter it: from version 0.3.0 you get every row, before it nothing.",
+  "Pass tickers only, no dates. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.",
   "A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.",
   "The link is today's. It does not say when the company bought the recipient.",
   "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.",
@@ -208,7 +208,7 @@ what = "At most one row per award and fiscal year: where the recipient is based 
 date_means = "There is no `date` column. `action_date` is the day the agency signed the contract action."
 revisions = "New awards are added as they appear. Changes to an award already in the table wait for a full rebuild of the history."
 caveats = [
-  "Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, and a date does not filter it: from version 0.3.0 you get every row, before it nothing.",
+  "Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.",
   "`action_date` is not the day the row became public. Using it directly looks ahead by weeks, and by about three months for the Defense Department.",
   "Later changes of address or place of work are not picked up until the history is rebuilt.",
   "The place of work is the main one only. A contract can be carried out in several places.",

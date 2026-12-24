@@ -57,7 +57,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 
 ## Before you use it
 
-* Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, and a date does not filter it: from version 0.3.0 you get every row, before it nothing.
+* Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.
 * `action_date` is not the day the row became public. Using it directly looks ahead by weeks, and by about three months for the Defense Department.
 * Later changes of address or place of work are not picked up until the history is rebuilt.
 * The place of work is the main one only. A contract can be carried out in several places.

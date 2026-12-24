@@ -56,7 +56,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 
 ## Before you use it
 
-* Pass tickers only, no dates. The table has no `date` column, and a date does not filter it: from version 0.3.0 you get every row, before it nothing.
+* Pass tickers only, no dates. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.
 * A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.
 * The link is today's. It does not say when the company bought the recipient.
 * `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.

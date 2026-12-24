@@ -52,7 +52,7 @@ def data(
 | Parameter | What it does |
 |---|---|
 | `endpoint` | The dataset, such as `"breakout"`. `sov.datasets()` lists them. |
-| `tickers` | One ticker, `"AAPL,MSFT"`, or a list. **New:** any case, and also CUSIP, ISIN, LEI, FIGI, ten-digit CIK and SEID. A ticker that a company no longer uses gives the whole history of that company: `"FB"` gives the 3,668 rows of Meta in `market/prices` (0.2.88 gives none). `"ALL"` is Allstate; for every company leave `tickers` out. |
+| `tickers` | One ticker, `"AAPL,MSFT"`, or a list. **New:** any case, and also CUSIP, ISIN, LEI, FIGI, ten-digit CIK and SEID. A ticker that a company no longer uses gives the whole history of that company: `"FB"` gives the 3,668 rows of Meta in `market/prices` (0.2.88 gives none). Rows filed under an old ticker come along as far as they carry the company's SEID. In a table with one row a day, a day with a row under both tickers gives the one of the ticker you asked for; `seids=` gives both. `"ALL"` is Allstate; for every company leave `tickers` out. |
 | `seids` | **New.** The same, by permanent company ID. It works on every dataset with a `seid` column and returns every row about exactly these organisations, whatever ticker the row is filed under; `tickers=` also returns the subsidiaries that a dataset files under a ticker. |
 | `columns` | The columns to return. `ticker` and `date` come along; **new:** `seid` too. `sov.schema(endpoint)` lists them. |
 | `start_date`, `end_date` | First and last day, both included, as `"2024-01-31"`. **New:** a year or a month, `"2024"` or `"2024-03"`, means all of it. |
