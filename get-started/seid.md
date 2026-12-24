@@ -95,7 +95,7 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 * **Private organisations** get a SEID when they appear in a source with something that identifies them: a government
   identifier (UEI) for contractors, or an exact organisation name together with where it is.
 * **Most funds of one trust share one SEID.** iShares Trust is the largest case: on 18 December 2026 its SEID stands on 364 tickers in `short/volume`, `IVV`,
-  `AGG` and `IWM` among them. Some newer funds have a SEID of their own. Use the ticker for a single fund, and do not join funds on `seid`.
+  `AGG` and `IWM` among them. About 500 funds, nearly all listed since 2024, have a SEID of their own. Use the ticker for a single fund, and do not join funds on `seid`.
 * **People do not get one.** Names that look like a person are left empty.
 
 ## How a row is matched
@@ -111,6 +111,9 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
 * **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. `sov.seid("FB")` gives today's holder and warns that Meta had it before; with a `date` it gives the company of that day. The list keeps from when to when a company used a ticker.
 * **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own.
+* **The ticker of an ID is today's.** An ID can stand for a company with another name in earlier years. `SEID_JQZ8MZ9SEN2RA5` shows DuPont (`DD`) today; before September 2017 it is
+  The Dow Chemical Company, then DowDuPont. Prices, accounting and the tables made from them all use it that way, so they join. The old DuPont is `DD1`, up to 31 August 2017.
+  Patents still put 487 grants of Dow from before September 2017 under today's `DOW`; that changes with their next file.
 * **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
   the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
   Reading by the ID that replaced it finds those rows too (from version 0.3.0).
@@ -127,6 +130,9 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 | an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns). The ID on these older rows can be that of a later holder of the ticker |
 | the one of the studio's owner on that day: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023 | `movies/boxoffice` |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
+
+**Blank-cheque companies (SPACs).** In the two liquidity tables the shell keeps its own SEID until the merger, and the company that comes out of it has another one. Haymaker 4 (`HYAC`) became
+Suncrete (`RMIX`) in April 2026. Tables that show the present ticker give the shell's days to the later company: in `market/prices` they stand under `RMIX`, with Suncrete's SEID. `HYAC` belongs to Haymaker 5 now.
 
 * **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
 * **The present ticker was not known at the time.** It is a label. Do not use it as a fact about the past.
@@ -173,11 +179,47 @@ checked yet.
 
 <!-- END GENERATED: SEID COVERAGE -->
 
+## Rows that carried another company's SEID
+
+Some rows carried the `seid` of another company. The table says how many there were, counted in the files served on 23 December 2026, and since which day they
+are right. "Not yet" means that they are still wrong today and that the repair is being prepared.
+
+**If you joined tables on `seid` before that day, load them again and join again.** Package 0.2.88 keeps an answer for 12 hours: add `purge_cache=True`. A join on
+`ticker` and `date` between tables that show the present ticker was not affected.
+
+In prices, accounting, ratios, factors, corporate risk, short selling and insider trading only `seid` changes: every other column, the tickers and the number of rows stay.
+The other tables get a whole new file; the [release notes](release-notes.md) say what else changes in it.
+
+| Table | Rows | Ticker changed hands | Merged company | Other | Right since |
+|---|--:|--:|--:|--:|---|
+| `wikipedia/views` | 184,859 | - | 4,160 | 180,699 | not yet |
+| `market/prices`, `market/closeadj` | 43,244 | 19,533 | 22,067 | 1,644 | not yet |
+| `liquidity/price_improvement` | 35,260 | 34,368 | - | 892 | not yet |
+| `liquidity/market_opportunity` | 12,952 | 12,418 | - | 534 | not yet |
+| `accounting/weekly` | 9,627 | 5,080 | 4,366 | 181 | not yet |
+| `ratios/normal`, `ratios/relative` | 8,984 | 4,053 | 4,586 | 345 | not yet |
+| `factors/accounting`, `factors/alternative`, `factors/comprehensive` | 8,958 | 4,046 | 4,572 | 340 | not yet |
+| `corprisk/risks` | 7,849 | 3,968 | 3,738 | 143 | not yet |
+| `corprisk/accounting` | 7,681 | 3,961 | 3,590 | 130 | not yet |
+| `corprisk/misstatements` | 7,324 | 3,856 | 3,378 | 90 | not yet |
+| `short/over_shorted`, `short/maker` | 7,245 | 3,241 | 3,699 | 305 | not yet |
+| `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics`, `factors/model_metrics` | 6,572 | 3,342 | 3,181 | 49 | not yet |
+| `breakout` | 6,234 | 4,922 | - | 1,312 | not yet |
+| `short/volume` | 4,473 | 1,843 | 1,125 | 1,505 | not yet |
+| `insider/trading` | 2,292 | 1,377 | 915 | - | not yet |
+| `bankruptcy`, `bankruptcy/shapleys` | 1,791 | 907 | 854 | 30 | not yet |
+| `corprisk/events` | 1,176 | 725 | 415 | 36 | not yet |
+| `institutional/trading`, `institutional/flow_prediction` | 247 | 127 | 40 | 80 | not yet |
+
+Where a line names several tables, the number holds for each of them.
+
+* **Ticker changed hands.** The rows carried the SEID of an earlier or later holder of the symbol. `HZN` is Bright Horizon Energy, the former Black Hills; its rows
+  carried the SEID of Horizon Global.
+* **Merged company.** The company that disappeared in a merger had the SEID of the one that remained. Tyco International (`TYC`) stood under Johnson Controls; with the repair it has a SEID of its own.
+* **Other.** In Wikipedia attention, the page of another company than the one of the `seid`: Anadarko's page stood under ARKO Petroleum. Elsewhere, one company with two SEIDs, or two under one.
+
 ## Known problems
 
-* **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
-  carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 1.3% in Wikipedia attention, 0.9% in `liquidity/market_opportunity` and about 0.1%
-  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through all of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. The repair is under way.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
   91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling.

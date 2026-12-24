@@ -10,6 +10,14 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Corrected company IDs: `seid` in prices, accounting, ratios, factors, corporate risk, short selling and insider trading**
+
+**Live since: date to be filled in on the day of publication**
+
+* **Rows that carried the `seid` of another company have the right one.** It happened where a ticker had changed hands, or where two companies had merged.
+* **About 0.1% of the rows of each table.** Only `seid` changed. If you joined these tables on `seid` before, load them again and join again.
+* **Liquidity, breakout, bankruptcy, 13F and Wikipedia attention follow** with their next files. [Rows and day per table](seid.md#rows-that-carried-another-companys-seid).
+
 ### **Corrected history: box office**
 
 **Live since: 2026-12-24**
