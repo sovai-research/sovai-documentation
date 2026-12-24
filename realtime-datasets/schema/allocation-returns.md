@@ -8,7 +8,7 @@ icon: table-columns
 
 # Asset class return scores, history and forecast
 
-One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models, trained on earlier months only and fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns.
+One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models, trained on earlier months only, with small exceptions listed below, and fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns.
 
 {% hint style="danger" %}
 **No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
@@ -56,9 +56,9 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.
+* Each score is the average of ten machine-learning models, trained on the returns of earlier months only (with the small exceptions below) and on the economic figures that were out by the end of the month.
 * The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores of bonds, equities, the dollar and commodities say nothing, and the score of real estate repeats its own slow past.
-* Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.
+* **Three things still know later years.** First, the economic figures are FRED's latest revised numbers, not the first releases. Second, before February 1977 there is no 30-year yield, so that part of the bond return is estimated from the 5 and 10-year returns, with a ratio measured over the whole history. It moves the bond training values up to November 1979 by up to 0.08 standard deviations. In the three months we tested, the bond score moved by up to 0.04. Third, the model's settings, and the factor of ten for house prices, were chosen by people who had seen the later years.
 * The scores start in December 1985, because the models need ten years of returns to train on.
 * **What the test shows,** over 491 months from December 1985 to October 2026, as the rank correlation of a score with the next month's value in `macro/returns` and its 95% range (from blocks of 12 months): bonds 0.01 (-0.07 to 0.10), equities 0.04 (-0.04 to 0.11), dollar 0.02 (-0.06 to 0.11), commodities 0.05 (-0.04 to 0.12), real estate 0.32 (0.21 to 0.41).
 * **The real-estate number is no gain an investor could have earned.** The series contains smoothed house prices, so one month resembles the next: its own rank correlation from month to month is 0.51. With its own last twelve months taken out, 0.05 (-0.03 to 0.15) is left.
