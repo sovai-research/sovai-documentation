@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per stock and trading day with a single value: the closing price adjusted for splits, dividends and spinoffs. It is the `closeadj` column of `market/prices`, for work that needs only total returns.
 
-{% hint style="warning" %}
-**Check `ticker` in what you get back.** For a ticker that package 0.2.88 does not know, this call returns every company instead of an empty table. `XYZ` (Block) is one of them: ask for `SQ`, its former ticker, or read `closeadj` from `market/prices`, where `XYZ` works.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("market/closeadj")` |
@@ -67,7 +63,7 @@ From the ticker and the date: the company the share belongs to. The table is fil
 * **You can ignore the line `Error loading ... HTTP Error 403: Forbidden`.** For each ticker package 0.2.88 first looks in an old store that is closed now, prints this line, and then reads the rows from the present one. No rows are missing: `AAPL` from 1 January 2025 has all 493 trading days up to 18 December 2026.
 * Without tickers and without dates you get only the latest day. Give a `start_date` or tickers to get history.
 * A ticker that disappears from the provider's file keeps its last published prices in ticker requests, and those are then no longer adjusted for new events.
-* Prices of funds are not here: no call returns them yet, and `SPY` gives an empty table.
+* Prices of ETFs, other funds and indexes are in a table of their own, from version 0.3.0 of the package: `sov.data("market/fundprices", tickers=["SPY", "^GSPC"])`. Its `seid` is that of the trust that runs the fund, not of the fund, and it is empty for an index.
 
 ## Columns
 

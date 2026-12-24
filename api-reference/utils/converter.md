@@ -9,7 +9,7 @@ API reference for sovai.utils.converter
 ### `process_dataframe()`
 
 ```python
-def process_dataframe(df)
+def process_dataframe(df, owned = False)
 ```
 
 Processes the DataFrame to convert 'Date' column to datetime and sets appropriate indices.
@@ -21,6 +21,7 @@ It handles different naming conventions for 'Date' and 'ticker(s)' columns. If '
 | Parameter | Type | Description               |
 | --------- | ---- | ------------------------- |
 | `df`      | —    | The DataFrame to process. |
+| `owned` | — | Default: `False` |
 
 **Returns**
 
