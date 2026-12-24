@@ -477,7 +477,7 @@
      "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Yes, since the full rebuild of December 2026. Short interest enters after its publication, and shares and volume are as traded on the day. The columns of the over-shorted model are empty in this release.",
+   "pointInTime": "Yes, since the full rebuild of December 2026. Short interest enters after its publication, shares and volume are as traded on the day, and the over-shorted score comes from a model that saw only earlier weeks.",
    "pointInTimeBasis": "rebuilt with inputs cut at 2010-06-18, 2018-12-21 and 2026-06-19: no row up to those dates changed; rebuilt after a made-up later split of every company: no value changed"
   },
   "wikipedia-views": {
