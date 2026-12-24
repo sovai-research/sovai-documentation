@@ -62,7 +62,7 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 * `transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.
 * **Some reports come very late and in one bundle.** On 22 December 2026 Lucy McBath reported 2,929 trades dating back to August 2019. In all, 4,547 of the 119,574 rows were filed more than a year after the trade.
 * `house` is the chamber the filing was made in, from the House Clerk's own list of filings. A filing that is newer than our copy of the list keeps the vendor's label until the next run.
-* `amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.
+* `amount` is text, and usually only the lower end of the range ticked on the form. It is not the size of the trade. The four rows of 25,000,001 look like mistakes of the filer: one of them says itself that it was 250 shares at $148, about US$37,000.
 * **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
 * An amended filing brings the same trade again under its later filing day. This concerns at most about 700 rows (0.6%). We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
 * **Nearly half of the rows (56,079 of 119,574) come from scanned filings,** almost all of Ro Khanna (30,024 rows) and Michael McCaul (24,560 rows), who file on paper only. In a scan the ticker and the dates are read by machine. We compared 200 scanned rows that have a SEID with the paper: in 2 the company was wrong (1.0%, 95% range 0.1% to 3.6%), both of the 73 rows of McCaul, none of the 121 of Khanna. In 200 rows from text filings and the Senate none was wrong. The [guide](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) shows how to leave the scans out.
@@ -70,6 +70,7 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 * Dow Chemical before September 2017 stands under the SEID of DuPont de Nemours, as in our other tables.
 * The source loaded four House filings of 2025 twice and read some lines differently the second time. We keep what stands in either version, so about 22 trades (an estimate) stand in the table twice, once with a different date, size or ticker.
 * The source has a history feed and a feed of new filings. A trade that is in both is served once.
+* **The ticker is the one on the form, so a renamed company stands under two.** Asking for `META` also returns the rows filed as `FB` that carry the same `seid`, 671 rows in all. Another 118 rows filed as `FB` after the change of June 2022 have no `seid`: you get them only when you ask for `FB` alone.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.
 * `days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.
 
