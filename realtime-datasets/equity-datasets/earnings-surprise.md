@@ -55,6 +55,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 ```
 
 * **Use package 0.3.0 or later.** `seids=` works there, and a list of tickers finds every company: all 4,285 of the newest week (checked on 24 December 2026).
+* **`seids=` misses 18 of these companies.** Ask for them by ticker: `AKTS`, `ARX`, `ATHR`, `BULL`, `CAI`, `CAST`, `CV`, `HMH`, `JCAP`, `KG`, `LGN`, `MAIR`, `MWH`, `NP`, `PS`, `RNA`, `SMA` and `VG`. The table has their ID, but the company list does not yet link the ID to the ticker.
 * **With package 0.2.88** a call with a SEID returns nothing, and a list leaves out 364 of these companies without a word, mostly young or renamed ones such as `VMRK`. Update with `pip install -U sovai`.
 * **Without tickers and without dates** you get the newest week only, 5 June 2026.
 
