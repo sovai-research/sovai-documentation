@@ -33,7 +33,7 @@ Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automati
 
 A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year.
 
-**Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,123 rows); of 2007 it said 2.8% and 4.5% failed (65,598 rows).
+**Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,010 rows); of 2007 it said 2.8% and 4.4% failed (65,298 rows).
 
 `probability` is the average of two models:
 
@@ -218,7 +218,7 @@ df_bankrupt = df_bankrupt.drop(columns=["probability_convolution", "probability_
     df_bankrupt.percentile(on="date")
     ```
 
-    Calculate the relative standing of each company on each date. Leave out the rows without a score first (`df_bankrupt.dropna(subset=["probability"])`): `percentile` puts a blank at 0.5, in the middle.
+    Calculate the relative standing of each company on each date. Leave out the rows without a score first (`df_bankrupt.dropna(subset=["probability"])`): in package 0.2.88 `percentile` puts a blank at 0.5, in the middle.
 *   **Feature Mapping:**
 
     ```python
