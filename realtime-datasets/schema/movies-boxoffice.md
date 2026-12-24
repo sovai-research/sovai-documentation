@@ -62,7 +62,7 @@ Films on the daily chart whose distributor is in the distributor table. Films fr
 
 ## SEID
 
-Attached from the ticker as it is held today, so a symbol that was used again names the wrong company, `PARA` above all. 96.7% of the `Private` rows have one too, of 254 different organisations. With package 0.2.88 a call by SEID returns nothing for this dataset. See [SEID](../../get-started/seid.md).
+Attached from the ticker as it is held today, so a symbol that was used again names the wrong company, `PARA` above all. 96.7% of the `Private` rows have one too, of 254 different organisations. A call by SEID needs version 0.3.0; before it returned nothing. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
