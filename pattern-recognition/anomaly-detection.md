@@ -7,6 +7,10 @@ description: >-
 
 # Anomaly Detection
 
+{% hint style="danger" %}
+**Do not use `anomalies("global")` in version 0.2.88.** It gives almost every value the same score, whatever the data. Blank figures are also a problem: `percentile()` turns them into 0.5 and `anomalies()` scores them as 0, without a word. Take the rows with a gap out first. Version 0.3.0 repairs this and is not released yet.
+{% endhint %}
+
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Anomaly Detection Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Anomaly%20Detection.ipynb)
 
 ### Key Features
@@ -24,10 +28,11 @@ Load the accounting factors data:
 
 ```python
 import pandas as pd
+import sovai as sov
 
 df_factors = sov.data("factors/accounting", purge_cache=True)
 df_last_3_years = df_factors.loc[(slice(None), slice(pd.Timestamp.now() - pd.DateOffset(years=3), None)), :]
-df_last_3_years = df_last_3_years.percentile()
+df_last_3_years = df_last_3_years.dropna().percentile()  # rows with a gap out first
 ```
 
 ### Anomaly Detection

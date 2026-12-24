@@ -1,5 +1,9 @@
 # Regime Change
 
+{% hint style="danger" %}
+**Reads later dates in version 0.2.88.** See [Time Segmentation](../../time-series/time-segmentation.md).
+{% endhint %}
+
 API reference for sovai.extensions.regime\_change
 
 **Module:** `sovai.extensions.regime_change`

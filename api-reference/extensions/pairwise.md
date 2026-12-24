@@ -1,5 +1,9 @@
 # Pairwise
 
+{% hint style="danger" %}
+**Some distances over time are wrong in version 0.2.88.** See [Pairwise Distance](../../pattern-recognition/pairwise-distance.md).
+{% endhint %}
+
 API reference for sovai.extensions.pairwise
 
 **Module:** `sovai.extensions.pairwise`
