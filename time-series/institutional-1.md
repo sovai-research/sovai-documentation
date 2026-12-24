@@ -42,6 +42,8 @@ df_accounting = sov.data("accounting/weekly", start_date="2018-01-01").select_st
 
 <figure><img src="../.gitbook/assets/institutional_1_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ```python
 # Perform time decomposition
 df_time = df_accounting.time_decomposition(method="data", ticker="AAPL", feature="total_revenue")
