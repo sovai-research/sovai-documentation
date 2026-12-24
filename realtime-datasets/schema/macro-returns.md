@@ -20,7 +20,7 @@ One row per month and one column per asset class: the monthly return of US bonds
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -64,6 +64,6 @@ None. These are figures for the whole economy or for asset classes, so there is 
 | `bonds` | float64 | fraction (0.01 = 1%) | Return of US Treasury bonds: equal-weighted total return calculated from 5, 10 and 30-year yields, rescaled to the volatility of equities. |
 | `equities` | float64 | fraction (0.01 = 1%) | Price return of the NASDAQ Composite index. |
 | `dollar` | float64 | fraction (0.01 = 1%) | Change of the trade-weighted US dollar index (an older index joined to its successor), rescaled to the volatility of equities. |
-| `commodities` | float64 | fraction (0.01 = 1%) | Return of commodities: a long historical series averaged with the S&P GSCI index where both exist. |
-| `real_estate` | float64 | fraction (0.01 = 1%) | Return of US real estate: ten times the change of a historical index, averaged with a listed real-estate fund where both exist. |
+| `commodities` | float64 | fraction (0.01 = 1%) | Return of commodities: a long historical series averaged with the S&P GSCI index where both exist, and the index alone from September 2023. |
+| `real_estate` | float64 | fraction (0.01 = 1%) | Return of US real estate: ten times the change of a historical index, averaged with a listed real-estate fund where both exist, and the fund alone from February 2023. |
 | `date` | datetime | - | End of the month the return covers. |
