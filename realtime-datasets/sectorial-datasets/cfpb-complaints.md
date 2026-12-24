@@ -41,7 +41,7 @@ This data enables analysis of consumer sentiment, regulatory compliance, and pot
 * **`complaint_score`:** how severe the consumer's own text sounds. It is blank where there is no text, which is 90% of the rows for listed companies. The CFPB no longer publishes the texts, so new complaints have none.
 * **`total_risk_rating`:** the average of `culpability_score` and `grievance_score`. Do not compare it with ratings from before the export of (date to be filled in on the day of publication): those counted a missing text as 0.
 
-`complaint_score` comes from a language model that compares the first 400 characters of the text with 30 example sentences written by us, 15 severe and 15 less severe. `grievance_score` does the same with the product and the issue. Neither learns from how complaints ended.
+`complaint_score` comes from a language model that compares the first 400 characters of the text with 30 example sentences written by us, 15 severe and 15 less severe. Texts with the same first 400 characters always get the same score. `grievance_score` does the same with the product and the issue. Neither learns from how complaints ended.
 
 **`culpability_score` says nothing about relief without money.** It is made for money paid, late answers, closes without a word and admitted faults. There it tells bad endings from the others better every time we looked: 0.68 in 2013, 0.78 in 2015, 0.91 in 2020 and 0.94 in 2022, where 0.5 is guessing and 1 is perfect. For relief of any kind it was no better than guessing in 2018 (0.50) and pointed the wrong way in 2022 (0.25).
 
@@ -70,6 +70,8 @@ You can also retrieve data for specific tickers. For example:
 ```python
 df_ticker_complaints = sov.data("complaints/public", tickers=["WFC", "JPM"], start_date="2025-01-01")
 ```
+
+**Do not remove repeats when you count complaints.** Rows can be equal in every column, and each is a complaint with its own number at the CFPB. That is 12.9% of the rows in `complaints/public` and 1.7% in `complaints/private`. None of them has a text.
 
 Large companies have many complaints. Experian alone has about 5 million rows, so give a `start_date` when you ask for one of the credit bureaus.
 
