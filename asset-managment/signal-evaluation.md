@@ -38,13 +38,13 @@ largest = size["market_cap"].groupby("ticker").first().nlargest(100).index.tolis
 
 # Your signal: one column, indexed by ticker and date, on a scale from 0 to 100
 df_signal = sov.data("factors/comprehensive", tickers=largest, columns=["business_risk"],
-                     start_date="2010-01-01", end_date="2020-12-31")
+                     start_date="2010-01-01", end_date="2022-12-31")
 
 # Initialize the Signal Evaluator
 <a data-footnote-ref href="#user-content-fn-1">evaluator</a> = df_signal.signal_evaluator()
 </code></pre>
 
-* **Give it several years of history.** With data from 2023 only, the stress plot and the drawdown table fail.
+* **Give it several years of history, with weeks before and after January 2022.** The drawdown table splits there and fails without one of the two. The stress plot fails with data from 2023 only.
 * **Choose your companies by their size at the start.** `select_stocks("mega")` takes the companies that are largest today, for all years. That picks the winners afterwards.
 
 ## Available Analyses and Visualizations
