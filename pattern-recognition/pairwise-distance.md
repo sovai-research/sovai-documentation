@@ -7,10 +7,6 @@ description: >-
 
 # Pairwise Distance
 
-{% hint style="danger" %}
-**Do not use these distances over time in version 0.2.88:** with `orient="time-series"`, `euclidean`, `spearman` and `pec` also compare one company's revenue with another's debt, and `kl_divergence` and `hausdorff` depend on which company comes first. Version 0.3.0 repairs this and is not released yet.
-{% endhint %}
-
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Pairwise Distance Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Pairwise%20Distance.ipynb)
 
 ## Pairwise Distance Statistics Module
@@ -28,7 +24,7 @@ description: >-
 
 ### Usage
 
-The module is integrated into a custom DataFrame class, allowing for easy calculation of pairwise distances.
+What `sov.data()` returns has the method `distance()`. This looks at all rows you pass, later dates included, so old values change when new dates come in. For a backtest pass only the rows known on the day.
 
 ```python
 import sovai as sov
@@ -93,30 +89,28 @@ dist_matrix = df_slice.distance(orient="time-series", metric="pearson")
 * `orient`: Set to "time-series"
 * **`metric`**: Distance metric to use
 
+The answer goes from 0, alike, to 1.
+
 **Available Metrics:**
 
 * `pearson`: Pearson correlation
-* `spearman`: Spearman correlation
-* `dtw`: Dynamic Time Warping
-* `euclidean`: Euclidean distance
+* `spearman`: Spearman correlation, column by column
+* `dtw`: Dynamic Time Warping, exact and slow: minutes for hundreds of companies
+* `euclidean`: Euclidean distance, column by column
 * `euclidean_int`: Euclidean distance with interpolation
-* `pec`: Power Envelope Correlation
+* `pec`: Power Envelope Correlation, column by column
 * `frechet`: Fréchet distance
-* `kl_divergence`: Kullback-Leibler divergence
+* `kl_divergence`: Kullback-Leibler divergence, the same in both directions
 * `wasserstein`: Wasserstein distance
 * `jaccard`: Jaccard distance
 * `bray_curtis`: Bray-Curtis dissimilarity
-* `hausdorff`: Hausdorff distance
+* `hausdorff`: Hausdorff distance, the same in both directions
 * `manhattan`: Manhattan distance
-* `chi2`: Chi-squared distance
+* `chi2`: Chi-squared distance, for values above zero
 * `hellinger`: Hellinger distance
 * `canberra`: Canberra distance
-* `shannon_entropy`: Shannon entropy-based distance
-* `sample_entropy`: Sample entropy
-* `approx_entropy`: Approximate entropy
+* `shannon_entropy`, `sample_entropy`, `approx_entropy`, `renyi_entropy`, `tsallis_entropy`: compare how irregular the series are, not where they go
 * `jensen_shannon`: Jensen-Shannon divergence
-* `renyi_entropy`: Rényi entropy
-* `tsallis_entropy`: Tsallis entropy
 * `mutual_information`: Mutual information-based distance
 
 #### 3. Panel Data Distance
@@ -133,7 +127,7 @@ dist_matrix = df_slice.distance(orient="panel")
 
 ### Notes
 
-* The module handles missing values by imputing them with the median.
+* An unknown value is replaced by the last known one of the company, or else by the median of the column.
 * Some distance calculations may be computationally intensive for large datasets.
 * The Tucker decomposition for panel data provides an estimated rank of the decomposition.
 
@@ -185,7 +179,7 @@ dist_matrix_tucker = df_slice.distance(orient="panel", on="date")
 
 These functions calculate distances between different dates based on the market conditions or stock behaviors on those dates.
 
-The time-series versions compare every pair of dates (about 65,000 pairs for six years of weekly data), so each takes a minute or more; the cross-sectional and panel versions take seconds.
+The time-series versions compare every pair of dates, about 65,000 pairs for six years of weekly data, so they take longest.
 
 <figure><img src="../.gitbook/assets/pairwise_distance_2 (2).png" alt=""><figcaption></figcaption></figure>
 

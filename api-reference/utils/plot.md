@@ -14,8 +14,9 @@ def plotting_data(
     x: Optional[str] = None,
     y: Optional[str] = None,
     chart_type: str = 'line',
-    kwargs = {},
-) -> None
+    show: bool = True,
+    **kwargs,
+) -> Figure
 ```
 
 This function takes dataFrame or dict (JSON) and then draw plot using your paramiters and chart type
@@ -28,7 +29,9 @@ This function takes dataFrame or dict (JSON) and then draw plot using your param
 | `x`          | `str`          | defaults to None   |
 | `y`          | `str`          | defaults to None   |
 | `chart_type` | `str`          | defaults to "line" |
+| `show`       | `bool`         | Draw it now. `False` only returns the figure. |
+| `kwargs` | — |  |
 
-**Returns:** `None`
+**Returns:** the Plotly figure
 
 ***

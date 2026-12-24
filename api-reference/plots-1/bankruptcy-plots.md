@@ -39,7 +39,12 @@ Plots a specified probability column and optionally its moving average over time
 ### `plot_pca_clusters()`
 
 ```python
-def plot_pca_clusters(df, target = 'target', max_lag = 12, max_date = None)
+def plot_pca_clusters(
+    df = None,
+    target = 'target',
+    max_lag = 12,
+    max_date = None,
+)
 ```
 
 Plot a scatter plot of PCA clusters using Plotly with a lag slider to adjust the date.
