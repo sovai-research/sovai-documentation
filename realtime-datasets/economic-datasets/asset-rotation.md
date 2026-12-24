@@ -1,7 +1,7 @@
 ---
 description: >-
   Monthly model weights for five asset classes, made from earlier months only, and
-  a forecast for the next eight years. No forecasting skill was found.
+  a forecast for the next eight years. No forecasting skill in any of the five.
 icon: rotate
 ---
 
@@ -10,7 +10,7 @@ icon: rotate
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned, over 486 months. The last 96 rows are forecasts, and no column marks them.
+**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -39,7 +39,7 @@ Monthly weights and return scores for five asset classes: bonds, equities, commo
 The table has two parts:
 
 * **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the economic figures that were out by the end of that month. A row is ready when its month is over.
-* **Forecasts, the 96 months after that.** They are made new at every run and can change a lot from one run to the next: two runs of 23 December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
+* **Forecasts, the 96 months after that.** Two runs of 23 December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
 
 ### Does it predict returns?
 
@@ -59,6 +59,8 @@ No. The models are trained to explain the return of the month that ends on a row
 
 ### What to know before you use it
 
+* The 96 forecast rows are made new at every run and can change a lot from one run to the next. Do not compare them across runs, and do not use them as a forecast.
+* Past months stay as they are from run to run; a weight can differ in the 16th digit.
 * The economic figures are FRED's latest revised numbers, not the first releases.
 * The model's settings were chosen by people who had seen the later years.
 * `real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.

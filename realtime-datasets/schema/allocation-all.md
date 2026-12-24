@@ -11,7 +11,7 @@ icon: table-columns
 One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months.
 
 {% hint style="danger" %}
-**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned, over 486 months. The last 96 rows are forecasts, and no column marks them.
+**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | | |
@@ -44,7 +44,7 @@ Month end. The table holds past months and forecast months: rows run 96 months b
 
 **Point-in-time.** Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
 
-**Can history change?** Past months stay as they are; each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next.
+**Can history change?** Past months stay as they are from run to run (a weight can differ in the 16th digit); each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next.
 
 ## Source
 

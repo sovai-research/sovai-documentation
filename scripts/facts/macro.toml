@@ -141,12 +141,12 @@ commodities = "fraction (0.01 = 1%)"
 real_estate = "fraction (0.01 = 1%)"
 
 [endpoints."allocation/all"]
-warning = "**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned, over 486 months. The last 96 rows are forecasts, and no column marks them."
+warning = "**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs."
 title = "Asset allocation weights, history and forecast"
 what = "One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months."
 date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
 available = "At the end of the month, so a row can be used for the month after. Forecast rows: only from the day of the run that made them."
-revisions = "Past months stay as they are; each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next."
+revisions = "Past months stay as they are from run to run (a weight can differ in the 16th digit); each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next."
 caveats = [
   "Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.",
   "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.",
@@ -180,12 +180,12 @@ bonds = "fraction of the portfolio"
 equities = "fraction of the portfolio"
 
 [endpoints."allocation/returns"]
-warning = "**No forecasting skill found.** Each past month comes from models trained on earlier months only. Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned, over 486 months. The last 96 rows are forecasts, and no column marks them."
+warning = "**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs."
 title = "Asset class return scores, history and forecast"
 what = "One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models, trained on earlier months only and fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns."
 date_means = "Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast."
 available = "At the end of the month, so a row can be used for the month after. Forecast rows: only from the day of the run that made them."
-revisions = "Past months stay as they are; each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next."
+revisions = "Past months stay as they are from run to run (a weight can differ in the 16th digit); each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next."
 caveats = [
   "Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.",
   "The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.",
