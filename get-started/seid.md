@@ -204,7 +204,7 @@ Where a line names several tables, the number holds for each of them.
 
 * **Ticker changed hands.** The rows carried the SEID of an earlier or later holder of the symbol. `HZN` is Bright Horizon Energy, the former Black Hills; its rows
   carried the SEID of Horizon Global.
-* **Merged company.** The company that disappeared in a merger had the SEID of the one that remained. Tyco International (`TYC`) stood under Johnson Controls. It has its own SEID now.
+* **Merged company.** The company that disappeared in a merger had the SEID of the one that remained. Tyco International (`TYC`) stood under Johnson Controls; with the repair it has a SEID of its own.
 * **Other.** In Wikipedia attention, the page of another company than the one of the `seid`: Anadarko's page stood under ARKO Petroleum. Elsewhere, one company with two SEIDs, or two under one.
 
 ## Known problems
