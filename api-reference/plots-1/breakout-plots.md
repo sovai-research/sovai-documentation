@@ -1,28 +1,16 @@
 # Breakout Plots
 
-API reference for sovai.plots.breakout.breakout\_plots
-
-**Module:** `sovai.plots.breakout.breakout_plots`
-
-## Functions
-
-### `accuracy_score()`
+Two charts for [`breakout`](../../realtime-datasets/equity-datasets/price-breakout.md). Call them through `sov.plot()` with the rows of one company.
 
 ```python
-def accuracy_score(y_true, y_pred)
+import sovai as sov
+df_msft = sov.data("breakout", tickers=["MSFT"])
+sov.plot("breakout", chart_type="predictions", df=df_msft)
 ```
 
-Computes the accuracy score.
+| `chart_type` | What it shows |
+|---|---|
+| `"predictions"` | The score of the company over time with a band around it. Its marks for a rise or a fall of 15% come from the outcome, which was known only 56 trading days later. |
+| `"accuracy"` | The score against what happened. In a notebook only: in a plain script it starts a small web server and waits until you stop it. The older history is in-sample, so it looks better than it was. |
 
-**Parameters**
-
-| Parameter | Type   | Description               |
-| --------- | ------ | ------------------------- |
-| `y_true`  | `list` | List of true labels.      |
-| `y_pred`  | `list` | List of predicted labels. |
-
-**Returns**
-
-float: The accuracy score.
-
-***
+The charts are in the module `sovai.plots.breakout.breakout_plots`.
