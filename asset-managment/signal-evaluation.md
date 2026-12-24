@@ -8,6 +8,10 @@ description: >-
 
 # Signal Evaluation
 
+{% hint style="danger" %}
+**Do not trust the figures of `signal_evaluator()` in version 0.2.88.** A short position whose price fell counts as a losing trade. "Max drawdown", and with it "Calmar ratio", is the largest gap between two weekly returns. "Omega ratio" is the number of good weeks over bad ones. "Weekly turnover" is the mean size of a weekly return. A missing return counts as 0. Version 0.3.0 repairs this and is not released yet.
+{% endhint %}
+
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Signal Evaluation Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/studies/Signal%20Evaluation.ipynb)
 
 ### Key Features
@@ -28,14 +32,20 @@ To use the Signal Evaluator, you first need to prepare your signal data. The mod
 # Authenticate
 sov.token_auth(token="your_authentication_token")
 
-# Prepare your signal data: one column, indexed by ticker and date
-df_signal = sov.data("factors/comprehensive", columns=["business_risk"], start_date="2015-01-01").select_stocks("mega")
+# The 100 largest companies in the first week of 2010, those bought or failed since included
+size = sov.data("ratios/normal", columns=["market_cap"], start_date="2010-01-01", end_date="2010-01-08")
+largest = size["market_cap"].groupby("ticker").first().nlargest(100).index.tolist()
+
+# Your signal: one column, indexed by ticker and date, on a scale from 0 to 100
+df_signal = sov.data("factors/comprehensive", tickers=largest, columns=["business_risk"],
+                     start_date="2010-01-01", end_date="2020-12-31")
 
 # Initialize the Signal Evaluator
 <a data-footnote-ref href="#user-content-fn-1">evaluator</a> = df_signal.signal_evaluator()
 </code></pre>
 
-Give it several years of history. With data from 2023 only, the stress plot and the drawdown table fail.
+* **Give it several years of history.** With data from 2023 only, the stress plot and the drawdown table fail.
+* **Choose your companies by their size at the start.** `select_stocks("mega")` takes the companies that are largest today, for all years. That picks the winners afterwards.
 
 ## Available Analyses and Visualizations
 

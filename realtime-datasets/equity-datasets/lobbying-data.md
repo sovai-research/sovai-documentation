@@ -50,6 +50,7 @@ The Lobbying dataset provides detailed information on lobbying activities, inclu
 You can also retrieve data for specific tickers. For example:
 
 ```python
+import sovai as sov
 df_ticker_lobbying = sov.data("lobbying", tickers=["WFC", "EXPGY"])
 ```
 
