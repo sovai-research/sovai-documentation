@@ -13,16 +13,16 @@ One row per reported trade by a member of the US House or Senate: who traded, wh
 | | |
 |---|---|
 | **Call** | `sov.data("congress")` |
-| **History** | 2014-01-03 to 2026-12-17 |
-| **Rows** | 103,122 |
-| **Tickers** | 5,174 |
-| **Companies and organisations (SEIDs)** | 4,299 |
-| **Rows with a SEID** | 99.3% |
-| **Data through** | 2026-12-17, fresh when checked on 2026-12-23 |
+| **History** | 2014-01-03 to 2026-12-22 |
+| **Rows** | 119,574 |
+| **Tickers** | 5,202 |
+| **Companies and organisations (SEIDs)** | 3,933 |
+| **Rows with a SEID** | 94.4% |
+| **Data through** | 2026-12-22, fresh when checked on 2026-12-23 |
 | **Frequency** | Trades arrive as members file. Built to refresh daily. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -38,7 +38,7 @@ The report date: the day the member's disclosure was filed. The day of the trade
 
 **When a row is known.** From `date`, the filing day, once the source has collected the filing. Use `date` in a backtest, never `transaction_date`: members have up to 45 days to report a trade and some report much later, so on `transaction_date` nobody outside knew. `days_to_report` gives the gap. The return columns are not point-in-time at all (see caveats).
 
-**Publication lag.** 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
+**Publication lag.** 1 to 6 days after the report was filed (four exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
 
 **Point-in-time.** Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices.
 
@@ -46,7 +46,7 @@ The report date: the day the member's disclosure was filed. The day of the trade
 
 ## Source
 
-Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, drops exact repeats and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset.
+Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, counts a trade that is in both once, and adds the reporting delay, a biography link and the SEID. The chamber of each filing comes from the House Clerk's own list of filings.
 
 ## Coverage
 
@@ -54,15 +54,20 @@ Trades by members of the House and the Senate that the source ties to a ticker. 
 
 ## SEID
 
-Attached from the ticker and date through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them. See [SEID](../../get-started/seid.md).
+Attached from the ticker and date through SovAI's security master. It is empty when no company we know held that symbol on the day of the trade, unless the filing itself names the company. A blank means "not certain", not "no company": 5.6% of the rows have none, 11.0% of those from scanned filings (Michael McCaul 19.0%, Ro Khanna 4.5%) and about 1% of the others. The ticker stays as the source gives it, so join on `seid`, not on `ticker`. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * `ExcessReturn`, `PriceChange` and `SPYChange` look ahead. They measure the return from the trade to the day the source calculated it, which is after the filing. Never use them as a signal or a filter in a backtest.
 * `transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.
-* `house` is the member's current chamber. Trades a senator made while still in the House are labelled Senate.
+* `house` is the chamber the filing was made in, from the House Clerk's own list of filings. A filing that is newer than our copy of the list keeps the vendor's label until the next run.
 * `amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.
-* Two identical trades by one member on one day, with every column equal, are kept as one row.
+* **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
+* An amended filing brings the same trade again under its later filing day. This concerns at most about 700 rows (0.6%). We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
+* **Nearly half of the rows (56,079 of 119,574) come from scanned filings,** almost all of Ro Khanna (30,024 rows) and Michael McCaul (24,560 rows), who file on paper only. In a scan the ticker and the dates are read by machine. We compared 200 scanned rows that have a SEID with the paper: in 2 the company was wrong (1.0%, 95% range 0.1% to 3.6%), both of the 73 rows of McCaul, none of the 121 of Khanna. In 200 rows from text filings and the Senate none was wrong. The [guide](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) shows how to leave the scans out.
+* **The ticker of a scanned row is wrong more often than its SEID:** in 118 of the 2,651 rows of 12 scans that we read against the paper (4.5%; McCaul about 8%, Khanna 1.5%). Some of these lines are bonds or private funds and not shares. Dates on scanned rows can be off by some days; how often, we have not measured.
+* Dow Chemical before September 2017 stands under the SEID of DuPont de Nemours, as in our other tables.
+* The source loaded four House filings of 2025 twice and read some lines differently the second time. We keep what stands in either version, so about 22 trades (an estimate) stand in the table twice, once with a different date, size or ticker.
 * The source has a history feed and a feed of new filings. A trade that is in both is served once.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.
 * `days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.
@@ -77,11 +82,11 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 | `bio_guide_id` | text | - | The member's ID in the Biographical Directory of the US Congress. Joins to `bioguide` in `senators`. |
 | `transaction_date` | datetime | - | Day the trade was made. Not public until `date`. |
 | `transaction` | text | - | Kind of trade: Purchase, Sale, Sale (Full), Sale (Partial) or Exchange. |
-| `house` | text | - | Chamber the member sits in now: Representatives or Senate. Not the chamber at the time of the trade. |
+| `house` | text | - | Chamber the filing was made in: Representatives or Senate. |
 | `amount` | text | US dollars | Size of the trade, stored as text. Usually the lower end of the reported range (1001.0 stands for $1,001 to $15,000), sometimes an exact amount or the filer's own words. |
 | `party` | text | - | Party of the member: D, R or I (I also stands for other parties). |
 | `last_modified` | text | - | Day the source last changed the record. |
-| `TickerType` | text | - | Type of asset as the source gives it, for example ST or Stock. Empty on many rows. |
+| `TickerType` | text | - | Type of asset as the source gives it, for example ST or Stock. Empty on every row read from a scanned House filing, and on many older ones. |
 | `Description` | text | - | Free-text note from the disclosure. Mostly empty. |
 | `ExcessReturn` | float64 | percentage points | `PriceChange` minus `SPYChange`: how far the stock beat or trailed the S&P 500 ETF (SPY) since the trade. Looks ahead. |
 | `PriceChange` | float64 | percent | Change in the stock's price from `transaction_date` to the day the source calculated it. Looks ahead. Empty on many rows. |

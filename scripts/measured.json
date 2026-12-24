@@ -1865,13 +1865,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2014-01-03",
-   "last": "2026-12-17",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-22",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 103122,
-   "seid_share": 0.9929,
-   "seids": 4299,
-   "tickers": 5174
+   "rows": 119574,
+   "seid_share": 0.9439,
+   "seids": 3933,
+   "tickers": 5202
   },
   "corprisk/accounting": {
    "columns": [
