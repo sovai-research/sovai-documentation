@@ -15,17 +15,27 @@ text = "**Do not compare counts or averages across 19 June 2026.** Another sourc
 [[notice]] # delete when the spending history has been rebuilt with every transaction
 id = "spending-incomplete"
 endpoints = '^spending/'
-text = "**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report, and a single month without other gaps 12% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending."
+text = "**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending."
 
 [[notice]] # delete when wikipedia has been rebuilt with the pages of companies that no longer trade, each under its own SEID
 id = "wikipedia-gone-companies"
 endpoints = '^wikipedia/'
 text = "**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table."
 
-[[notice]] # delete when the box office source delivers again and the data has been refreshed
+[[notice]] # delete when the visa file has been exported again with pay only where an upper end was given
+id = "visas-half-pay"
+endpoints = '^visas/'
+text = "**Do not use `predicted_pay` and `wage_potential_increase` on rows where `wage_rate_of_pay_to` is 0.** There the employer gave no upper end, and both columns count it as zero: `predicted_pay` is half the pay offered and `wage_potential_increase` is minus the whole pay. That is so on 1,456,318 rows, 15% of all: 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. Use `wage_rate_of_pay_from` there. A corrected file is prepared."
+
+[[notice]] # delete when the repaired file is out: every distributor of the chart in it, and the SEID by the owner, not by the symbol
+id = "boxoffice-studios"
+endpoints = '^movies/'
+text = "**Do not use this dataset for totals, or by company, until the repaired file is out.** Whole studios are missing, because films of a distributor that is not on our list were left out. The largest is Walt Disney itself: for 2019 `DIS` holds US$0.48 billion and lacks another US$3.94 billion, with Avengers: Endgame, Frozen II and Toy Story 4. In all, US$56.6 billion of ticket sales are missing next to the US$189.2 billion served, and only 60% of the chart of 2019 is there. The 28,600 Paramount rows (`PARA`) carry the `seid` of another company, the one that holds this symbol today, and so do the rows of about a dozen smaller symbols that were used again. The repair has started."
+
+[[notice]] # delete when the box office chart is collected again and the data has been refreshed
 id = "boxoffice-ends"
 endpoints = '^movies/'
-text = "**Ends on 3 March 2026.** The source has published nothing since. Use this dataset as history only."
+text = "**Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only."
 
 [[notice]] # delete when a served column marks these companies, or they are out of the ranking
 id = "bankruptcy-spacs"

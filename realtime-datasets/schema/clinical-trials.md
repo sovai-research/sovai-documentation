@@ -54,12 +54,12 @@ Studies registered on ClinicalTrials.gov, worldwide, from companies, universitie
 
 ## SEID
 
-Attached by matching the sponsor's name to SovAI's list of companies, by exact name, known alias or subsidiary, or a close spelling with no rival. Where that gives no answer, matches found by text similarity and confirmed by language models are used. A subsidiary's trials are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Private companies can have a `seid`. Universities, hospitals and public bodies normally have none. See [SEID](../../get-started/seid.md).
+Attached by matching the sponsor's name to SovAI's list of companies, by exact name, known alias or subsidiary, or a close spelling with no rival. Where that gives no answer, matches found by text similarity and confirmed by language models are used. A subsidiary's trials are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Nearly all other sponsors have a `seid` too: 96.5% of the `PRIVATE` rows and 99.3% of the `GOV` rows, which are mostly universities and hospitals. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* **A read of the whole dataset (`full_history=True`) gives the listed companies only:** 110,553 of the 672,669 rows. A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=["PRIVATE"]` gives the private companies and `tickers=["GOV"]` universities, hospitals and governments (measured 2026-12-23).
-* **Few trials from 3 October to 12 November 2025.** About 40 were submitted on a working day, against about 150 before. October 2025 has 1,066 rows, the months around it about 4,000 to 4,900. The US government was closed in those weeks, which is probably why.
+* **A read of the whole dataset (`full_history=True`) gives the companies listed in the US today only:** 110,553 of the 672,669 rows with package 0.2.88. Companies listed abroad (9,115 rows) and companies no longer listed (7,485) are left out as well. A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=["PRIVATE"]` gives the private companies and `tickers=["GOV"]` universities, hospitals and governments (measured 2026-12-23).
+* **Few trials from 3 October to 12 November 2025.** About 40 were submitted on a working day, against 165 to 185 in August and September. Right after it, 300 to 600 a day came in. October 2025 has 1,066 rows, the months around it about 4,000 to 4,900. The US government was closed in those weeks, which is probably why.
 * Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.
 * `success_prediction` is the chance that a trial is completed and not stopped. It does not say whether the drug works. Each trial is scored with a model fitted on 1 January of the year it was registered, on endings that were public by then. A score once given does not change.
 * **It is a modest score.** For trials registered from 2008 to 2018 it ranks finished above stopped trials with 0.54 to 0.66, where 0.5 is guessing and 1 is perfect. The success rate of the phase alone gives 0.51 to 0.59. It was better in every year. Measured on whether a trial was stopped within four years.
@@ -70,7 +70,8 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 * The model reads today's version of the facts a sponsor stated at registration (phase, design, sponsor and so on). We hold no earlier versions. In our tests later edits did not lean towards the outcome.
 * `GOV` covers every unmatched sponsor that is not a company, including universities and hospitals, not only governments.
 * Dates given only as a month are set to the first of that month. Completion dates of unfinished trials are plans.
-* Some missing text values appear as the word `nan`.
+* In `condition_keywords` a missing text appears as the word `nan` (240,040 rows).
+* **The newest weeks are nearly empty.** A trial enters only when the registry posts it, days or weeks after `date`. The newest `date` is 16 December 2026, the newest posting 18 December.
 
 ## Columns
 
@@ -89,7 +90,7 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 | `lead_sponsor_name` | text | - | Lead sponsor named in the registry. |
 | `sponsor_type` | text | - | Registry class of the organisation that registered the study, such as INDUSTRY, NIH or OTHER. |
 | `lead_sponsor_type` | text | - | Registry class of the lead sponsor, such as INDUSTRY, NIH or OTHER. |
-| `phase_category` | text | - | Highest phase declared: `early_phase_1`, `phase_1` to `phase_4`, `not_specified`, or `other`. A Phase 1/2 trial is `phase_2`. |
+| `phase_category` | text | - | Highest phase declared: `early_phase_1`, `phase_1` to `phase_4`, `not_specified`, or `other`, which means that a phase does not apply. A Phase 1/2 trial is `phase_2`. |
 | `study_type` | text | - | Type of study, such as interventional or observational. |
 | `enrollment_count` | int64 | people | Number of participants, planned or actual. See `enrollment_type`. |
 | `number_of_locations` | int64 | count | Number of study sites listed. |
@@ -121,9 +122,9 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 | `standard_age_groups` | text | - | Age groups that can take part: child, adult, older adult. |
 | `sex` | text | - | Sex of participants who can take part. |
 | `minimum_age` | int64 | years | Youngest age that can take part, in whole years. Ages given in months, weeks or days are converted, so an age under one year shows as 0. |
-| `maximum_age` | int64 | years | Oldest age that can take part, in whole years. Ages given in months, weeks or days are converted. |
+| `maximum_age` | int64 | years | Oldest age that can take part, in whole years. Ages given in months, weeks or days are converted. Empty on 322,277 rows: no limit, or none given. |
 | `overall_status` | text | - | Latest recruitment status in the registry, such as RECRUITING, COMPLETED or TERMINATED. |
-| `status_category` | text | - | Status in four groups: `active` (recruiting, about to recruit or by invitation), `completed`, `stopped` (terminated, withdrawn or suspended) and `other`, which includes trials that are active but no longer recruiting. |
+| `status_category` | text | - | Status in four groups: `active` (recruiting, about to recruit or by invitation), `completed`, `stopped` (terminated, withdrawn or suspended) and `other`, which is mostly the registry's UNKNOWN (97,253 of 126,025 rows) and includes trials that are active but no longer recruiting. |
 | `status_verified_date` | text | - | Month the sponsor last confirmed the record. Stored as text. |
 | `primary_outcomes_measures` | text | - | Main outcomes measured, separated by semicolons. |
 | `primary_outcomes_timeframes` | text | - | When each main outcome is measured, separated by semicolons. |
