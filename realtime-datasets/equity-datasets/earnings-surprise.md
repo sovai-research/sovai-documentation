@@ -1,18 +1,18 @@
 ---
 description: >-
-  Weekly table of the last earnings report that was public: the result, the
-  estimate and the difference, in dollars per share.
+  History to June 2026: the last earnings report that was public in each week,
+  with the result, the estimate and the difference, in dollars per share.
 icon: users-between-lines
 ---
 
 # Earnings Surprise
 
 {% hint style="danger" %}
-**Half of the companies that later failed or were bought are missing, because the vendor's feed lacks them. Do not test a strategy on this set.** Three years before the event, 48% of the companies that failed are here, against 67% of similar companies that are still listed. For companies that were bought it is 53% against 81%.
+**This dataset ends on 5 June 2026, because the source feed has stopped.** It is a history, not a current feed.
 {% endhint %}
 
-{% hint style="warning" %}
-**This dataset is not updated.** It ends on 5 June 2026, because our copies of the vendor's feed end there.
+{% hint style="danger" %}
+**Half of the companies that later failed or were bought are missing, because the vendor's feed lacks them. Do not test a strategy on this set.** Three years before the event, 48% of the companies that failed are here, against 67% of similar companies that are still listed. For companies that were bought it is 53% against 81%.
 {% endhint %}
 
 {% hint style="info" %}
