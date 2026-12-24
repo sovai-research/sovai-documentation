@@ -6,6 +6,14 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Liquidity: one missing week is back, unfinished weeks stay out**
+
+**Live since: date to be filled in on the day of publication**
+
+* **[`liquidity/market_opportunity`](../realtime-datasets/schema/liquidity-market_opportunity.md) has a row for 20 November 2026.** It comes from the window 9 to 13 November, so it holds three of that week's five trading days and the two before them.
+* **`rolling_daily_vol` and `buy_pressure_log` have new values** on 27 November, 4 December and 11 December 2026, because both use the average volume of the last four rows.
+* **A week is served only when it is complete,** in both liquidity tables. Before, the newest row could hold part of its week.
+
 ### **Corrected history: bankruptcy**
 
 **Live since: 2026-12-24**
