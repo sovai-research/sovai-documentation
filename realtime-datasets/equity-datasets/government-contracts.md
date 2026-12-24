@@ -37,15 +37,60 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-This dataset provides comprehensive information about government contracts, including details on transactions, product specifications, entities, locations, competition, and compensation.
+Every contract action and every order under a contract that [USAspending](https://www.usaspending.gov/) publishes, from 1 October 2007 on, linked to the company that received it. A US fiscal year runs from October to September: fiscal year 2008 began on 1 October 2007. Grants and loans are not included.
 
-It offers investors valuable insights into companies' relationships with government agencies, allowing for risk assessment, comparative analysis, and informed decision-making in the context of government spending and contracts.
+### Which table to use
+
+* **`spending/transactions` for amounts.** It is the only table with every action. Use it for sums per company, per month or per year.
+* **`spending/awards`** has one row per contract, in its latest state.
+* **`spending/entities`** is a list of companies and the recipients linked to them, without dates.
+* **The other five** have one row per contract and fiscal year, in its latest state of that year. They tell you which agency bought what, where and how.
+
+### Before you add up amounts
+
+* **Keep the negative amounts.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.
+* **`date` is the day of the contract action,** not the day it was published. The publication day is not in the data.
+* **The newest three months are too low.** The Defense Department publishes 90 days late. Do not read the drop at the end as a fall in spending.
+* **Past totals keep moving.** Agencies correct old actions for years.
+
+### Names and owners
+
+* **`ticker` and `seid` name the company of that day,** as far as it is known.
+* **`recipient_name` and `recipient_parent_name` are the names of today.** USAspending writes a new name or parent back to a recipient's first award. MicroPact, for example, stands as Tyler Federal in 2008, although Tyler Technologies bought it in 2019.
+* **`PRIVATE` means that no listed company was found.** Some early rows did belong to one, but the business is known only under a later owner or name. We do not guess.
+
+### Every year against USAspending
+
+Counted on 23 December 2026 over all contract actions, before they are split by company. The small surplus is most likely corrections that the website has already taken out; we have not checked it row by row.
+
+| Fiscal year | Actions here | Actions at USAspending | $ billion here | $ billion at USAspending | Difference in $ |
+|---|--:|--:|--:|--:|--:|
+| 2008 | 4,505,731 | 4,505,619 | 541.90 | 541.71 | +0.04% |
+| 2009 | 3,497,696 | 3,497,568 | 540.84 | 540.28 | +0.10% |
+| 2010 | 3,543,907 | 3,543,502 | 561.22 | 560.27 | +0.17% |
+| 2011 | 3,408,506 | 3,407,914 | 539.91 | 538.61 | +0.24% |
+| 2012 | 3,129,635 | 3,129,000 | 520.84 | 520.26 | +0.11% |
+| 2013 | 2,515,098 | 2,514,273 | 463.61 | 463.18 | +0.09% |
+| 2014 | 2,528,560 | 2,526,933 | 446.31 | 445.66 | +0.15% |
+| 2015 | 4,375,344 | 4,372,563 | 439.99 | 438.56 | +0.33% |
+| 2016 | 4,821,998 | 4,817,966 | 475.38 | 472.86 | +0.53% |
+| 2017 | 4,913,401 | 4,906,660 | 510.44 | 506.76 | +0.73% |
+| 2018 | 5,619,747 | 5,616,573 | 556.04 | 554.12 | +0.35% |
+| 2019 | 6,488,982 | 6,487,514 | 589.77 | 587.91 | +0.32% |
+| 2020 | 6,306,723 | 6,305,402 | 671.43 | 669.89 | +0.23% |
+| 2021 | 6,405,618 | 6,404,106 | 645.43 | 644.27 | +0.18% |
+| 2022 | 6,668,148 | 6,667,193 | 694.72 | 694.17 | +0.08% |
+| 2023 | 6,693,910 | 6,693,181 | 760.33 | 760.04 | +0.04% |
+| 2024 | 6,692,927 | 6,692,265 | 755.94 | 755.71 | +0.03% |
+| 2025 | 6,640,150 | 6,639,697 | 793.55 | 792.95 | +0.08% |
+| 2026 | 6,314,965 | 6,312,161 | 896.63 | 894.04 | +0.29% |
+| 2027 (October to December) | 379,353 | 379,353 | 45.24 | 45.24 | 0.00% |
 
 ## Data Access
 
 #### Contracts Data
 
-Data about contract award details, potential total value, federal action obligations, performance duration, and recipient details.
+Which agency bought, how the contract was put out to offers, how it is priced and what type it is. One row per contract and fiscal year.
 
 ```python
 import sovai as sov
@@ -58,7 +103,7 @@ Pictures are from 2024 and show the layout, not today's values.
 
 #### Transactions Data:
 
-The data includes information about individual transactions related to contracts, such as federal action obligations, transaction descriptions, and last modified dates.
+Every contract action: the money it committed or took back, what it is for, and when the record was last changed.
 
 ```python
 import sovai as sov
