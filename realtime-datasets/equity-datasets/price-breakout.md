@@ -89,7 +89,7 @@ sov.plot("breakout", chart_type="predictions", df=df_msft)
 
 ### Scores and outcomes
 
-Compare the scores with what happened. The outcome of the newest 56 trading days is not known yet, so those rows are empty:
+Compare the scores with what happened. The outcome of the newest 56 trading days is not known yet, so those rows are empty. Run it in a notebook: in a plain script it starts a small web server and waits until you stop it.
 
 ```python
 sov.plot("breakout", chart_type="accuracy", df=df_msft)
@@ -118,3 +118,8 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 | Last month's return, low | -0.031 | 0.482 |
 
 An AUC of 0.500 is a coin toss. The simple measures were written down before the score was read.
+
+## What it is for
+
+* **Describe, don't predict:** the score sums up a share's own price history in one number. It is not offered as a forecast, and it is no basis for hedging or for timing the market.
+* **Compare models:** `standard_deviation` shows for which shares the eight models disagree most.
