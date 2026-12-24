@@ -3,7 +3,7 @@ date_means = "The calendar quarter end that the holdings describe. It is not the
 available = "About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served."
 revisions = "Yes, all of it, on every run. Late and amended filings change past quarters, and all ranks, gap filling and factor scores are recomputed over the full history."
 frequency = "Quarterly rows. Refreshed twice a quarter: on the 20th of the month in which filings are due (February, May, August, November) and again on the 20th of the next month to pick up late filings."
-coverage = "The most widely held US stocks and the largest filers by number of reported positions. Stocks must have been reported in roughly the last 180 days to be included, so companies that left the market earlier are missing from history. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions."
+coverage = "The 5,000 tickers with the most holdings on record since 2013, out of those reported in the last 180 days, and the largest filers by number of reported positions. Of the stocks that 200 or more funds held on 30 September 2026, the table has 2,173 of 2,185 listed before 2024, but only 38 of 106 listed since then. Companies that left the market earlier are missing from history. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions."
 seid = "Attached from the ticker, using the dates each company held it. Empty when the ticker cannot be tied to one company."
 code = [
   "src/pipelines/funds_13f/stages/step1_fetch_holdings.py",
