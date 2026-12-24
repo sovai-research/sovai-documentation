@@ -12,7 +12,7 @@ API reference for sovai.get\_tools
 def sec_search(search: str = 'CFO Resignation')
 ```
 
-Searches the full text of SEC filings, in a notebook form with dates and filing types.
+Searches the full text of SEC filings, in a notebook form with dates and filing types. It needs one more line, `pip install 'edgar-tool>=2'`: that program has a licence of its own (GPLv3) and is not part of `sovai[full]`.
 
 ***
 

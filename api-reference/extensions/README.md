@@ -24,7 +24,6 @@ DataFrame extensions for analytics, feature engineering, and signal evaluation.
 * [Pairwise](pairwise.md) — API reference for sovai.extensions.pairwise
 * [Pandas Extensions](pandas-extensions.md) — API reference for sovai.extensions.pandas\_extensions
 * [Parallel Functions](parallel-functions.md) — API reference for sovai.extensions.parallel\_functions
-* [Pfa Feature Selector](pfa-feature-selector.md) — API reference for sovai.extensions.pfa\_feature\_selector
 * [Regime Change](regime-change.md) — API reference for sovai.extensions.regime\_change
 * [Regime Change Pca](regime-change-pca.md) — API reference for sovai.extensions.regime\_change\_pca
 * [Shapley Global Importance](shapley-global-importance.md) — API reference for sovai.extensions.shapley\_global\_importance

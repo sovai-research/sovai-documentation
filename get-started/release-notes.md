@@ -223,14 +223,15 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 
 ### **Sovai 0.3.0**
 
-**Not released yet (checked on December 23, 2026)**
+**Not released yet (checked on December 24, 2026)**
 
 **In short: what changes for a script that works today**
 
 * **Update.** 0.2.88 gives no row, or one, for a company whose ticker changed (FB, UTX, ANTM, XYZ, FISV), and none for any SEID, without an error.
 * **`sov.data()` calls stay as they are** and give the same rows, or more where rows were missing. Gaps and unknown tickers now give a warning. A failed download is an error.
-* **One thing can stop a script:** an argument that a dataset cannot apply is an error now. 0.2.88 gave all rows, or none. The usual cases are dates on `spending/entities` and `spending/location`, and `tickers=` on macro, risk and market-wide news data. The message says what to do.
+* **One thing can stop a script:** an argument that a dataset cannot apply is an error now. 0.2.88 gave all rows, or none. The usual cases are dates on `spending/entities` and `spending/location`, and `tickers=` on macro, risk and market-wide news data. The message is a `ValueError` that names the datasets which take the argument.
 * **Plots, reports and tools need `sovai[full]`.** Plain `sovai` is the data alone: 15 packages instead of 135.
+* **`sov.sec_search()` needs one more line:** `pip install 'edgar-tool>=2'`. That program has a licence of its own (GPLv3) and is no longer part of `sovai[full]`.
 * **These tools give other numbers, because the old ones were wrong.** Run what depends on them again: `importance`, `select_features`, `orthogonalize_features`, `regime_change`, `pca_regime_change`, `change_point`,
   `weight_optimization` (its `daily_weights` had wrong dates), `signal_evaluator`, `fractional_difference`, `anomalies("global")`, `percentile` of unknown values, `distance(orient="time-series")` when companies start on different dates, and some of its measures.
 * **`importance("random_projection")` and `importance("sparse_projection")` raise an error:** they never looked at the data.
@@ -239,15 +240,16 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 What is new
 
 * **Company IDs:** `sov.seid()` turns a ticker, name, CIK, LEI, ISIN, CUSIP or FIGI into a [SEID](seid.md). `sov.entities()`, `sov.subsidiaries()` and `sov.parent()` look companies up. `sov.data(endpoint, seids=[...])` works on every dataset with a `seid` column.
-* **Former tickers:** `"FB"` gives the whole history of Meta, and `"SQ"` and `"XYZ"` both that of Block. `"ALL"` is Allstate; for every company leave `tickers=` out.
+* **Former tickers:** `"FB"` gives the whole history of Meta, and `"XYZ"` gives 117 congress trades of Block, where 0.2.88 gives 7. Another 17, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
 * **Dates:** a year or a month means all of it. `end_date="2024"` ended on the first of January. Every dataset has the same type of date, so any two join on `date`.
 * **`limit=`** keeps the newest rows on every dataset. It was ignored on most.
-* **`senators/transactions`** gives every trade. 0.2.88 gives the newest 5,000 of 11,820 without a word, unless you pass `limit=20000`.
+* **`senators/transactions`** gives all 11,820 trades. 0.2.88 stops at the newest 5,000 without a word, unless you pass `limit=20000`.
 * **`market/fundprices`** has the prices of ETFs, other funds and indexes. `allocation/future` has the forecast months of the [asset rotation](../realtime-datasets/economic-datasets/asset-rotation.md), `allocation/past` the observed ones, and the charts mark the forecasts.
 * **Fresh answers:** results are kept for an hour at most, and never across a new version of the data. Before, for 12 hours.
 * **Faster:** many days or companies read several times faster, and `full_history=True` on the largest tables takes a third of the time and half the memory.
-* **Unknown stays unknown:** no tool, chart or report turns an empty cell into a number, or leaves a company out, without a warning.
-* **Works again:** `frame.filter(["market_cap > 10b", "debt_ratio < 0.5"])`, `frame.merge_data("market_cap")`, weight optimization on a fresh install, and every chart and report, each run on live data.
+* **Unknown stays unknown:** no tool, chart or report turns an empty cell into a number, or leaves a company out, without a warning. A company or a day without any known value gets no result from `pca`, `reduce_dimensions`, `distance`, `relative_distance`, `cointegration`, `cluster`, `anomalies`, `extract_features` and `technical_indicators`. Where a tool needs every value, it fills a single gap with the last known value of the company, or else the median of the column, and its help says so.
+* **Works again:** `frame.filter(["market_cap > 10b", "debt_ratio < 0.5"])`, `frame.merge_data("market_cap")`, weight optimization on a fresh install, `sov.sec_filing()` with today's edgartools, and every chart and report, each run on live data.
+* **Dashboards** never take a port that is in use. They stopped other programs to get it.
 * **pandas 2 and 3**, Python 3.10 to 3.13.
 * **Licence:** from 0.3.0 the package is under a proprietary licence; the terms are in its `LICENSE` file. Earlier versions keep the licence they were published with.
 
@@ -259,6 +261,9 @@ Check your code
 * `frame.weight_optimization()` gives lower, honest results: it no longer chooses its settings on the days it is tested on.
 * `frame.cointegration()` warns that it is no test for cointegration.
 * `frame.filter()` no longer reads conditions in plain words.
+* The bankruptcy charts and reports speak of a "Bankruptcy score", not a probability: the order of the companies holds, the percentage does not. Column names stay.
+* `sov.plot("earnings/surprise", chart_type="tree")` raises an error that says why: it showed `surprise_probability`, which is no longer calculated. In 0.2.88 it fails with "403 Forbidden".
+* `sovai.extensions.pfa_feature_selector` and `sovai.extensions.cum_sum_torch` were unused and are removed.
 * `sov.explain()`, `sov.sec_graph()` and `sov.code()` are experimental: a language model writes what they say. The first two need your own key.
 
 ### **Sovai 0.2.88**

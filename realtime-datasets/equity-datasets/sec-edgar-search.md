@@ -19,7 +19,13 @@ The toolkit enables users to efficiently gather and analyze regulatory filing da
 
 #### SEC Search
 
-To search for SEC filings:
+To search for SEC filings, install the search program as well as `sovai[full]`. It has a licence of its own (GPLv3) and is not part of `sovai[full]`:
+
+```sh
+pip install 'edgar-tool>=2'
+```
+
+Then:
 
 ```python
 import sovai as sov
