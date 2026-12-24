@@ -10,7 +10,7 @@ icon: camera-movie
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**Do not use this dataset for totals, or by company, until the repaired file is out.** Whole studios are missing, because films of a distributor that is not on our list were left out. The largest is Walt Disney itself: for 2019 `DIS` holds US$0.48 billion and lacks another US$3.94 billion, with Avengers: Endgame, Frozen II and Toy Story 4. In all, US$56.6 billion of ticket sales are missing next to the US$189.2 billion served, and only 60% of the chart of 2019 is there. The 28,600 Paramount rows (`PARA`) carry the `seid` of another company, the one that holds this symbol today, and so do the rows of about a dozen smaller symbols that were used again. The repair has started.
+**Do not use this dataset for totals, or by company, until the repaired file is out.** Whole studios are missing, because films of a distributor that is not on our list were left out. The largest is Walt Disney itself: for 2019 `DIS` holds US$0.48 billion and lacks another US$3.94 billion, with Avengers: Endgame, Frozen II and Toy Story 4. In all, US$56.6 billion of ticket sales are missing next to the US$189.2 billion served (`gross` added up as served, previews twice), and only 60% of the chart of 2019 is there. The 28,600 Paramount rows (`PARA`) carry the `seid` of another company, the one that holds this symbol today, and so do the rows of about a dozen smaller symbols that were used again. The repair has started.
 {% endhint %}
 
 {% hint style="warning" %}
