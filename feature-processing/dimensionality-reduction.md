@@ -7,10 +7,6 @@ icon: reflect-horizontal
 
 # Dimensionality Reduction
 
-{% hint style="warning" %}
-**Bring the columns to one scale first.** Version 0.2.88 does it only for some data. Otherwise the column with the largest numbers decides. Version 0.3.0, which is not released yet, always does it.
-{% endhint %}
-
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Dimensionality Reduction Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Dimensionality%20Reduction.ipynb)
 
 ### Reduction Techniques
@@ -18,11 +14,18 @@ icon: reflect-horizontal
 The module supports the following dimensionality reduction methods:
 
 * PCA (Principal Component Analysis)
+* Truncated SVD
 * Factor Analysis
 * Gaussian Random Projection
 * UMAP (Uniform Manifold Approximation and Projection)
 
-### Usage Examples.
+{% hint style="warning" %}
+This looks at all rows you pass, later dates included, so old values change when new dates come in. For a backtest pass only the rows known on the day.
+{% endhint %}
+
+From version 0.3.0 every column is brought to the same scale first, for every method. Before, the column with the largest numbers could decide the result.
+
+### Usage Examples
 
 #### Authenticate and load data
 
@@ -79,6 +82,5 @@ This advanced usage allows for specifying the amount of variance to be explained
 
 ### Performance Considerations
 
-* The dimensionality reduction process can be computationally intensive, especially for large datasets or when using methods like UMAP.
-* PCA and Truncated SVD are generally faster than UMAP for large datasets.
+* PCA and truncated SVD take a second or less. UMAP is the slowest: about 8 seconds for 7,500 rows on four cores. On a busy machine the example above can take a few minutes (we saw 191 seconds).
 * Consider using a smaller number of components or a subset of your data if performance is a concern.

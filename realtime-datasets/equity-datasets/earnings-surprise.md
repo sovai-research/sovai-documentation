@@ -54,8 +54,8 @@ import sovai as sov
 df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 ```
 
-* **Ask by ticker, not by SEID.** With package 0.2.88 a call with a SEID returns nothing; the ticker works, and its rows show the `seid`.
-* **Some tickers are left out of a list without a word.** Package 0.2.88 does not know 364 of the 4,285 companies of the newest week, mostly young or renamed ones such as `VMRK`. To get every company, give no tickers but a `start_date`, and filter the table yourself.
+* **Use package 0.3.0 or later.** `seids=` works there, and a list of tickers finds every company: all 4,285 of the newest week (checked on 24 December 2026).
+* **With package 0.2.88** a call with a SEID returns nothing, and a list leaves out 364 of these companies without a word, mostly young or renamed ones such as `VMRK`. Update with `pip install -U sovai`.
 * **Without tickers and without dates** you get the newest week only, 5 June 2026.
 
 ## Data Dictionary
