@@ -1,7 +1,7 @@
 ---
 description: >-
-  Monthly model weights for five asset classes, made from earlier months only, and
-  a forecast for the next eight years. No gain an investor could have earned.
+  Monthly model weights for five asset classes, made from earlier months with small
+  exceptions, and a forecast for the next eight years. No gain an investor could have earned.
 icon: rotate
 ---
 
@@ -20,7 +20,7 @@ icon: rotate
 
 **Publication lag.** 21 to 25 days after the month end (two exports).
 
-**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
+**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, with small exceptions listed on the page, and on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
 
 **Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
 
@@ -38,7 +38,7 @@ Monthly weights and return scores for five asset classes: bonds, equities, commo
 
 The table has two parts:
 
-* **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the economic figures that were out by the end of that month. A row is ready when its month is over.
+* **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the small exceptions listed [below](#what-to-know-before-you-use-it), and on the economic figures that were out by the end of that month. A row is ready when its month is over.
 * **Forecasts, the 96 months after that.** Two builds of December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
 
 ### Would the weights have paid?
@@ -65,8 +65,10 @@ Real estate stands out because smoothed house prices make one month resemble the
 
 * The 96 forecast rows are made new at every run and can change a lot from one run to the next. Do not compare them across runs, and do not use them as a forecast.
 * Past months stay as they are, also when FRED revises the figures behind them. A weight can differ in the 16th digit.
-* The economic figures are FRED's latest revised numbers, not the first releases.
-* The model's settings were chosen by people who had seen the later years.
+* Three things still know later years:
+  * The economic figures are FRED's latest revised numbers, not the first releases.
+  * Before February 1977 there is no 30-year yield, so that part of the bond return is estimated from the 5 and 10-year returns, with a ratio measured over the whole history. It moves the bond training values up to November 1979 by up to 0.08 standard deviations. In the three months we tested, the bond score moved by up to 0.04.
+  * The model's settings, and the factor of ten for house prices, were chosen by people who had seen the later years.
 * `real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.
 
 ## Data Access

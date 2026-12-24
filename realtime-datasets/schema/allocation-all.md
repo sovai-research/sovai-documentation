@@ -42,7 +42,7 @@ Month end. The table holds past months and forecast months: rows run 96 months b
 
 **Publication lag.** 21 to 25 days after the month end (two exports).
 
-**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
+**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, with small exceptions listed on the page, and on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
 
 **Can history change?** Past months stay as they are, also when FRED revises the figures behind them (a weight can differ in the 16th digit). Each run adds the new month and makes the 96 forecast rows anew; those can change a lot from one run to the next.
 
@@ -60,9 +60,9 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.
+* Each score is the average of ten machine-learning models, trained on the returns of earlier months only (with the small exceptions below) and on the economic figures that were out by the end of the month.
 * The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores of bonds, equities, the dollar and commodities say nothing, and the score of real estate repeats its own slow past.
-* Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.
+* **Three things still know later years.** First, the economic figures are FRED's latest revised numbers, not the first releases. Second, before February 1977 there is no 30-year yield, so that part of the bond return is estimated from the 5 and 10-year returns, with a ratio measured over the whole history. It moves the bond training values up to November 1979 by up to 0.08 standard deviations. In the three months we tested, the bond score moved by up to 0.04. Third, the model's settings, and the factor of ten for house prices, were chosen by people who had seen the later years.
 * Weights are the average of six months of scores, so they start in May 1986. The models need ten years of returns to train on, so the scores start in December 1985.
 * **How the 8.84% is measured:** the weights of one month times the values of `macro/returns` of the next month, 486 months from June 1986 to November 2026, reset to the weights every month, before costs. A year is twelve times the average month, not compounded; compounded it is 8.91% against 8.63%. The range comes from blocks of 12 months. `macro/returns` holds scaled series, not returns an investor could have earned. With plain returns (`macro/returns_unscaled`, with the commodity index and the listed fund) it is 6.94% against 6.96%, gap -0.03 (-0.17 to 0.12), over the 366 months since June 1996.
 * Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.
