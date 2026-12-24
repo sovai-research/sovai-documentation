@@ -15,7 +15,7 @@ text = "**Do not use the per-company news figures until they are rebuilt.** Most
 [[notice]] # delete when the company-news history has been rebuilt and re-exported
 id = "company-news-rebuild"
 endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
-text = "**Do not compare counts or averages across 19 June 2026.** Another source and method begin on that day, and the file changes. All article counts together are 80,021 on 18 June and 868,649 on 19 June. Amazon goes from 6 to 915 articles a day, Microsoft from 60 to 635 (average of the 90 days before and of all days since). 226 companies with news on at least 30 of the 90 days before have no rows after 18 June. Only days from 19 June 2026 on can be compared with each other. The days from 20 September 2024 to 18 June 2026 are also thin: a typical one covers about 3,300 companies, against 10,100 before and 16,700 after. 88 of them are fuller, and 15 June to 1 July 2025 is missing because the source published nothing."
+text = "**Do not compare counts or averages across 19 June 2026.** Another source and method begin on that day, and the file changes. All article counts together are 80,021 on 18 June and 868,649 on 19 June. Amazon goes from 6 to 915 articles a day, Microsoft from 60 to 635 (average of the 90 days before and of all days since). 226 companies with news on at least 30 of the 90 days before have no rows after 18 June. Only days from 19 June 2026 on can be compared with each other. The days from 20 September 2024 to 18 June 2026 are also thin: a typical one covers about 3,300 companies, against 10,100 before and 16,700 after. 88 of them are fuller, and 15 June to 1 July 2025 is missing because the source published nothing. Also missing are 25 and 26 February 2017, 29 August 2017 and 10, 12 and 13 April 2018. Some of the largest companies have no rows at all before 19 June 2026: Prologis (`PLD`), Equinix (`EQIX`), American Tower (`AMT`), Simon Property (`SPG`), and Meta and Elevance under their present tickers (until then they are under `FB` and `ANTM`)."
 
 [[notice]] # delete when wikipedia has been rebuilt with the pages of companies that no longer trade, each under its own SEID
 id = "wikipedia-gone-companies"
@@ -61,3 +61,8 @@ text = "**The scores jump on 24 April 2017 and on 25 August 2023, and some large
 id = "closeadj-unknown-ticker"
 endpoints = '^market/closeadj$'
 text = "**Check `ticker` in what you get back.** For a ticker that package 0.2.88 does not know, this call returns every company instead of an empty table. `XYZ` (Block) is one of them: ask for `SQ`, its former ticker, or read `closeadj` from `market/prices`, where `XYZ` works."
+
+[[notice]] # delete when the corrected 13F history is out: every company in it that was reported in its time
+id = "funds13f-missing-companies"
+endpoints = '^institutional/'
+text = "**Do not test a strategy over all companies with this table yet.** It holds about 5,000 tickers: those with the most holdings on record since 2013, out of the ones that funds reported in the last 180 days. Two groups are missing. Companies that nobody reports any more have no rows for any year, such as VMware, Celgene, Xilinx and Skechers. Most companies listed since 2024 are missing too: of the 106 that 200 or more funds held on 30 September 2026, 38 are in the table. Figma, Medline and Chime are not. A corrected history is being prepared."
