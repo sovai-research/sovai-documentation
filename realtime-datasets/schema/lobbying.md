@@ -18,7 +18,7 @@ One row per lobbying report: who paid, which firm did the work, how much, on whi
 | **Tickers** | 4,382 |
 | **Companies and organisations (SEIDs)** | 56,918 |
 | **Rows with a SEID** | 97.8% |
-| **Data through** | 2026-12-19, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-20, fresh when checked on 2026-12-21 |
 | **Frequency** | Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily. |
 | **Filter by** | ticker, date |
 

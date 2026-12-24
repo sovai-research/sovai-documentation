@@ -1,7 +1,7 @@
 title = "US government contracts"
 source = "The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master."
 date_means = "The action date: the day the agency signed the contract action, either the award itself or a later change to it."
-available = "Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate."
+available = "Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate."
 revisions = "Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links."
 frequency = "Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little."
 coverage = "Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts."
