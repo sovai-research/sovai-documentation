@@ -10,7 +10,7 @@ icon: seal-exclamation
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="warning" %}
-**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, leave them out; the tables have no column that marks them. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
+**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, [leave them out](../../realtime-datasets/equity-datasets/bankruptcy-predictions.md#leave-out-blank-cheque-companies): no column marks them, but their accounts give them away. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -109,6 +109,34 @@ df_bankrupt = sov.data('bankruptcy')
 import sovai as sov
 df_bankrupt = sov.data('bankruptcy', full_history=True)
 ```
+
+### Leave out blank-cheque companies
+
+Leave out companies whose latest accounts show no revenue, no research spending and no property:
+
+```python
+import pandas as pd
+import sovai as sov
+
+risk = sov.data("bankruptcy", start_date="2026-11-01", end_date="2026-11-30").reset_index()
+acc = sov.data("accounting/weekly", start_date="2026-09-25", end_date="2026-11-30").reset_index()
+for x in (risk, acc):
+    x["date"] = x["date"].astype("datetime64[ns]")
+
+zero = ["total_revenue", "research_development_expenses", "property_plant_equipment_net"]
+acc["shell"] = (acc[zero].fillna(0) == 0).all(axis=1)
+risk = pd.merge_asof(risk.sort_values("date"), acc.sort_values("date")[["ticker", "date", "shell"]],
+                     on="date", by="ticker", tolerance=pd.Timedelta("62D"))
+risk = risk[risk["shell"] != True]
+```
+
+For November 2026 this keeps 5,047 of 5,397 companies. For other months, let the accounts start at least 62 days before the first month you ask for.
+
+* **It finds nearly all of them.** In ten test months it removed all 173 blank-cheque companies among the 100 highest scores and 98.8% of those in the worst tenth, and 1% of the
+  other companies there.
+* **It loses few real failures.** Of the companies in the worst tenth that did fail (2001 to 2020) it removed 0.8%.
+* **It also takes out a few real companies** without revenue, research or property, for example NovaGold, and a company that has just merged with a blank-cheque company, until its
+  first own accounts are in. A company without an accounts row stays in.
 
 ### Feature Importance (Shapleys)
 
