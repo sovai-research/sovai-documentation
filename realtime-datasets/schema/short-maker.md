@@ -46,7 +46,7 @@ Short interest from FINRA's own files since 29 December 2017. Before that, and w
 
 ## Coverage
 
-US listed companies with a short position reported in the last eight weeks. Preferred shares of the NYSE are not covered. A company keeps one ticker, its latest, for its whole history, also after a delisting or a bankruptcy.
+US listed companies with a short position reported in the last eight weeks. Preferred shares of the NYSE are not covered, nor are shares traded over the counter and foreign shares, which make up most of the rest of FINRA's records since December 2017. A company keeps one ticker, its latest, for its whole history, also after a delisting or a bankruptcy.
 
 ## SEID
 
