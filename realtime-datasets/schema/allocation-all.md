@@ -10,8 +10,8 @@ icon: table-columns
 
 One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months.
 
-{% hint style="warning" %}
-**In-sample history plus forecasts, not a track record.** The models were fitted on the same months they describe. Rows dated after the newest month in `macro/features` are forecasts, and no column marks them.
+{% hint style="danger" %}
+**No forecasting skill found.** Each past month comes from a model trained on earlier months only. Tested on 491 months, the scores do not predict next month's returns, and the weights earned what equal weights earned. The last 96 rows are forecasts, and no column marks them.
 {% endhint %}
 
 | | |
@@ -38,13 +38,13 @@ df[["equities", "bonds", "commodities"]].tail(12)
 
 Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast.
 
-**When a row is known.** Only the forecast rows, and only from the day of the run that made them. Past rows were not available at their date: they are the fit of the current model to history.
+**When a row is known.** At the end of the month, so a row can be used for the month after. Forecast rows: only from the day of the run that made them.
 
 **Publication lag.** 21 to 25 days after the month end (two exports).
 
-**Point-in-time.** No. Past weights come from models trained on the whole history, and the last 96 months are forecasts.
+**Point-in-time.** Partly. Each past month comes from a model trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
 
-**Can history change?** Yes. The models are fitted again on the full history at every run, and every row is replaced, past and forecast.
+**Can history change?** Past months stay as they are; each run adds the new month. The 96 forecast rows are made new at every run.
 
 ## Source
 
@@ -60,13 +60,14 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Past rows are in-sample. The models that produce them were trained on the same months, so a backtest on them shows a good fit, not skill.
-* Rows with a date in the future are forecasts. No column marks them.
-* The inputs are ranked over the whole sample, forecast months included, so past rows depend on the future in a second way.
-* The economic inputs are revised figures with filled gaps. See `macro/features`.
-* The target for a row is the return in the month that ends on its `date`, so a past row does not predict the month that follows it.
+* For every month a model was trained on the returns of earlier months only, with the economic figures that were out by the end of that month.
+* Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.
+* Weights are the average of six months of scores, so they start in May 1986. A model needs ten years of returns to train on, so the scores start in December 1985.
+* **What the weights earned:** 6.38% a year against 6.38% for equal weights, May 1986 to October 2026, before costs. The difference is 0.00 points, with a 95% range of -0.12 to 0.11.
+* Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.
 * Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.
 * The method spreads the weights: every asset always gets some weight, and no weight can reach 1.
+* `real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.
 * `allocation/past` and `allocation/future` are other names for this same table. They do not cut it at today's date.
 
 ## Columns
