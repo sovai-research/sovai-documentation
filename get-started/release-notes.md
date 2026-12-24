@@ -8,7 +8,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Economic indicators: gaps filled from earlier months only**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-24**
 
 * **[`macro/features`](../realtime-datasets/schema/macro-features.md):** gaps are now filled from earlier months only. Before, a filled month was guessed from values on both sides of it. 76,819 filled cells have a new value, by 0.05 standard deviations on average.
 * **Published numbers are unchanged,** 139,972 cells. They are now exactly FRED's latest revised figures; before, rounding put them off by at most 1 in 100,000.

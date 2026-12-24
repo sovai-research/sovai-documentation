@@ -529,6 +529,10 @@
     {
      "newestRow": "2026-11-30",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-24"
     }
    ],
    "pointInTime": "No. Published cells are FRED's latest revised figures, not the figures as they stood in that month, and the one-month shift is a rule, not the real release date. Gaps are filled from earlier months only.",

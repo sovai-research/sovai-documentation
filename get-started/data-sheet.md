@@ -12,7 +12,7 @@ SovAI serves US company, government and economy data as tables you read from Pyt
 object storage. This page is the short version: what there is, how far back it goes, how much of it
 there is, how fresh it is, and how it joins together. Each name links to its full page.
 
-Counted in the served files on 2026-12-23.
+Counted in the served files between 2026-12-23 and 2026-12-24.
 
 | Dataset | History starts | Data through | Rows | Tickers | SEIDs | Rows with a SEID | Refresh design |
 |---|---|---|--:|--:|--:|--:|---|
