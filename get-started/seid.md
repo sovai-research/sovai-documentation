@@ -130,7 +130,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
 | [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026 have the SEID that fits their ticker. Most articles behind them are about other companies: see the warning on the page |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.4% | 3,633 | from the ticker and date, then Wikidata identifiers | not checked |
-| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.3% | 4,299 | from the ticker and date | 99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others |
+| [Congressional trading](../realtime-datasets/schema/congress.md) | 94.4% | 3,933 | from the ticker and date | 99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |

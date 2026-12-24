@@ -13,16 +13,16 @@ One row per reported trade by a member of the US House or Senate: who traded, wh
 | | |
 |---|---|
 | **Call** | `sov.data("congress")` |
-| **History** | 2014-01-03 to 2026-12-17 |
-| **Rows** | 103,122 |
-| **Tickers** | 5,174 |
-| **Companies and organisations (SEIDs)** | 4,299 |
-| **Rows with a SEID** | 99.3% |
-| **Data through** | 2026-12-17, fresh when checked on 2026-12-23 |
+| **History** | 2014-01-03 to 2026-12-22 |
+| **Rows** | 119,574 |
+| **Tickers** | 5,202 |
+| **Companies and organisations (SEIDs)** | 3,933 |
+| **Rows with a SEID** | 94.4% |
+| **Data through** | 2026-12-22, fresh when checked on 2026-12-23 |
 | **Frequency** | Trades arrive as members file. Built to refresh daily. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -38,7 +38,7 @@ The report date: the day the member's disclosure was filed. The day of the trade
 
 **When a row is known.** From `date`, the filing day, once the source has collected the filing. Use `date` in a backtest, never `transaction_date`: members have up to 45 days to report a trade and some report much later, so on `transaction_date` nobody outside knew. `days_to_report` gives the gap. The return columns are not point-in-time at all (see caveats).
 
-**Publication lag.** 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
+**Publication lag.** 1 to 6 days after the report was filed (four exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
 
 **Point-in-time.** Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices.
 

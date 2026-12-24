@@ -11,15 +11,15 @@ icon: users-between-lines
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-17 | 103,122 | 5,174 | 99.3% |
+| [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-22 | 119,574 | 5,202 | 94.4% |
 
-**Publication lag.** 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
+**Publication lag.** 1 to 6 days after the report was filed (four exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
 
 **Point-in-time.** Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices.
 
 **Frequency.** Trades arrive as members file. Built to refresh daily.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
