@@ -21,7 +21,7 @@ icon: wave-square
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.
+**Point-in-time.** Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
