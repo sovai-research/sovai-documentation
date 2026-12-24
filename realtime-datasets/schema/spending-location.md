@@ -35,7 +35,7 @@ df["primary_place_of_performance_state_name"].value_counts().head()
 
 There is no `date` column. `action_date` is the day the agency signed the contract action.
 
-**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
+**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
 **Can history change?** New awards are added as they appear. Changes to an award already in the table wait for a full rebuild of the history.
 

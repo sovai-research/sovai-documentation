@@ -36,7 +36,7 @@ df[["awarding_agency_name", "type_of_contract_pricing", "award_type"]].head()
 
 The action date: the day the agency signed the contract action, either the award itself or a later change to it.
 
-**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
+**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
 **Publication lag.** About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 22 days old at the last export with new data, on 26 November 2026.
 
@@ -60,7 +60,7 @@ Matched by name and government identifier (UEI), because the source does not car
 
 * One row per award and fiscal year, in its latest state of that year. For amounts per company or per month use `spending/transactions`, which has every action.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
-* **The newest three months are too low.** The Defense Department publishes its contract actions 90 days late. A drop at the end of the data is that delay, not a fall in spending.
+* **The newest three months are too low.** The Defense Department signs about 70% of all contract actions and publishes them 90 days late. When a month ends, about 28% of its actions are public; three months later it is 98%. A drop at the end of the data is that delay, not a fall in spending.
 * `recipient_name` and `recipient_parent_name` are the names of today. USAspending writes a new name or a new parent back to a recipient's first award, so an old row can show a name that did not exist yet. `ticker` and `seid` name the company of that day, as far as it is known.
 * Some early rows stand under `PRIVATE` although the business belonged to a listed company, because it is known only under a later owner or name. We do not guess.
 * `source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.

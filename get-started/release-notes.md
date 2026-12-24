@@ -14,7 +14,7 @@ All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/
 
 * **Every contract action is in [`spending/transactions`](../realtime-datasets/schema/spending-transactions.md).** Before, only one action per contract and fiscal year was kept, so a fiscal year held 27% to 42% of the dollars that agencies report. Now each year is within 1% of USAspending, in actions and in dollars. The page has [the table of all years](../realtime-datasets/equity-datasets/government-contracts.md#every-year-against-usaspending).
 * **More rows:** 95,450,399 actions, against 78,716,955 before.
-* **June to September 2024 are filled.** Before, they were mostly missing.
+* **The holes are filled:** 7 May to 30 September 2024, 8 to 30 September 2025 and the months from September 2026 on. Before, a month in them held 10% to 39% of its actions. Now every month from October 2022 to November 2026 is within 0.3% of USAspending in actions and within 0.8% in dollars.
 * **`subsidiary` is now always empty.** It held the parent that the source reports, which is no longer used to find the company.
 * **The other tables keep one row per contract and fiscal year,** now in its latest state of that year. Before, it was the first action listed in the yearly file.
 * **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide.

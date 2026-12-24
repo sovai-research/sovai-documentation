@@ -50,7 +50,7 @@ Every contract action and every order under a contract that [USAspending](https:
 
 * **Keep the negative amounts.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.
 * **`date` is the day of the contract action,** not the day it was published. The publication day is not in the data.
-* **The newest three months are too low.** The Defense Department publishes 90 days late. Do not read the drop at the end as a fall in spending.
+* **The newest three months are too low.** The Defense Department publishes 90 days late, and it signs about 70% of all contract actions. When a month ends, about 28% of its actions are public; one month later about 30%, two months later 32%, three months later 98%, four months later 99%. In dollars it is 35%, 39%, 41%, 98% and 99%. Single months differ. Do not read the drop at the end as a fall in spending.
 * **Past totals keep moving.** Agencies correct old actions for years.
 
 ### Names and owners
@@ -61,7 +61,7 @@ Every contract action and every order under a contract that [USAspending](https:
 
 ### Every year against USAspending
 
-Counted on 23 December 2026 over all contract actions, before they are split by company. The small surplus is most likely corrections that the website has already taken out; we have not checked it row by row.
+Counted on 23 December 2026 over all contract actions, before they are split by company. The small surplus is most likely corrections that the website has already taken out; we have not checked it row by row. The row of 2026 is provisional: the Defense Department publishes the last week of that year, 24 to 30 September, by 29 December.
 
 | Fiscal year | Actions here | Actions at USAspending | $ billion here | $ billion at USAspending | Difference in $ |
 |---|--:|--:|--:|--:|--:|
@@ -83,7 +83,7 @@ Counted on 23 December 2026 over all contract actions, before they are split by 
 | 2023 | 6,693,910 | 6,693,181 | 760.33 | 760.04 | +0.04% |
 | 2024 | 6,692,927 | 6,692,265 | 755.94 | 755.71 | +0.03% |
 | 2025 | 6,640,150 | 6,639,697 | 793.55 | 792.95 | +0.08% |
-| 2026 | 6,314,965 | 6,312,161 | 896.63 | 894.04 | +0.29% |
+| 2026 (provisional) | 6,314,965 | 6,312,161 | 896.63 | 894.04 | +0.29% |
 | 2027 (October to December) | 379,353 | 379,353 | 45.24 | 45.24 | 0.00% |
 
 ## Data Access

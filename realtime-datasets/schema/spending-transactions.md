@@ -36,7 +36,7 @@ df["federal_action_obligation"].sum()  # negative amounts included
 
 The action date: the day the agency signed the contract action, either the award itself or a later change to it.
 
-**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
+**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
 **Can history change?** Yes. Agencies add, correct and delete records for years after a contract action, so the total of a past year keeps moving. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Older years change only when the full history is rebuilt, which also renews the company links.
 
@@ -55,7 +55,7 @@ Matched by name and government identifier (UEI), because the source does not car
 ## Before you use it
 
 * **Keep the negative amounts when you add up.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.
-* **The newest three months are too low.** The Defense Department publishes its contract actions 90 days late. A drop at the end of the data is that delay, not a fall in spending.
+* **The newest three months are too low.** The Defense Department signs about 70% of all contract actions and publishes them 90 days late. When a month ends, about 28% of its actions are public; three months later it is 98%. A drop at the end of the data is that delay, not a fall in spending.
 * **Past totals keep moving.** Agencies correct old actions for years, so the sum of a past year can differ from the one you saved.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
 * `federal_action_obligation` is money committed, not money paid.
