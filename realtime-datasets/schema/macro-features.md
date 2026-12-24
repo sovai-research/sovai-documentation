@@ -20,27 +20,30 @@ One row per month and one column per economic series: 275 US series such as outp
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
 ```python
 import sovai as sov
-df = sov.data("macro/features", start_date="2015-01-01")
-df[["UNRATE", "CPIAUCSL", "GS10"]].tail()
+features = sov.data("macro/features")
+observed = sov.data("macro/features_observed")  # FRED's numbers only
+
+filled = observed.isna() & features.notna()
+filled["GDPC1"].tail(6)   # True in the two months between two quarterly values
 ```
 
 ## What the date means
 
 Month end, one month after the month the data describes. The row dated 30 November holds the figures for October.
 
-**When a row is known.** Not strictly point-in-time. The one-month shift is a fixed rule, not the real release date. Most monthly series for October are published during November, but some come out later, and quarterly series later still. The values are also the latest revised ones, not the first ones published.
+**When a row is known.** Not strictly. The published numbers are FRED's latest revised figures, and the one-month shift is a rule, not the real release date: most monthly series for October are published during November, but 16% of the published cells came out after the date of their row.
 
 **Publication lag.** 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old.
 
-**Point-in-time.** No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date.
+**Point-in-time.** No. Published cells are FRED's latest revised figures, not the figures as they stood in that month, and the one-month shift is a rule, not the real release date. Gaps are filled from earlier months only.
 
-**Can history change?** Yes, every month. The whole history is rebuilt from the newest release of the databases, so official revisions replace the old values, and the model that fills gaps is fitted again. First-published values are not kept.
+**Can history change?** Yes. A published cell changes when FRED revises it. A filled cell changes only when FRED revises a number it was made from. No later number is ever used for an earlier month.
 
 ## Source
 
@@ -56,11 +59,12 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Gaps are filled with knowledge of the future. A missing month is the average of the last known value carried forward and an estimate from a neural network trained on the whole history, which looks at months before and after the gap.
-* A series that starts late is filled backwards to the first row, using its first real value. Early rows of such series are not data.
+* **The numbers are revised ones.** Published cells are FRED's latest revised figures, not the figures as they stood in that month. A figure for 2009 is what FRED says today about 2009. We do not serve the figures of the day. The St. Louis Fed keeps the monthly vintages of FRED-MD and FRED-QD, the two databases this panel is built from; use those when a test needs what was known on the day.
+* **16% of the published cells came out after the date of their row:** 22,758 cells, in 216 of the 275 series, 496 of them more than two months later. The one-month shift is not enough for them. Before 2018 the month of release rests mostly on each series' usual delay, not on an archive. In a test of a strategy, move each series back by its own release delay.
+* **How gaps are filled.** A missing month is the last value that was out by that month, plus the series' average change per month so far. A quarter's average counts as out only with the release of its last month. A filled cell changes only when FRED revises a number it was made from. No later number is ever used for an earlier month. This is about the filled cells, not about the published ones.
+* **Months before a series' first value are empty.** This concerns 159 of the 275 columns: 122 of them start in April or June 1959, the last in April 2000 (measured 2026-12-23).
 * Quarterly series (about half of the columns) hold the average of the quarter in the last month of that quarter. The other two months are filled. A monthly series that comes from the quarterly database is also a quarter average, so it differs from the monthly figure FRED shows.
-* Filled values are not marked, and 37% of all cells are filled. You cannot tell them from published ones in this table.
-* Because the figures are revised, a backtest on this table uses numbers that nobody had at the time.
+* **37% of the cells are not published numbers:** 34% are filled and 3% are empty (measured 2026-12-23). To see which ones, load `macro/features_observed`, the same series exactly as FRED published them, empty where FRED published no value. A cell that is empty there and not here is a filled one. Its numbers are FRED's latest revised figures too.
 
 ## Columns
 

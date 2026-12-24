@@ -217,7 +217,8 @@ is and when a row is first known. The short version:
   * price breakout
   * bankruptcy
   * institutional flow prediction
-  * asset allocation, where the last 96 months are forecasts
+
+  In asset allocation the last 96 months are forecasts.
 """
 
 [[section]]
