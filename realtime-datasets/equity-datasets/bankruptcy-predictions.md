@@ -9,6 +9,10 @@ icon: seal-exclamation
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, leave them out; the tables have no column that marks them. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`bankruptcy`](../schema/bankruptcy.md) | 1998-02-28 to 2026-11-30 | 1,871,339 | 17,058 | 100% |
@@ -32,8 +36,6 @@ Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automati
 ## Description
 
 A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year.
-
-**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, leave them out; the tables have no column that marks them. The results below end in 2020, when they were 1% of the rows.
 
 **Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,123 rows); of 2007 it said 2.8% and 4.5% failed (65,598 rows).
 
