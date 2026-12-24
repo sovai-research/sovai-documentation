@@ -50,7 +50,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`macro/returns`](schema/macro-returns.md) | Asset class series for the allocation models, monthly and scaled | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
 | [`market/closeadj`](schema/market-closeadj.md) | Daily adjusted closing prices | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
 | [`market/prices`](schema/market-prices.md) | Daily stock prices and volume | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
-| [`movies/boxoffice`](schema/movies-boxoffice.md) | Box office, daily by film | 1997-07-01 to 2026-03-03 | 238,362 | 293 | 99.3% |
+| [`movies/boxoffice`](schema/movies-boxoffice.md) | Box office, daily by film | 1997-07-01 to 2026-03-03 | 297,895 | 285 | 92.5% |
 | [`news/activeness`](schema/news-activeness.md) | News activeness, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
 | [`news/article_count`](schema/news-article_count.md) | News article count, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
 | [`news/associated_companies`](schema/news-associated_companies.md) | Organisations named alongside the company (text length), daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
