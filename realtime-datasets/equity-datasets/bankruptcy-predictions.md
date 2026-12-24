@@ -70,8 +70,6 @@ We took every month end from January 2001 to December 2020, with outcomes closed
 
 **Single months can jump.** Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of rows (1,164 of 1,288,529). One month alone says little; look at several.
 
-The pictures below were made before the history was built again. Your own charts show other numbers.
-
 ## Data Access
 
 ### **Monthly Probabilities**
@@ -84,6 +82,8 @@ df_bankrupt = sov.data('bankruptcy', tickers=["MSFT","TSLA","META"])
 ```
 
 <figure><img src="../../.gitbook/assets/bankruptcy_predictions_1 (2).png" alt=""><figcaption></figcaption></figure>
+
+Pictures are from 2024 and show the layout, not today's values.
 
 **Specific Dates**
 
@@ -155,8 +155,6 @@ The score by month, beside what 1 dollar put into the stock has become.
 import sovai as sov
 sov.plot("bankruptcy", chart_type="line", tickers=["DDD"])
 ```
-
-<figure><img src="../../.gitbook/assets/bankruptcy_predictions_7 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### What moves the score, by month
 

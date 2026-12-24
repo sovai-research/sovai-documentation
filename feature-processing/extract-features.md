@@ -44,6 +44,8 @@ print(result.head())
 
 <figure><img src="../.gitbook/assets/extract_features_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### 2. Weekly Rolling Features
 
 ```python
