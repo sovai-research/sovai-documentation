@@ -50,6 +50,8 @@ This gives the trials of listed and private companies, 176,402 of the 672,669 ro
 
 <figure><img src="../../.gitbook/assets/phrama_clinical_trials_2 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ### Accessing Specific Tickers
 
 You can also retrieve data for specific tickers. For example:

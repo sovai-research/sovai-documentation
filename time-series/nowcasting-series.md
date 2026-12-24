@@ -58,6 +58,8 @@ df_accounting.nowcast_plot("total_revenue")
 
 <figure><img src="../.gitbook/assets/nowcasting_series_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ### Notes
 
 * `nowcast_data` returns a table with `ticker`, `date` and `nowcast`; `nowcast_plot` draws it.

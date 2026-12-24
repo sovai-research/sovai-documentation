@@ -44,6 +44,8 @@ print(result.head())
 
 <figure><img src="../.gitbook/assets/extract_features_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### 2. One row per week
 
 `lookback` counts in the unit of `every`: with `every="week"`, 12 is twelve weeks. It is needed unless `every="all"`.

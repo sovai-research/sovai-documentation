@@ -90,8 +90,6 @@ import sovai as sov
 sov.plot("allocation", "line")
 ```
 
-<figure><img src="../../.gitbook/assets/asset_rotation_1 (2).png" alt=""><figcaption></figcaption></figure>
-
 #### Stacked Plot
 
 In-sample and forecast weights over time, stacked. The forecast is paler.
@@ -100,7 +98,5 @@ In-sample and forecast weights over time, stacked. The forecast is paler.
 import sovai as sov 
 sov.plot("allocation", "stacked")
 ```
-
-<figure><img src="../../.gitbook/assets/asset_rotation_2 (2).png" alt=""><figcaption></figcaption></figure>
 
 ***

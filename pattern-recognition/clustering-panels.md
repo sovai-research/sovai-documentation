@@ -35,6 +35,8 @@ df_cluster = df.cluster()
 
 <figure><img src="../.gitbook/assets/clustering_panels_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 Feature-Specific Clustering
 
 Cluster based on specific features:
