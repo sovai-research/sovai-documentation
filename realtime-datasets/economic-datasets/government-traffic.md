@@ -44,6 +44,8 @@ df_domains = sov.data("government/traffic/domains")
 
 <figure><img src="../../.gitbook/assets/government_traffic_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->
