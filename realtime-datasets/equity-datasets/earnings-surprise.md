@@ -44,6 +44,7 @@ One row per company and week, dated on the Friday: the last earnings report that
 * **How long it stays.** A report counts for at most 182 days.
 * **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,505 reports of 1,183 companies have no such filing and are left out.
 * **Foreign companies are largely missing.** Most of them report on Form 6-K, which does not count here: 4,139 of the reports left out are of 425 foreign companies. Argenx (`ARGX`) and Centogene (`CNTG`) are not in the table at all. Nor is the US company Forbes Energy (`FLSS`).
+* **Ten companies listed in the US are missing,** because we have no SEC figures for them: Ternium (`TX`), Tenaris (`TS`), Preferred Bank (`PFBC`), First Bank (`FRBA`), TowneBank (`TOWN`), BBVA Argentina (`BBAR`), Santander Mexico (`BSMX`), OFS Credit (`OCCI`), Harmony Gold (`HMY`) and IsoEnergy (`ISOU`).
 
 ## Data Access
 
