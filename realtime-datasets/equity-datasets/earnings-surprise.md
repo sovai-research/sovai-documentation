@@ -38,6 +38,8 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 
 <figure><img src="../../.gitbook/assets/earnings_surprise_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ## Data Dictionary
 
 | Column | Type | Meaning |

@@ -58,6 +58,8 @@ df_contracts = sov.data("spending/contracts", tickers=["MSFT","TSLA"])
 
 <figure><img src="../../.gitbook/assets/government_contracts_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### Transactions Data:
 
 The data includes information about individual transactions related to contracts, such as federal action obligations, transaction descriptions, and last modified dates.
@@ -66,8 +68,6 @@ The data includes information about individual transactions related to contracts
 import sovai as sov
 df_transactions = sov.data("spending/transactions", tickers=["MSFT","TSLA"])
 ```
-
-<figure><img src="../../.gitbook/assets/government_contracts_2 (2).png" alt=""><figcaption></figcaption></figure>
 
 #### Product Specifications
 
@@ -88,8 +88,6 @@ Data about the entities involved in contracts, such as recipient unique identifi
 import sovai as sov
 df_entities = sov.data("spending/entities", tickers=["MSFT","TSLA"])
 ```
-
-<figure><img src="../../.gitbook/assets/government_contracts_4 (2).png" alt=""><figcaption></figcaption></figure>
 
 #### Location Data
 
