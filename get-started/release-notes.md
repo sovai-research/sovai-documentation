@@ -28,7 +28,7 @@ The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md)
 * **The tables get shorter,** because no model could have been trained before that. `allocation/all` starts in May 1986 and has 583 rows, before 901. `allocation/returns` starts in December 1985 and has 588, before 906.
 * **The months that stay have other values.** The new scores correlate 0.02 to 0.34 with those served until now.
 * **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
-* **The new history shows no forecasting skill** in any of the five asset classes: the weights earned what equal weights earned, 6.38% a year against 6.38%, before costs, over the 486 months to October 2026.
+* **The new history shows no forecasting skill** in any of the five asset classes. Real estate aside, the weights did no better than equal weights.
 * **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
 
 ### **Economic indicators: gaps filled from earlier months only**
