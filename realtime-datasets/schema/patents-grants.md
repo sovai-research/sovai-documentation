@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per patent granted in the US: its title, abstract, claims and full text, with the company it was granted to.
 
+{% hint style="danger" %}
+**Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("patents/grants")` |
@@ -81,7 +85,7 @@ Attached by matching the organisation name printed on the document to SovAI's li
 | `claims` | text | - | Full text of the claims. |
 | `country` | text | - | Country code of the office the application was filed with. This is the US office, not the country of the company. |
 | `location` | text | - | Location of the organisation as printed: the state when one is given, otherwise the city. |
-| `ipc3` | text | - | First three characters of the first international patent class (IPC), for example `H01` for electric elements. Empty when the document has no IPC class. |
+| `ipc3` | text | - | First three characters of the first international patent class (IPC), for example `H01` for electric elements. Empty when the document has no IPC class, and on all documents of 2005. |
 | `naics` | float64 | - | NAICS industry code. Not in the source files, and empty in rows built by the current pipeline. |
 | `app_type` | text | - | USPTO application type, such as utility, design, plant or reissue. |
 | `kind` | text | - | USPTO kind code of the document, for example `B1` or `B2` for a granted utility patent. |

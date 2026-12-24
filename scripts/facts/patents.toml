@@ -31,13 +31,14 @@ description = "Full description text. Left out by default because of its size: n
 claims = "Full text of the claims."
 country = "Country code of the office the application was filed with. This is the US office, not the country of the company."
 location = "Location of the organisation as printed: the state when one is given, otherwise the city."
-ipc3 = "First three characters of the first international patent class (IPC), for example `H01` for electric elements. Empty when the document has no IPC class."
+ipc3 = "First three characters of the first international patent class (IPC), for example `H01` for electric elements. Empty when the document has no IPC class, and on all documents of 2005."
 naics = "NAICS industry code. Not in the source files, and empty in rows built by the current pipeline."
 app_type = "USPTO application type, such as utility, design, plant or reissue."
 us_series_code = "First two digits of the application number."
 file_name = "Name of the USPTO weekly file the row was read from."
 
 [endpoints."patents/applications"]
+warning = "**The number of applications rises for a reason that has nothing to do with the companies.** An application that names no organisation is left out: 1,818,288 of 7,934,187, or 22.9%. That was about 76% in 2005, 49% in 2009, 27% in 2013, 12% in 2015, 6% in 2020 and 4% in 2026 (read in one week of each year). So nearly every company seems to apply for more from year to year. To count over time use `patents/grants`: 7.3% are left out there, about 10% in 2005 and 5% in 2026."
 caveats = [
   "Early years are partial. The table holds 29% of the applications the USPTO published in 2006, 57% in 2010, 84% in 2014 and 95% in 2025. Use it from 2014.",
   "Only one organisation is linked per document: the first assignee with an organisation name, or the first applicant when there is none. Co-owners are not shown.",
