@@ -21,7 +21,7 @@ Counted in the served files between 2026-12-23 and 2026-12-24.
 | [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 18,177 | 99.9% | weekly |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 18,174 | 99.9% | weekly |
 | [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 5.3 M | 6,584 | 5,348 | 99.8% | trading days |
-| [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1997-12-31 | 2026-11-30 | 1.8 M | 14,464 | 14,122 | 98.9% | monthly |
+| [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1998-02-28 | 2026-11-30 | 1.9 M | 17,058 | 16,840 | 100% | monthly |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 8.6 M | 17,909 | 17,681 | 100% | weekly |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) (`institutional/trading` and 1 more) | 2016-12-31 | 2026-09-30 | 187,374 | 4,999 | 4,033 | 99.5% | twice a quarter |
@@ -52,7 +52,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | Dataset | Publication lag | Point-in-time |
 |---|---|---|
 | [Accounting Data](../realtime-datasets/equity-datasets/accounting-data.md) (`accounting/weekly`) | 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday. | Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later. |
-| [Bankruptcy Predictions](../realtime-datasets/equity-datasets/bankruptcy-predictions.md) (`bankruptcy`) | 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured. | Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history. |
+| [Bankruptcy Predictions](../realtime-datasets/equity-datasets/bankruptcy-predictions.md) (`bankruptcy`) | 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured. | Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view. |
 | [Employee Visa](../realtime-datasets/equity-datasets/employee-visa.md) (`visas/h1b`) | About 4 months. For the newest file (decisions of July to September 2026) half of the applications were served within 115 days of being received and 1 in 10 only after 154 days; the newest took 57. | Partly. The date is the day the Labor Department received the application, not the day it was published, and the publication day is not stored. |
 | [Earnings Surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) | Not measured. The served table has not been refreshed since the run history begins; its newest row is 17 July 2026. | No. In 93% of the rows the reported earnings came out after the date in the row, and the past scores are in-sample. |
 | [Congressional Data](../realtime-datasets/equity-datasets/congressional-data.md) (`congress`) | 1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days. | Partly. Rows are dated on the day the trade was reported, but `ExcessReturn`, `PriceChange` and `SPYChange` use later prices. |
@@ -100,7 +100,6 @@ is and when a row is first known. The short version:
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
   * price breakout
-  * bankruptcy
   * institutional flow prediction
 
   In asset allocation the last 96 months are forecasts.

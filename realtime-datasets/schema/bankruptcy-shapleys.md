@@ -13,16 +13,16 @@ One row per company and month: how much each of the model's 143 inputs pushed th
 | | |
 |---|---|
 | **Call** | `sov.data("bankruptcy/shapleys")` |
-| **History** | 1997-12-31 to 2026-11-30 |
-| **Rows** | 1,856,930 |
-| **Tickers** | 14,705 |
-| **Companies and organisations (SEIDs)** | 14,232 |
-| **Rows with a SEID** | 99.7% |
+| **History** | 1998-02-28 to 2026-11-30 |
+| **Rows** | 1,871,339 |
+| **Tickers** | 17,058 |
+| **Companies and organisations (SEIDs)** | 16,840 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows, refreshed once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -36,19 +36,19 @@ df.drop(columns=["seid"]).iloc[-1].astype(float).nlargest(5)
 
 Month end. Every row describes the calendar month that ends on `date`.
 
-**When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter on the month they were filed, not the quarter they describe.
+**When a row is known.** After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter in the month they were filed, not the quarter they describe.
 
-**Can history change?** Rows up to 2025-09-30 are the original producer's frozen values. Later months are computed once, on the small reference LightGBM model, against a fixed random background of 100 rows.
+**Can history change?** A little. The values of a finished year are stored and not calculated again.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models.
+Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models, one set for each calendar year.
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals: more than 25 daily prices and more than 23 months of history. Rows stop at the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, until the month of the failure.
 
 ## SEID
 
@@ -56,8 +56,9 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The values explain the small reference LightGBM model, not the full ensemble.
-* `base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.
+* The values explain the small LightGBM model behind `multiplier`, on its own scale, not `probability` itself. It is fitted for each year on the past alone.
+* The input behind `netincdis` has the vendor's sign: above zero is a **loss** from discontinued operations. The value in this table reads like the others: above zero raises the risk.
+* `base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage. Times `multiplier` from `bankruptcy`, times 100, it is `probability`.
 
 ## Columns
 
@@ -211,3 +212,5 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 | `base` | float64 | - | Expected probability before any input is known. Add the SHAP values to it to get the model's probability. |
 | `version` | int64 | - | Date of the model run that produced the row, as the number YYYYMMDD. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+
+Same value in every row (checked on the whole file): `sharefactor`, `version`.
