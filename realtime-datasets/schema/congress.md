@@ -54,7 +54,7 @@ Trades by members of the House and the Senate that the source ties to a ticker. 
 
 ## SEID
 
-Attached from the ticker and date through SovAI's security master. It is empty when no company we know held that symbol on the day of the trade, unless the filing itself names the company. A blank means "not certain", not "no company": 5.6% of the rows have none, 11.0% of those from scanned filings (Michael McCaul 19.0%, Ro Khanna 4.5%) and about 1% of the others. The ticker stays as the source gives it, so join on `seid`, not on `ticker`. See [SEID](../../get-started/seid.md).
+Attached from the ticker and date through SovAI's security master. It is empty when no company we know held that symbol on the day of the trade, unless the filing itself names the company. A blank means "not certain", not "no company": 5.6% of the rows have none, 11.0% of those from scanned filings (Michael McCaul 19.0%, Ro Khanna 4.5%), 0.8% of the House rows in text form and 1.05% of the Senate rows. The ticker stays as the source gives it, so join on `seid`, not on `ticker`. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
