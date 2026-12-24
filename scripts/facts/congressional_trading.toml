@@ -5,7 +5,7 @@ available = "From `date`, the filing day, once the source has collected the fili
 revisions = "Yes. The whole table is fetched and written again on every run, so anything the source corrects, adds or removes changes past rows. `ExcessReturn`, `PriceChange` and `SPYChange` are recalculated by the source as prices move."
 frequency = "Trades arrive as members file. Built to refresh daily."
 coverage = "Trades by members of the House and the Senate that the source ties to a ticker. Trades without a ticker, such as most municipal bonds, are not here, and some House trades are missing at the source."
-seid = "Attached from the ticker through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them."
+seid = "Attached from the ticker and date through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them."
 caveats = [
   "`ExcessReturn`, `PriceChange` and `SPYChange` look ahead. They measure the return from the trade to the day the source calculated it, which is after the filing. Never use them as a signal or a filter in a backtest.",
   "`transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.",
