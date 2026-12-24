@@ -1,5 +1,9 @@
 # Feature Neutralizer
 
+{% hint style="danger" %}
+**Know the limits of version 0.2.88.** The columns come out close to zero, and `qr` turns some upside down. See [Neutralize Features](../../feature-processing/neutralize-features.md).
+{% endhint %}
+
 API reference for sovai.extensions.feature\_neutralizer
 
 **Module:** `sovai.extensions.feature_neutralizer`
