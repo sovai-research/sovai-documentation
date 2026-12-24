@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per lobbying report: who paid, which firm did the work, how much, on which issues, before which government bodies and by which lobbyists.
 
+{% hint style="danger" %}
+**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. Before January 2022 every report says `lobbying_income` in `transaction_type`, also where an organisation paid for its own lobbying (156,349 reports). For those years use `performing_own_lobbying`. A corrected file is being prepared.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("lobbying")` |
@@ -59,7 +63,8 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 ## Before you use it
 
 * A filing that reports no amount is given a `spend` of 5,000 dollars. A `spend` of exactly 5,000 can therefore be a fill-in, not a reported figure.
-* Adding up `spend` can count the same money twice. A company that lobbies through an outside firm can report the cost as its own expense while the firm reports it as income. Use `transaction_type` to keep one side.
+* Adding up `spend` can count the same money twice. A company that lobbies through an outside firm can report the cost as its own expense while the firm reports it as income. Keep one side: with `transaction_type` for reports from January 2022 on, with `performing_own_lobbying` for older ones, because every older report says `lobbying_income`.
+* **Amounts are served as filed, typing errors included.** Waste Management reported 999,999,999 dollars for the second quarter of 2017, Medco Health 990 million for the first of 2009 and Alstom Transportation 350 million for the first of 2011. Twelve rows are above US$50 million. Two of them look right, the report and the amendment of the US Chamber of Commerce for the fourth quarter of 2009 (71,190,000). Leave the others out of sums.
 * An amendment is a row of its own next to the report it corrects. Adding both counts the quarter twice. Keep the newest filing per client, registrant and quarter.
 * `similarity` is 1.0 on rows with no match. Look at `ticker` and `source` first: 1.0 next to `PRIVATE` does not mean a certain match.
 * Company links use today's names and today's knowledge of who owns whom, also for old filings.
@@ -77,7 +82,7 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 | `client` | text | - | Name of the client the lobbying was done for, as filed. |
 | `client_description` | text | - | What the client does, in the filer's words. |
 | `spend` | float64 | US dollars | Amount reported for the period: the lobbying firm's income from the client or, if none is given, the filer's own lobbying expenses. Set to 5,000 when the filing gives no amount. |
-| `transaction_type` | text | - | What `spend` is. lobbying_income: fees a firm received, also used when the filing names no expense method. direct_lobbying_expense, ngo_lobbying_expense and indirect_lobbying_expense: the filer's own expenses under LDA reporting methods A, B and C. |
+| `transaction_type` | text | - | What `spend` is, usable from January 2022 on. Every report from before says lobbying_income, also those of an organisation that lobbied for itself. lobbying_income: fees a firm received, also used when the filing names no expense method. direct_lobbying_expense, ngo_lobbying_expense and indirect_lobbying_expense: the filer's own expenses under LDA reporting methods A, B and C. |
 | `filing_type` | text | - | Type of report as the LDA service labels it, for example an amendment or a termination. |
 | `lobby_description` | list(string) | - | List: what was lobbied on, one text per activity. |
 | `issue_codes` | list(string) | - | List: the issue areas lobbied on, each as code and name. |
@@ -87,7 +92,7 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 | `termination_date` | text | - | Termination date given in the filing, when the lobbying for the client has ended. |
 | `client_state` | text | - | State of the client, two letters. |
 | `client_country` | text | - | Country of the client. |
-| `client_id` | int64 | - | The LDA service's number for the client. |
+| `client_id` | int64 | - | The number that the lobbying firm gives to its client. Firms use the same numbers for different clients: number 12 stands for 7,760 client names. Use it together with `registrant_id`, or use `client_url`. |
 | `government_lobby` | true/false | - | True when the client is itself a government body. |
 | `performing_own_lobbying` | true/false | - | True when the client lobbies for itself instead of hiring a firm. |
 | `registrant_dt_updated` | text | - | Time the registrant's record was last updated in the LDA service. |
