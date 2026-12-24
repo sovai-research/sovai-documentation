@@ -1,11 +1,11 @@
 title = "Congressional trading"
-source = "Stock trades that members of the US House and Senate report under the STOCK Act, collected by QuiverQuant. SovAI takes QuiverQuant's full history and its latest filings, puts both into one layout, drops exact repeats and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset."
+source = "Stock trades that members of the US House and Senate report under the STOCK Act, collected by a data vendor. SovAI takes the vendor's full history and its latest filings, puts both into one layout, drops exact repeats and adds the reporting delay, a biography link and the SEID. SovAI does not read the chambers' own sites for this dataset."
 date_means = "The report date: the day the member's disclosure was filed. The day of the trade itself is `transaction_date`."
 available = "From `date`, the filing day, once the source has collected the filing. Use `date` in a backtest, never `transaction_date`: members have up to 45 days to report a trade and some report much later, so on `transaction_date` nobody outside knew. `days_to_report` gives the gap. The return columns are not point-in-time at all (see caveats)."
 revisions = "Yes. The whole table is fetched and written again on every run, so anything the source corrects, adds or removes changes past rows. `ExcessReturn`, `PriceChange` and `SPYChange` are recalculated by the source as prices move."
 frequency = "Trades arrive as members file. Built to refresh daily."
 coverage = "Trades by members of the House and the Senate that the source ties to a ticker. Trades without a ticker, such as most municipal bonds, are not here, and some House trades are missing at the source."
-seid = "Attached from the ticker through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them."
+seid = "Attached from the ticker and date through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them."
 caveats = [
   "`ExcessReturn`, `PriceChange` and `SPYChange` look ahead. They measure the return from the trade to the day the source calculated it, which is after the filing. Never use them as a signal or a filter in a backtest.",
   "`transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.",

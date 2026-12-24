@@ -4,7 +4,8 @@
 note = """
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
 organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In congressional trades and
-company news, the rows were compared with a dated record of ticker changes. `short/volume`, checked in the same way, is right in 96.5% of rows. "Not checked" means that no sample has been
+company news, the rows were compared with a dated record of ticker changes; congressional trades again on 2026-12-24, after the repair. Checked in the same way, 99.98% of the rows of `short/volume` from before a
+ticker changed hands have the right company. "Not checked" means that no sample has been
 checked yet.
 """
 
@@ -21,6 +22,6 @@ precision = "97.3% (93.3 to 99.0)"
 [dataset."complaints/public"]
 precision = "100% in the sample (97.5 to 100)"
 [dataset."congress"]
-precision = "96.7% of rows, against ticker history"
+precision = "all 3,265 rows from before a ticker changed hands"
 [dataset."news/daily"]
 precision = "93.6% of rows to June 2026 have the SEID that fits their ticker. Most articles behind them are about other companies: see the warning on the page"
