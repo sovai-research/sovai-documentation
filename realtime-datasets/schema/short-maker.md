@@ -22,7 +22,7 @@ The same data as `short/over_shorted` under a second name. One row per company a
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -87,5 +87,3 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `total_revenue` | float32 | reporting currency | Revenue in the quarter, from the company's newest filing made by that Friday, as first reported. Empty where there is none (13.5% of rows). |
 | `volume` | float32 | shares per day | Average number of shares traded per day over the week, as traded on those days, not adjusted for later splits. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
-
-Empty (checked on 42 dates spread over the history): `over_shorted`, `over_shorted_chg`, `short_prediction`.
