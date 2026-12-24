@@ -69,7 +69,7 @@ None. These are figures for the whole economy or for asset classes, so there is 
 * Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.
 * The method spreads the weights: every asset always gets some weight, and no weight can reach 1.
 * `real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.
-* `allocation/past` and `allocation/future` are other names for this same table. They do not cut it at today's date.
+* From version 0.3.0 of the package, `sov.data("allocation/past")` gives the observed months and `sov.data("allocation/future")` the 96 forecast months. In 0.2.88 both give the whole table.
 
 ## Columns
 

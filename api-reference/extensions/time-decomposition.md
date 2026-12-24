@@ -1,9 +1,5 @@
 # Time Decomposition
 
-{% hint style="danger" %}
-**`Reactive_Trend` reads later dates in version 0.2.88.** It compares each date with the whole history. Do not use it in a backtest. Version 0.3.0 repairs this and is not released yet.
-{% endhint %}
-
 API reference for sovai.extensions.time\_decomposition
 
 **Module:** `sovai.extensions.time_decomposition`

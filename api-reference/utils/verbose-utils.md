@@ -41,7 +41,7 @@ Initialize verbose mode settings.
 ### `log()`
 
 ```python
-def log(self, args = (), kwargs = {}) -> None
+def log(self, *args, **kwargs) -> None
 ```
 
 Print information when verbose mode is enabled.
