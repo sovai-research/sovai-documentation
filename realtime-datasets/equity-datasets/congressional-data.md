@@ -46,6 +46,20 @@ df_congress = sov.data("congress")
 
 Pictures are from 2024 and show the layout, not today's values.
 
+#### Leave out the filings on paper
+
+Nearly half of the rows come from filings that were handed in on paper and scanned, almost all of Ro Khanna and Michael McCaul. The ticker on such a row is read by machine and can be wrong. This line leaves them out:
+
+```python
+text_only = df_congress[~((df_congress["house"] == "Representatives") & df_congress["TickerType"].isna())]
+```
+
+It removes all 56,076 scanned rows, and with them 11,111 rows from filings in text form, 10,354 of them filed before 2018. No row of Khanna or McCaul is left, because they file on paper only.
+
+#### Keep the repeats
+
+Equal rows are real trades: the same trade in the account of the member, the spouse, a child or a trust. Do not remove them.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->

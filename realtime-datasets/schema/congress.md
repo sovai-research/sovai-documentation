@@ -54,17 +54,17 @@ Trades by members of the House and the Senate that the source ties to a ticker. 
 
 ## SEID
 
-Attached from the ticker and date through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them. See [SEID](../../get-started/seid.md).
+Attached from the ticker and date through SovAI's security master. It is empty when no company we know held that symbol on the day of the trade, unless the filing itself names the company. The ticker stays as the source gives it. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * `ExcessReturn`, `PriceChange` and `SPYChange` look ahead. They measure the return from the trade to the day the source calculated it, which is after the filing. Never use them as a signal or a filter in a backtest.
 * `transaction_date` is earlier than the day the trade became public. A backtest that trades on it uses information nobody had.
-* `house` is the member's current chamber. Trades a senator made while still in the House are labelled Senate.
+* `house` is the chamber the filing was made in.
 * `amount` is text, and usually only the lower end of the reported range. It is not the size of the trade.
 * **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
-* A trade that a member reports again in an amended filing stands twice, under two filing days. We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
-* House filings on paper are read from scans by the source. Some trade dates and tickers are misread.
+* An amended filing brings the same trade again under its later filing day. This concerns at most 752 rows (0.6%). We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
+* **Nearly half of the rows (56,076 of 119,633) come from scanned filings,** almost all of Ro Khanna (30,024 rows) and Michael McCaul (24,558 rows), who file on paper only. In a scan the ticker is read by machine. In (to be filled in) of 200 scanned rows compared with the paper the company was wrong; some of these lines are bonds or private funds and not shares. The [guide](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) shows how to leave the scans out.
 * The source loaded four House filings of 2025 twice and read some lines differently the second time. We keep what stands in either version, so about 22 trades (an estimate) stand in the table twice, once with a different date, size or ticker.
 * The source has a history feed and a feed of new filings. A trade that is in both is served once.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.
@@ -80,11 +80,11 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 | `bio_guide_id` | text | - | The member's ID in the Biographical Directory of the US Congress. Joins to `bioguide` in `senators`. |
 | `transaction_date` | datetime | - | Day the trade was made. Not public until `date`. |
 | `transaction` | text | - | Kind of trade: Purchase, Sale, Sale (Full), Sale (Partial) or Exchange. |
-| `house` | text | - | Chamber the member sits in now: Representatives or Senate. Not the chamber at the time of the trade. |
+| `house` | text | - | Chamber the filing was made in: Representatives or Senate. |
 | `amount` | text | US dollars | Size of the trade, stored as text. Usually the lower end of the reported range (1001.0 stands for $1,001 to $15,000), sometimes an exact amount or the filer's own words. |
 | `party` | text | - | Party of the member: D, R or I (I also stands for other parties). |
 | `last_modified` | text | - | Day the source last changed the record. |
-| `TickerType` | text | - | Type of asset as the source gives it, for example ST or Stock. Empty on many rows. |
+| `TickerType` | text | - | Type of asset as the source gives it, for example ST or Stock. Empty on every row read from a scanned House filing, and on many older ones. |
 | `Description` | text | - | Free-text note from the disclosure. Mostly empty. |
 | `ExcessReturn` | float64 | percentage points | `PriceChange` minus `SPYChange`: how far the stock beat or trailed the S&P 500 ETF (SPY) since the trade. Looks ahead. |
 | `PriceChange` | float64 | percent | Change in the stock's price from `transaction_date` to the day the source calculated it. Looks ahead. Empty on many rows. |
