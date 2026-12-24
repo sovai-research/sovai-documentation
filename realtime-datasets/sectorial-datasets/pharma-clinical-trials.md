@@ -9,17 +9,13 @@ icon: prescription
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="danger" %}
-**Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`clinical/trials`](../schema/clinical-trials.md) | 1999-09-17 to 2026-12-18 | 672,669 | 2,849 | 99.2% |
 
 **Publication lag.** Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export.
 
-**Point-in-time.** Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.
+**Point-in-time.** Partly. A trial is public from `first_posted_date`, and `success_prediction` stays as it was given. Every other field shows today's version of the record, not the version of that day.
 
 **Frequency.** New and changed studies are picked up once a week, on Friday.
 
@@ -29,13 +25,22 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Clinical Trials Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Clinical%20Trials.ipynb)
 
-<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>ClinicalTrials.gov study records</td></tr><tr><td><strong>Models Used</strong></td><td>LightGBM</td></tr><tr><td><strong>Model Outputs</strong></td><td>Four score columns, not for use as forecasts</td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards"><thead><tr><th>Category</th><th>Details</th></tr></thead><tbody><tr><td><strong>Input Datasets</strong></td><td>ClinicalTrials.gov study records</td></tr><tr><td><strong>Models Used</strong></td><td>LightGBM</td></tr><tr><td><strong>Model Outputs</strong></td><td>One score: chance that the trial finishes</td></tr></tbody></table>
 
 ## Description
 
 One row per trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates and status), linked to the sponsor's ticker and SEID.
 
-Four columns hold model scores that have seen the outcome of the trials. Do not use them as forecasts: see the box at the top.
+### The score
+
+`success_prediction` is the chance that a trial is completed and not stopped. It does not say whether the drug works.
+
+* **It uses only what was public.** Each trial is scored with a model fitted on 1 January of the year it was registered, on endings that were public by then. A score once given does not change.
+* **It is a modest score.** For trials registered from 2008 to 2018 it ranks finished above stopped trials with 0.54 to 0.66, where 0.5 is guessing and 1 is perfect. The success rate of the phase alone gives 0.51 to 0.59. It was better in every year. Measured on whether a trial was stopped within four years.
+* **It is blank on 19% of rows:** trials registered before 2008, trials already over when they were registered, and trials without a study type.
+* **It reads today's version of the facts a sponsor stated at registration** (phase, design, sponsor and so on). We hold no earlier versions. In our tests later edits did not lean towards the outcome.
+
+`duration_prediction`, `success_composite` and `economic_effect` are blank on every row. From past information alone they said too little to be useful. The columns stay so that existing code keeps working. The actual or planned length is in `study_duration_days`.
 
 ## Data Access
 

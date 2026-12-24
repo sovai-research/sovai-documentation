@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker.
+  One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. One column scores the chance that the trial is completed and not stopped.
 icon: table-columns
 ---
 
@@ -8,11 +8,7 @@ icon: table-columns
 
 # Clinical trials
 
-One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. Four columns hold model scores that have seen the outcome: do not use them as forecasts.
-
-{% hint style="danger" %}
-**Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected.
-{% endhint %}
+One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. One column scores the chance that the trial is completed and not stopped.
 
 | | |
 |---|---|
@@ -40,17 +36,17 @@ df[["trial_id", "brief_title", "phase_category", "overall_status"]].tail()
 
 The day the study was first submitted to the registry. It is not the trial start, the result date, or the date of the values in the row.
 
-**When a row is known.** A study becomes public on `first_posted_date`, usually some days after `date`. The other fields hold the registry's latest version as of the last weekly run, so they were not known on `date`. A backtest can safely use only that the study exists, from `first_posted_date`.
+**When a row is known.** A study becomes public on `first_posted_date`, usually some days after `date`. The other fields hold the registry's latest version as of the last weekly run, so they were not known on `date`. A backtest can safely use only that the study exists and its `success_prediction`, both from `first_posted_date`.
 
 **Publication lag.** Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export.
 
-**Point-in-time.** Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.
+**Point-in-time.** Partly. A trial is public from `first_posted_date`, and `success_prediction` stays as it was given. Every other field shows today's version of the record, not the version of that day.
 
-**Can history change?** Yes, all of it, every week. Each run replaces every row with the current registry record, retrains the models and rescores every trial. Earlier versions of a record are not kept. `last_update_posted_date` shows when the registry record last changed.
+**Can history change?** Yes, the record fields, every week: each run replaces every row with the current registry record. Earlier versions of a record are not kept. `success_prediction` does not change once it is given. `last_update_posted_date` shows when the registry record last changed.
 
 ## Source
 
-Study records from the ClinicalTrials.gov registry. SovAI flattens the records, links each sponsor to a company, and scores every trial with its own LightGBM models.
+Study records from the ClinicalTrials.gov registry. SovAI flattens the records, links each sponsor to a company, and adds one score of its own.
 
 ## Coverage
 
@@ -64,9 +60,11 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 
 * **A read of the whole dataset (`full_history=True`) gives the listed companies only:** 110,553 of the 672,669 rows. A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=["PRIVATE"]` gives the private companies and `tickers=["GOV"]` universities, hospitals and governments (measured 2026-12-23).
 * Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.
-* **The four score columns have seen the outcome.** Their inputs include the trial's current status, the reason it stopped and whether results were posted, and the models score the same trials they were taught on.
-* `success_prediction` is a relative score. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.
-* `duration_prediction` learns from the registry's own start and completion dates and also sees that same duration as an input. For most trials it repeats `study_duration_days` and adds little.
+* `success_prediction` is the chance that a trial is completed and not stopped. It does not say whether the drug works. Each trial is scored with a model fitted on 1 January of the year it was registered, on endings that were public by then. A score once given does not change.
+* **It is a modest score.** For trials registered from 2008 to 2018 it ranks finished above stopped trials with 0.54 to 0.66, where 0.5 is guessing and 1 is perfect. The success rate of the phase alone gives 0.51 to 0.59. It was better in every year. Measured on whether a trial was stopped within four years.
+* `success_prediction` is blank on 19% of rows: trials registered before 2008, trials already over when they were registered, and trials without a study type.
+* **`duration_prediction`, `success_composite` and `economic_effect` are blank on every row.** From past information alone they said too little to be useful. The columns stay so that existing code keeps working. The actual or planned length is in `study_duration_days`.
+* The model reads today's version of the facts a sponsor stated at registration (phase, design, sponsor and so on). We hold no earlier versions. In our tests later edits did not lean towards the outcome.
 * `GOV` covers every unmatched sponsor that is not a company, including universities and hospitals, not only governments.
 * Dates given only as a month are set to the first of that month. Completion dates of unfinished trials are plans.
 * Some missing text values appear as the word `nan`.
@@ -147,9 +145,9 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 | `collaborators_name` | text | - | Names of the collaborators, separated by semicolons. |
 | `collaborators_class` | text | - | Registry class of each collaborator, separated by semicolons. |
 | `ipd_sharing` | text | - | Whether the sponsor plans to share participant-level data: YES, NO or UNDECIDED. |
-| `success_prediction` | float64 | score, 0 to 1 | Model score, 1 is the highest. Do not use it as a forecast: the model was given the trial's current status. |
-| `economic_effect` | float64 | score, 0 to 1 | Model score, 1 is the highest. No better than chance. |
-| `duration_prediction` | float64 | days | Model output for the length of the trial. For most trials it repeats the registry's own dates. Do not use it as a forecast. |
-| `success_composite` | float64 | score, 0 to 1 | Do not use it as a forecast. Combined score: 50% `success_prediction`, 30% `economic_effect`, 10% short predicted duration and 10% phase, where later phases score higher. Scaled over all trials in the run. |
+| `success_prediction` | float64 | score, 0 to 1 | Chance that the trial is completed and not stopped, from 0 to 1, from what was public before the year of registration. Blank when too little was public. |
+| `economic_effect` | float64 | score, 0 to 1 | No longer filled. Blank on every row. |
+| `duration_prediction` | float64 | days | No longer filled. Blank on every row. |
+| `success_composite` | float64 | score, 0 to 1 | No longer filled. Blank on every row. |
 | `class` | text | - | Registry class of the sponsor in this row, such as INDUSTRY, OTHER or NIH. Always INDUSTRY for a collaborating company. |
 | `seid` | text | - | SovAI entity ID (SEID) of the sponsor. For a subsidiary it is the subsidiary's own ID, not the parent's. Empty when no match was accepted. |

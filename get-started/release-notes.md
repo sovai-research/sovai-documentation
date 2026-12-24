@@ -6,6 +6,17 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected scores: clinical trials**
+
+**Live since: date to be filled in on the day of publication**
+
+The trials in [`clinical/trials`](../realtime-datasets/schema/clinical-trials.md), their rows and their columns are the same. The four score columns change on every row.
+
+* **`success_prediction` knows only the past.** It is now the chance that a trial is completed and not stopped, from a model fitted on 1 January of the year of registration. Before, the model had been given the trial's current status and the reason it stopped, so it had seen the outcome. Example: study `NCT01739348`, registered in November 2012 and stopped in 2017, showed 0.06. From what was public before 2012 it is 0.91.
+* **It is now blank** for trials registered before 2008, already over when they were registered, or without a study type: 19% of rows.
+* **`duration_prediction`, `success_composite` and `economic_effect` are blank on every row.** From past information alone they said too little to be useful. `study_duration_days` still has the actual or planned length.
+* **Do not compare scores from before and after.**
+
 ### **Corrected history: asset allocation**
 
 **Live since: 2026-12-24**

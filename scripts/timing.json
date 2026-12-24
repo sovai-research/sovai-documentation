@@ -640,7 +640,7 @@
     "p99Days": 668,
     "rows": "672,669 rows"
    },
-   "pointInTime": "Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.",
+   "pointInTime": "Partly. A trial is public from `first_posted_date`, and `success_prediction` stays as it was given. Every other field shows today's version of the record, not the version of that day.",
    "pointInTimeBasis": "tested on the served files"
   },
   "stock-prices": {
