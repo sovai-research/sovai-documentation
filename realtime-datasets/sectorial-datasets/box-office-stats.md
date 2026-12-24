@@ -46,6 +46,8 @@ df_movies = sov.data("movies/boxoffice")
 
 <figure><img src="../../.gitbook/assets/box_office_stats_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->

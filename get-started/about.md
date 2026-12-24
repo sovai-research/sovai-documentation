@@ -26,8 +26,6 @@ SovAI was founded in 2023 to make machine learning solutions accessible to inves
 
 The company is privately funded, ensuring the independence and objectivity of its research outputs.
 
-<figure><img src="../.gitbook/assets/about_2 (2).png" alt=""><figcaption></figcaption></figure>
-
 The software is built by alumni from the **Alan Turing Institute**, the Oxford-Man Institute of Quantitative Finance at **Oxford University**, and financial engineering and computer science graduates at **New York University**.
 
 <figure><img src="../.gitbook/assets/about_3 (2).png" alt=""><figcaption></figcaption></figure>
