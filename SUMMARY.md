@@ -198,7 +198,6 @@
   * [Pairwise](api-reference/extensions/pairwise.md)
   * [Pandas Extensions](api-reference/extensions/pandas-extensions.md)
   * [Parallel Functions](api-reference/extensions/parallel-functions.md)
-  * [Pfa Feature Selector](api-reference/extensions/pfa-feature-selector.md)
   * [Regime Change](api-reference/extensions/regime-change.md)
   * [Regime Change Pca](api-reference/extensions/regime-change-pca.md)
   * [Shapley Global Importance](api-reference/extensions/shapley-global-importance.md)

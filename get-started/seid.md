@@ -52,18 +52,18 @@ Two things to know:
 
 ## Read by SEID
 
-The contracts, lobbying, patents and visa tables can be read by SEID, which is how you reach a private organisation:
+Every dataset with a `seid` column can be read by SEID. In contracts, lobbying, patents and visas that is how you reach a private organisation:
 
 ```python
-apple = sov.data("spending/contracts", "SEID_EQK57WHPFGCCX3", by="seid", start_date="2023-01-01")
+# New in 0.3.0
+apple = sov.data("spending/contracts", seids="SEID_EQK57WHPFGCCX3", start_date="2023-01-01")
 ```
 
-A ticker works there too and is turned into its SEID. An ID that is not known returns an empty table.
+You get every row that carries this ID, whatever ticker the row is filed under. One case to know is company news: rows up to 18 June 2026 got their ID from the ticker, and `FB` belongs to a fund now, so 3,422 of the 3,607 rows of Meta in `news/daily` carry the fund's ID. Ask for `META` there, which gives all of them (checked on 24 December 2026). An ID that is not known gives an empty table and a warning. In 0.2.88 only those four tables can be read this way, with `by="seid"`.
 
 ## Look one up
 
-Version 0.3.0 will turn any identifier into a SEID, read every dataset that has a `seid` column by SEID, and list subsidiaries. It is not
-released yet: `pip` installs 0.2.88 today, and the calls below do not work with it.
+These functions turn any identifier into a SEID and list subsidiaries. They need version 0.3.0; check yours with `sovai.__version__`.
 
 ```python
 # New in 0.3.0
@@ -105,12 +105,12 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 ## Renames, mergers and reused tickers
 
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
-* **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. The list keeps from when to when a company used a ticker.
+* **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. `sov.seid("FB")` gives today's holder and warns that Meta had it before; with a `date` it gives the company of that day. The list keeps from when to when a company used a ticker.
 * **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own. Whose rows are whose in
   contracts, patents and other tables matched by name: [Who owns a row](owners.md).
 * **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
   the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
-  From version 0.3.0, reading by the ID that replaced it finds those rows too.
+  Reading by the ID that replaced it finds those rows too (from version 0.3.0).
 
 ## Which ticker a table shows
 
@@ -121,7 +121,7 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 |---|---|
 | the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views` |
 | the one of the day: ask for `SQ` before the change and `XYZ` after it | `liquidity/price_improvement`, `liquidity/market_opportunity` |
-| an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns) |
+| an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns). The ID on these older rows can be that of a later holder of the ticker |
 | the one of the studio's owner on that day: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023 | `movies/boxoffice` |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
 
