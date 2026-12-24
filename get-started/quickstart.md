@@ -1,10 +1,28 @@
 # 🚀 Quick Start
 
-You need a personal API token. Access is given by hand. Write to us at [sov.ai](https://sov.ai) or [d.snow@sov.ai](mailto:d.snow@sov.ai) with your name, your organisation and the datasets you want. If we agree, we send you a personal API token privately, with the date on which it ends.
+You need a personal API token, except for the [free sample](quickstart.md#try-it-without-a-token). Access is given by hand. Write to us at [sov.ai](https://sov.ai) or [d.snow@sov.ai](mailto:d.snow@sov.ai) with your name, your organisation and the datasets you want. If we agree, we send you a personal API token privately, with the date on which it ends.
 
 <pre class="language-python"><code class="lang-python"><strong>import sovai as sov
 </strong><strong>sov.token_auth(token="add_your_token_here")
 </strong></code></pre>
+
+## Try it without a token
+
+Five companies are free to read: AAPL, TSLA, MSFT, AMZN and META. Three datasets to start with:
+
+* [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md): financial ratios, weekly
+* [`short/volume`](../realtime-datasets/schema/short-volume.md): short selling volume, weekly
+* [`news/sentiment`](../realtime-datasets/schema/news-sentiment.md): news sentiment, daily. Read the box on its page first: most articles are filed under the wrong company until it is rebuilt.
+
+Paste this line into a terminal. It needs no account and no installation:
+
+```sh
+curl "https://api.sov.ai/ratios/normal?tickers=AAPL&start_date=2026-12-01&format=csv&columns=ticker,date,price_to_earnings,seid"
+```
+
+You get one row a week. Leave out `columns=` for all columns, and use `format=json` for JSON. Keep the quotation marks, and always give a `format`: without it the answer is a pickled pandas table.
+
+Any other company needs a token and answers with status 401. So do some datasets, for example `insider/trading`, and so does the Python package, also for these five companies. Request access at [sov.ai](https://sov.ai).
 
 ## Installation
 
