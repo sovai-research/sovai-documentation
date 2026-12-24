@@ -58,7 +58,7 @@ The whole daily chart as we collected it, from 1 July 1997 to 3 March 2026: 297,
 
 ## SEID
 
-From the name of the distributor and the day: the listed owner of that day, or the distributor itself when it had none. 73.6% of the `Private` rows have one, of 246 organisations. Rows without a known owner have none. With package 0.2.88 a call by SEID returns nothing for this dataset. See [SEID](../../get-started/seid.md).
+From the name of the distributor and the day: the listed owner of that day, or the distributor itself when it had none. 73.6% of the `Private` rows have one, of 246 organisations. Rows without a known owner have none. A call by SEID needs version 0.3.0; with 0.2.88 it returns nothing. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 

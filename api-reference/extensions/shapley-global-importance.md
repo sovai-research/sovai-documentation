@@ -122,7 +122,12 @@ Performs clustering, trains a model, and calculates mean absolute SHAP values.
 ### `run_simulations_frame_global()`
 
 ```python
-def run_simulations_frame_global(df, num_simulations = 4, clustering_method = 'KMEANS')
+def run_simulations_frame_global(
+    df,
+    num_simulations = 4,
+    clustering_method = 'KMEANS',
+    n_jobs = None,
+)
 ```
 
 Runs multiple simulations of SHAP value calculation in parallel and averages.
@@ -134,6 +139,7 @@ Runs multiple simulations of SHAP value calculation in parallel and averages.
 | `df`                | —    | —                   |
 | `num_simulations`   | —    | Default: `4`        |
 | `clustering_method` | —    | Default: `'KMEANS'` |
+| `n_jobs` | — | Default: `None` |
 
 ***
 
@@ -144,6 +150,7 @@ def run_simulations_global_importance(
     df,
     num_simulations = 4,
     clustering_method = 'KMEANS',
+    n_jobs = None,
 )
 ```
 
@@ -156,5 +163,6 @@ Calculates overall feature importance based on averaged SHAP values.
 | `df`                | —    | —                   |
 | `num_simulations`   | —    | Default: `4`        |
 | `clustering_method` | —    | Default: `'KMEANS'` |
+| `n_jobs` | — | Default: `None` |
 
 ***

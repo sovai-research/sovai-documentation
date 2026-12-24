@@ -9,7 +9,7 @@ DataFrame extensions for analytics, feature engineering, and signal evaluation.
 * [Anomalies](anomalies.md) — API reference for sovai.extensions.anomalies
 * [Ask Df Llm](ask-df-llm.md) — API reference for sovai.extensions.ask\_df\_llm
 * [Change Point Generator](change-point-generator.md) — API reference for sovai.extensions.change\_point\_generator
-* [Chart Explainer](chart-explainer.md) — Chart Explanation Module using Gemini via Ephemeral Token Broker
+* [Chart Explainer](chart-explainer.md) — Chart Explanation Module using Gemini
 * [Clustering](clustering.md) — API reference for sovai.extensions.clustering
 * [Core Kshape](core-kshape.md) — API reference for sovai.extensions.core\_kshape
 * [Cusum](cusum.md) — API reference for sovai.extensions.cusum
@@ -24,12 +24,11 @@ DataFrame extensions for analytics, feature engineering, and signal evaluation.
 * [Pairwise](pairwise.md) — API reference for sovai.extensions.pairwise
 * [Pandas Extensions](pandas-extensions.md) — API reference for sovai.extensions.pandas\_extensions
 * [Parallel Functions](parallel-functions.md) — API reference for sovai.extensions.parallel\_functions
-* [Pfa Feature Selector](pfa-feature-selector.md) — API reference for sovai.extensions.pfa\_feature\_selector
 * [Regime Change](regime-change.md) — API reference for sovai.extensions.regime\_change
 * [Regime Change Pca](regime-change-pca.md) — API reference for sovai.extensions.regime\_change\_pca
 * [Shapley Global Importance](shapley-global-importance.md) — API reference for sovai.extensions.shapley\_global\_importance
 * [Shapley Importance](shapley-importance.md) — API reference for sovai.extensions.shapley\_importance
 * [Signal Evaluation](signal-evaluation.md) — API reference for sovai.extensions.signal\_evaluation
-* [Table Explainer](table-explainer.md) — Table Explanation Module using Gemini via Ephemeral Token Broker
+* [Table Explainer](table-explainer.md) — Table Explanation Module using Gemini
 * [Technical Indicators](technical-indicators.md) — API reference for sovai.extensions.technical\_indicators
 * [Time Decomposition](time-decomposition.md) — API reference for sovai.extensions.time\_decomposition

@@ -19,7 +19,13 @@ The toolkit enables users to efficiently gather and analyze regulatory filing da
 
 #### SEC Search
 
-To search for SEC filings:
+To search for SEC filings, install the search program as well as `sovai[full]`. It has a licence of its own (GPLv3) and is not part of `sovai[full]`:
+
+```sh
+pip install 'edgar-tool>=2'
+```
+
+Then:
 
 ```python
 import sovai as sov
@@ -67,6 +73,8 @@ A date gives you the first filing of the 90 days that start on that day. Here it
 
 #### Displays the full report
 
+The filing object provides several attributes and methods for analysis:
+
 ```python
 nflx_filing.report
 ```
@@ -75,31 +83,33 @@ nflx_filing.report
 
 #### Shows the financial statements
 
-Each statement is a call, with brackets:
-
 ```python
-nflx_filing.balance_sheet()
-nflx_filing.income_statement()
-nflx_filing.cash_flow_statement()
+import sovai as sov
+nflx_filing = sov.sec_filing("NFLX", "10-Q", "2022-06-06")
+
+nflx_filing.balance_sheet
+nflx_filing.income_statement
+nflx_filing.cash_flow_statement
 ```
 
-<figure><img src="../../.gitbook/assets/sec_edgar_search_3 (2).png" alt=""><figcaption><p>The cash flow statement. The layout depends on the version of <code>edgartools</code> you have.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/sec_edgar_search_3 (2).png" alt=""><figcaption></figcaption></figure>
 
-`to_dataframe()` turns a statement into a table:
+#### Provides sampled financial facts
 
-```python
-balance_sheet = nflx_filing.balance_sheet().to_dataframe()
-```
-
-#### Provides the financial facts
-
-`facts_new` holds every figure the company has reported to the SEC in its filings, in one long table: the name of the figure, its value, its unit and its period.
+Allows you to perform time-series analysis with fact-level financial data.
 
 ```python
-facts = nflx_filing.facts_new
-facts[["concept", "label", "numeric_value", "period_end"]].tail()
+nflx_filing.sampled_facts
 ```
 
-{% hint style="danger" %}
-**`nflx_filing.sampled_facts` and `nflx_filing.plot_facts` do not work in version 0.2.88.** They stop with `KeyError: 'form'`. Use `facts_new`.
-{% endhint %}
+<figure><img src="../../.gitbook/assets/sec_edgar_search_4 (3).png" alt=""><figcaption></figcaption></figure>
+
+**Generates visualizations of financial facts**
+
+It self-selects facts that have increased/decreased the most over a lookback period that is controlled with a slider at the top, you can also add other facts from the select bar.
+
+```python
+nflx_filing.plot_facts
+```
+
+<figure><img src="../../.gitbook/assets/sec_edgar_search_5 (4).png" alt=""><figcaption></figcaption></figure>
