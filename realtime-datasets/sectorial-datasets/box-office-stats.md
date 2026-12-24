@@ -50,9 +50,11 @@ Previews stand in the table twice, once on their own evening and once in the fil
 
 ```python
 days = df_movies[df_movies["days_in_release"] > 0]
-days.groupby("title")["gross"].sum().nlargest(5)      # by film; add "release_date" for titles used twice
-days.groupby("ticker")["gross"].sum().nlargest(5)     # by owner on the day
+days.groupby(["title", "release_date"])["gross"].sum().nlargest(5)     # by film
+days.groupby("ticker")["gross"].sum().nlargest(5)                      # by owner on the day
 ```
+
+The chart cuts long titles, so the five films of a series can all be called `Pirates of the Caribbean:…`. That is why the first line needs `release_date`.
 
 <figure><img src="../../.gitbook/assets/box_office_stats_1 (2).png" alt=""><figcaption></figcaption></figure>
 
