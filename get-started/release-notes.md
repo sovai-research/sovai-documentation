@@ -21,7 +21,7 @@ The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was b
 * **`target` and `future_returns` are empty until the outcome is known.** Before, the newest 56 trading days said "up" and a return of 0.
 * **More rows overall: N-ALL, before 5,282,296.** But N-LEAVE of the old rows are not there any more under their symbol and day:
   * N-YOUNG are of shares with less than about two years of daily prices on that day. The score needs that much, so a share gets its first row after about two years of trading.
-  * N-SYMBOL stand under the company's present symbol now.
+  * N-SYMBOL stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them, until another company takes that symbol.
   * N-RIGHTS are of warrants, rights, units, preferred shares and notes. These are no longer scored.
   * The other N-OTHER are mostly days that our price file lacks.
 * **These companies and funds have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its notes), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), GAMCO Global Gold, Natural Resources & Income Trust (`GGN-PB`, 208), Northwest Biotherapeutics (`NWBO`, 201), Trailblazer Merger I (`TBMC`, 143), Spring Valley Acquisition II (`SVII`, 133), Haymaker Acquisition 4 (`HYAC`, 97), Ellsworth Growth & Income Fund (`ECF-PA`, 90), CN Healthy Food Tech (`UCFI`, 79), Legato Merger III (`LEGT`, 38) and Distoken Acquisition (`DIST`, 20).
