@@ -65,6 +65,7 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 * **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
 * A trade that a member reports again in an amended filing stands twice, under two filing days. We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
 * House filings on paper are read from scans by the source. Some trade dates and tickers are misread.
+* The source loaded four House filings of 2025 twice and read some lines differently the second time. We keep what stands in either version, so about 22 trades (an estimate) stand in the table twice, once with a different date, size or ticker.
 * The source has a history feed and a feed of new filings. A trade that is in both is served once.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.
 * `days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.
