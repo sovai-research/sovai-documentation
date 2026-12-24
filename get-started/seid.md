@@ -126,8 +126,8 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 | an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns) |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
 
-**Blank-cheque companies (SPACs).** In liquidity and company news, which show the ticker of the day, the shell keeps its own SEID until the merger: `HYAC` is Haymaker 4 until 8 April 2026 and
-Suncrete from 9 April. Tables that show the present ticker give the days before the merger to the company of today.
+**Blank-cheque companies (SPACs).** In liquidity and company news the shell keeps its own SEID until the merger, and the company that comes out of it has another one. Haymaker 4 (`HYAC`) became
+Suncrete (`RMIX`) in April 2026. Tables that show the present ticker give the shell's days to the later company: in `market/prices` they stand under `RMIX`, with Suncrete's SEID. `HYAC` belongs to Haymaker 5 now.
 
 * **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
 * **The present ticker was not known at the time.** It is a label. Do not use it as a fact about the past.
