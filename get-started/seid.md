@@ -107,6 +107,9 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
 * **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. The list keeps from when to when a company used a ticker.
 * **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own.
+* **The ticker of an ID is today's.** An ID can stand for a company with another name in earlier years. `SEID_JQZ8MZ9SEN2RA5` shows DuPont (`DD`) today; before September 2017 it is
+  The Dow Chemical Company, then DowDuPont. Prices, accounting and the tables made from them all use it that way, so they join. The old DuPont is `DD1`, up to 31 August 2017.
+  Patents still put 487 grants of Dow from before September 2017 under today's `DOW`; that changes with their next file.
 * **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
   the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
   From version 0.3.0, reading by the ID that replaced it finds those rows too.
@@ -122,6 +125,9 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 | the one of the day: ask for `SQ` before the change and `XYZ` after it | `liquidity/price_improvement`, `liquidity/market_opportunity` |
 | an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns) |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
+
+**Blank-cheque companies (SPACs).** In liquidity and company news, which show the ticker of the day, the shell keeps its own SEID until the merger: `HYAC` is Haymaker 4 until 8 April 2026 and
+Suncrete from 9 April. Tables that show the present ticker give the days before the merger to the company of today.
 
 * **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
 * **The present ticker was not known at the time.** It is a label. Do not use it as a fact about the past.
