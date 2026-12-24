@@ -43,6 +43,8 @@ It offers investors and analysts insights into market sentiment and overall risk
 
 This dataset holds short interest, its share of the company, the days to cover, and a score that says whether a company is shorted more than usual for a company like this. The score describes, it does not predict. From 1999 to 2022 companies with a high score did slightly worse over the next 13 weeks, and the score found neither returns nor short squeezes better than volatility or last year's return did.
 
+The history starts in 1998, but companies listed on Nasdaq, such as Apple and Microsoft, have rows only from 1 August 2003.
+
 #### Latest Data
 
 ```python
