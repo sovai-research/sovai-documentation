@@ -46,7 +46,7 @@ Short interest from FINRA's own files since 29 December 2017. Before that, and w
 
 ## Coverage
 
-US listed companies with a short position reported in the last eight weeks. Preferred shares of the NYSE are not covered, nor are shares traded over the counter and foreign shares, which make up most of the rest of FINRA's records since December 2017. A company keeps one ticker, its latest, for its whole history, also after a delisting or a bankruptcy.
+**Companies listed on Nasdaq start on 1 August 2003,** because the source covers Nasdaq from then on. Apple, Microsoft, Intel, Cisco and Amazon have no rows before. The table goes from 2,456 companies on 25 July 2003 to 5,698 a week later. Before that day the model behind the score saw almost only companies of the New York and American stock exchanges. Covered are US listed companies with a short position reported in the last eight weeks. Preferred shares of the NYSE are not covered, nor are shares traded over the counter and foreign shares, which make up most of the rest of FINRA's records since December 2017. A company keeps one ticker, its latest, for its whole history, also after a delisting or a bankruptcy.
 
 ## SEID
 
