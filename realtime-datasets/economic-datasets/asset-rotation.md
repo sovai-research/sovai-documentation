@@ -39,7 +39,7 @@ Monthly weights and return scores for five asset classes: bonds, equities, commo
 The table has two parts:
 
 * **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the economic figures that were out by the end of that month. A row is ready when its month is over.
-* **Forecasts, the 96 months after that.** They are made new at every run.
+* **Forecasts, the 96 months after that.** They are made new at every run and can change a lot from one run to the next: two runs of 23 December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
 
 ### Does it predict returns?
 

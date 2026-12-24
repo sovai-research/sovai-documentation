@@ -40,7 +40,7 @@ Month end. The table holds past months and forecast months: rows run 96 months b
 
 **When a row is known.** At the end of the month, so a row can be used for the month after. Forecast rows: only from the day of the run that made them.
 
-**Can history change?** Past months stay as they are; each run adds the new month. The 96 forecast rows are made new at every run.
+**Can history change?** Past months stay as they are; each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next.
 
 ## Source
 
