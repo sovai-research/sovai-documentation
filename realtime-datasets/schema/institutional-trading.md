@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per stock and quarter: 110 measures of who holds the stock and how that is changing. Every value is a percentile rank from 0 to 1 across stocks in the same quarter. Columns ending in `_median` describe the typical fund that holds the stock; columns ending in `_std` describe how much its holders differ. Raw holdings and dollar values are not served.
 
+{% hint style="danger" %}
+**Do not test a strategy over all companies with this table yet.** It holds about 5,000 tickers: those with the most holdings on record since 2013, out of the ones that funds reported in the last 180 days. Two groups are missing. Companies that nobody reports any more have no rows for any year, such as VMware, Celgene, Xilinx and Skechers. Most companies listed since 2024 are missing too: of the 106 that 200 or more funds held on 30 September 2026, 38 are in the table. Figma, Medline and Chime are not. A corrected history is being prepared.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("institutional/trading")` |
@@ -52,7 +56,7 @@ Quarterly holdings that institutional investors report to the SEC on Form 13F (c
 
 ## Coverage
 
-The most widely held US stocks and the largest filers by number of reported positions. Stocks must have been reported in roughly the last 180 days to be included, so companies that left the market earlier are missing from history. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions.
+The 5,000 tickers with the most holdings on record since 2013, out of those reported in the last 180 days, and the largest filers by number of reported positions. Of the stocks that 200 or more funds held on 30 September 2026, the table has 2,173 of 2,185 listed before 2024, but only 38 of 106 listed since then. Companies that left the market earlier are missing from history. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions.
 
 ## SEID
 
