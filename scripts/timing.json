@@ -97,7 +97,7 @@
    "publicationLag": "Not measured. The table is not updated: it ends on 5 June 2026, where our copies of the vendor's feed end. A report enters on the first trading day after it was out.",
    "publicationLagMeasured": false,
    "pointInTime": "Partly. A row holds only reports that a filing shows were out by then, but the estimate is that of the first copy we kept, not of the day, and about half of the companies that later failed or were bought are missing.",
-   "pointInTimeBasis": "built again with the inputs cut on three days"
+   "pointInTimeBasis": "built again with the inputs cut on six days"
   },
   "congressional-data": {
    "endpoint": "congress",

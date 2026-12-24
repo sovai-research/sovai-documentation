@@ -16,13 +16,16 @@ icon: users-between-lines
 {% endhint %}
 
 {% hint style="warning" %}
-**Four things to know about the numbers:**
+**Know this about the numbers:**
 
-* **Results are the feed's adjusted figures, not the filed ones,** and can differ much: 13.9% by a factor of two or more, 9.8% even in sign.
-* **A blank is no signal.** 83% of the rows with a blank result belong to companies that split their shares later. Whoever sorts on blanks looks into the future.
-* **A wrong share is possible.** About 2% of the numbers with a split between the report and our copy may still be in the wrong share (our estimate).
+* **Results are the feed's adjusted figures, not the filed ones,** and can differ much: 13.9% by a factor of two or more, 9.6% even in sign.
+* **A blank is no signal.** 78% of the rows with a blank result belong to companies that split their shares later, against 16% of all rows. Blanks are also more common at companies that ended: 3.7%
+  of their rows, against 1.1% at the others. Whoever sorts on blanks looks into the future.
 * **Some misses are false.** About 3% of the results are worked out from the financial statements instead of taken from the company's earnings release. They include one-off items
   that the estimate leaves out, so they miss the estimate more often: 54% of the time, against 32% for the other results.
+* **Cap extreme surprises.** In 832 reports (0.5%) the surprise is larger than the share price. Some are real crashes, others stand in an older share (`ACON`, May 2025).
+* **The source tells some losses as gains.** We leave those numbers blank. About 100 single estimates may still have the wrong sign.
+* **A wrong share is possible.** About 2% of the numbers with a split between the report and our copy may still be in the wrong share (our estimate).
 {% endhint %}
 
 {% hint style="info" %}
@@ -37,7 +40,7 @@ One row per company and week, dated on the Friday: the last earnings report that
 
 * **When a report enters.** The feed gives no hour, so a report enters on the next trading day. A row holds the last report that was public before that week's last trading day, so `date_pub`, the day of that filing, is always before `date`.
 * **How long it stays.** A report counts for at most 182 days.
-* **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,493 reports of 1,191 companies have no such filing and are left out.
+* **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,505 reports of 1,183 companies have no such filing and are left out.
 
 ## Data Access
 
@@ -62,20 +65,24 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 ## Before you use it
 
 * **Results worked out from the statements** often lie below the adjusted estimate. At companies without a later split you can tell them by more than two digits after the point.
-* **Lost minus signs.** Some reports of loss-making companies from 27 February to 28 April 2023 are blank, because the data source lost the minus sign of the estimate. In about 100 other
-  reports (0.06% of rows) a loss stands against an estimated gain of about the same size. Some of these estimates have surely lost their minus sign, others are real. We cannot tell them apart and left them in.
-* **Extreme surprises.** In 0.5% of the reports the surprise is larger than the share price. These are mostly small companies. Some are real crashes, others may have an estimate that stands in an older share after a reverse split. Cap extreme values before you use them.
+* **Lost minus signs.** The data source lost the minus sign at some loss-making companies, most of which ended in 2023. We do not turn signs back, because the sign of an estimate cannot be
+  proven. 467 reports of 117 companies are blank for this (0.26% of rows).
+  * At 21 symbols, which stand for 22 companies, every number is blank, also the few that may be right: `ACGN`, `ADMP`, `AMRS`, `APGN`, `AZYO`, `BVXV`, `CFMS`, `DBTX`, `DRTT`, `LMNL`,
+    `LOV` (two companies), `MGTA`, `OIG`, `PRDS`, `PRTK`, `RADI`, `RETA`, `RTL`, `SLGG`, `STRYQ`, `SURF`. At `KDNY`, `OFC` and `YELL` only the losses shown as gains are blank.
+  * In reports from 27 February to 28 April 2023 the estimate alone is blank in 77 reports, so surprises of loss-making companies are thinner there. A few of these estimates may have been right.
+  * In 102 other reports (0.06% of rows) a loss stands against an estimated gain of about the same size. Some of these estimates have surely lost their minus sign, others are real. We cannot tell
+    them apart and left them in.
+* **HeadHunter.** Nine estimates of HeadHunter (`HHR`) from September 2019 to August 2021 are blank, because the feed gives them in rubles and the results in dollars.
 * **The first weeks are thin.** The feed begins in January 2015, so a company enters with its first report. There are 27 companies on 9 January 2015 and about 3,200 from the summer on.
 * **Rounded before a split.** A result from before a later share split is turned back from a figure that was rounded to the cent after the split, so it can be a little off: NVIDIA in May 2024 stands at 6.10, the release said $6.12.
 * **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
-* **Blanks.** Numbers are in dollars per share of that Friday. Where we cannot tell the share or the company, the number is blank: 1.4% of the results and 2.0% of the surprises.
-* **Later filings are used for one thing,** to tell in which share a number is counted. A build that ended on 21 December 2018, 24 June 2022 or 14 November 2025 gives another result in 0.63%, 0.33% and 0.02% of the rows, always a blank or a split factor.
+* **Blanks.** Numbers are in dollars per share of that Friday. Where we cannot tell the share or the company, the number is blank: 1.7% of the results, 2.2% of the estimates and 2.3% of the surprises. The same holds where the source lost a minus sign.
+* **Later filings are used for one thing,** to tell in which share a number is counted. Builds that ended on six earlier days, from September 2016 to November 2024, give another result in 0.2% to 0.6% of the rows, and in 1.5% for the earliest day. It is always a blank or a split factor, except `VAL` in October 2015.
 * **Repeated reports.** Where a report only repeats the numbers of the one before and the filing says otherwise, it is blank (63 reports).
 * **Late, never early.** 1.8% of the reports carry a day more than a week after the first filing with results.
 * **Foreign companies.** About ten are counted per ordinary share, not per traded certificate, among them `API`, `LEGN`, `GPCR` and `RDHL`.
 * **Brookfield.** Eight Brookfield (`BN`) reports from May 2023 to May 2025 are blank, because the feed gives them in the wrong share.
 * **Two symbols, one report.** Where the feed keeps a report under an old and a new symbol, we show the copy with the release's number. Where the signs of the two contradict each other, the number is blank (54 reports).
-* **One symbol resolved with later filings.** In our own test for later knowledge that is `VAL` in October 2015.
 
 ## Use Cases
 
