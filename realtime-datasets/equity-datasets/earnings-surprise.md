@@ -21,8 +21,8 @@ icon: users-between-lines
 * **Results are the feed's adjusted figures, not the filed ones,** and can differ much: 13.9% by a factor of two or more, 9.8% even in sign.
 * **A blank is no signal.** 83% of the rows with a blank result belong to companies that split their shares later. Whoever sorts on blanks looks into the future.
 * **A wrong share is possible.** About 2% of the numbers with a split between the report and our copy may still be in the wrong share (our estimate).
-* **Some misses are false.** 3.2% of the results (5,405) were worked out from the statements, not taken from the release, while the estimate is an adjusted one. 54% of them miss
-  the estimate, against 34% of the others.
+* **Some misses are false.** About 3% of the results are worked out from the financial statements instead of taken from the company's earnings release. They include one-off items
+  that the estimate leaves out, so they miss the estimate more often: 54% of the time, against 32% for the other results.
 {% endhint %}
 
 {% hint style="info" %}
