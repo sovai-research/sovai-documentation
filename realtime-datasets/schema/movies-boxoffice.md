@@ -54,7 +54,7 @@ A public daily box office chart, joined to our own table of film distributors: w
 
 ## Coverage
 
-The whole daily chart as we collected it, from 1 July 1997 to 3 March 2026: 297,895 rows and US$242.3 billion of ticket sales without the preview evenings. No film is left out. 72,781 rows (US$17.8 billion) are `Private`, because the distributor had no listed owner on that day. 3,228 rows (US$0.8 billion) have an empty `ticker`, because the owner is not known: 95 distributor names, and 554 rows where the chart names none.
+The whole daily chart as we collected it, from 1 July 1997 to 3 March 2026: 297,895 rows and US$242.3 billion of ticket sales without the preview evenings. No film is left out. 72,781 rows (US$17.6 billion) are `Private`, because the distributor had no listed owner on that day. 3,228 rows (US$0.8 billion) have an empty `ticker`, because the owner is not known: 95 distributor names, and 554 rows where the chart names none.
 
 ## SEID
 
