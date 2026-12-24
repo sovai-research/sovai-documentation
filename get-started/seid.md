@@ -168,34 +168,37 @@ checked yet.
 
 <!-- END GENERATED: SEID COVERAGE -->
 
-## Corrected on 24 December 2026
+## Rows that carried another company's SEID
 
-Some rows carried the `seid` of another company. They have the right one since (date to be filled in on the day of publication). Only `seid` changed: every other
-column, the tickers and the number of rows are as before.
+Some rows carried the `seid` of another company. The table says how many there were, counted in the files served on 23 December 2026, and since which day they
+are right. "Not yet" means that they are still wrong today and that the repair is being prepared.
 
-**If you joined tables on `seid` before that day, load both tables again and join again.** A join on `ticker` and `date` between tables that show the
-present ticker was not affected.
+**If you joined tables on `seid` before that day, load them again and join again.** Package 0.2.88 keeps an answer for 12 hours: add `purge_cache=True`. A join on
+`ticker` and `date` between tables that show the present ticker was not affected.
 
-| Table | Rows corrected | Ticker changed hands | Merged company | Other |
-|---|--:|--:|--:|--:|
-| `wikipedia/views` | 184,859 | - | 4,160 | 180,699 |
-| `market/prices`, `market/closeadj` | 42,886 | 19,533 | 22,067 | 1,286 |
-| `liquidity/price_improvement` | 36,187 | 36,187 | - | - |
-| `liquidity/market_opportunity` | 13,211 | 13,211 | - | - |
-| `accounting/weekly` | 9,627 | 5,080 | 4,366 | 181 |
-| `ratios/normal`, `ratios/relative` | 8,908 | 4,053 | 4,586 | 269 |
-| `factors/accounting`, `factors/alternative`, `factors/comprehensive` | 8,883 | 4,046 | 4,572 | 265 |
-| `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics`, `factors/model_metrics` | 6,572 | 3,342 | 3,181 | 49 |
-| `corprisk/risks` | 7,849 | 3,968 | 3,738 | 143 |
-| `corprisk/accounting` | 7,681 | 3,961 | 3,590 | 130 |
-| `corprisk/misstatements` | 7,324 | 3,856 | 3,378 | 90 |
-| `corprisk/events` | 1,176 | 725 | 415 | 36 |
-| `short/over_shorted`, `short/maker` | 7,173 | 3,241 | 3,699 | 233 |
-| `short/volume` | 3,676 | 1,843 | 1,125 | 708 |
-| `breakout` | 5,011 | 4,922 | - | 89 |
-| `insider/trading` | 2,292 | 1,377 | 915 | - |
-| `bankruptcy`, `bankruptcy/shapleys` | 1,791 | 907 | 854 | 30 |
-| `institutional/trading`, `institutional/flow_prediction` | 167 | 127 | 40 | - |
+In prices, accounting, ratios, factors, corporate risk, short selling and insider trading only `seid` changes: every other column, the tickers and the number of rows stay.
+The other tables get a whole new file; the [release notes](release-notes.md) say what else changes in it.
+
+| Table | Rows | Ticker changed hands | Merged company | Other | Right since |
+|---|--:|--:|--:|--:|---|
+| `wikipedia/views` | 184,859 | - | 4,160 | 180,699 | not yet |
+| `market/prices`, `market/closeadj` | 43,244 | 19,533 | 22,067 | 1,644 | not yet |
+| `liquidity/price_improvement` | 35,260 | 34,368 | - | 892 | not yet |
+| `liquidity/market_opportunity` | 12,952 | 12,418 | - | 534 | not yet |
+| `accounting/weekly` | 9,627 | 5,080 | 4,366 | 181 | not yet |
+| `ratios/normal`, `ratios/relative` | 8,984 | 4,053 | 4,586 | 345 | not yet |
+| `factors/accounting`, `factors/alternative`, `factors/comprehensive` | 8,958 | 4,046 | 4,572 | 340 | not yet |
+| `corprisk/risks` | 7,849 | 3,968 | 3,738 | 143 | not yet |
+| `corprisk/accounting` | 7,681 | 3,961 | 3,590 | 130 | not yet |
+| `corprisk/misstatements` | 7,324 | 3,856 | 3,378 | 90 | not yet |
+| `short/over_shorted`, `short/maker` | 7,245 | 3,241 | 3,699 | 305 | not yet |
+| `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics`, `factors/model_metrics` | 6,572 | 3,342 | 3,181 | 49 | not yet |
+| `breakout` | 6,234 | 4,922 | - | 1,312 | not yet |
+| `short/volume` | 4,473 | 1,843 | 1,125 | 1,505 | not yet |
+| `insider/trading` | 2,292 | 1,377 | 915 | - | not yet |
+| `bankruptcy`, `bankruptcy/shapleys` | 1,791 | 907 | 854 | 30 | not yet |
+| `corprisk/events` | 1,176 | 725 | 415 | 36 | not yet |
+| `institutional/trading`, `institutional/flow_prediction` | 247 | 127 | 40 | 80 | not yet |
 
 Where a line names several tables, the number holds for each of them.
 
