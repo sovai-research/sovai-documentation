@@ -68,6 +68,8 @@ We took every month end from January 2001 to December 2020, with outcomes closed
 * **Among companies of the same size** `probability` reaches 0.837 over the same months. The next best is the return of the last year with 0.748.
 * **The worst tenth of each month** holds 65% of the failing company months in the same frame.
 
+**Single months can jump.** Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of rows (1,164 of 1,288,529). One month alone says little; look at several.
+
 The pictures below were made before the history was built again. Your own charts show other numbers.
 
 ## Data Access
