@@ -11,11 +11,11 @@ usage:
 Run it with the Python that has `sovai[full]` installed (Python 3.11+). Each block is
 written to the output as one JSON line with ok, error, seconds and what it drew; a
 summary per page is printed at the end. Signatures (a `def` or `class` line without a body)
-are not run. A block with the comment `# New in 0.3.0` is skipped on a release that
-does not have it yet. MAXGB (default 9) and PAGE_TIMEOUT (default
-1800 s) set the per-page limits.
+are not run. A line that names a method without its brackets is an error. A block with the
+comment `# New in 0.3.0` is skipped on a release that does not have it yet. MAXGB (default 9)
+and PAGE_TIMEOUT (default 1800 s) set the per-page limits.
 """
-import argparse, contextlib, glob, html, io, json, os, re, shutil, subprocess, sys, tempfile, textwrap, threading, time, traceback, warnings
+import argparse, ast, contextlib, glob, html, inspect, io, json, os, re, shutil, subprocess, sys, tempfile, textwrap, threading, time, traceback, warnings
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +44,15 @@ def not_an_example(block, sov):
     except SyntaxError:
         return True
     return False
+
+
+def run_block(code, name, scope):
+    """Run a block. A line that only names a method (`filing.balance_sheet`) shows the reader no result, so it is an error."""
+    for node in ast.parse(code, name).body:
+        if not isinstance(node, ast.Expr):
+            exec(compile(ast.Module([node], []), name, "exec"), scope)
+        elif inspect.ismethod(eval(compile(ast.Expression(node.value), name, "eval"), scope)):
+            raise TypeError(f"line {node.lineno} is a method without its brackets")
 
 
 def run_page(page, out, env_file):
@@ -76,7 +85,7 @@ def run_page(page, out, env_file):
         t0, buf = time.time(), io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):
-                exec(compile(code, f"{os.path.basename(page)}#{i}", "exec"), g)
+                run_block(code, f"{os.path.basename(page)}#{i}", g)
             r["ok"] = True
         except BaseException as e:  # a docs block may raise anything, SystemExit included
             r["ok"], r["error"] = False, f"{type(e).__name__}: {str(e)[:300]}"
@@ -109,7 +118,7 @@ def main():
         return run_page(a.one, out, env_file)
     pages = sorted(p for p in glob.glob(os.path.join(ROOT, "**", "*.md"), recursive=True)
                    if a.filter in p and CODE.search(t := open(p).read())
-                   and ("sov." in t or f"{os.sep}api-reference{os.sep}" not in p))  # most API pages hold signatures only
+                   and (re.search(r"sov\.|from sovai", t) or f"{os.sep}api-reference{os.sep}" not in p))  # most API pages hold signatures only
     timeout, maxgb, lock = int(os.environ.get("PAGE_TIMEOUT", "1800")), float(os.environ.get("MAXGB", "9")), threading.Lock()
     open(out, "w").close()
 
