@@ -6,6 +6,14 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected company IDs: `seid` in 13 datasets**
+
+**Live since: date to be filled in on the day of publication**
+
+* **Rows that carried the `seid` of another company have the right one.** It happened where a ticker had changed hands, or where two companies had merged.
+* **About 0.1% of the rows of most tables,** more in Wikipedia attention and liquidity. [The numbers per table](seid.md#corrected-on-24-december-2026).
+* **Only `seid` changed.** If you joined tables on `seid` before, load them again and join again.
+
 ### **Congressional trading: trades that were dropped as repeats are back**
 
 **Live since: 2026-12-24**

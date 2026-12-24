@@ -167,11 +167,44 @@ checked yet.
 
 <!-- END GENERATED: SEID COVERAGE -->
 
+## Corrected on 24 December 2026
+
+Some rows carried the `seid` of another company. They have the right one since (date to be filled in on the day of publication). Only `seid` changed: every other
+column, the tickers and the number of rows are as before.
+
+**If you joined tables on `seid` before that day, load both tables again and join again.** A join on `ticker` and `date` between tables that show the
+present ticker was not affected.
+
+| Table | Rows corrected | Ticker changed hands | Merged company | Other |
+|---|--:|--:|--:|--:|
+| `wikipedia/views` | 184,859 | - | 4,160 | 180,699 |
+| `market/prices`, `market/closeadj` | 42,886 | 19,533 | 22,067 | 1,286 |
+| `liquidity/price_improvement` | 36,187 | 36,187 | - | - |
+| `liquidity/market_opportunity` | 13,211 | 13,211 | - | - |
+| `accounting/weekly` | 9,627 | 5,080 | 4,366 | 181 |
+| `ratios/normal`, `ratios/relative` | 8,908 | 4,053 | 4,586 | 269 |
+| `factors/accounting`, `factors/alternative`, `factors/comprehensive` | 8,883 | 4,046 | 4,572 | 265 |
+| `factors/coefficients`, `factors/standard_errors`, `factors/t_statistics`, `factors/model_metrics` | 6,572 | 3,342 | 3,181 | 49 |
+| `corprisk/risks` | 7,849 | 3,968 | 3,738 | 143 |
+| `corprisk/accounting` | 7,681 | 3,961 | 3,590 | 130 |
+| `corprisk/misstatements` | 7,324 | 3,856 | 3,378 | 90 |
+| `corprisk/events` | 1,176 | 725 | 415 | 36 |
+| `short/over_shorted`, `short/maker` | 7,173 | 3,241 | 3,699 | 233 |
+| `short/volume` | 3,676 | 1,843 | 1,125 | 708 |
+| `breakout` | 5,011 | 4,922 | - | 89 |
+| `insider/trading` | 2,292 | 1,377 | 915 | - |
+| `bankruptcy`, `bankruptcy/shapleys` | 1,791 | 907 | 854 | 30 |
+| `institutional/trading`, `institutional/flow_prediction` | 167 | 127 | 40 | - |
+
+Where a line names several tables, the number holds for each of them.
+
+* **Ticker changed hands.** The rows carried the SEID of an earlier or later holder of the symbol. `HZN` is Bright Horizon Energy, the former Black Hills; its rows
+  carried the SEID of Horizon Global.
+* **Merged company.** The company that disappeared in a merger had the SEID of the one that remained. Tyco International (`TYC`) stood under Johnson Controls. It has its own SEID now.
+* **Other.** In Wikipedia attention, the page of another company than the one of the `seid`: Anadarko's page stood under ARKO Petroleum. Elsewhere, one company with two SEIDs, or two under one.
+
 ## Known problems
 
-* **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
-  carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 1.3% in Wikipedia attention, 0.9% in `liquidity/market_opportunity` and about 0.1%
-  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through all of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. The repair is under way.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
   91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling.
