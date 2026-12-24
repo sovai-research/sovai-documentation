@@ -1,8 +1,8 @@
 ---
 icon: calculator-simple
 description: >-
-  The feature extractor module generates features that can be categorized into
-  several types based on the nature of the calculations.
+  29 numbers that describe the course of each column: peaks, streaks,
+  complexity and more, per company or per week, month or year.
 ---
 
 # Extract Features
@@ -11,7 +11,7 @@ description: >-
 
 ## Feature Extraction Module
 
-This module provides powerful feature extraction capabilities for time series data, particularly focused on financial and accounting metrics. It leverages the `sovai` library for data retrieval and a custom `feature_extractor` function for generating a wide range of statistical and time series features.
+`extract_features()` turns the history of each column into 29 numbers, such as the number of peaks, the longest streak or the entropy. You get one row per company, or one per company and week, month or year.
 
 ### Feature Categories
 
@@ -34,10 +34,10 @@ sov.token_auth(token="your_token_here")
 df_mega = sov.data("accounting/weekly", start_date="2018-01-01").select_stocks("mega")
 ```
 
-#### 1. Basic Usage with Default Parameters
+#### 1. One row per company
 
 ```python
-# Extract features with default parameters
+# One row per company, over its whole history in the table
 result = df_mega.extract_features(every="all")
 print(result.head())
 ```
@@ -46,27 +46,31 @@ print(result.head())
 
 Pictures are from 2024 and show the layout, not today's values.
 
-#### 2. Weekly Rolling Features
+#### 2. One row per week
+
+`lookback` counts in the unit of `every`: with `every="week"`, 12 is twelve weeks. It is needed unless `every="all"`.
 
 ```python
-# Extract features with a 12-week lookback, calculated weekly
+# Each week, with the twelve weeks before it
 result = df_mega.extract_features(lookback=12, every='week')
 print(result.head())
 ```
 
-#### 3. Custom Feature List
+#### 3. Only some columns
 
 ```python
-# Extract specific features with custom parameters
 custom_features = ["operating_working_capital", "cash_short_term"]
 result = df_mega.extract_features(lookback=12, every='week', features=custom_features)
 print(result.head())
 ```
 
-#### 4. Monthly Rolling Features
+#### 4. One row per month
+
+`every="month"` works from version 0.3.0. A length such as `"2mo"` can be given instead of a number.
 
 ```python
-# Use monthly rolling features with a 2-month lookback
+# New in 0.3.0
+# Each month, with the two months before it
 result = df_mega.extract_features(lookback='2mo', every='month')
 print(result.head())
 ```
@@ -83,7 +87,12 @@ result = feature_extractor(df_mega.select_dtypes("number"), entity_col="ticker",
 print(result.head())
 ```
 
-This advanced usage allows for more customization, including specifying entity and date columns, adjusting lookback periods, and enabling verbose output for debugging.
+This way you can name the company and date columns and see each step.
+
+### Before you use it
+
+* Each row describes the dates up to its own. From version 0.3.0 no row is dated in the future.
+* Two things come from all rows you pass. Each column is first brought to mean 0 and spread 1, so figures that depend on that scale, such as `absolute_energy`, change a little when newer dates come in; counts, such as `number_peaks`, do not. And a value that is unknown from the start takes the median of the column.
 
 #### Statistical Features
 
@@ -136,5 +145,3 @@ This advanced usage allows for more customization, including specifying entity a
   * `first_location_of_minimum`
   * `last_location_of_maximum`
   * `last_location_of_minimum`
-
-These categories help organize the wide range of features generated, which capture different aspects of the time series data, making them useful for various analytical and predictive tasks.

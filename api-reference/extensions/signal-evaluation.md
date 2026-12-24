@@ -1,9 +1,5 @@
 # Signal Evaluation
 
-{% hint style="danger" %}
-**Gives wrong results in version 0.2.88.** See [Signal Evaluation](../../asset-managment/signal-evaluation.md).
-{% endhint %}
-
 API reference for sovai.extensions.signal\_evaluation
 
 **Module:** `sovai.extensions.signal_evaluation`

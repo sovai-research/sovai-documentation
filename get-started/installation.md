@@ -2,38 +2,44 @@
 
 ## Install
 
-<pre class="language-python"><code class="lang-python"><strong>import sovai as sov
-</strong><strong>sov.token_auth(token="add_your_token_here")
-</strong></code></pre>
+### Data package
+
+To read data into pandas or polars:
+
+```sh
+pip install sovai
+```
 
 ### Full package
 
-<pre><code><strong>pip install "sovai[full]"
-</strong></code></pre>
+With the plots, reports and analysis methods:
+
+```sh
+pip install "sovai[full]"
+```
+
+## Sign in and read
+
+```python
+import sovai as sov
+
+sov.token_auth(token="add_your_token_here")
+sov.data("bankruptcy")
+```
+
+`sov.token_auth()` saves the token in a file named `.env` in the working folder. Keep that file out of git. On a server, set the environment variable `SOVAI_API_KEY` instead.
 
 {% hint style="success" %}
 **The best way to familiarize yourself with this powerful library is to head straight to the**[ **tutorial section.**](tutorials.md)
 {% endhint %}
 
-### Data package
-
-If you only want to download data into pandas please use the much lighter package.&#x20;
-
-```
-pip install sovai
-```
-
-```python
-import sovai as sov
-sov.data("bankruptcy")
-```
-
 ## Environment
 
-* Python 3.10 or later (`pip install "sovai[full]"` needs Python 3.11 or later for the time-series feature extraction and SEC filing tools)
-* A 64-bit version of Linux, macOS or Windows
+* **Python 3.10 to 3.13.** The data package also runs on 3.14. The full package needs a C compiler there, so use 3.11 to 3.13 for it.
+* **A 64-bit version of Linux, macOS or Windows.** No compiler is needed on Python 3.10, 3.11 and 3.13.
+* **pandas 2 or 3.**
 
-In order to avoid potential conflicts with other packages, it is strongly recommended to use a virtual environment, e.g. [python3 virtualenv](https://docs.python.org/3/tutorial/venv.html).
+To avoid conflicts with other packages, use a virtual environment, e.g. [python3 virtualenv](https://docs.python.org/3/tutorial/venv.html).
 
 ```sh
 # Create a virtual environment
@@ -43,8 +49,8 @@ python -m venv yourenvname
 source yourenvname/bin/activate  # For Unix/Linux
 yourenvname\Scripts\activate  # For Windows
 
-# Install sovai
-pip install sovai
+# Install sovai, and ipykernel for notebooks
+pip install sovai ipykernel
 
 # Create notebook kernel
 python -m ipykernel install --user --name yourenvname --display-name "display-name"
@@ -52,6 +58,8 @@ python -m ipykernel install --user --name yourenvname --display-name "display-na
 
 ## Dependencies
 
-`pip` installs everything that is needed. The full list is on [PyPI](https://pypi.org/project/sovai/).
+`pip` installs everything that is needed. The data package brings about 15 other packages. The full package brings about 160 and takes about 1.4 GB. The lists are on [PyPI](https://pypi.org/project/sovai/).
 
-From version 0.3.0, which is not released yet, `pip install sovai` brings only what is needed to read data, 15 packages instead of 135. Plots, reports and the analysis methods need `sovai[full]`.
+{% hint style="info" %}
+This page describes version 0.3.0. Up to version 0.2.88, `pip install sovai` brought 135 packages. If your code uses one of them, such as `skfolio` or `s3fs`, install it yourself or take `sovai[full]`.
+{% endhint %}

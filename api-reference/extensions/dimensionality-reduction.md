@@ -6,43 +6,6 @@ API reference for sovai.extensions.dimensionality\_reduction
 
 ## Functions
 
-### `fillna_df()`
-
-```python
-def fillna_df(df, verbose = False)
-```
-
-Preprocess the panel data.
-
-**Parameters**
-
-| Parameter | Type | Description      |
-| --------- | ---- | ---------------- |
-| `df`      | —    | —                |
-| `verbose` | —    | Default: `False` |
-
-***
-
-### `check_and_scale_data()`
-
-```python
-def check_and_scale_data(df)
-```
-
-Check if data is scaled in any fashion, and scale it only if it's not scaled.
-
-**Parameters**
-
-| Parameter | Type | Description |
-| --------- | ---- | ----------- |
-| `df`      | —    | —           |
-
-**Returns**
-
-* pd.DataFrame: Original or scaled data
-
-***
-
 ### `postprocess_reduced_data()`
 
 ```python

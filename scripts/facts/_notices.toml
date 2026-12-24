@@ -56,10 +56,6 @@ text = "**Do not compare companies by their number of patents yet.** Some subsid
 id = "complaints-owners"
 endpoints = '^complaints/'
 text = "**Some large banks stand in the table of unlisted companies.** Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right."
-[[notice]] # delete when a package is released that returns nothing for a ticker it does not know
-id = "closeadj-unknown-ticker"
-endpoints = '^market/closeadj$'
-text = "**Check `ticker` in what you get back.** For a ticker that package 0.2.88 does not know, this call returns every company instead of an empty table. `XYZ` (Block) is one of them: ask for `SQ`, its former ticker, or read `closeadj` from `market/prices`, where `XYZ` works."
 
 [[notice]] # delete when the corrected 13F history is out: every company in it that was reported in its time
 id = "funds13f-missing-companies"
