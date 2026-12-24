@@ -10,17 +10,21 @@ icon: rotate
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
+**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The 96 forecast months in `allocation/future` are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
+{% endhint %}
+
+{% hint style="danger" %}
+**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The 96 forecast months in `allocation/returns/future` are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`allocation/all`](../schema/allocation-all.md) | 1986-05-31 to 2034-11-30 | 583 | - | - |
-| [`allocation/returns`](../schema/allocation-returns.md) | 1985-12-31 to 2034-11-30 | 588 | - | - |
+| [`allocation/all`](../schema/allocation-all.md) | 1986-05-31 to 2026-11-30 | 487 | - | - |
+| [`allocation/returns`](../schema/allocation-returns.md) | 1985-12-31 to 2026-11-30 | 492 | - | - |
 
 **Publication lag.** 21 to 25 days after the month end (two exports).
 
-**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, with small exceptions listed on the page, and on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
+**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, with small exceptions listed on the page, and on today's revised economic figures. The 96 forecast months are in `allocation/future`. (Each month was made again from earlier months.)
 
 **Frequency.** Monthly rows. Designed to refresh once a month, on the 20th.
 
@@ -36,10 +40,10 @@ Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automati
 
 Monthly weights and return scores for five asset classes: bonds, equities, commodities, the dollar and real estate. They come from machine-learning models fed with US economic series.
 
-The table has two parts:
+Past and future are kept apart:
 
-* **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the small exceptions listed [below](#what-to-know-before-you-use-it), and on the economic figures that were out by the end of that month. A row is ready when its month is over.
-* **Forecasts, the 96 months after that.** Two builds of December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
+* **Past months, up to the newest month in `macro/features`:** `allocation/all` and `allocation/returns`. Each score is the average of ten models, trained on the returns of earlier months only, with the small exceptions listed [below](#what-to-know-before-you-use-it), and on the economic figures that were out by the end of that month. A row is ready when its month is over.
+* **Forecasts, the 96 months after that:** `allocation/future` for the weights and `allocation/returns/future` for the scores. Both have a column `is_forecast`. Until DAY-OF-GO-LIVE these months were the last rows of the tables above, and no column marked them. Two builds of December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
 
 ### Would the weights have paid?
 
@@ -75,7 +79,7 @@ Real estate stands out because smoothed house prices make one month resemble the
 
 #### Returns All
 
-A score per asset and month. Despite the name, these are scores, not returns.
+A score per asset and month, up to the last observed month. Despite the name, these are scores, not returns.
 
 ```python
 import sovai as sov 
@@ -84,7 +88,7 @@ df_returns = sov.data("allocation/returns")
 
 #### Allocation All
 
-The scores turned into weights that add up to 1.
+The scores turned into weights that add up to 1, up to the last observed month.
 
 ```python
 import sovai as sov 
@@ -93,13 +97,16 @@ df_allocate = sov.data("allocation/all")
 
 #### Forecasts Only
 
-The 96 months after the newest month in `macro/features`. `allocation/past` gives the months before.
+The 96 months after the last observed one, for the weights and for the scores.
 
 ```python
 # New in 0.3.0
 import sovai as sov 
 df_forecast = sov.data("allocation/future")
+df_scores_ahead = sov.data("allocation/returns/future")
 ```
+
+**Use package 0.3.0 or later here.** Version 0.2.88 gives past months only for `allocation/future`, without an error, and its forecast chart is nearly empty. Update with `pip install -U sovai`.
 
 ## Columns
 
@@ -107,8 +114,8 @@ df_forecast = sov.data("allocation/future")
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`allocation/all`](../schema/allocation-all.md): Asset allocation weights, history and forecast (6 columns)
-* [`allocation/returns`](../schema/allocation-returns.md): Asset class return scores, history and forecast (6 columns)
+* [`allocation/all`](../schema/allocation-all.md): Asset allocation weights, monthly (6 columns)
+* [`allocation/returns`](../schema/allocation-returns.md): Asset class return scores, monthly (6 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

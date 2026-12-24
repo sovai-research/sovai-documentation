@@ -145,6 +145,8 @@ def _flat(uris: list[str], names: list[str]) -> dict[str, Any]:
                  (pl.col("seid").is_not_null() & (pl.col("seid") != "")).mean().alias("seid_share")]
     keep = [c for c in ("date", "Date", *OWN_DATE, "ticker", "seid") if c in names]
     lf = pl.concat([pl.scan_parquet(u, storage_options=opts, hive_partitioning=False).select(keep or names[:1]) for u in uris])
+    if day and (end := _history_end(uris[-1])):  # the API serves the later rows, forecasts, under another name
+        lf = lf.filter(pl.col(day) <= end)
     got = lf.select(aggs).collect(engine="streaming").row(0, named=True)
     return {k: v[:10] if k in ("first", "last") and v else v for k, v in got.items()}
 
@@ -157,15 +159,25 @@ def _dead_columns(uris: list[str]) -> tuple[list[str], list[str]]:
     return empty, constant if len(uris) == 1 else []
 
 
-def _dead_in_file(uri: str) -> tuple[list[str], list[str]]:
-    """The same for one file, from its footer statistics (no data read)."""
+def _footer(uri: str) -> Any:
     from pyarrow import fs
     from pyarrow import parquet as pq
 
     opts = objects._polars_storage_options()
     s3 = fs.S3FileSystem(access_key=opts["aws_access_key_id"], secret_key=opts["aws_secret_access_key"],
                          endpoint_override=opts["endpoint_url"], region="auto")
-    meta = pq.ParquetFile(uri[5:], filesystem=s3).metadata
+    return pq.ParquetFile(uri[5:], filesystem=s3).metadata
+
+
+def _history_end(uri: str) -> dt.date | None:
+    """The last observed month of a file that goes on with forecasts, else None."""
+    end = (_footer(uri).metadata or {}).get(b"macro.history_end")
+    return dt.date.fromisoformat(end.decode()[:10]) if end else None
+
+
+def _dead_in_file(uri: str) -> tuple[list[str], list[str]]:
+    """The same for one file, from its footer statistics (no data read)."""
+    meta = _footer(uri)
     empty, constant = [], []
     for i in range(meta.num_columns):
         name = meta.schema.column(i).path

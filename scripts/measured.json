@@ -384,10 +384,10 @@
    "empty_columns": [],
    "files": 1,
    "first": "1986-05-31",
-   "last": "2034-11-30",
+   "last": "2026-11-30",
    "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 583
+   "rows": 487
   },
   "allocation/returns": {
    "columns": [
@@ -421,10 +421,10 @@
    "empty_columns": [],
    "files": 1,
    "first": "1985-12-31",
-   "last": "2034-11-30",
+   "last": "2026-11-30",
    "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 588
+   "rows": 492
   },
   "bankruptcy": {
    "columns": [
