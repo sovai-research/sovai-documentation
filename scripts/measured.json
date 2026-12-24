@@ -17463,12 +17463,12 @@
    "files": 1,
    "first": "1997-07-01",
    "last": "2026-03-03",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 238362,
-   "seid_share": 0.993,
-   "seids": 293,
-   "tickers": 40
+   "rows": 297895,
+   "seid_share": 0.925,
+   "seids": 285,
+   "tickers": 44
   },
   "news/activeness": {
    "columns": [
