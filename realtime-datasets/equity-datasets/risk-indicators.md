@@ -117,6 +117,8 @@ Among companies of the same size the accounting average separates later failures
 
 The other scores, in a second test on all rows from 2000 to 2022, say less: `risk` 0.73, `events` 0.61, `misstatement` 0.50. Two of the 17 flags run the other way, `beneish_m_score` with 0.38 and `sloan_ratio` with 0.31. They show aggressive accounting, and failing companies have large losses and so low accruals.
 
+**It misses well-known failures.** In the three months before the bankruptcy filing `risk` was 0.32 on average for Enron (`ENRNQ`, filed 2 December 2001) and 0.26 for Lehman Brothers (`LEHMQ`, 15 September 2008), both below the middle of the scale. A low score is no all-clear.
+
 ## Reports
 
 ```python

@@ -63,7 +63,7 @@ From the name of the distributor and the day: the listed owner of that day, or t
 ## Before you use it
 
 * **Ask for the owner of the day.** A film stands under the company that owned its distributor on `date`, so one studio has several tickers. Warner Bros. is under `TWX1` to 10 January 2001, `TWX` to 13 June 2018, `T` to 7 April 2022 and `WBD` since then. 20th Century Fox is under `DIS` since 20 March 2019. Lionsgate is under `LGF.A`, then `LION2`, then `LION`. Use `distributor` to follow one studio through time.
-* **Paramount:** ask for `SKYD` (from 1997 to 2005, and since 4 December 2019) and `VIAB` (2 January 2006 to 3 December 2019). `PSKY`, `PARA` and `VIA` return nothing for now.
+* **Paramount:** ask for `SKYD` (from 1997 to 2005, and since 4 December 2019) and `VIAB` (2 January 2006 to 3 December 2019). With package 0.2.88 `PSKY` returns nothing. `PARA` and `VIA` return nothing in any version for now.
 * **Preview evenings are counted twice.** The row with `days_in_release` = 0 holds the preview, and the film's first day holds it again. Leave these 941 rows out when you add up days, for a film or a company. All rows of Avengers: Endgame give US$918.4 million; without the preview of 25 April 2019 it is US$858.4 million, the film's own last `total_gross`. For 14 films, such as Man of Steel and Star Trek Into Darkness, the first day does not hold the preview, so their sum is too low by it. For one film's total take `total_gross` of its last row.
 * **Titles are those of the chart.** Long ones are cut after about 25 characters, and two titles hold a broken character where an accent stood.
 * For 274 small distributors marked `Private` (0.25% of the ticket sales) the only source is an old list that was not checked again.

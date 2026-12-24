@@ -47,7 +47,7 @@ Daily equity prices from our market data vendor. SovAI publishes the vendor's fi
 
 ## Coverage
 
-Stocks in the US equity price table of our market data vendor. On the raw API a new share answers by ticker only after 30 trading days: on 18 December 2026 that held for 47 shares, `AGXI` and `FBLL` among them. Package 0.2.88 returns them from `market/prices`.
+Stocks in the US equity price table of our market data vendor. On the raw API a share answers by ticker only after about 30 trading days in our file: on 18 December 2026 that held for 47 shares. Until then the answer is empty, as for `FBLL`, or holds the company's rows under its earlier ticker: `AGXI` gives those of `ATEK`. Package 0.2.88 returns the share itself from `market/prices`.
 
 ## SEID
 
