@@ -1,7 +1,7 @@
 ---
 description: >-
   Monthly model weights for five asset classes, made from earlier months only, and
-  a forecast for the next eight years. No forecasting skill in any of the five.
+  a forecast for the next eight years. No gain an investor could have earned.
 icon: rotate
 ---
 
@@ -10,7 +10,7 @@ icon: rotate
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. Real estate aside, the weights did no better than equal weights. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
+**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -41,21 +41,25 @@ The table has two parts:
 * **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the economic figures that were out by the end of that month. A row is ready when its month is over.
 * **Forecasts, the 96 months after that.** Two builds of December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
 
-### Does it predict returns?
+### Would the weights have paid?
 
-No. The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. For the month after, the scores show no forecasting skill. This is the rank correlation of the score with the next month's return, over 491 months from December 1985 to October 2026. The 95% ranges here and below come from blocks of 12 months.
+**No gain an investor could have earned.** With the returns in [`macro/returns`](../schema/macro-returns.md) the weights earned 8.84% a year against 8.58% for equal weights. The gap is 0.26 points (95% range 0.05 to 0.43), over 486 months to November 2026, before costs. Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months).
+
+How it is measured: the weights of one month times the values of the next month, reset to the weights every month. A year is twelve times the average month, not compounded; compounded it is 8.91% against 8.63%. The ranges here and below come from blocks of 12 months. The values in `macro/returns` are scaled series: no investor could have earned 8.84% or 8.58%.
+
+**With plain returns there is nothing left.** `macro/returns_unscaled` holds the monthly returns before any scaling. With its bonds, equities, dollar, commodity index and listed real-estate fund, the weights earned 6.94% a year against 6.96%: a gap of -0.03 points (-0.17 to 0.12), over the 366 months from June 1996 to November 2026.
+
+**Asset by asset.** The models are trained to explain the month that ends on a row's `date`, from figures that came out during that month. This is the rank correlation of the score with the value of the next month, over 491 months from December 1985 to October 2026:
 
 | Asset | Rank correlation | 95% range |
 |---|--:|---|
-| Bonds | 0.02 | -0.06 to 0.10 |
-| Equities | 0.02 | -0.05 to 0.10 |
-| Dollar | 0.02 | -0.08 to 0.11 |
-| Commodities | 0.03 | -0.05 to 0.11 |
-| Real estate | 0.19 | 0.09 to 0.30 |
+| Bonds | 0.01 | -0.07 to 0.10 |
+| Equities | 0.04 | -0.04 to 0.11 |
+| Dollar | 0.02 | -0.06 to 0.11 |
+| Commodities | 0.05 | -0.04 to 0.12 |
+| Real estate | 0.32 | 0.21 to 0.41 |
 
-**The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 is left (-0.03 to 0.14) over the same 491 months. Against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12), over 366 months from May 1996 to October 2026.
-
-**Real estate aside, the weights did no better than equal weights.** What they gain with real estate comes from the same slow house prices.
+Real estate stands out because smoothed house prices make one month resemble the next: the series' own rank correlation from month to month is 0.51. With its own last twelve months taken out, 0.05 is left (-0.03 to 0.15).
 
 ### What to know before you use it
 

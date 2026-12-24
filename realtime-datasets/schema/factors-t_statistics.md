@@ -18,7 +18,7 @@ One row per company and week: each loading in `factors/coefficients` divided by 
 | **Tickers** | 16,844 |
 | **Companies and organisations (SEIDs)** | 15,171 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 

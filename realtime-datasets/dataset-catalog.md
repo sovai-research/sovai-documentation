@@ -47,7 +47,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,385,867 | 9,487 | 99.7% |
 | [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,439 | 56,918 | 97.8% |
 | [`macro/features`](schema/macro-features.md) | US economic indicators, monthly panel | 1959-02-28 to 2026-11-30 | 814 | - | - |
-| [`macro/returns`](schema/macro-returns.md) | Asset class returns, monthly | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
+| [`macro/returns`](schema/macro-returns.md) | Asset class series for the allocation models, monthly and scaled | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
 | [`market/closeadj`](schema/market-closeadj.md) | Daily adjusted closing prices | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
 | [`market/prices`](schema/market-prices.md) | Daily stock prices and volume | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
 | [`movies/boxoffice`](schema/movies-boxoffice.md) | Box office, daily by film | 1997-07-01 to 2026-03-03 | 238,362 | 293 | 99.3% |

@@ -16,7 +16,7 @@ One row per calendar day with market risk and its 12 inputs: the VIX, value-at-r
 | **History** | 1960-01-01 to 2026-12-23. A column is blank until its input has five years of its own history: `TURING_RISK` starts in 1965, `POLITICAL_RISK` in October 1990 and `VIX` in 1995 |
 | **Rows** | 24,464 |
 | **SEID** | This table has no `seid` column |
-| **Data through** | 2026-12-21, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-23, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily rows. Designed to refresh once a day at 12:00 UTC. |
 | **Filter by** | one file; filter it after loading |
 
