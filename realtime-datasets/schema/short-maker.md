@@ -18,7 +18,7 @@ The same data as `short/over_shorted` under a second name. One row per company a
 | **Tickers** | 16,833 |
 | **Companies and organisations (SEIDs)** | 14,957 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 

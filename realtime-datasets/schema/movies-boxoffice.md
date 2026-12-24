@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per film and day: ticket sales, number of theatres and days since release, linked to the listed parent of the film's distributor.
 
+{% hint style="warning" %}
+**Ends on 3 March 2026.** The source has published nothing since. Use this dataset as history only.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("movies/boxoffice")` |
@@ -18,7 +22,7 @@ One row per film and day: ticket sales, number of theatres and days since releas
 | **Tickers** | 40 |
 | **Companies and organisations (SEIDs)** | 293 |
 | **Rows with a SEID** | 99.3% |
-| **Data through** | 2026-03-03, fresh when checked on 2026-11-25 |
+| **Data through** | 2026-03-03, stale when checked on 2026-12-23 |
 | **Frequency** | Daily rows. Not currently updated: the source has published nothing since 2026-03-03. |
 | **Filter by** | one file; filter it after loading |
 
@@ -58,7 +62,6 @@ Attached from the ticker. Empty for private distributors and for tickers that co
 
 ## Before you use it
 
-* The dataset is not currently updated. Use it as history only.
 * Today's owner is applied to all history. A film is linked to the company that owns its distributor now, not on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.
 * `release_date` is one day too early for most films, because it is calculated as `date` minus `days_in_release` and the first day counts as day 1.
 * Missing numbers are stored as 0. A 0 in `percent_yd` or `percent_lw` can mean no change or not reported.

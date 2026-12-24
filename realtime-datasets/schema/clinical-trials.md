@@ -22,7 +22,7 @@ One row per clinical trial and sponsor: the registry record (design, phase, cond
 | **Tickers** | 2,849 |
 | **Companies and organisations (SEIDs)** | 34,268 |
 | **Rows with a SEID** | 99.2% |
-| **Data through** | 2026-12-21, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | New and changed studies are picked up once a week, on Friday. |
 | **Filter by** | ticker, date |
 

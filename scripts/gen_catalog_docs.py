@@ -191,7 +191,7 @@ def boxes(data: dict[str, Any], names: list[str]) -> list[str]:
     texts += [n["text"] for n in data["notices"] if any(re.search(n["endpoints"], x) for x in names)]
     out: list[str] = []
     for text in dict.fromkeys(t for t in texts if t):
-        style = "danger" if text.startswith(("**Do not use", "**No forecasting skill")) else "warning"  # red, or orange
+        style = "danger" if text.startswith(("**Do not", "**No gain")) else "warning"  # red, or orange
         out += ['{% hint style="' + style + '" %}', text, "{% endhint %}", ""]
     return out
 
@@ -229,7 +229,13 @@ def render_dataset(ds: dict[str, Any], data: dict[str, Any], problems: list[str]
         lines.append(row("SEID", "This table has no `seid` column"))
     if fresh.get("watermark"):
         verdict = fresh.get("verdict")
-        lines.append(row("Data through", f"{fresh['watermark']}" + (f", {verdict} when checked on {checked}" if verdict not in (None, "unknown") else "")))
+        # The counted last day wins over the freshness list, except where the table also holds future days (forecasts).
+        last, counted = str(got.get("last") or ""), str(got.get("measured_on") or "")
+        through = str(last if last and last <= counted else fresh["watermark"])
+        seen = f", {verdict} when checked on {checked}" if verdict not in (None, "unknown") else ""
+        if checked and through > checked:  # the label of a week that was not over yet, not a day of knowledge
+            through, seen = f"the week dated {through}, as it stood on {checked}", ""
+        lines.append(row("Data through", through + seen))
     lines += [row("Frequency", f["frequency"]),
               row("Filter by", ", ".join(reads) if reads else "one file; filter it after loading")]
     if got.get("measured_on"):

@@ -9,6 +9,10 @@ icon: apartment
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="danger" %}
+**Do not read `macro/returns` as returns an investor could have earned.** Its columns are scaled series. `real_estate` holds house prices multiplied by ten, to January 2023, and half of it is a listed real-estate fund from June 1996. Bonds and the dollar are stretched to the volatility of equities, by factors taken from the whole history. Do not compound them, add them up or chart them as the result of an investment. The plain returns are in `macro/returns_unscaled`.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`macro/features`](../schema/macro-features.md) | 1959-02-28 to 2026-11-30 | 814 | - | - |
@@ -30,7 +34,7 @@ Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automati
 
 ## Description
 
-275 US economic series, monthly and quarterly, on one monthly grid: output, jobs, prices, interest rates, credit and housing. Quarterly series hold the average of the quarter. Look a code up at `https://fred.stlouisfed.org/series/<code>`.
+275 US economic series, monthly and quarterly, on one monthly grid: output, jobs, prices, interest rates, credit and housing. Quarterly series hold the average of the quarter. Look a code up at `https://fred.stlouisfed.org/series/<code>`. Five of them are inflation-adjusted here; their description says so. The link does not work for the 69 names that end in `x`, for the three `S&P` names and for a few others, because these are not FRED codes.
 
 ### Revised figures
 
@@ -42,7 +46,7 @@ Published cells are FRED's latest revised figures, not the figures as they stood
 
 34% of the cells are filled, from earlier months only: the last value that was out by that month, plus the series' average change per month so far. A filled cell changes only when FRED revises a number it was made from. No later number is ever used for an earlier month. Months before a series begins are empty.
 
-`macro/features_observed` holds the same series exactly as FRED published them, empty where FRED published no value. A cell that is empty there and not in `macro/features` is a filled one. Its numbers are FRED's latest revised figures too.
+`macro/features_observed` holds the same series exactly as FRED-MD and FRED-QD publish them, empty where they have no value. A cell that is empty there and not in `macro/features` is a filled one. Its numbers are FRED's latest revised figures too.
 
 ## Data Access
 
@@ -57,6 +61,18 @@ df_econ = sov.data("macro/features")
 
 Pictures are from 2024 and show the layout, not today's values.
 
+#### Asset Classes
+
+Two tables hold the monthly change of US bonds, equities, the dollar, commodities and real estate, from the month each series starts.
+
+```python
+import sovai as sov
+df_plain = sov.data("macro/returns_unscaled")   # plain monthly returns, one column per source
+df_scaled = sov.data("macro/returns")           # scaled for the allocation models, not returns
+```
+
+Use `macro/returns_unscaled` to measure what a portfolio earned. Its columns are `bonds`, `equities`, `dollar`, `commodities_futures_long_history` (to August 2023), `commodities_index`, `real_estate_house_prices` (to January 2023) and `real_estate_fund`. All are fractions: 0.01 is 1%. Leave out the house prices, because nobody could hold them.
+
 ## Columns
 
 <!-- BEGIN GENERATED: COLUMNS -->
@@ -64,7 +80,7 @@ Pictures are from 2024 and show the layout, not today's values.
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
 * [`macro/features`](../schema/macro-features.md): US economic indicators, monthly panel (276 columns)
-* [`macro/returns`](../schema/macro-returns.md): Asset class returns, monthly (6 columns)
+* [`macro/returns`](../schema/macro-returns.md): Asset class series for the allocation models, monthly and scaled (6 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

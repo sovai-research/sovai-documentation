@@ -18,7 +18,7 @@ One row per company and week: shares sold short and shares traded on the NYSE gr
 | **Tickers** | 22,633 |
 | **Companies and organisations (SEIDs)** | 13,458 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 

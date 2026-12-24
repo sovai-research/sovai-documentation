@@ -18,7 +18,7 @@ One row per company and week: how far 21 figures of a past quarter differ from w
 | **Tickers** | 16,375 |
 | **Companies and organisations (SEIDs)** | 16,173 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week on Saturday. |
 | **Filter by** | ticker, date |
 

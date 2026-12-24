@@ -6,17 +6,46 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Corrected history: bankruptcy**
+
+**Live since: 2026-12-24**
+
+The whole history of [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md), [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md) and [`bankruptcy/description`](../realtime-datasets/schema/bankruptcy-description.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each year is scored by models fitted only on failures and survivals that were known before it. Before, models fitted on all history scored it, so they had seen the failures they were scored on.
+* **Months before 2001 have no score,** because no model could know them.
+* **More companies:** 1,871,339 rows and 17,058 names, against 1,840,715 and 14,464. A company no longer needs 24 months of history to be in.
+* **Later splits are out.** Prices, volumes and share counts are those of the month. Before, they were adjusted for splits that came later.
+* **Blank stays blank.** Before, gaps in the filings were filled, about half of them with a later number.
+* **`probability_convolution` and `probability_encoder` are empty.** They were fitted once on all history and cannot be fitted on the past alone. `probability` is now the average of the other two models.
+* **`probability_fundamental` and `sans_market` are filled for every scored month.** Before, they ended in September 2025.
+* **The label in `bankruptcy/description` is empty while its 24 months are running.**
+* **Withdrawn, because they came from the old model:** `bankruptcy/daily`, `bankruptcy/versions` and `bankruptcy/shapleys/tickers`, and all charts except `line`, `shapley`, `stack`, `box`, `waterfall` and `compare`. A call answers with the reason (status 410). Use `bankruptcy` and `bankruptcy/shapleys`.
+* **What the ranking is worth** is now [on the page](../realtime-datasets/equity-datasets/bankruptcy-predictions.md#how-good-is-the-ranking).
+
+### **Corrected history: factor regressions**
+
+**Live since: 2026-12-24**
+
+[`factors/coefficients`](../realtime-datasets/schema/factors-coefficients.md), [`factors/standard_errors`](../realtime-datasets/schema/factors-standard_errors.md), [`factors/t_statistics`](../realtime-datasets/schema/factors-t_statistics.md) and [`factors/model_metrics`](../realtime-datasets/schema/factors-model_metrics.md) were built again on the corrected scores. Column names and types stay the same.
+
+* **Each column holds the factor it is named after.** Before, the names in the first three tables were one place off.
+* **A factor return is one that somebody could have earned.** Companies are sorted by their scores of the Friday before. Before, they were sorted by the scores of the end of the same week.
+* **The fit uses the last 156 weeks, three years.** Before, it used 36 weeks for up to 26 numbers, which left the loadings mostly noise.
+* **Errors and t-statistics are those of the fit.** Before, they were a rule of thumb.
+* **Fewer rows:** 7,482,229 rows of 16,844 companies, from 7 January 2000. Before, there were 8,764,882 rows of 20,221 tickers. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
+
 ### **Corrected history: asset allocation**
 
 **Live since: 2026-12-24**
 
 The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) was made anew. Column names, types and units stay the same.
 
-* **Each month comes from models trained on earlier months only.** Before, one model was trained on all months and then described those same months.
+* **Each month comes from models trained on earlier months only,** with [small exceptions](../realtime-datasets/economic-datasets/asset-rotation.md#what-to-know-before-you-use-it). Before, one model was trained on all months and then described those same months.
 * **The tables get shorter,** because no model could have been trained before that. `allocation/all` starts in May 1986 and has 583 rows, before 901. `allocation/returns` starts in December 1985 and has 588, before 906.
 * **The months that stay have other values.** The new scores correlate 0.02 to 0.34 with those served until now.
 * **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
-* **The new history shows no forecasting skill** in any of the five asset classes: the weights earned what equal weights earned, 6.38% a year against 6.38%, before costs, over the 486 months to October 2026.
+* **The new history shows no gain that an investor could have earned.** The page of the dataset has the figures.
 * **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
 
 ### **Economic indicators: gaps filled from earlier months only**

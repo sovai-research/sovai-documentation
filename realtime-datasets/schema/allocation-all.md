@@ -11,7 +11,7 @@ icon: table-columns
 One row per month and one column per asset class: the suggested weight of the dollar, real estate, commodities, bonds and equities. The five weights add up to 1. They are the scores of `allocation/returns` turned into weights and smoothed over several months.
 
 {% hint style="danger" %}
-**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
+**No gain an investor could have earned.** With the returns in `macro/returns` the weights earned 8.84% a year against 8.58% for equal weights (gap 0.26 points, 95% range 0.05 to 0.43, 486 months to November 2026, before costs). Nearly all of it (0.25 points) comes from the house prices inside `real_estate`: they are smoothed, multiplied by ten, come out about two months late, and nobody can buy at them. With the listed real-estate fund alone the gap is 0.00 (-0.18 to 0.17, 366 months). We found no gain that an investor could have earned. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | | |
@@ -20,7 +20,7 @@ One row per month and one column per asset class: the suggested weight of the do
 | **History** | 1986-05-31 to 2034-11-30 |
 | **Rows** | 583 |
 | **SEID** | This table has no `seid` column |
-| **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-11-30, fresh when checked on 2026-12-24 |
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |
 | **Filter by** | one file; filter it after loading |
 
@@ -42,7 +42,7 @@ Month end. The table holds past months and forecast months: rows run 96 months b
 
 **Publication lag.** 21 to 25 days after the month end (two exports).
 
-**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
+**Point-in-time.** Partly. Each past month comes from models trained on earlier months only, with small exceptions listed on the page, and on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
 
 **Can history change?** Past months stay as they are, also when FRED revises the figures behind them (a weight can differ in the 16th digit). Each run adds the new month and makes the 96 forecast rows anew; those can change a lot from one run to the next.
 
@@ -60,11 +60,11 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.
-* The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.
-* Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.
+* Each score is the average of ten machine-learning models, trained on the returns of earlier months only (with the small exceptions below) and on the economic figures that were out by the end of the month.
+* The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores of bonds, equities, the dollar and commodities say nothing, and the score of real estate repeats its own slow past.
+* **Three things still know later years.** First, the economic figures are FRED's latest revised numbers, not the first releases. Second, before February 1977 there is no 30-year yield, so that part of the bond return is estimated from the 5 and 10-year returns, with a ratio measured over the whole history. It moves the bond training values up to November 1979 by up to 0.08 standard deviations. In the three months we tested, the bond score moved by up to 0.04. Third, the model's settings, and the factor of ten for house prices, were chosen by people who had seen the later years.
 * Weights are the average of six months of scores, so they start in May 1986. The models need ten years of returns to train on, so the scores start in December 1985.
-* **What the weights earned:** 6.38% a year against 6.38% for equal weights, over 486 months from May 1986 to October 2026, before costs. The difference is 0.00 points, with a 95% range of -0.12 to 0.11 (from blocks of 12 months).
+* **How the 8.84% is measured:** the weights of one month times the values of `macro/returns` of the next month, 486 months from June 1986 to November 2026, reset to the weights every month, before costs. A year is twelve times the average month, not compounded; compounded it is 8.91% against 8.63%. The range comes from blocks of 12 months. `macro/returns` holds scaled series, not returns an investor could have earned. With plain returns (`macro/returns_unscaled`, with the commodity index and the listed fund) it is 6.94% against 6.96%, gap -0.03 (-0.17 to 0.12), over the 366 months since June 1996.
 * Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.
 * Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.
 * The method spreads the weights: every asset always gets some weight, and no weight can reach 1.
