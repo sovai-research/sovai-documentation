@@ -8,15 +8,15 @@ icon: users-between-lines
 # Earnings Surprise
 
 {% hint style="danger" %}
-**This dataset ends on 5 June 2026, because the source feed has stopped.** It is a history, not a current feed.
+**Half of the companies that failed or were bought are missing. Do not test a strategy on this set.** Of the companies that failed later, 48% are in the data, against 67% of similar companies. Of those bought later it is 53%, against 81%.
 {% endhint %}
 
 {% hint style="danger" %}
-**Half of the companies that later failed or were bought are missing, because the vendor's feed lacks them. Do not test a strategy on this set.** Three years before the event, 48% of the companies that failed are here, against 67% of similar companies that are still listed. For companies that were bought it is 53% against 81%.
+**This dataset ends on 5 June 2026, because the source feed has stopped.** It is a history, not a current feed.
 {% endhint %}
 
 {% hint style="info" %}
-2,269,961 rows of 6,477 companies, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
+2,269,497 rows of 6,473 companies, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
@@ -51,10 +51,15 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 
 ## Before you use it
 
-* **The estimate is not always the one of that day.** It is the vendor's figure as we first copied it. For reports before April 2026 that is not the estimate of the day. Of 135,162 past estimates, 608 changed between April and July 2026.
-* **Blanks.** The result is blank on 1.11% of the rows, the estimate on 1.49% and the surprise on 1.56%. A blank result belongs nine times in ten to a company that split its shares later, so do not use the blank as a signal.
-* **Later splits are used for one thing only:** to tell in which share an old number is counted. Built again with nothing later than 21 December 2018, 24 June 2022 or 14 November 2025, the surprise differs on 0.27%, 0.13% and 0.001% of the rows.
-* **A surprise of exactly 0 is real.** The estimate was met to the cent on 6.1% of the rows.
+* **Results are the vendor's adjusted figures** and can differ from the filing: one in seven is twice or half the filed figure, or more.
+* **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
+* **Blanks.** Numbers are in dollars per share of that Friday. Where we cannot tell the share or the company, the number is blank: 1.4% of the results and 2.0% of the surprises.
+* **Do not use a blank as a signal.** 84% of the rows with a blank result belong to a company that split its shares later.
+* **Later filings are used for one thing,** to tell in which share a number is counted. A build that ended on 21 December 2018, 24 June 2022 or 14 November 2025 gives another result in 0.63%, 0.33% and 0.02% of the rows, always a blank or a split factor.
+* **Repeated reports.** Where a report only repeats the numbers of the one before and the filing says otherwise, it is blank (63 reports).
+* **Late, never early.** 1.8% of the reports carry a day more than a week after the first filing with results.
+* **Foreign companies.** About ten are counted per ordinary share, not per traded certificate, among them `API`, `LEGN`, `GPCR` and `RDHL`.
+* **Known error:** eight Brookfield (`BN`) reports from May 2023 to May 2025 are 1.5 times too low.
 
 ## Use Cases
 

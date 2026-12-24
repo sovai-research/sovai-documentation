@@ -16,8 +16,25 @@ description: What changed in the data and in the sovai package.
 * **`surprise_probability` is blank in every row.** The score was taught on those early rows, and on companies that survived.
 * **`date_pub` is the first day on which a filing shows that results were out.** It moved for 11.4% of the reports, by 2 days in the median and by at most 49 days for 95% of them.
 * **Later splits are out of the numbers.** Results above 1,000 dollars a share fell from 8,914 rows to 60.
-* **Other rows:** 2,269,961 rows of 6,477 companies, from 9 January 2015 to 5 June 2026. Before, there were 2,167,198 rows of 5,947 tickers, from 30 December 2016 to 17 July 2026.
+* **Other rows:** 2,269,497 rows of 6,473 companies, from 9 January 2015 to 5 June 2026. Before, there were 2,167,198 rows of 5,947 tickers, from 30 December 2016 to 17 July 2026.
 * **About half of the companies that later failed or were bought are missing,** as before. The page now says so first. Do not test a strategy on this set.
+
+### **Corrected history: bankruptcy**
+
+**Live since: 2026-12-24**
+
+The whole history of [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md), [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md) and [`bankruptcy/description`](../realtime-datasets/schema/bankruptcy-description.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each year is scored by models fitted only on failures and survivals that were known before it. Before, models fitted on all history scored it, so they had seen the failures they were scored on.
+* **Months before 2001 have no score,** because no model could know them.
+* **More companies:** 1,871,339 rows and 17,058 names, against 1,840,715 and 14,464. A company no longer needs 24 months of history to be in.
+* **Later splits are out.** Prices, volumes and share counts are those of the month. Before, they were adjusted for splits that came later.
+* **Blank stays blank.** Before, gaps in the filings were filled, about half of them with a later number.
+* **`probability_convolution` and `probability_encoder` are empty.** They were fitted once on all history and cannot be fitted on the past alone. `probability` is now the average of the other two models.
+* **`probability_fundamental` and `sans_market` are filled for every scored month.** Before, they ended in September 2025.
+* **The label in `bankruptcy/description` is empty while its 24 months are running.**
+* **Withdrawn, because they came from the old model:** `bankruptcy/daily`, `bankruptcy/versions` and `bankruptcy/shapleys/tickers`, and all charts except `line`, `shapley`, `stack`, `box`, `waterfall` and `compare`. A call answers with the reason (status 410). Use `bankruptcy` and `bankruptcy/shapleys`.
+* **What the ranking is worth** is now [on the page](../realtime-datasets/equity-datasets/bankruptcy-predictions.md#how-good-is-the-ranking).
 
 ### **Corrected history: factor regressions**
 
