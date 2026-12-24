@@ -58,7 +58,7 @@ All lobbying activity and termination reports in the LDA service, for listed com
 
 ## SEID
 
-Matched by name, because filings carry no company ID. The client name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A client that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name, because filings carry no company ID. The client name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent on the date of the row, where the ownership dates are known: see [Who owns a row](../../get-started/owners.md). A client that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -67,7 +67,7 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 * **Amounts are served as filed, typing errors included.** Waste Management reported 999,999,999 dollars for the second quarter of 2017, Medco Health 990 million for the first of 2009 and Alstom Transportation 350 million for the first of 2011. Twelve rows are above US$50 million. Two of them look right, the report and the amendment of the US Chamber of Commerce for the fourth quarter of 2009 (71,190,000). Leave the others out of sums.
 * An amendment is a row of its own next to the report it corrects. Adding both counts the quarter twice. Keep the newest filing per client, registrant and quarter.
 * `similarity` is 1.0 on rows with no match. Look at `ticker` and `source` first: 1.0 next to `PRIVATE` does not mean a certain match.
-* Company links use today's names and today's knowledge of who owns whom, also for old filings.
+* Company links use today's names, and for most businesses today's owner. See [Who owns a row](../../get-started/owners.md).
 * Details of the client and the registrant are as they stood when the filing was fetched, not when it was filed.
 * Without `tickers`, a request returns only filings linked to a listed company. Pass `source="private"` for filings with no listed company.
 

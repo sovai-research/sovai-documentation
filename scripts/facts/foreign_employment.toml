@@ -5,7 +5,7 @@ available = "Months after `date`. The department publishes decided cases in one 
 revisions = "Yes. The files are fetched again when the department changes them, and each case shows only its latest record. A case certified in one quarter and withdrawn later shows only the withdrawal. The company links, and with them `ticker` and `seid`, can change for old rows too."
 frequency = "The department publishes quarterly. Built to refresh once a month."
 coverage = "Labor condition applications for H-1B, H-1B1 (Chile and Singapore) and E-3 workers by all employers, listed and private. Green card applications (PERM) and the seasonal H-2A and H-2B programs are left out, and so are cases without a received date."
-seid = "Matched by name, because the files carry no company ID. The employer name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. An employer that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none."
+seid = "Matched by name, because the files carry no company ID. The employer name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent on the date of the row, where the ownership dates are known: see [Who owns a row](../../get-started/owners.md). An employer that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none."
 caveats = [
   "An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.",
   "**October 2025 is almost empty.** From 2 to 30 October 2025 only 17 applications were received, and the whole month has 1,209, against about 35,000 in August or September. The US government was closed then, which is probably why.",
@@ -15,7 +15,7 @@ caveats = [
   "Pay is in the unit named by `wage_unit_of_pay` and is not turned into yearly pay. Filers' mistakes, such as a yearly wage marked as hourly, are kept: 114 rows show pay above 10 million dollars.",
   "`subsidiary_name` is one company name of the matched group. It can be a different subsidiary from the one that applied. Use `employer_name` for the applicant.",
   "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 28% of them, and on the others the value of a name comparison, 0.79 or more.",
-  "Company links use today's names and today's knowledge of who owns whom, also for old applications.",
+  "Company links use today's names, and for most businesses today's owner. See [Who owns a row](../../get-started/owners.md).",
   "The department changed its forms over the years, so some columns are filled only for some years.",
 ]
 code = [

@@ -54,7 +54,7 @@ Prime contracts of all US federal agencies, with listed and private recipients. 
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent on the date of the row, where the ownership dates are known: see [Who owns a row](../../get-started/owners.md). A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -62,7 +62,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
 * **A break in October 2014.** The number of rows doubles, from 1.86 million in fiscal year 2014 to 3.70 million in 2015, and the Defense Department's share is 31% to 55% before and 64% to 68% after. Do not read a trend across it.
 * `federal_action_obligation` is money committed, not money paid. Negative values take back earlier commitments.
-* Company links use today's names. Rows with `PRIVATE` as ticker are recipients with no listed company.
+* Company links use today's names, and for most businesses today's owner. See [Who owns a row](../../get-started/owners.md). Rows with `PRIVATE` as ticker are recipients with no listed company.
 * Always pass a ticker. The tables are very large.
 
 ## Columns

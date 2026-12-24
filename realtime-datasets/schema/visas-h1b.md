@@ -58,7 +58,7 @@ Labor condition applications for H-1B, H-1B1 (Chile and Singapore) and E-3 worke
 
 ## SEID
 
-Matched by name, because the files carry no company ID. The employer name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. An employer that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name, because the files carry no company ID. The employer name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent on the date of the row, where the ownership dates are known: see [Who owns a row](../../get-started/owners.md). An employer that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -70,7 +70,7 @@ Matched by name, because the files carry no company ID. The employer name is cle
 * Pay is in the unit named by `wage_unit_of_pay` and is not turned into yearly pay. Filers' mistakes, such as a yearly wage marked as hourly, are kept: 114 rows show pay above 10 million dollars.
 * `subsidiary_name` is one company name of the matched group. It can be a different subsidiary from the one that applied. Use `employer_name` for the applicant.
 * `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 28% of them, and on the others the value of a name comparison, 0.79 or more.
-* Company links use today's names and today's knowledge of who owns whom, also for old applications.
+* Company links use today's names, and for most businesses today's owner. See [Who owns a row](../../get-started/owners.md).
 * The department changed its forms over the years, so some columns are filled only for some years.
 
 ## Columns
