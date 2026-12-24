@@ -79,7 +79,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `solicitation_procedures` | text | - | How the agency asked for offers, for example negotiated proposal or only one source. |
 | `type_of_contract_pricing` | text | - | How the contract is priced, for example firm fixed price or cost no fee. |
 | `award_type` | text | - | Type of award in two spellings: `DELIVERY ORDER` or `DO`, `PURCHASE ORDER` or `PO`, `DEFINITIVE CONTRACT` or `DCA`, `BPA CALL` or `BPA`. |
-| `number_of_offers_received` | float64 | offers | Number of offers the agency received. 999 on 1,857,540 rows is a filler, not a count, and 45% of the rows are empty. Take both out before you average. |
+| `number_of_offers_received` | float64 | offers | Number of offers the agency received. 999 is a filler, not a count, and many rows are empty. Take both out before you average. |
 | `usaspending_permalink` | text | - | Link to the award on USAspending.gov. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day the agency signed the contract action. Not public until weeks later. |

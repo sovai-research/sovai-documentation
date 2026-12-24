@@ -41,7 +41,7 @@ names = "Recipient name that was matched to the company."
 subsidiary = "Always empty. It held the parent that the source reports, which is no longer used to find the company."
 similarity = "How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows."
 solicitation_procedures = "How the agency asked for offers, for example negotiated proposal or only one source."
-number_of_offers_received = "Number of offers the agency received. 999 on 1,857,540 rows is a filler, not a count, and 45% of the rows are empty. Take both out before you average."
+number_of_offers_received = "Number of offers the agency received. 999 is a filler, not a count, and many rows are empty. Take both out before you average."
 ticker_partitioned = "Copy of `ticker` used to store the data. Ignore it."
 date_partitioned = "Copy of `date` used to store the data. Ignore it."
 
@@ -60,7 +60,7 @@ caveats = [
   "`total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. Add up `spending/transactions` by `contract_award_unique_key` instead.",
   "`potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars. Take values above 100 billion and below zero out before you add up.",
   "`time_to_start_performance` is negative when the latest action is a change made after the work began.",
-  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.",
+  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 there, or the value of a name comparison.",
 ]
 example = '''
 df = sov.data("spending/awards", tickers=["LMT"], start_date="2025-01-01")
@@ -156,7 +156,7 @@ df["product_or_service_code_description"].value_counts().head()
 
 [endpoints."spending/product".columns]
 product_or_service_code_description = "Kind of product or service bought, from the government's product and service codes."
-naics_code = "Industry code (NAICS) of the contract, stored as text in two forms: 82% of the rows end in `.0`, such as `541512.0`, the others have six digits. Cut the `.0` off before you filter."
+naics_code = "Industry code (NAICS) of the contract, stored as text in two forms: with `.0` at the end, such as `541512.0`, or with six digits only. Cut the `.0` off before you filter."
 naics_description = "Name of the industry for `naics_code`."
 country_of_product_or_service_origin = "Country the product or service comes from."
 place_of_manufacture = "Whether the product was made in the US, and if not, which exception was used."
@@ -168,7 +168,7 @@ title = "Pay of contractors' top officers"
 what = "One row per award and fiscal year: the names and total pay of the recipient's five best-paid officers, where the recipient reports them."
 coverage = "All contract recipients, but few report officer pay, so most rows have empty officer columns."
 caveats = [
-  "The officer columns are filled on 8.6% of the rows. Drop empty rows first. 65 rows show pay above 1 billion dollars, the highest 33 trillion. These are mistakes of the filers.",
+  "The officer columns are empty on most rows. Drop empty rows first. A few rows show pay above 1 billion dollars, the highest 33 trillion. These are mistakes of the filers.",
   "Always pass a ticker or dates. Without them you get the newest day only.",
   "The same officers repeat on every award of a recipient. There is no award key here, so remove duplicates before you count.",
   "The year the pay relates to is not given.",
@@ -201,7 +201,7 @@ caveats = [
   "Pass tickers only, no dates. The table has no `date` column, and with package 0.2.88 a request with a date returns nothing.",
   "A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.",
   "The link is today's. It does not say when the company bought the recipient.",
-  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.",
+  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 there, or the value of a name comparison.",
 ]
 example = '''
 df = sov.data("spending/entities", tickers=["LMT"])

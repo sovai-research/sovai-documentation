@@ -49,9 +49,11 @@ Every contract action and every order under a contract that [USAspending](https:
 ### Before you add up amounts
 
 * **Keep the negative amounts.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.
+* **Amounts are obligations on the day of the action.** That is money committed, not money paid.
 * **`date` is the day of the contract action,** not the day it was published. The publication day is not in the data.
 * **The newest three months are too low.** The Defense Department publishes 90 days late, and it signs about 70% of all contract actions. When a month ends, about 28% of its actions are public; one month later about 30%, two months later 32%, three months later 98%, four months later 99%. In dollars it is 35%, 39%, 41%, 98% and 99%. Single months differ. Do not read the drop at the end as a fall in spending.
 * **Past totals keep moving.** Agencies correct old actions for years.
+* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update.
 * **Typing errors that were taken back.** A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above
   $5 billion. For example $344.7 billion on 26 September 2013 and the same amount with a minus on the 27th, or $116.1 billion for Fluor on 24 August 2009, taken back on the 27th. Months and
   years come out right.
@@ -60,12 +62,13 @@ Every contract action and every order under a contract that [USAspending](https:
 
 * **`ticker` and `seid` name the company of that day,** as far as it is known.
 * **`recipient_name` and `recipient_parent_name` are the names of today.** USAspending writes a new name or parent back to a recipient's first award. MicroPact, for example, stands as Tyler Federal in 2008, although Tyler Technologies bought it in 2019.
-* **`PRIVATE` means that no listed company was found.** Some early rows did belong to one, but the business is known only under a later owner or name. We do not guess. We estimate that this
-  concerns 483,000 rows of the fiscal years 2008 to 2015 and 739,000 rows ($159 billion) in all years. (Estimate, to be counted again after the last load.)
+* **`PRIVATE` means that no listed company was found.** Some early rows may have belonged to one, but the business is known only under a later owner or name. We do not guess. In fiscal years 2008 to
+  2015 up to 484,000 rows have no listed company although one may have owned them, and up to 739,000 rows ($159 billion) in all years. (Estimate, to be counted again after the last load.)
+* **The reported name is not always the name of that day either.** An old contract carries the name that stood on the record at its last change.
 
 ### Every year against USAspending
 
-Counted on 23 December 2026 over all contract actions, before they are split by company. The small surplus is most likely corrections that the website has already taken out; we have not checked it row by row. The row of 2026 is provisional: the Defense Department publishes the last week of that year, 24 to 30 September, by 29 December.
+Counted on 23 December 2026 over all contract actions, before they are split by company. A second, independent count on a sample found every month within 0.3% on actions and 0.7% on dollars, and six whole years within 0.02% and 0.24%. The small surplus is most likely corrections that the website has already taken out; we have not checked it row by row. The row of 2026 is provisional: the Defense Department publishes the last week of that year, 24 to 30 September, by 29 December.
 
 | Fiscal year | Actions here | Actions at USAspending | $ billion here | $ billion at USAspending | Difference in $ |
 |---|--:|--:|--:|--:|--:|

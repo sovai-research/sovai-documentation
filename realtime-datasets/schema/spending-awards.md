@@ -58,7 +58,7 @@ Matched by name and government identifier (UEI), because the source does not car
 * `total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. Add up `spending/transactions` by `contract_award_unique_key` instead.
 * `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars. Take values above 100 billion and below zero out before you add up.
 * `time_to_start_performance` is negative when the latest action is a change made after the work began.
-* `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.
+* `similarity` says nothing on `PRIVATE` rows. It is 1.0 there, or the value of a name comparison.
 
 ## Columns
 
