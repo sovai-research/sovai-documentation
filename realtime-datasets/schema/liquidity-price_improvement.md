@@ -58,7 +58,7 @@ Every symbol in the Cboe files, including funds, preferred shares and warrants. 
 
 ## SEID
 
-From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. See [SEID](../../get-started/seid.md).
+From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. A blank-cheque company (SPAC) keeps its own ID until its merger; after that its old ticker belongs to whoever took it over. `HYAC` is Haymaker Acquisition Corp. 4 up to 8 April 2026 and Haymaker Acquisition Corp. V later in 2026; Suncrete, which the first one became, trades as `RMIX`. Where our list has no record of the shell, its rows carry the ID of the company it became. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
