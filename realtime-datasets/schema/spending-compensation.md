@@ -11,7 +11,7 @@ icon: table-columns
 One row per award and fiscal year: the names and total pay of the recipient's five best-paid officers, where the recipient reports them.
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. The months from May to September 2024 hold only 11% to 43% of the usual number of actions, September 2025 holds 47%, and September and October 2026 hold 41% and 28%. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
