@@ -8,6 +8,7 @@ coverage = "Films on the daily chart whose distributor is in the distributor tab
 seid = "Attached from the ticker as it is held today, so a symbol that was used again names the wrong company, `PARA` above all. 96.7% of the `Private` rows have one too, of 254 different organisations. A call by SEID needs version 0.3.0; before it returned nothing."
 caveats = [
   "**Do not add the table up as the whole box office.** The share of the chart that is served runs from 60% (2019) to 84% a year.",
+  "**Preview evenings are counted twice.** The row with `days_in_release` = 0 holds the preview, and the film's first day holds it again: Spider-Man: No Way Home has 50.0 million on 16 December 2021 and 122.0 million on 17 December, the 50 million included. Add up `gross` only where `days_in_release` is above 0, or take the film's last `total_gross`.",
   "**One company can stand under several tickers.** Sony is under `SONY`, `SNE` and `6758`. Some tickers are old symbols, such as `LGF.A`, `RGC`, `RLJE` and `CIDM`.",
   "**Titles are those of the chart.** Long ones are cut after about 25 characters, and 134 titles hold broken characters where an accent stood.",
   "A later owner is applied to all history. A film is linked to the company that stands beside its distributor in our list, not to the owner on `date`: old MGM films, for example, appear under Amazon. This looks ahead in any backtest by ticker.",

@@ -90,6 +90,8 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
   whatever number of share classes or foreign listings it has.
 * **Private organisations** get a SEID when they appear in a source with something that identifies them: a government
   identifier (UEI) for contractors, or an exact organisation name together with where it is.
+* **Funds share the SEID of their trust.** All funds of iShares Trust have one SEID: on 18 December 2026 these are 364 tickers in `short/volume`, `IVV`,
+  `AGG` and `IWM` among them. Use the ticker for a single fund, and do not join funds on `seid`.
 * **People do not get one.** Names that look like a person are left empty.
 
 ## How a row is matched
@@ -108,6 +110,22 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 * **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
   the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
   Reading by the ID that replaced it finds those rows too (from version 0.3.0).
+
+## Which ticker a table shows
+
+A company that changed its ticker stands under its present one in most tables, and under the one of the day in a few. Checked on 2026-12-24 with
+Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM` until June 2022).
+
+| The `ticker` on an old row is | Tables |
+|---|---|
+| the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views`, `movies/boxoffice` |
+| the one of the day: ask for `FB` before the change and `META` after it | the company news tables (`news/daily` and its single columns), `liquidity/price_improvement`, `liquidity/market_opportunity` |
+| the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
+
+* **Join the two kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
+* **The present ticker was not known at the time.** It is a label. Do not use it as a fact about the past.
+* **A ticker can end in a digit.** When another company has used the symbol since, the earlier one gets a number: `TWX1` is Time Warner until its merger with AOL in January 2001.
+* **In a few tables a company stands under both for some years,** for example Block in company news and Paramount in `breakout`. Keep one row per `seid` and date.
 
 ## Coverage today
 
@@ -151,6 +169,9 @@ checked yet.
 
 ## Known problems
 
+* **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
+  carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 1.3% in Wikipedia attention, 0.9% in `liquidity/market_opportunity` and about 0.1%
+  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through all of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. The repair is under way.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
   91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling.

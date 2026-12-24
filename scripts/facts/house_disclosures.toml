@@ -15,7 +15,7 @@ title = "House trade filings"
 what = "One row per periodic transaction report filed with the House Clerk: who filed, when, for which district, and a link to the document. It is an index of filings. It holds no tickers, trades or amounts."
 date_means = "There is no `date` column. `filing_date` is the day the report was filed with the Clerk."
 available = "The day after `filing_date`: the Clerk's index lists filings up to the previous day. The trade behind a filing is older, because members have up to 45 days to report it. `filing_date` is the date to use in a backtest."
-coverage = "Everyone who filed a periodic transaction report with the House Clerk. Reports filed in 2013 and 2014 are missing, because the Clerk's index files for those years, as served in the US, do not list them. Annual reports, extensions and candidate filings are left out."
+coverage = "Everyone who filed a periodic transaction report with the House Clerk. The table starts on 2 January 2014. Reports filed in 2013 are missing: the Clerk's index for 2013 lists eight of these reports, all of them filed in 2014. Annual reports, extensions and candidate filings are left out."
 caveats = [
   "This is a list of documents. For the trades use `congress`.",
   "`not_processed` is always empty. It is kept only so that older code still runs.",
