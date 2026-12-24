@@ -54,7 +54,7 @@ Trades by members of the House and the Senate that the source ties to a ticker. 
 
 ## SEID
 
-Attached from the ticker through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them. See [SEID](../../get-started/seid.md).
+Attached from the ticker and date through SovAI's security master. It is empty when the ticker is not known there, which happens because tickers are kept exactly as the source gives them. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 

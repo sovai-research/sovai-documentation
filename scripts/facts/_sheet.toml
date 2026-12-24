@@ -105,7 +105,7 @@ name = "Congressional trading"
 main = "congress"
 also = ["house/documents", "house/hon", "senators", "senators/transactions/scanned"]
 refresh = "daily"
-match = "from the ticker"
+match = "from the ticker and date"
 
 [[dataset]]
 name = "Government contracts"
