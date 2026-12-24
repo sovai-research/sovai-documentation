@@ -18,7 +18,7 @@ One row per symbol and week: Cboe's figures for the liquidity its exchanges miss
 | **Tickers** | 16,575 |
 | **Companies and organisations (SEIDs)** | 8,628 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-25, fresh when checked on 2026-12-21 |
+| **Data through** | the week dated 2026-12-25, as it stood on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 

@@ -18,7 +18,7 @@ One row per symbol and week: how much better than the quoted price orders were f
 | **Tickers** | 18,454 |
 | **Companies and organisations (SEIDs)** | 9,487 |
 | **Rows with a SEID** | 99.7% |
-| **Data through** | 2026-12-25, fresh when checked on 2026-12-21 |
+| **Data through** | the week dated 2026-12-25, as it stood on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
