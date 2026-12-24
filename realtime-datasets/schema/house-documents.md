@@ -48,7 +48,7 @@ The yearly financial-disclosure index published by the Clerk of the US House of 
 
 ## Coverage
 
-Everyone who filed a periodic transaction report with the House Clerk. Reports filed in 2013 and 2014 are missing, because the Clerk's index files for those years, as served in the US, do not list them. Annual reports, extensions and candidate filings are left out.
+Everyone who filed a periodic transaction report with the House Clerk. The table starts on 2 January 2014. Reports filed in 2013 are missing: the Clerk's index for 2013 lists eight of these reports, all of them filed in 2014. Annual reports, extensions and candidate filings are left out.
 
 ## SEID
 
