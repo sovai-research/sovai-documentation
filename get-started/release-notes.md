@@ -6,6 +6,12 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+### **Patents: `grant_length` only where the document prints a term**
+
+**Live since: date to be filled in on the day of publication**
+
+* **`grant_length` in [`patents/grants`](../realtime-datasets/schema/patents-grants.md) is now blank on every grant that is not a design patent,** about 91% of the rows. Before, it showed 20 there, which no document prints. Design patents keep their 14 or 15 years. Nothing else changes.
+
 ### **Corrected history: asset allocation**
 
 **Live since: 2026-12-24**

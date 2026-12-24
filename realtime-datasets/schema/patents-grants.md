@@ -86,7 +86,7 @@ Attached by matching the organisation name printed on the document to SovAI's li
 | `app_type` | text | - | USPTO application type, such as utility, design, plant or reissue. |
 | `kind` | text | - | USPTO kind code of the document, for example `B1` or `B2` for a granted utility patent. |
 | `us_series_code` | text | - | First two digits of the application number. |
-| `grant_length` | int64 | years | Term of the patent as stated on the document. 20 is filled in when it states none, so it is not a reliable expiry measure. Extensions are not included. |
+| `grant_length` | int64 | years | Term in years as printed on the document. Only design patents print one (14 or 15). Blank otherwise. It is not an expiry date. |
 | `claims_num` | text | count | Number of claims. Stored as text here: convert it before doing arithmetic. |
 | `drawings_num` | text | count | Number of drawings (figures). Stored as text here: convert it before doing arithmetic. |
 | `file_name` | text | - | Name of the USPTO weekly file the row was read from. |
