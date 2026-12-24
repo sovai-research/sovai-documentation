@@ -1,17 +1,22 @@
 title = "Bankruptcy predictions"
-source = "Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models."
+source = "Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models, one set for each calendar year."
 date_means = "Month end. Every row describes the calendar month that ends on `date`."
-available = "After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter on the month they were filed, not the quarter they describe."
-revisions = "Yes. The whole history is rescored by one fixed set of trained models, and those models were fitted on data that includes earlier months. Past probabilities are therefore in-sample, not what the model said at the time. The CNN, encoder and fundamental members are carried from earlier runs and are not rescored."
+available = "After the month closes. A run on the 2nd of a month serves rows up to the last month end before it, so the row dated 30 November can be used from about 2 December. Fundamentals enter in the month they were filed, not the quarter they describe."
+revisions = "A little. The models of a past year are stored and never fitted again. A past score moves when the vendor edits an old filing or price, and on a few hundred rows (541 measured) by up to 0.9 points when another processor computes it."
 frequency = "Monthly rows, refreshed once a month."
-coverage = "US listed companies with prices and filed fundamentals: more than 25 daily prices and more than 23 months of history. Rows stop at the month a bankruptcy is filed."
+coverage = "US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. Companies that later failed or were bought are in, until the month of the failure."
 seid = "Attached from the ticker."
 caveats = [
-  "Treat the history before 2025 as in-sample: the models were trained on it. It is not a track record.",
-  "A company needs about 24 months of history, so new listings enter late: 21 new names in 2025 and none so far in 2026.",
-  "The models are not retrained. They are the last fits of the original producer, from early 2026.",
-  "The CNN and encoder scores were last produced for 2026-01-31. After that both columns hold the average of the other members (the CNN one halved), so they carry no information of their own.",
-  "`probability_fundamental` and `sans_market` were last produced for 2025-09-30 and are empty afterwards.",
+  "**What counts as a failure:** the first of two events, dated at its month end: the vendor's action \"bankruptcy or liquidation\" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From the month of the failure on a company has no more rows, also if it traded on or came out of bankruptcy. Known gaps: 65 companies of the court register (770 rows; UAL 2002, Delta and Northwest 2005, Calpine 2005) stand as safe although they had filed, and Ameren (since December 2016) and PG&E (since April 2001) have no rows because a subsidiary filed.",
+  "**Failures are dated late.** The vendor dates a failure on the day the share is struck off. Against 513 court filings that is 3 months later in the middle and 20 months or more for one in ten (Enron 35, UAL 38, Kodak 20), so some of a company's last rows show a company already in bankruptcy.",
+  "**The horizon is 24 months.** The score is about bankruptcy or liquidation within the next 24 months.",
+  "**Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,123 rows); of 2007 it said 2.8% and 4.5% failed (65,598 rows).",
+  "**Single months can jump.** Among companies with both scores, Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of their rows (1,164 of 1,288,529). One month alone says little; look at several.",
+  "**Scores start in January 2001.** Earlier months are empty, because no model could know them: the first models learn from failures that were known by the end of 2000.",
+  "`probability_convolution` and `probability_encoder` are always empty. Those two models were fitted once on all history and cannot be fitted on the past alone.",
+  "The settings of the models were chosen years ago, with later years in view. The fits themselves use only the past.",
+  "`probability_light` alone ranks a little better (0.917) than `probability` (0.909), on month ends from 2001 to 2020 with outcomes closed by the end of 2022.",
+  "The last row of a company that left is dated the end of its last month, up to 30 days after its last trade: Protagenic (`PTIX`) last traded on 2 January 2026, and its last row is dated 31 January 2026.",
 ]
 code = [
   "src/pipelines/vertex_bankruptcy/_sources.py",
@@ -26,21 +31,21 @@ version = "Date of the model run that produced the row, as the number YYYYMMDD."
 
 [endpoints."bankruptcy"]
 title = "Bankruptcy probability, monthly"
-what = "One row per company and month: the modelled probability of bankruptcy from an ensemble of four models, with each model's own score."
+what = "A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year. Use the order, not the percentage."
 example = '''
 df = sov.data("bankruptcy", tickers=["MSFT", "TSLA"], start_date="2024-01-01")
 df["probability"].tail()
 '''
 
 [endpoints."bankruptcy".columns]
-probability = "Ensemble probability of bankruptcy: the average of the light, convolution, rocket and encoder scores."
+probability = "The score to rank by: the average of `probability_light` and `probability_rocket`, or `probability_light` alone where there is no rocket score. Not calibrated: see above."
 probability_light = "Score of the calibrated LightGBM model on price and fundamental features."
-probability_convolution = "Score of the convolutional neural network, halved before it enters the average. Not rescored after 2026-01-31."
-probability_rocket = "Score of the MiniRocket time-series model with a logistic head."
-probability_encoder = "Score of the autoencoder-plus-LightGBM model, calibrated. Not rescored after 2026-01-31."
-probability_fundamental = "Score of the model that sees only fundamentals. Not part of the average. Empty after 2025-09-30."
-sans_market = "Companion score of the fundamentals-only model, without market data. Empty after 2025-09-30."
-volatility = "Disagreement between the four models: the standard deviation of their scores."
+probability_convolution = "Always empty. It held the score of a neural network that was fitted once on all history."
+probability_rocket = "Score of the MiniRocket time-series model with a logistic head. Empty until a company has 24 months of history, and in years whose past held too few failures to fit it."
+probability_encoder = "Always empty. It held the score of an autoencoder model that was fitted once on all history."
+probability_fundamental = "Score of the model that sees only what the company filed, without market prices. Not part of the average."
+sans_market = "`probability_fundamental` minus `probability_light`: what the filings alone say more, or less, than filings and prices together."
+volatility = "Disagreement between the two models: the standard deviation of `probability_light` and `probability_rocket`. It is not the volatility of the share price."
 multiplier = "`probability` divided by the score of a small reference LightGBM model."
 
 [endpoints."bankruptcy".units]
@@ -50,17 +55,18 @@ probability_convolution = "percent"
 probability_rocket = "percent"
 probability_encoder = "percent"
 probability_fundamental = "percent"
-sans_market = "percent"
+sans_market = "percentage points"
 volatility = "percentage points"
 multiplier = "ratio"
 
 [endpoints."bankruptcy/shapleys"]
 title = "Bankruptcy model explanations (SHAP), monthly"
 what = "One row per company and month: how much each of the model's 143 inputs pushed the bankruptcy probability up or down. A positive value raises the risk."
-revisions = "Rows up to 2025-09-30 are the original producer's frozen values. Later months are computed once, on the small reference LightGBM model, against a fixed random background of 100 rows."
+revisions = "A little. The values of a finished year are stored and not calculated again."
 caveats = [
-  "The values explain the small reference LightGBM model, not the full ensemble.",
-  "`base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage.",
+  "The values explain the small LightGBM model behind `multiplier`, on its own scale, not `probability` itself. It is fitted for each year on the past alone.",
+  "The input behind `netincdis` has the vendor's sign: above zero is a **loss** from discontinued operations. The value in this table reads like the others: above zero raises the risk.",
+  "`base` plus the sum of the 143 values gives that model's probability, as a fraction rather than a percentage. Times `multiplier` from `bankruptcy`, times 100, it is `probability`.",
 ]
 glossaries = ["market_data"]
 glossary_prefix = "SHAP contribution of: "
@@ -77,12 +83,12 @@ delay = "SHAP contribution of the filing delay: the days from the end of the fis
 title = "Bankruptcy training labels, monthly"
 what = "One row per company and month with the label the models learn from: whether the company went bankrupt within the following 24 months."
 available = "Not point-in-time. The label looks up to 24 months ahead, so it must never be used as a signal."
-revisions = "Yes. A new bankruptcy changes the label of the 24 months before it."
+revisions = "Yes. The label of a month is empty until its 24 months have passed, unless the company has failed already."
 caveats = ["This is the training target. Using it as a feature in a backtest leaks the future."]
 example = '''
 df = sov.data("bankruptcy/description", tickers=["MSFT"])
 '''
 
 [endpoints."bankruptcy/description".columns]
-target = "1 when a bankruptcy was filed within the 24 months after `date`, otherwise 0."
+target = "1 when the company went bankrupt or was liquidated within the 24 months after `date`, 0 when it did not, empty while the 24 months are still running."
 id = "Row key: ticker and date joined by an underscore."
