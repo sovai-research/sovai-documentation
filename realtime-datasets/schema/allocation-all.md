@@ -44,7 +44,7 @@ Month end. The table holds past months and forecast months: rows run 96 months b
 
 **Point-in-time.** Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. (Each month was made again from earlier months.)
 
-**Can history change?** Past months stay as they are from run to run (a weight can differ in the 16th digit); each run adds the new month. The 96 forecast rows are made new at every run and can change a lot from one run to the next.
+**Can history change?** Past months stay as they are, also when FRED revises the figures behind them (a weight can differ in the 16th digit). Each run adds the new month and makes the 96 forecast rows anew; those can change a lot from one run to the next.
 
 ## Source
 

@@ -39,7 +39,7 @@ Monthly weights and return scores for five asset classes: bonds, equities, commo
 The table has two parts:
 
 * **Past months, up to the newest month in `macro/features`.** Each score is the average of ten models, trained on the returns of earlier months only, with the economic figures that were out by the end of that month. A row is ready when its month is over.
-* **Forecasts, the 96 months after that.** Two runs of 23 December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
+* **Forecasts, the 96 months after that.** Two builds of December 2026, with gaps in the economic figures filled in two ways, gave forecast scores that correlate only 0.13 to 0.22 (real estate 0.66).
 
 ### Does it predict returns?
 
@@ -60,7 +60,7 @@ No. The models are trained to explain the return of the month that ends on a row
 ### What to know before you use it
 
 * The 96 forecast rows are made new at every run and can change a lot from one run to the next. Do not compare them across runs, and do not use them as a forecast.
-* Past months stay as they are from run to run; a weight can differ in the 16th digit.
+* Past months stay as they are, also when FRED revises the figures behind them. A weight can differ in the 16th digit.
 * The economic figures are FRED's latest revised numbers, not the first releases.
 * The model's settings were chosen by people who had seen the later years.
 * `real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.
