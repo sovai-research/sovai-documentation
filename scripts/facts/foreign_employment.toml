@@ -8,6 +8,7 @@ coverage = "Labor condition applications for H-1B, H-1B1 (Chile and Singapore) a
 seid = "Matched by name, because the files carry no company ID. The employer name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. An employer that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none."
 caveats = [
   "An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.",
+  "**October 2025 is almost empty.** From 2 to 30 October 2025 only 17 applications were received, and the whole month has 1,209, against about 35,000 in August or September. The US government was closed then, which is probably why.",
   "`case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.",
   "**Blank means unknown.** The filing did not say, or the form did not ask yet.",
   "**Pay is per `wage_unit_of_pay`** (Hour, Week, Bi-Weekly, Month, Year). Never average it over different units.",

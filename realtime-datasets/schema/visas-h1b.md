@@ -59,6 +59,7 @@ Matched by name, because the files carry no company ID. The employer name is cle
 ## Before you use it
 
 * An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.
+* **October 2025 is almost empty.** From 2 to 30 October 2025 only 17 applications were received, and the whole month has 1,209, against about 35,000 in August or September. The US government was closed then, which is probably why.
 * `case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.
 * **Blank means unknown.** The filing did not say, or the form did not ask yet.
 * **Pay is per `wage_unit_of_pay`** (Hour, Week, Bi-Weekly, Month, Year). Never average it over different units.
