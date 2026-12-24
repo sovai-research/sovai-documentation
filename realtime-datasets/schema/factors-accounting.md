@@ -68,9 +68,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Four scores are rough for shares with large later splits:** `earnings_consistency`, `low_equity_issuance`, `illiquidity` and `dividend_yield`. The source rounds amounts per share to a thousandth and share counts to whole shares after adjusting them. In a test that gave 14,190 companies a later split, these scores moved by more than five places on 0.43%, 0.19%, 0.09% and 0.02% of rows, the other 16 by one place at most.
 * A later split can still change a past weekly return by less than 0.001 (65 companies, 175 weeks), which moves a price score by one place at most, and by more in 30 weeks of four thinly priced shares: `HSAC1`, `NTEC1`, `IMCI` and `NSTR1`. This is rounding, not a look into the future: today's returns agree with the closing prices as traded on all days tested.
 * **Set a lower limit for price or size before you form portfolios.** Shares without a real market, or under a tenth of a cent, are in the table and have rough returns. Some are quoted at 0.001 in one week and 0.98 in the next.
-* **`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.70 between the two.
+* **`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.69 between the two.
 * **`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.
-* **Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on about 27% of rows.
+* **Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on 37% to 39% of rows (28% to 31% of the rows with a balance sheet).
 
 ## Columns
 
