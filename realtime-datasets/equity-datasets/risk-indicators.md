@@ -56,6 +56,8 @@ df_actg_risk = sov.data("corprisk/accounting")
 
 <figure><img src="../../.gitbook/assets/risk_indicators_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 ### Financial Event Risk
 
 **Events Table**: Contains data on significant corporate events that could impact a company's financial status or investor perception. This includes mergers, acquisitions, executive changes, regulatory shifts, and other material events.
@@ -77,8 +79,6 @@ Most of it is ordinary re-reporting (a changed presentation, a sold division, a 
 import sovai as sov
 df_miss_risk = sov.data("corprisk/misstatements")
 ```
-
-<figure><img src="../../.gitbook/assets/risk_indicators_3 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### Aggregated Risks
 
