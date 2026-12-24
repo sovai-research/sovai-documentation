@@ -11,7 +11,7 @@ icon: table-columns
 At most one row per award and fiscal year: where the recipient is based and where the work is done, down to the postal code.
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report, and a single month without other gaps 12% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
@@ -57,7 +57,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 
 ## Before you use it
 
-* Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, and a request with a date returns nothing.
+* Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, and with package 0.2.88 a request with a date returns nothing.
 * `action_date` is not the day the row became public. Using it directly looks ahead by weeks, and by about three months for the Defense Department.
 * Later changes of address or place of work are not picked up until the history is rebuilt.
 * The place of work is the main one only. A contract can be carried out in several places.

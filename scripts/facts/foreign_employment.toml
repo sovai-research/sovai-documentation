@@ -10,11 +10,11 @@ caveats = [
   "An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.",
   "**October 2025 is almost empty.** From 2 to 30 October 2025 only 17 applications were received, and the whole month has 1,209, against about 35,000 in August or September. The US government was closed then, which is probably why.",
   "`case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.",
-  "Missing numbers are stored as 0 and missing text as an empty string. A 0 in a wage, in `prevailing_wage`, in `naics_code` or in a worker count can mean not reported. Drop zeros before you average.",
+  "Missing numbers are stored as 0, and missing text as an empty string or as null, depending on the column. A 0 in a wage, in `prevailing_wage`, in `naics_code` or in a worker count can mean not reported. Drop zeros before you average.",
   "`predicted_pay` is not a prediction. It is the middle of the offered pay range.",
   "Pay is in the unit named by `wage_unit_of_pay` and is not turned into yearly pay. Filers' mistakes, such as a yearly wage marked as hourly, are kept: 114 rows show pay above 10 million dollars.",
   "`subsidiary_name` is one company name of the matched group. It can be a different subsidiary from the one that applied. Use `employer_name` for the applicant.",
-  "`similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.",
+  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 28% of them, and on the others the value of a name comparison, 0.79 or more.",
   "Company links use today's names, and for most businesses today's owner. See [Who owns a row](../../get-started/owners.md).",
   "The department changed its forms over the years, so some columns are filled only for some years.",
 ]
@@ -32,13 +32,13 @@ code = [
 ticker = "Ticker of the listed company the employer belongs to, or PRIVATE when the employer is not linked to one."
 subsidiary_name = "A company name linked to the matched ticker. Not always the unit that applied. The cleaned employer name when there is no such link."
 employer_name = "Name of the employer as filed."
-similarity = "How close the employer name is to the matched name, from 0 to 1. Filled with 1.0 when there is no match."
+similarity = "How close the employer name is to the matched name, from 0 to 1. Says nothing on `PRIVATE` rows, where it is 1.0 or the value of a name comparison."
 source = "Which list the match came from: listed, delisted, foreign, or private when there is no listed company."
 case_number = "The department's number for the application. One per row."
-case_status = "Latest status of the case, in lower case: certified, denied, withdrawn or certified-withdrawn (certified first, withdrawn later)."
+case_status = "Latest status of the case, in lower case: certified, denied, withdrawn or certified-withdrawn (certified first, withdrawn later). 16 rows hold a rarer status, such as rejected."
 date = "Day the department received the application. Not public on that day."
 decision_date = "Day the department decided the case. Not public on that day."
-visa_class = "Visa the worker would hold, in lower case: H-1B, H-1B1 Chile, H-1B1 Singapore or E-3 Australian."
+visa_class = "Visa the worker would hold, in lower case: H-1B, H-1B1 Chile, H-1B1 Singapore or E-3 Australian. Six rows hold the unanswered form text `select visa classification`."
 begin_date = "First day of the employment asked for."
 end_date = "Last day of the employment asked for."
 employer_address1 = "Street address of the employer."
@@ -49,9 +49,9 @@ soc_code = "Occupation code of the job in the US Standard Occupational Classific
 soc_title = "Name of the occupation for `soc_code`."
 job_title = "Job title as written by the employer."
 wage_rate_of_pay_from = "Lowest pay offered, per `wage_unit_of_pay`. 0 can mean not reported."
-wage_rate_of_pay_to = "Highest pay offered, per `wage_unit_of_pay`. Equal to `wage_rate_of_pay_from` when no upper end was given."
-wage_unit_of_pay = "Time unit of the offered pay: hour, week, bi-weekly (two weeks), month or year."
-full_time_position = "Whether the job is full time: y or n."
+wage_rate_of_pay_to = "Highest pay offered, per `wage_unit_of_pay`. When no upper end was given it is 0 on 1,456,867 rows, nearly all from 2015 to 2018."
+wage_unit_of_pay = "Time unit of the offered pay, as filed and in many spellings: `Year`, `yr` and `YR`; `Hour`, `hr` and `HR`; `Month`, `mth` and `MTH`; `Week`, `wk` and `WK`; `Bi-Weekly`, `bi` and `BI` (two weeks). Empty on 333,017 rows."
+full_time_position = "Whether the job is full time: `Y` or `N`. Empty on 1,624,357 rows."
 worksite_address2 = "Second address line of the place of work. Mostly empty."
 worksite_state = "State of the place of work."
 prevailing_wage = "The usual wage for the job in that area, which the employer must at least match, per `pw_unit_of_pay`. 0 can mean not reported."
