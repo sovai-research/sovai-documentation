@@ -1,4 +1,4 @@
-source = "Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies (Sharadar). SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks."
+source = "Quarterly fundamentals, daily prices and market values, 8-K event codes and corporate actions of US listed companies from our market data vendor. SovAI turns them into accounting flags, event counts and a measure of numbers that changed later, and ranks each one. No trained model is used: every value is a rank or an average of ranks."
 date_means = "The Friday that ends the week the row describes."
 available = "By the end of that Friday. The unfinished week is never served. A filing counts from the day it was made; a report can come out on Friday after the close, so act on a row from the next trading day."
 revisions = "A new week or a new filing leaves earlier rows alone. The vendor does add and correct old numbers, and a score is a place among the companies of its week, so the others of that week then move a little too."
@@ -15,7 +15,6 @@ code = [
   "src/pipelines/corporate_risk_fraud_red_flags/stages/step3_consolidate.py",
   "src/pipelines/corporate_risk_fraud_red_flags/stages/step4_export.py",
   "src/pipelines/corporate_risk_fraud_red_flags/contracts/schema.py",
-  "src/pipelines/sharadar/as_reported.py",
 ]
 
 [columns]

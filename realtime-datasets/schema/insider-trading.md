@@ -48,7 +48,7 @@ The Friday that ends the week (Saturday to Friday) in which the forms were filed
 
 ## Source
 
-Insider transactions reported to the SEC on Forms 3, 4 and 5, and daily share prices (Sharadar). SovAI classifies the transactions, sums them over 52 weeks, ranks the companies of each week, and fits a LightGBM model on later share returns.
+Insider transactions reported to the SEC on Forms 3, 4 and 5, and daily share prices from our market data vendor. SovAI classifies the transactions, sums them over 52 weeks, ranks the companies of each week, and fits a LightGBM model on later share returns.
 
 ## Coverage
 

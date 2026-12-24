@@ -20,8 +20,12 @@ description: >-
 * Correlation and clustering analysis
 * Daily weight tracking
 
+{% hint style="danger" %}
+**Do not use the results of version 0.2.88 as a backtest.** It chooses the settings of each model by how they did over the whole history, and then tests them on that same history, so the results look better than they are. The dates in `daily_weights` are wrong: new weights appear before the days that they were fitted on have passed. Version 0.3.0 repairs this and is not released yet.
+{% endhint %}
+
 {% hint style="warning" %}
-**Version 0.2.88 needs an older cvxpy.** A fresh install brings one that does not work with it, and the module fails to load. Install it with `pip install "sovai[full]" "pandas<3" "cvxpy-base<1.7"`. Version 0.3.0 does not need this.
+**Version 0.2.88 needs an older cvxpy.** A fresh install brings one that does not work with it, and the module fails to load. Install it with `pip install "sovai[full]" "pandas<3" "cvxpy-base<1.7"`. Version 0.3.0, which is not released yet, does not need this.
 {% endhint %}
 
 ### Usage
@@ -33,14 +37,17 @@ To use the Weight Optimization module, you first need to prepare your dataset. H
 # Authenticate
 sov.token_auth(token="your_authentication_token")
 
-# Prepare your data
-df_price = sov.data("market/closeadj", start_date="2021-01-01")
-df_mega = df_price.select_stocks("mega")
-df_returns = df_mega.calculate_returns().dropna(axis=1, how="any")
+# The 100 largest companies in the first week of 2021
+size = sov.data("ratios/normal", columns=["market_cap"], start_date="2021-01-01", end_date="2021-01-08")
+largest = size["market_cap"].groupby("ticker").first().nlargest(100).index.tolist()
 
-# Select the most uncorrelated stocks
-feature_importance = df_returns.importance()
-df_select = df_returns[feature_importance["feature"].head(25)]
+# Their daily returns, without the companies that have gaps
+df_price = sov.data("market/closeadj", tickers=largest, start_date="2021-01-01")
+df_returns = df_price.calculate_returns().dropna(axis=1, how="any")
+
+# The 25 that moved least with the others in 2021
+first_year = df_returns.loc[:"2021-12-31"]
+df_select = df_returns[first_year.corr().abs().mean().nsmallest(25).index]
 
 # Run weight optimization
 <a data-footnote-ref href="#user-content-fn-1">portfolio</a> = df_select.weight_optimization()
