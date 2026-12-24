@@ -12,7 +12,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected history: box office**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-24**
 
 The history of [`movies/boxoffice`](../realtime-datasets/schema/movies-boxoffice.md) was built again. Column names and types stay the same. It still ends on 3 March 2026.
 
