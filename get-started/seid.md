@@ -131,7 +131,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
 | [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026 have the SEID that fits their ticker. Most articles behind them are about other companies: see the warning on the page |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.4% | 3,633 | from the ticker and date, then Wikidata identifiers | not checked |
-| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.3% | 4,299 | from the ticker | 96.7% of rows, against ticker history |
+| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.3% | 4,299 | from the ticker and date | all 3,265 rows from before a ticker changed hands |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |
@@ -144,16 +144,18 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
 organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In congressional trades and
-company news, the rows were compared with a dated record of ticker changes. `short/volume`, checked in the same way, is right in 96.5% of rows. "Not checked" means that no sample has been
+company news, the rows were compared with a dated record of ticker changes; congressional trades again on 2026-12-24, after the repair. Checked in the same way, 99.98% of the rows of `short/volume` from before a
+ticker changed hands have the right company. "Not checked" means that no sample has been
 checked yet.
 
 <!-- END GENERATED: SEID COVERAGE -->
 
 ## Known problems
 
-* **Old rows under a reused ticker.** In congressional trading and company news, rows from before a ticker changed hands can carry the later company.
-  Checked on 2026-12-23: for tickers that changed hands, 63.5% of congressional rows and 62.8% of news rows from the earlier period name the right company, against 99% or more in
-  insider trading, bankruptcy and short selling.
+* **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
+  Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
+  91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling and all 3,265 rows in congressional trading. In box office
+  only 356 rows are concerned, and 343 of them, nearly all under `CSSE`, do not have the right company.
 * **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
 * **Lobbying clients that share a client number.** 48,347 rows, about 3%, name the wrong organisation. The cause is fixed; the served rows change at the next export.
 * **Several rows for one SEID in prices.** `market/prices` and `market/closeadj` have one row per share, not per company: Alphabet's `GOOG` and `GOOGL` carry one SEID, and so do

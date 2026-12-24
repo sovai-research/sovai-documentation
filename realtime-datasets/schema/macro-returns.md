@@ -40,7 +40,7 @@ End of the month the return covers.
 
 ## Source
 
-US economic series from the public FRED-MD (monthly) and FRED-QD (quarterly) databases. Asset returns are built from Treasury yields, the trade-weighted dollar index and the NASDAQ Composite from FRED, a listed real-estate fund and a commodity index from Yahoo Finance, and two long historical series for commodities and real estate. SovAI fills gaps, forecasts the series and fits the allocation models.
+US economic series from the public FRED-MD (monthly) and FRED-QD (quarterly) databases. Asset returns are built from Treasury yields, the trade-weighted dollar index and the NASDAQ Composite from FRED, a listed real-estate fund and a commodity index, and two long historical series for commodities and real estate. SovAI fills gaps, forecasts the series and fits the allocation models.
 
 ## Coverage
 
