@@ -15,7 +15,7 @@ The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-p
 * **`culpability_score` knows only the past.** Each year is scored by a model that saw only complaints settled before that year. Before, one model was fitted on all years, so a complaint of 2013 was scored with what happened up to 2026. 2011 and 2012 are now blank. Each year has its own model, so the level steps on 1 January.
 * **Of a company's public statements, only an admitted mistake counts against it.** Before, every statement did, even "Company believes it acted appropriately". Money paid, a late answer and a close without a word still count.
 * **`complaint_score` is blank where there is no text.** Before, it was 0, which read as "not severe".
-* **`total_risk_rating` is the average of `culpability_score` and `grievance_score`.** Before, `complaint_score` was in it too, with the 0 for a missing text.
+* **`total_risk_rating` is the average of `culpability_score` and `grievance_score`.** Before, `complaint_score` was in it too, with the 0 for a missing text, which pulled most rows towards zero. The average on rows of listed companies is now 0.18, before 0.11. Do not compare ratings from before and after.
 * **`consumer_consent_provided` and `consumer_disputed` are back** for complaints received up to 9 December 2025. Before, both were empty in every row, because the CFPB took them out of its file.
 * **`similarity` in `complaints/private` is blank where no company was matched** (22% of the rows). Before, it showed the number of a candidate that had been turned down.
 

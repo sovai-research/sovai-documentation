@@ -39,22 +39,22 @@ This data enables analysis of consumer sentiment, regulatory compliance, and pot
 * **`culpability_score`:** the chance that a complaint ends badly for the company: it pays money, answers late, closes without a word, or says in public that it made a mistake. Each year is scored by a model that saw only complaints settled before that year, so nothing in a row comes from later. It is blank for 2011 and 2012, because there was no earlier year to learn from. The number is on a stretched scale (the chance to the power 0.2), so use it to rank complaints and not as a percentage.
 * **`grievance_score`:** how severe the product and the issue named in the row sound. All complaints about the same product and issue have the same value.
 * **`complaint_score`:** how severe the consumer's own text sounds. It is blank where there is no text, which is 90% of the rows for listed companies. The CFPB no longer publishes the texts, so new complaints have none.
-* **`total_risk_rating`:** the average of `culpability_score` and `grievance_score`.
+* **`total_risk_rating`:** the average of `culpability_score` and `grievance_score`. Do not compare it with ratings from before the export of (date to be filled in on the day of publication): those counted a missing text as 0.
 
-`complaint_score` comes from a language model that compares the text with 30 example sentences written by us, 15 severe and 15 less severe. `grievance_score` does the same with the product and the issue. Neither learns from how complaints ended.
+`complaint_score` comes from a language model that compares the first 400 characters of the text with 30 example sentences written by us, 15 severe and 15 less severe. `grievance_score` does the same with the product and the issue. Neither learns from how complaints ended.
 
 **`culpability_score` says nothing about relief without money.** It is made for money paid, late answers, closes without a word and admitted faults. There it tells bad endings from the others better every time we looked: 0.68 in 2013, 0.78 in 2015, 0.91 in 2020 and 0.94 in 2022, where 0.5 is guessing and 1 is perfect. For relief of any kind it was no better than guessing in 2018 (0.50) and pointed the wrong way in 2022 (0.25).
 
 **Compare companies on one date, not one company over the years.** Each year has its own model, so the level of `culpability_score` and `total_risk_rating` steps on 1 January. The same kind of complaint scored 0.74 in December 2013 and 0.52 in January 2014.
 
-**Does a severe text mean money back?** No, it is the other way round. We looked at 1,091,788 complaints with a text from 2015 to 2022:
+**Does a severe text mean money back?** No, it is the other way round:
 
-| Year | Money back, fifth with the highest `complaint_score` | Money back, fifth with the lowest |
+| Year | Paid money, most severe fifth of the texts | Paid money, least severe fifth |
 |---|--:|--:|
-| 2015 | 2.7% | 16.0% |
-| 2022 | 1.0% | 7.4% |
+| 2015 | 2.8% | 15.1% |
+| 2022 | 0.9% | 7.0% |
 
-Most of that comes from what the complaint is about. Among complaints about the same product in the same year, the score says almost nothing about money back (rank correlation between -0.05 and -0.01). Read it as a measure of how a text sounds, not as a forecast.
+Most of that comes from what the complaint is about: inside one product almost no link is left. Read it as a measure of how a text sounds, not as a forecast.
 
 ## Data Access
 
