@@ -70,6 +70,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Set a lower limit for price or size before you form portfolios.** Shares without a real market, or under a tenth of a cent, are in the table and have rough returns. Some are quoted at 0.001 in one week and 0.98 in the next.
 * **`momentum` is not a third factor.** It is the place of the mean of `momentum_long_term` and `momentum_medium_term`: its correlation is 0.92 with each, and 0.69 between the two.
 * **`illiquidity` also measures volatility and size.** A price that swings 8% every other week scored 29 places higher in a test with no change in trading. Its correlation with `small_size` is 0.80.
+* **A low `illiquidity` before October 2014 can hint at a spin-off that came later.** In those years the price vendor raised the earlier volume of some companies when they later spun off a business or paid a special dividend. It is not taken out here. For 133 proven events the score is 4 to 5 places too low on average before the event, and 28 at most (measured on 2001 to 2005 and 2008 to 2012, about 1% of the rows).
 * **Young companies have gaps.** `low_growth`, `accrual_growth` and `low_depreciation_growth` look back three years, so they are blank on 37% to 39% of rows (28% to 31% of the rows with a balance sheet).
 
 ## Columns
