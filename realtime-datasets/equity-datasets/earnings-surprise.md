@@ -18,7 +18,7 @@ icon: users-between-lines
 {% hint style="warning" %}
 **Know this about the numbers:**
 
-* **A row shows the last report our source holds, not always the last public one.** In 1.8% of the weeks (41,223 rows of 2,216 companies) the filing of a later quarter was already public.
+* **A row shows the last report our source holds, not always the last public one.** In 1.8% of the weeks (41,230 rows of 2,216 companies) the filing of a later quarter was already public.
 * **A week without a row does not mean that the company had not reported.** It means that our source has no report from the 182 days before whose day a filing proves.
 * **Results are the feed's adjusted figures, not the filed ones,** and can differ much: 13.9% by a factor of two or more, 9.6% even in sign.
 * **A blank is no signal.** 78% of the rows with a blank result belong to companies that split their shares later, against 16% of all rows. Blanks are also more common at companies that ended: 3.7%
@@ -31,7 +31,7 @@ icon: users-between-lines
 {% endhint %}
 
 {% hint style="info" %}
-2,269,500 rows of 6,473 tickers, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
+2,269,781 rows of 6,474 tickers, Fridays from 9 January 2015 to 5 June 2026. The table is not part of the [Dataset Catalog](../dataset-catalog.md).
 {% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Earnings Surprise Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Earnings%20Surprise.ipynb)
@@ -43,7 +43,7 @@ One row per company and week, dated on the Friday: the last earnings report that
 * **When a report enters.** The feed gives no hour, so a report enters on the next trading day. A row holds a report only if it was public before that week's last trading day, so `date_pub`, the day of that filing, is always before `date`.
 * **How long it stays.** A report counts for at most 182 days.
 * **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,505 reports of 1,183 companies have no such filing and are left out.
-* **Foreign companies are largely missing** if they report on Form 6-K, which does not count here: 3,210 of the reports left out, of 425 companies. Argenx (`ARGX`) is one.
+* **Foreign companies are largely missing.** Most of them report on Form 6-K, which does not count here: 4,139 of the reports left out are of 425 foreign companies. Argenx (`ARGX`) and Centogene (`CNTG`) are not in the table at all. Nor is the US company Forbes Energy (`FLSS`).
 
 ## Data Access
 
@@ -53,7 +53,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 ```
 
 * **Ask by ticker, not by SEID.** With package 0.2.88 a call with a SEID returns nothing; the ticker works, and its rows show the `seid`.
-* **Some tickers are left out of a list without a word.** Package 0.2.88 does not know 362 of the 4,283 companies of the newest week, mostly young or renamed ones such as `VMRK`. To get every company, give no tickers but a `start_date`, and filter the table yourself.
+* **Some tickers are left out of a list without a word.** Package 0.2.88 does not know 364 of the 4,285 companies of the newest week, mostly young or renamed ones such as `VMRK`. To get every company, give no tickers but a `start_date`, and filter the table yourself.
 * **Without tickers and without dates** you get the newest week only, 5 June 2026.
 
 ## Data Dictionary
@@ -87,6 +87,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 * **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
 * **Blanks.** Numbers are in dollars per share of that Friday. Where we cannot tell the share or the company, the number is blank: 1.7% of the results, 2.2% of the estimates and 2.3% of the surprises. The same holds where the source lost a minus sign.
 * **Later filings are used for one thing,** to tell in which share a number is counted. Builds that ended on six earlier days, from September 2016 to November 2024, give another result in 0.2% to 0.6% of the rows, and in 1.5% for the earliest day. It is always a blank or a split factor, except `VAL` in October 2015.
+* **Three companies with blanks by mistake.** The source has a result, the table does not: `MIC2` (November 2021 to April 2022), `UTSI` (June to November 2015) and `MAIR` (from May 2026), 52 rows.
 * **Repeated reports.** Where a report only repeats the numbers of the one before and the filing says otherwise, it is blank (63 reports).
 * **Late, never early.** 1.8% of the reports carry a day more than a week after the first filing with results.
 * **Foreign companies.** About ten are counted per ordinary share, not per traded certificate, among them `API`, `LEGN`, `GPCR` and `RDHL`.

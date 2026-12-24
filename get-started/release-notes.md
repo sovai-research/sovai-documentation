@@ -17,11 +17,11 @@ description: What changed in the data and in the sovai package.
 * **`surprise_probability` is blank in every row.** The score was taught on those early rows, and on companies that survived.
 * **`date_pub` is the first day on which a filing shows that results were out.** It differs from the feed's own report day for 11.1% of the reports, by 1 day in the median and by at most 48 days for 95% of them.
 * **Later splits are out of the numbers.** Results above 1,000 dollars a share fell from 8,914 rows to 43, all of them losses.
-* **417,146 rows are new.** 306,769 of them lie before 30 December 2016, where the old table began. The new one begins on 9 January 2015. 654 tickers are new.
+* **417,427 rows are new.** 306,769 of them lie before 30 December 2016, where the old table began. The new one begins on 9 January 2015. 655 tickers are new.
 * **289,104 rows up to 5 June 2026 are gone.** 99% of them showed a report that was not out yet. A row now needs a report from the 182 days before that a filing shows was out, and these weeks have none.
-* **128 tickers are gone.** At least 81 of them are companies that now stand under the ticker they have today: `EQR` under `VMRK`, `PLCE` under `PLCEQ`, `ANSS` under `ANSS1`. Others are gone for good, because no filing that we count shows their reports, or the source's later copy lacks them: Argenx (`ARGX`, 17 results), Kubient (`KBNT`, 11) and Cyanotech (`CYAN`, 6) among them.
+* **128 tickers are gone.** 90 of them are companies that now stand under the ticker they have today, with 23,941 of their 30,368 old rows: `EQR` under `VMRK`, `PLCE` under `PLCEQ`, `ANSS` under `ANSS1`, `GAMB` under `GRSD`. The other 38 are gone for good, because no filing that we count shows their reports, or the source's later copy lacks them: Argenx (`ARGX`, 17 results), Kubient (`KBNT`, 11) and Cyanotech (`CYAN`, 6) among them.
 * **The time before a bankruptcy or merger is gone for a few companies,** such as Denbury, Parker Drilling, Penn Virginia, Midstates and Core Scientific.
-* **In all** there are 2,269,500 rows of 6,473 tickers. Before, there were 2,167,198 rows of 5,947 tickers.
+* **In all** there are 2,269,781 rows of 6,474 tickers. Before, there were 2,167,198 rows of 5,947 tickers.
 * **About half of the companies that later failed or were bought are missing.** Before, it was 63% of those that failed and 52% of those bought. Do not test a strategy on this set.
 
 ### **Congressional trading: trades that were dropped as repeats are back**
