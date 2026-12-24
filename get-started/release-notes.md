@@ -168,7 +168,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 
 **Release Date: October 5, 2026**
 
-* **Storage**: all data is read from Cloudflare R2.
+* **Storage**: all data is read from our new cloud storage.
 * **Discovery**: `sov.datasets()` lists what is served, `sov.schema()` lists the columns.
 * **SEID**: government tables can be read by company ID with `by="seid"`. See [SEID](seid.md).
 * **Login**: the token is sent in a header, not in the address, and a busy server no longer gives an empty table.
