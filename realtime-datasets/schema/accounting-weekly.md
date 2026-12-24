@@ -18,7 +18,7 @@ One row per company and week: 81 balance sheet, income statement and cash flow i
 | **Tickers** | 17,936 |
 | **Companies and organisations (SEIDs)** | 17,711 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed weekly. The numbers change when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
