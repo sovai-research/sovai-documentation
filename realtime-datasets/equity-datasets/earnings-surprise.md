@@ -1,6 +1,6 @@
 ---
 description: >-
-  History to June 2026: the last earnings report that was public in each week,
+  History to June 2026: the last earnings report our source holds for each week,
   with the result, the estimate and the difference, in dollars per share.
 icon: users-between-lines
 ---
@@ -18,6 +18,8 @@ icon: users-between-lines
 {% hint style="warning" %}
 **Know this about the numbers:**
 
+* **A row shows the last report our source holds, not always the last public one.** In 1.8% of the weeks (41,223 rows of 2,216 companies) the filing of a later quarter was already public.
+* **A week without a row does not mean that the company had not reported.** It means that our source has no report from the 182 days before whose day a filing proves.
 * **Results are the feed's adjusted figures, not the filed ones,** and can differ much: 13.9% by a factor of two or more, 9.6% even in sign.
 * **A blank is no signal.** 78% of the rows with a blank result belong to companies that split their shares later, against 16% of all rows. Blanks are also more common at companies that ended: 3.7%
   of their rows, against 1.1% at the others. Whoever sorts on blanks looks into the future.
@@ -36,11 +38,12 @@ icon: users-between-lines
 
 ## Description
 
-One row per company and week, dated on the Friday: the last earnings report that was public by then, with the result, the estimate and the difference between them.
+One row per company and week, dated on the Friday: the last earnings report that our source holds and that a filing shows was out by then, with the result, the estimate and the difference between them.
 
-* **When a report enters.** The feed gives no hour, so a report enters on the next trading day. A row holds the last report that was public before that week's last trading day, so `date_pub`, the day of that filing, is always before `date`.
+* **When a report enters.** The feed gives no hour, so a report enters on the next trading day. A row holds a report only if it was public before that week's last trading day, so `date_pub`, the day of that filing, is always before `date`.
 * **How long it stays.** A report counts for at most 182 days.
 * **Which reports count.** Those for which a filing at the SEC shows within 100 days after the quarter that results were out: Form 8-K item 2.02, Form 10-Q or Form 10-K. 5,505 reports of 1,183 companies have no such filing and are left out.
+* **Foreign companies are largely missing** if they report on Form 6-K, which does not count here: 3,210 of the reports left out, of 425 companies. Argenx (`ARGX`) is one.
 
 ## Data Access
 
@@ -61,7 +64,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 | `date` | datetime | Friday that ends the week. |
 | `surprise_probability` | float64 | Blank in every row. The score is no longer calculated, because a model taught on this feed learns from the companies that survived. |
 | `eps_surprise` | float64 | Result less estimate, in dollars per share of that Friday. |
-| `actual_earning_result` | float64 | Earnings per share in the last public report, in dollars per share of that Friday. |
+| `actual_earning_result` | float64 | Earnings per share in that report, in dollars per share of that Friday. |
 | `estimated_earning` | float64 | The vendor's estimate for that report, in dollars per share of that Friday. See below. |
 | `date_pub` | text | First day on which a filing shows that results were out. Always before `date`. |
 | `seid` | text | Permanent ID of the security on that Friday. See [Company IDs](../../get-started/seid.md). |
