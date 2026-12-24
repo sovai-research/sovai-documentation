@@ -8,23 +8,23 @@ icon: table-columns
 
 # Asset class return scores, history and forecast
 
-One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns.
+One row per month and one column per asset class: a model score for how strong the asset's return is, compared with its own last 36 months. It is the average of ten machine-learning models, trained on earlier months only and fed with the economic indicators and their forecasts. Despite the name, the values are scores, not returns.
 
-{% hint style="warning" %}
-**In-sample history plus forecasts, not a track record.** The models were fitted on the same months they describe. Rows dated after the newest month in `macro/features` are forecasts, and no column marks them.
+{% hint style="danger" %}
+**No forecasting skill in any of the five asset classes.** Tested on the 491 months from December 1985 to October 2026, the scores do not predict next month's returns. The weights earned what equal weights earned: 6.38% a year against 6.38%, before costs, over the 486 months to October 2026. The last 96 rows lie in the future and no column marks them. They are made new at every run and can change a lot from one run to the next. Do not use them as a forecast, and do not compare them across runs.
 {% endhint %}
 
 | | |
 |---|---|
 | **Call** | `sov.data("allocation/returns")` |
-| **History** | 1959-06-30 to 2034-11-30 |
-| **Rows** | 906 |
+| **History** | 1985-12-31 to 2034-11-30 |
+| **Rows** | 588 |
 | **SEID** | This table has no `seid` column |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows. Designed to refresh once a month, on the 20th. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -38,9 +38,9 @@ df[["equities", "bonds", "commodities"]].tail(12)
 
 Month end. The table holds past months and forecast months: rows run 96 months beyond the last observed month. The last observed month is the newest `date` in `macro/features`; every later row is a forecast.
 
-**When a row is known.** Only the forecast rows, and only from the day of the run that made them. Past rows were not available at their date: they are the fit of the current model to history.
+**When a row is known.** At the end of the month, so a row can be used for the month after. Forecast rows: only from the day of the run that made them.
 
-**Can history change?** Yes. The models are fitted again on the full history at every run, and every row is replaced, past and forecast.
+**Can history change?** Past months stay as they are, also when FRED revises the figures behind them (a weight can differ in the 16th digit). Each run adds the new month and makes the 96 forecast rows anew; those can change a lot from one run to the next.
 
 ## Source
 
@@ -56,13 +56,15 @@ None. These are figures for the whole economy or for asset classes, so there is 
 
 ## Before you use it
 
-* Past rows are in-sample. The models that produce them were trained on the same months, so a backtest on them shows a good fit, not skill.
-* Rows with a date in the future are forecasts. No column marks them.
-* The inputs are ranked over the whole sample, forecast months included, so past rows depend on the future in a second way.
-* The economic inputs are revised figures with filled gaps. See `macro/features`.
-* The target for a row is the return in the month that ends on its `date`, so a past row does not predict the month that follows it.
+* Each score is the average of ten machine-learning models, trained on the returns of earlier months only, with the economic figures that were out by the end of the month.
+* The models are trained to explain the return of the month that ends on a row's `date`, from figures that came out during that month. A row is ready only when that month is over. For the month after, the scores show no forecasting skill.
+* Two things are not undone. The economic figures are FRED's latest revised numbers, not the first releases. And the model's settings were chosen by people who had seen the later years.
+* The scores start in December 1985, because the models need ten years of returns to train on.
+* **What the test shows,** over 491 months from December 1985 to October 2026, as the rank correlation of a score with the next month's return and its 95% range (from blocks of 12 months): bonds 0.02 (-0.06 to 0.10), equities 0.02 (-0.05 to 0.10), dollar 0.02 (-0.08 to 0.11), commodities 0.03 (-0.05 to 0.11), real estate 0.19 (0.09 to 0.30).
+* **The real-estate number is not skill.** The series contains house prices, which move slowly and come out late, so it predicts itself. With that taken out, 0.04 (-0.03 to 0.14) is left over the same 491 months. Against the listed real-estate fund alone it is 0.00 (-0.10 to 0.12), over 366 months from May 1996 to October 2026.
+* Rows dated after the newest month in `macro/features` are forecasts, 96 of them. No column marks them.
 * Forecasts of the economic series are the median of four families of forecasting models. One of them covers only the first six months.
-* Scores exist for months before all five asset returns do. Those rows are the model run backwards, with no return to check it against.
+* `real_estate` is the listed fund alone from February 2023, and `commodities` the index alone from September 2023.
 
 ## Columns
 
