@@ -1,5 +1,9 @@
 # Pfa Feature Selector
 
+{% hint style="danger" %}
+**Gives wrong results in version 0.2.88.** Only the method `shapley` can be used. See [Select Features](../../feature-processing/select-features.md).
+{% endhint %}
+
 API reference for sovai.extensions.pfa\_feature\_selector
 
 **Module:** `sovai.extensions.pfa_feature_selector`

@@ -7,6 +7,10 @@ description: >-
 
 # Time Segmentation
 
+{% hint style="danger" %}
+**Do not use these tools in a backtest in version 0.2.88.** `change_point()`, `regime_change()` and `pca_regime_change()` read the whole history, later dates included, so a past regime can change when new dates come in. They leave the newest date out, and `change_point()` compares its first rows with a value near the end of the series. Version 0.3.0 repairs this and is not released yet.
+{% endhint %}
+
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Time Segmentation Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/computational/Segmentation%20Notebook.ipynb)
 
 ### Overview

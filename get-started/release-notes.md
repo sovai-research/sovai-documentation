@@ -155,6 +155,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 * **Patents**: the full-text `description` column is left out unless you ask for it with `columns=`.
 * **Speed**: DTW distance is exact and about five times faster. Clustering of large companies finishes in under a minute.
 * **Install**: `sovai[full]` now brings everything the SEC and feature-extraction tools need.
+* **Known errors**: several analysis methods give wrong results in this version, for example feature importance, signal evaluation and weight optimization. [See the list](../api-reference/extensions/pandas-extensions.md).
 
 ### **Sovai 0.2.87**
 
