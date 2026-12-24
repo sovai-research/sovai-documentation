@@ -59,6 +59,7 @@ Matched by name, because the files carry no company ID. The employer name is cle
 ## Before you use it
 
 * An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.
+* **October 2025 is almost empty.** From 2 to 30 October 2025 only 17 applications were received, and the whole month has 1,209, against about 35,000 in August or September. The US government was closed then, which is probably why.
 * `case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.
 * Missing numbers are stored as 0 and missing text as an empty string. A 0 in a wage, in `prevailing_wage`, in `naics_code` or in a worker count can mean not reported. Drop zeros before you average.
 * `predicted_pay` is not a prediction. It is the middle of the offered pay range.
