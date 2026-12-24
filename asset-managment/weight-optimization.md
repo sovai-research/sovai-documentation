@@ -64,16 +64,12 @@ Shows the distribution of Sharpe ratios across different strategies, helping to 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-2">portfolio</a>.sharpe_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_1 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Cumulative Returns Plot**
 
 Displays the cumulative returns of all portfolio strategies over time, allowing for easy comparison of overall performance.
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-3">portfolio</a>.return_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/weight_optimization_2 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Overall Composition Plot**
 
@@ -82,8 +78,6 @@ Illustrates the asset allocation of all strategies, allowing for a comparison of
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-4">portfolio</a>.composition_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_3 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Best Performing Model**
 
 Identifies the strategy that performed best according to the Sharpe ratio.
@@ -91,18 +85,12 @@ Identifies the strategy that performed best according to the Sharpe ratio.
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-5">portfolio</a>.best_model
 </code></pre>
 
-```
-'NCO'
-```
-
 ### **Performance Summary**
 
 Provides a comprehensive summary of key performance metrics for all strategies, including returns, volatility, Sharpe ratio, and more.
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-6">portfolio</a>.performance_report
 </code></pre>
-
-<figure><img src="../.gitbook/assets/weight_optimization_4 (2).png" alt=""><figcaption></figcaption></figure>
 
 ## Model-Specific Analysis
 
@@ -113,8 +101,6 @@ The examples use the model `NCO`. The others are `HRP`, `HERC` and `EQUAL`.
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-7">portfolio</a>["NCO"].backtest_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_5 (2).png" alt=""><figcaption></figcaption></figure>
-
 Displays the cumulative returns of the specific model over the backtesting period.
 
 ### **Backtest Report**
@@ -124,16 +110,12 @@ Detailed performance statistics from the backtesting period for the specific mod
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-8">portfolio</a>["NCO"].backtest_report
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_6 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Rolling Sharpe Ratio**
 
 Visualizes how the Sharpe ratio of the model changes over time, indicating consistency of performance.
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-9">portfolio</a>["NCO"].sharpe_rolling_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/weight_optimization_7 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Model Composition**
 
@@ -142,16 +124,12 @@ Illustrates the asset allocation for the specific model.
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-10">portfolio</a>["NCO"].composition_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_8 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Drawdown Contribution**
 
 Shows which assets contribute most to the portfolio's drawdowns, helping identify risk sources.
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-11">portfolio</a>["NCO"].drawdown_contribution_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/weight_optimization_9 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Sharpe Ratio Contribution**
 
@@ -160,16 +138,12 @@ Indicates which assets contribute most to the portfolio's Sharpe ratio, highligh
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-12">portfolio</a>["NCO"].sharpe_contribution_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_10 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Correlation Heatmap**
 
 Displays the correlation structure of assets used in the model (not available for EQUAL).
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-13">portfolio</a>["NCO"].heatmap_plot
 </code></pre>
-
-<figure><img src="../.gitbook/assets/weight_optimization_11 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Clustering Dendrogram**
 
@@ -178,16 +152,12 @@ Visualizes the hierarchical clustering of assets used in the model (not availabl
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-14">portfolio</a>["NCO"].cluster_plot
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_12 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Current Recommended Allocation**
 
 Provides the model's most recent recommended asset allocation.
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-15">portfolio</a>["NCO"].recommended_allocation
 </code></pre>
-
-<figure><img src="../.gitbook/assets/weight_optimization_13 (2).png" alt=""><figcaption></figcaption></figure>
 
 ### **Sharpe Ratio Distribution**
 
@@ -196,16 +166,12 @@ Shows the distribution of Sharpe ratio helping to understand the consistency of 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-16">portfolio</a>["NCO"].recommended_allocation
 </code></pre>
 
-<figure><img src="../.gitbook/assets/weight_optimization_14 (2).png" alt=""><figcaption></figcaption></figure>
-
 ### **Daily Weights**
 
 Shows how the model's asset allocation changes day-by-day over the backtesting period.
 
 <pre class="language-python"><code class="lang-python"><a data-footnote-ref href="#user-content-fn-17">portfolio</a>["NCO"].daily_weights
 </code></pre>
-
-<figure><img src="../.gitbook/assets/weight_optimization_15 (2).png" alt=""><figcaption></figcaption></figure>
 
 [^1]: class module
 

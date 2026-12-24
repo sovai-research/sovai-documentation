@@ -147,6 +147,8 @@ df_sentiment_score = sov.data("news/sentiment_score")
 
 <figure><img src="../../.gitbook/assets/news_sentiment_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 **df\_polarity\_score** = `sov.data("news/polarity_score")` Sentiment **weighted by trust in the source**: the same score as above with less weight on weak sources. It does not measure how strong an opinion is.
 
 ```python
@@ -172,16 +174,12 @@ import sovai as sov
 sov.plot("news", chart_type="strategy", ticker='NVDA')
 ```
 
-<figure><img src="../../.gitbook/assets/news_sentiment_2 (2).png" alt=""><figcaption></figcaption></figure>
-
 #### Econometrics
 
 ```python
 import sovai as sov
 sov.report("news", report_type="econometric")
 ```
-
-<figure><img src="../../.gitbook/assets/news_sentiment_3 (2).png" alt=""><figcaption></figcaption></figure>
 
 #### Analysis
 

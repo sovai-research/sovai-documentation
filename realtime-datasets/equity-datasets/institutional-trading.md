@@ -48,6 +48,8 @@ df_institute = sov.data("institutional/trading")
 
 <figure><img src="../../.gitbook/assets/institutional_trading_1 (2).png" alt=""><figcaption></figcaption></figure>
 
+Pictures are from 2024 and show the layout, not today's values.
+
 #### All Data
 
 This data is around 1GB if you download the entire dataset.
