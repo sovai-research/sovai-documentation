@@ -18,7 +18,7 @@ One row per company and week: how much of the company is sold short, and how man
 | **Tickers** | 16,833 |
 | **Companies and organisations (SEIDs)** | 14,957 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 

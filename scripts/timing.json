@@ -179,7 +179,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 5
+    "max": 6
    },
    "exports": [
     {
@@ -193,6 +193,10 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-23"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-24"
     }
    ],
    "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.",
@@ -369,7 +373,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024.",
+   "pointInTime": "Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from 20 September 2024.",
    "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "patents": {
@@ -513,7 +517,7 @@
      "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts.",
+   "pointInTime": "Partly. Each past month comes from models trained on earlier months only, with small exceptions listed on the page, and on today's revised economic figures. The last 96 months are forecasts.",
    "pointInTimeBasis": "each month was made again from earlier months"
   },
   "core-economic-data": {
