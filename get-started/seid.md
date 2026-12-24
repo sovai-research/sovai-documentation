@@ -119,10 +119,11 @@ Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM
 | The `ticker` on an old row is | Tables |
 |---|---|
 | the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views`, `movies/boxoffice` |
-| the one of the day: ask for `FB` before the change and `META` after it | the company news tables (`news/daily` and its single columns), `liquidity/price_improvement`, `liquidity/market_opportunity` |
+| the one of the day: ask for `SQ` before the change and `XYZ` after it | `liquidity/price_improvement`, `liquidity/market_opportunity` |
+| an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns) |
 | the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
 
-* **Join the two kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
+* **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
 * **The present ticker was not known at the time.** It is a label. Do not use it as a fact about the past.
 * **A ticker can end in a digit.** When another company has used the symbol since, the earlier one gets a number: `TWX1` is Time Warner until its merger with AOL in January 2001.
 * **In a few tables a company stands under both for some years,** for example Block in company news and Paramount in `breakout`. Keep one row per `seid` and date.
