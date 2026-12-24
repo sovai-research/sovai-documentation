@@ -10,6 +10,10 @@ icon: table-columns
 
 One row per complaint about a listed company or one of its subsidiaries: what it was about, how the company responded, and four risk scores. A company can have many rows on the same day.
 
+{% hint style="warning" %}
+**The scores jump on 24 April 2017 and on 25 August 2023, and some large banks stand in the table of unlisted companies.** On these two days the CFPB changed its list of products and issues. The average `culpability_score` of TransUnion falls from 0.97 to 0.46 at the first and from 0.42 to 0.07 at the second (28 days before and after). `grievance_score` and `total_risk_rating` move too. The jumps come from the new list, not from the companies. Compare companies on the same day, not one company across these days. Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("complaints/public")` |
@@ -63,15 +67,15 @@ Attached by matching the company name in the complaint to SovAI's entity list. O
 * **`culpability_score` says nothing about relief without money.** It is made for money paid, late answers, closes without a word and admitted faults. There it tells bad endings from the others better every time we looked: 0.68 in 2013, 0.78 in 2015, 0.91 in 2020 and 0.94 in 2022, where 0.5 is guessing and 1 is perfect. For relief of any kind it was no better than guessing in 2018 (0.50) and pointed the wrong way in 2022 (0.25).
 * **Compare companies on one date, not one company over the years.** Each year has its own model, so the level of `culpability_score` and `total_risk_rating` steps on 1 January. The same kind of complaint scored 0.74 in December 2013 and 0.52 in January 2014.
 * **2011 and 2012 have no `culpability_score` and no `total_risk_rating`,** because there was no earlier year to learn from.
-* The CFPB stopped publishing the consumers' own texts between late August and mid October 2026, for the whole database. Older texts are carried over from an earlier copy that ends on 2026-04-10. Newer complaints have none.
+* The CFPB stopped publishing the consumers' own texts between late August and mid October 2026, for the whole database. Older texts are carried over from an earlier copy. The newest complaint with a text is from 19 March 2026, and texts are already few from January 2026 on.
 * `complaint_score` is blank where the complaint has no text: on 90% of the rows of `complaints/public` and 75% of those of `complaints/private`. New complaints have none.
-* All complaints with the same product and issue have the same `grievance_score`.
+* **`grievance_score` moves on 24 April 2017 and 25 August 2023.** It rates the wording of the CFPB's issue names, so all complaints with the same product and issue have the same score. The CFPB renamed them on these two days, so `grievance_score`, and with it `total_risk_rating`, can move without any change at the company. The average `grievance_score` of TransUnion goes from 0.265 to 0.132 on the second day, its `total_risk_rating` from 0.256 to 0.198. Compare within a period, or compare companies on the same day.
 * **Do not compare `total_risk_rating` from before and after the export of (date to be filled in on the day of publication).** It is the average of `culpability_score` and `grievance_score`. Until that export it was the average of three scores, and a complaint without a text counted with a text score of 0. That pulled most rows towards zero. Since then the average on rows of listed companies is 0.18, before it was 0.11.
 * **`complaint_score` measures how a text sounds. It is not a forecast.** A high score does not mean that the consumer was more likely to get money back. It is the other way round. In 2015, 2.8% of the most severe fifth of texts were paid money, against 15.1% of the least severe fifth. In 2022 it was 0.9% against 7.0%. Inside one product almost no link is left.
 * `complaint_score` comes from a language model that compares the first 400 characters of the text with 30 example sentences written by us, 15 severe and 15 less severe. Texts with the same first 400 characters always get the same score. `grievance_score` does the same with the product and the issue named in the row. They learn nothing from complaints or from how complaints ended, so they do not look ahead.
 * The CFPB took `consumer_consent_provided` and `consumer_disputed` out of its file in 2026. We keep what it published until 9 December 2025, so complaints received after that day have neither. They are filled on 51% and 3% of the rows of `complaints/public`. Consumers were asked whether they dispute an answer only until April 2017.
 * **Rows can be equal in every column. Do not remove repeats when you count complaints:** each is a complaint with its own number at the CFPB. In `complaints/public` 2,351,002 of 18,282,017 rows are equal to an earlier row (12.9%), in `complaints/private` 28,632 of 1,718,357 (1.7%). None of them has a text.
-* Complaint counts follow company size and changes in how the CFPB collects complaints. Compare a company's count with its own past, or scale it by the company's size.
+* Complaint counts follow company size and changes in how the CFPB collects complaints. Scale them by the company's size.
 
 ## Columns
 
