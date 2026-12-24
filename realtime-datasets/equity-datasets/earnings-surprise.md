@@ -62,6 +62,7 @@ df_earn_surp = sov.data("earnings/surprise", tickers=["AAPL", "MSFT"])
 ## Before you use it
 
 * **Results worked out from the statements** often lie below the adjusted estimate. At companies without a later split you can tell them by more than two digits after the point.
+* **Extreme surprises.** In 0.5% of the reports the surprise is larger than the share price. These are mostly small companies. Some are real crashes, others may have an estimate that stands in an older share after a reverse split. Cap extreme values before you use them.
 * **The first weeks are thin.** The feed begins in January 2015, so a company enters with its first report. There are 27 companies on 9 January 2015 and about 3,200 from the summer on.
 * **Rounded before a split.** A result from before a later share split is turned back from a figure that was rounded to the cent after the split, so it can be a little off: NVIDIA in May 2024 stands at 6.10, the release said $6.12.
 * **The estimate is the vendor's figure in the first copy we kept,** not the estimate of that day.
