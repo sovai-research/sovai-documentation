@@ -12,7 +12,7 @@ SovAI serves US company, government and economy data as tables you read from Pyt
 object storage. This page is the short version: what there is, how far back it goes, how much of it
 there is, how fresh it is, and how it joins together. Each name links to its full page.
 
-Counted in the served files on 2026-12-23.
+Counted in the served files between 2026-12-23 and 2026-12-24.
 
 | Dataset | History starts | Data through | Rows | Tickers | SEIDs | Rows with a SEID | Refresh design |
 |---|---|---|--:|--:|--:|--:|---|
@@ -42,7 +42,7 @@ Counted in the served files on 2026-12-23.
 | [Box office](../realtime-datasets/schema/movies-boxoffice.md) (`movies/boxoffice`) | 1997-07-01 | 2026-03-03 | 238,362 | 40 | 293 | 99.3% | stopped, the source has published nothing since 2026-03-03 |
 | [Turing risk index](../realtime-datasets/schema/risks.md) (`risks` and 3 more) | 1960-01-01 (each column is blank until it starts; the total starts in 1965) | 2026-12-23 | 24,464 | - | - | - | daily |
 | [US economic indicators](../realtime-datasets/schema/macro-features.md) (`macro/features` and 1 more) | 1959-02-28 | 2026-11-30 | 814 | - | - | - | monthly |
-| [Asset allocation](../realtime-datasets/schema/allocation-all.md) (`allocation/all` and 1 more) | 1959-11-30 | 2034-11-30 (the last 96 months are forecasts) | 901 | - | - | - | monthly |
+| [Asset allocation](../realtime-datasets/schema/allocation-all.md) (`allocation/all` and 1 more) | 1986-05-31 | 2034-11-30 (the last 96 months are forecasts) | 583 | - | - | - | monthly |
 | [Government website traffic](../realtime-datasets/schema/government-traffic-domains.md) (`government/traffic/domains` and 1 more) | 2017-04-25 | 2026-12-20 | 3,518 | - | - | - | daily |
 
 ## Publication lag and point-in-time
@@ -71,8 +71,8 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's. |
 | [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Yes, since the full rebuild of December 2026. Short interest enters after its publication, and shares and volume are as traded on the day. The columns of the over-shorted model are empty in this release. |
 | [Wikipedia Views](../realtime-datasets/equity-datasets/wikipedia-views.md) (`wikipedia/views`) | 1 to 2 days (two exports). | Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. |
-| [Asset Rotation](../realtime-datasets/economic-datasets/asset-rotation.md) (`allocation/all`) | 21 to 25 days after the month end (two exports). | No. Past weights come from models trained on the whole history, and the last 96 months are forecasts. |
-| [Core Economic Data](../realtime-datasets/economic-datasets/core-economic-data.md) (`macro/features`) | 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old. | No. The table holds today's revised figures, gaps are filled with later values, and the one-month shift is a rule, not the real release date. |
+| [Asset Rotation](../realtime-datasets/economic-datasets/asset-rotation.md) (`allocation/all`) | 21 to 25 days after the month end (two exports). | Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts. |
+| [Core Economic Data](../realtime-datasets/economic-datasets/core-economic-data.md) (`macro/features`) | 21 to 25 days after the date in the row (two exports). A row holds the figures of the month before its date, so those are 51 to 56 days old. | No. Published cells are FRED's latest revised figures, not the figures as they stood in that month, and the one-month shift is a rule, not the real release date. Gaps are filled from earlier months only. |
 | [Government Traffic](../realtime-datasets/economic-datasets/government-traffic.md) (`government/traffic/agencies`) | 3 days (one export). | Partly. Each value averages only the last 7 days, but sites that stop reporting lose their whole history. |
 | [🏳️ Turing Risk Index](../realtime-datasets/economic-datasets/turing-risk-index.md) (`risks`) | None: the row for a day is served on that day (three exports), with the figures that have entered by then. The next run adds that day's own values. | Partly. The scale and the models of each row use the past alone. A figure enters on the day it came out where an archive has that day, otherwise on its publisher's usual day. Except for five columns the figures are today's revised ones, so a past row is not what a reader saw on that day. |
 | [Box Office Stats](../realtime-datasets/sectorial-datasets/box-office-stats.md) (`movies/boxoffice`) | Not measured. The source stopped on 3 March 2026, before the run history begins. | Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. |
@@ -101,7 +101,8 @@ is and when a row is first known. The short version:
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
   * bankruptcy
   * institutional flow prediction
-  * asset allocation, where the last 96 months are forecasts
+
+  In asset allocation the last 96 months are forecasts.
 
 ## Companies that left the market
 
