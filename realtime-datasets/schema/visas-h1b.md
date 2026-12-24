@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per labor condition application: which employer wants to hire a foreign worker, for which job, where, at what pay, and how the Department of Labor decided. It shows where companies plan to hire skilled staff and what they offer.
 
-{% hint style="danger" %}
-**Do not use `predicted_pay` and `wage_potential_increase` on rows where `wage_rate_of_pay_to` is 0.** There the employer gave no upper end, and both columns count it as zero: `predicted_pay` is half the pay offered and `wage_potential_increase` is minus the whole pay. That is so on 1,456,318 rows, 15% of all: 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. Use `wage_rate_of_pay_from` there. A corrected file is prepared.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("visas/h1b")` |
