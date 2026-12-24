@@ -58,6 +58,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * The words retail, institutional and algorithmic refer to groups of exchanges chosen by SovAI, not to who placed the orders. The groups overlap.
 * Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A symbol with no activity on all four exchanges shows 8, not 0.
 * A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks.
+* `rolling_daily_vol` averages the last four rows, not the last four weeks. In the first rows after a gap it reaches back across the gap, for example into July 2026. `buy_pressure_log` uses it too.
 * `average_daily_vol` covers Cboe's exchanges only. It is much smaller than the stock's total daily volume.
 
 ## Columns
