@@ -73,9 +73,10 @@ amended = df["date_time"].where(df["filing_type"].str.contains("Amendment"))
 last_amendment = amended.groupby([df[k] for k in key]).transform("max")
 df = df[~(df["date_time"] < last_amendment)]
 
-# 2. Where the company filed its own report, leave out its firms' fees.
+# 2. Where the company states an amount in its own report, leave out its firms' fees.
 own = df["transaction_type"] != "lobbying_income"
-has_own = own.groupby([df["ticker"], df["quarter"]]).transform("any")
+stated = own & df["spend"].notna()
+has_own = stated.groupby([df["ticker"], df["quarter"]]).transform("any")
 df = df[own | ~has_own]
 
 # 3. Blanks are unknown amounts below $5,000. Count them, do not call them zero.
@@ -88,6 +89,11 @@ spend.tail()
 `reported` is the sum of the stated amounts, and `at_most` adds $5,000 for every blank. On the listed companies of 2020 and 2021 the three steps turn a plain sum of $3.65 billion into $2.67 billion.
 
 * **It is still an estimate.** Filers round to the nearest $10,000. A subsidiary may file its own report while the parent's firms report for the whole group; step 2 works on `ticker`, so it then leaves out too much.
+* **An own report without an amount does not replace the fees.** In the third quarter of 2022 ZTE's own report said "No Activity" while a firm reported fees of
+  $410,000. Step 2 keeps the fees.
+* **For a backtest, first keep the rows with `date_time` up to that day,** then take the steps. An amendment or an own report can come later than the report it replaces.
+* **Very large amounts can be typing errors.** One filer wrote $999,999,999 and corrected it to $200,000 the next day; step 1 handles that. An error that nobody corrected
+  stays in the table as filed.
 * **Private organisations** all have the ticker `PRIVATE`. Use `seid` in place of `ticker` in steps 2 and 3.
 * **The half-year forms of 2008** have no `quarter`, so the steps leave them out. A blank there means "less than $10,000".
 
