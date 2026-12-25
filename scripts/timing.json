@@ -385,7 +385,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from 20 September 2024.",
+   "pointInTime": "Partly. A row uses only the articles of its day, which are complete the next day, but the table of company names that links them was made in December 2026.",
    "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "patents": {

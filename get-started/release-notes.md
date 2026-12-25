@@ -10,6 +10,18 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Corrected history: company news**
+
+**Live since: 2026-12-25**
+
+Every day of [`news/daily`](../realtime-datasets/schema/news-daily.md) and its 15 single-measure tables was matched again. Column names and types stay the same. The three tables by theme are unchanged.
+
+* **Articles now stand under the company they name.** Before, about 5 of every 100 did. On a labelled sample it is now 93.4%, and 84.6% of the mentions are found.
+* **Far fewer mentions, for good reason.** The table has 12,966,026 rows of 31,219 tickers and 191 million mentions, before 32,781,560 rows of 39,153 tickers and 2,321 million. The rest were false matches.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+* **The break of 19 June 2026 is gone. There is one on 1 January 2019**, where the source of the names changes. From then on `sentiment` is a function of `tone` alone. Before this rebuild that was so only from 19 June 2026.
+* **Every row has a `seid`,** before 87.5%. A company has one history under one ticker: Bank of Montreal (`BMO`) and Deutsche Bank (`DB`), which ended in June 2026, run to 23 December.
+
 ### **Corrected history: institutional holdings (13F)**
 
 **Live since: 2026-12-25**
