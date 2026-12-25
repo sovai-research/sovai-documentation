@@ -149,7 +149,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 100% | 16,840 | from the ticker | not checked |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 100% | 17,681 | from the ticker and date | not checked |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) | 100% | 9,295 | from the ticker and date | not checked |
-| [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 99.5% | 4,033 | from the ticker and date | not checked |
+| [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 100% | 10,054 | from the ticker and date | not checked |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 100% | 14,957 | from the ticker and date | not checked |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
 | [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026 have the SEID that fits their ticker. Most articles behind them are about other companies: see the warning on the page |

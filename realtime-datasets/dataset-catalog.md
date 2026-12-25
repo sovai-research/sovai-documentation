@@ -41,8 +41,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`house/documents`](schema/house-documents.md) | House trade filings | 2014-01-02 to 2026-12-17 | 8,510 | - | - |
 | [`house/hon`](schema/house-hon.md) | House filers | no date | 531 | - | - |
 | [`insider/trading`](schema/insider-trading.md) | Insider trading signals, weekly | 2008-12-26 to 2026-12-18 | 3,781,840 | 9,295 | 100% |
-| [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 187,374 | 4,033 | 99.5% |
-| [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 187,374 | 4,033 | 99.5% |
+| [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
+| [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
 | [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,532,711 | 8,628 | 99.9% |
 | [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,385,867 | 9,487 | 99.7% |
 | [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,439 | 56,918 | 97.8% |

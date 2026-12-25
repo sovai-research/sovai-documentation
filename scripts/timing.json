@@ -284,7 +284,7 @@
      "served": "2026-11-25"
     }
    ],
-   "pointInTime": "No. Holdings carry the quarter-end date and are complete only from day 56 after it, and past flow predictions come from a model trained on the same history.",
+   "pointInTime": "Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.",
    "pointInTimeBasis": "tested on the served files"
   },
   "insider-flow-prediction": {

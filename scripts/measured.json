@@ -15349,12 +15349,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "institutional/trading": {
    "columns": [
@@ -15817,12 +15817,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "liquidity/market_opportunity": {
    "columns": [

@@ -224,8 +224,7 @@ is and when a row is first known. The short version:
 title = "Companies that left the market"
 text = """
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading and short selling keep them too. The exceptions hold survivors only, so their history looks better than it was:
-13F holdings and government websites. Wikipedia views miss many companies that were bought or failed. Price breakout holds a company only from the time a run first scored it.
+corporate risk, bankruptcy, insider trading, short selling and 13F holdings keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views miss many companies that were bought or failed. Price breakout holds a company only from the time a run first scored it.
 """
 
 [[section]]
