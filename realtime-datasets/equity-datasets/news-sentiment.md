@@ -9,43 +9,35 @@ icon: newspaper
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="danger" %}
-**Do not use the per-company news figures until they are rebuilt.** Most articles are filed under the wrong company. We checked 14 days between June 2017 and December 2026, 9.9 million article counts in all: about 5 of every 100 belong to the company they are filed under, and no more than about 8 in 100 can. Example: on 3 July 2018 A.P. Moller-Maersk (`AMKAF`) shows 11,276 articles; our corrected matching finds 28. The others are mostly stories from the news agency AP. Counts, sentiment and tone per company are averages over those articles, so they are wrong too. The figures also miss companies: on the same days about 4 in 10 of the companies really named in the news have no row at all. A rebuild with a corrected matching rule is prepared. The three tables by theme are not affected.
-{% endhint %}
-
-{% hint style="danger" %}
-**Do not compare counts or averages across 19 June 2026.** Another source and method begin on that day, and the file changes. All article counts together are 80,021 on 18 June and 868,649 on 19 June. Amazon goes from 6 to 915 articles a day, Microsoft from 60 to 635 (average of the 90 days before and of all days since). 226 companies with news on at least 30 of the 90 days before have no rows after 18 June. Only days from 19 June 2026 on can be compared with each other. The days from 20 September 2024 to 18 June 2026 are also thin: a typical one covers about 3,300 companies, against 10,100 before and 16,700 after. 88 of them are fuller, and 15 June to 1 July 2025 is missing, because GDELT, the source, has no files for these 17 days. 14 June and 2 July 2025 are incomplete for the same reason (72 and 87 of the 96 files). Treat these days as missing, not as days without news. Also missing are 25 and 26 February 2017, 29 August 2017 and 10, 12 and 13 April 2018. Some of the largest companies have no rows at all before 19 June 2026: Prologis (`PLD`), Equinix (`EQIX`), American Tower (`AMT`), Simon Property (`SPG`), and Meta and Elevance under their present tickers (until then they are under `FB` and `ANTM`).
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`news/daily`](../schema/news-daily.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/sentiment`](../schema/news-sentiment.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/tone`](../schema/news-tone.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/positive`](../schema/news-positive.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/negative`](../schema/news-negative.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/polarity`](../schema/news-polarity.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/activeness`](../schema/news-activeness.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/magnitude`](../schema/news-magnitude.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/pronouns`](../schema/news-pronouns.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/article_count`](../schema/news-article_count.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/word_count`](../schema/news-word_count.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/match_quality`](../schema/news-match_quality.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/within_article`](../schema/news-within_article.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/relevance`](../schema/news-relevance.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/associated_people`](../schema/news-associated_people.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
-| [`news/associated_companies`](../schema/news-associated_companies.md) | 2017-01-01 to 2026-12-20 | 32,781,560 | 39,153 | 87.5% |
+| [`news/daily`](../schema/news-daily.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/sentiment`](../schema/news-sentiment.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/tone`](../schema/news-tone.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/positive`](../schema/news-positive.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/negative`](../schema/news-negative.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/polarity`](../schema/news-polarity.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/activeness`](../schema/news-activeness.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/magnitude`](../schema/news-magnitude.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/pronouns`](../schema/news-pronouns.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/article_count`](../schema/news-article_count.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/word_count`](../schema/news-word_count.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/match_quality`](../schema/news-match_quality.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/within_article`](../schema/news-within_article.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/relevance`](../schema/news-relevance.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/associated_people`](../schema/news-associated_people.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
+| [`news/associated_companies`](../schema/news-associated_companies.md) | 2017-01-01 to 2026-12-23 | 12,966,026 | 31,219 | 100% |
 | [`news/sentiment_score`](../schema/news-sentiment_score.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 | [`news/polarity_score`](../schema/news-polarity_score.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 | [`news/topic_probability`](../schema/news-topic_probability.md) | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 
 **Publication lag.** 1 day (two exports).
 
-**Point-in-time.** Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from 20 September 2024. (Read from the pipeline code, not tested.)
+**Point-in-time.** Partly. A row uses only the articles of its day, which are complete the next day, but the table of company names that links them was made in December 2026. (Read from the pipeline code, not tested.)
 
 **Frequency.** Daily, including weekends. Designed to refresh once a day.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -65,13 +57,11 @@ It covers sentiment, tone, polarity, relevance and article count. Values for a c
 
 **Do not join old and new counts into one series.** If you saved figures from the old file, replace them for all days. Every day has been matched again.
 
-**How we checked the company links.** We compared the served file with the links of a corrected rule on the same days, and allowed for what that rule misses. The corrected rule was itself checked on 6,800 mentions that language models labelled without seeing its answers: 93.4% of its links are right, and it finds 84.6% of the mentions. For days since 19 June 2026 the served links could also be scored directly: 4.7% are right, and they cover 39% of the mentions. All labellers are models of one family, so their agreement overstates certainty.
+**How we checked the company links.** On 6,800 mentions that language models labelled without seeing our answers, 93.4% of the links are right, and 84.6% of the mentions are found. All labellers are models of one family, so their agreement overstates certainty. The history served before 25 December 2026 had about 5 right links in 100.
 
 ## Data Access
 
 #### Sentiment Data - All Companies
-
-The examples start after 18 June 2026, because older days cannot be compared with newer ones.
 
 ```python
 import sovai as sov
@@ -89,7 +79,7 @@ sov.data("news/sentiment")
 
 ```python
 import sovai as sov
-df_news = sov.data("news/sentiment", start_date="2026-06-19", tickers=["MSFT","TSLA"])
+df_news = sov.data("news/sentiment", start_date="2026-01-01", tickers=["MSFT","TSLA"])
 ```
 
 As you have done for `sentiment` above you can do for news `tone`, `polarity`, `activeness` etc.
@@ -121,7 +111,7 @@ df_polarity = sov.data("news/polarity")
 
 # Match Quality Dataset
 df_match = sov.data("news/match_quality")
-# How closely the name in the article matches the company's name (80 to 100).
+# How sure the link between the name and the company is (90 to 100).
 
 # Pronouns Dataset
 df_pronouns = sov.data("news/pronouns")
@@ -175,11 +165,11 @@ df_topic = sov.data("news/topic_probability")
 
 ### Vizualisations
 
-The two charts per company, `strategy` and `econometric`, are left out until the rebuild: they run across 19 June 2026, where the file changes.
+The two charts per company, `strategy` and `econometric`, are left out: they run across 1 January 2019, where the source changes.
 
 #### Analysis
 
-This one draws the three theme tables, which are not affected.
+This one draws the three theme tables.
 
 ```python
 import sovai as sov

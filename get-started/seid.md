@@ -152,7 +152,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 100% | 10,054 | from the ticker and date | not checked |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 100% | 14,957 | from the ticker and date | not checked |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
-| [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026 have the SEID that fits their ticker. Most articles behind them are about other companies: see the warning on the page |
+| [News by company](../realtime-datasets/schema/news-daily.md) | 100% | 26,044 | by company name, older rows from the ticker | 93.4% of the links between article and company are right (91.1 to 95.5), on 6,800 mentions |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.4% | 3,633 | from the ticker and date, then Wikidata identifiers | not checked |
 | [Congressional trading](../realtime-datasets/schema/congress.md) | 94.4% | 3,933 | from the ticker and date | 99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
@@ -167,7 +167,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
 organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In company news, the
-rows were compared with a dated record of ticker changes. In congressional trades, 200 rows from scanned filings and 200 others were compared with the filings on 2026-12-24. Checked in the same way, 99.98% of the rows of `short/volume` from before a
+links were compared with labelled mentions on 14 days. In congressional trades, 200 rows from scanned filings and 200 others were compared with the filings on 2026-12-24. Checked in the same way, 99.98% of the rows of `short/volume` from before a
 ticker changed hands have the right company. "Not checked" means that no sample has been
 checked yet.
 
