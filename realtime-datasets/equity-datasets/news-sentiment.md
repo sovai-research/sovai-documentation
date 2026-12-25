@@ -59,6 +59,12 @@ This dataset provides comprehensive news sentiment analysis, offering ticker-mat
 
 It covers sentiment, tone, polarity, relevance and article count. Values for a company are averages over the articles matched to it that day.
 
+**Most companies have no row before their first trading day.** For most companies that went public after January 2017, earlier articles are not counted. For some, mostly foreign companies, they are, so rows can start before the shares traded in the United States. Do not read the first row as the listing date.
+
+**In total, article counts are far lower than in the file served before.** The old file counted many articles for companies they do not name, and these false matches are gone. Some companies have more than before, because the old file missed them.
+
+**Do not join old and new counts into one series.** If you saved figures from the old file, replace them for all days. Every day has been matched again.
+
 **How we checked the company links.** We compared the served file with the links of a corrected rule on the same days, and allowed for what that rule misses. The corrected rule was itself checked on 6,800 mentions that language models labelled without seeing its answers: 93.4% of its links are right, and it finds 84.6% of the mentions. For days since 19 June 2026 the served links could also be scored directly: 4.7% are right, and they cover 39% of the mentions. All labellers are models of one family, so their agreement overstates certainty.
 
 ## Data Access
