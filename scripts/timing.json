@@ -63,7 +63,7 @@
      "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
+   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.",
    "pointInTimeBasis": "tested on the served files"
   },
   "employee-visa": {
@@ -336,13 +336,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "merged, waits for the next export",
-    "change": "self-cleaning-new #18",
-    "pointInTime": "Yes. Each row uses only exchange files that were public before its date."
-   }
+   "pointInTime": "Yes. Each row uses only exchange files that were public before its date. One row came late: the week of 20 November 2026 in `liquidity/market_opportunity` is served since 26 December 2026.",
+   "pointInTimeBasis": "tested on the served files"
   },
   "lobbying-data": {
    "endpoint": "lobbying",
@@ -429,7 +424,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design.",
+   "pointInTime": "Yes. Every score comes from models fitted on outcomes that had closed before its quarter. `target` and `future_returns` are outcomes and look ahead by design.",
    "pointInTimeBasis": "tested on the served files"
   },
   "risk-indicators": {
