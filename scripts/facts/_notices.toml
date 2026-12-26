@@ -40,5 +40,5 @@ text = "**Do not compare companies by their number of patents yet.** Some subsid
 [[notice]] # delete when these companies have their owners: count them again on the live file
 id = "complaints-owners"
 endpoints = '^complaints/'
-text = "**Some large banks stand in the table of unlisted companies.** Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right."
+text = "**Some large banks stand in the table of unlisted companies.** Huntington, BMO, BBVA USA, TD Bank (to October 2024), Nationstar (to October 2018), LexisNexis (to 2022) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. CoreLogic, Discover, Santander Consumer and Mr. Cooper keep their symbol after they were bought. Together that is about 0.6% of the rows. The number of complaints is right."
 
