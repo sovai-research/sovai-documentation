@@ -92,4 +92,4 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`spending/product`](schema/spending-product.md) | Government contract products | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/transactions`](schema/spending-transactions.md) | Government contract actions | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`visas/h1b`](schema/visas-h1b.md) | Work visa applications (H-1B, H-1B1, E-3) | 2007-09-26 to 2026-09-30 | 9,701,162 | 421,351 | 98.6% |
-| [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,633 | 99.4% |
+| [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 12,719,209 | 4,467 | 99.8% |

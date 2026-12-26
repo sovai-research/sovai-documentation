@@ -9,13 +9,9 @@ icon: wikipedia-w
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="warning" %}
-**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table. Five of the 200 largest companies of today have no row either: SK hynix, Sony, Spotify, PDD and Trane. PayPal and Ferrari are missing too. For a few companies the table counts a page that only forwards to the article, so their views are far too low: Interactive Brokers (`IBKR`) has about 10 a day, its article about 550; Banco Santander (`SAN`) has 90, its article about 430.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`wikipedia/views`](../schema/wikipedia-views.md) | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,689 | 99.4% |
+| [`wikipedia/views`](../schema/wikipedia-views.md) | 2015-07-31 to 2026-12-19 | 12,719,209 | 4,509 | 99.8% |
 
 **Publication lag.** 1 to 2 days (two exports).
 
@@ -23,7 +19,7 @@ icon: wikipedia-w
 
 **Frequency.** Daily rows, refreshed once a week on Friday.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
