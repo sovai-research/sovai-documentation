@@ -25,6 +25,83 @@ The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-p
 * **Why the averages moved.** On rows of listed companies `culpability_score` goes from 0.20 to 0.22 on average and `total_risk_rating` from 0.11 to 0.18. On rows of unlisted companies `culpability_score` goes from 0.88 to 0.51 and `total_risk_rating` stays at 0.34. The complaints did not change. The scores did, for the reasons above.
 * **1,029 complaints stand under another company.** ID Analytics belonged to LifeLock and then to Gen before RELX bought it on 31 January 2020: 885 complaints move from `RELX` to `GEN` (855) and `LOCK` (30). 144 complaints about Duncan Solutions from the years before and after Navient owned it move from `NAVI` to `complaints/private`.
 
+### **Corrected history: price breakout**
+
+**Live since: 2026-12-26**
+
+The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each quarter is scored by models that were fitted on outcomes closed before it. Before, models fitted on prices up to April 2026 scored all history, so they had seen the outcomes they were scored on.
+* **Companies that stopped trading are in,** up to their last day.
+* **`target` and `future_returns` are empty until the outcome is known.** Before, the newest 56 trading days said "up" and a return of 0.
+* **More rows overall: 6,551,919 of 7,412 tickers, before 5,282,296 of 6,584.** But 476,914 of the old rows are not there any more under their symbol and day:
+  * 290,010 are of shares with less than about two years of daily prices on that day. The score needs that much, so a company has no score in its first two years or so of prices. The first two years of `GEV`, `SNOW`, `COIN`, `ARM` and `PLTR` are not there any more.
+  * 110,296 rows of 379 symbols stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them. Where two companies had a symbol one after the other, as with `BBBY`, each day shows the company that had it then, with its `seid`.
+  * 73,662 are of warrants, rights, units, preferred shares and notes. These are no longer scored.
+  * The other 2,946 are mostly days that our price file lacks.
+* **These have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its preferred shares `OCCIN` and `OCCIO`), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), Northwest Biotherapeutics (`NWBO`, 201), CN Healthy Food Tech (`UCFI`, 79), the preferred shares `GGN-PB` (208), `TFINP` (113) and `ECF-PA` (90), and 425 warrants, units and rights.
+* **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
+* **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
+
+### **Factor scores: second share classes, tracking stocks and Biglari Holdings**
+
+**Live since: 2026-12-26**
+
+This is about [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md). They get the changes that the ratios got on 26 December. Rows, column names and types stay the same.
+
+* **Second share classes have their scores.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had only the seven scores made from prices. They now have the 13 others too, which are those of their company. The company is ranked once. Keep one `ticker` per `seid` and `date` before you form portfolios.
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company,** in up to seven scores, among them `value`, `profitability` and `small_size`; `FWONA` has no `low_depreciation_growth` until February 2028, because that score compares with two years before. [Which scores and why](../realtime-datasets/schema/factors-accounting.md#before-you-use-it).
+* **Biglari Holdings (`BH`) is corrected since May 2018.** Its market value was 26% too low.
+
+| Ticker and week | Of 20 scores | Before | Now |
+|---|---|--:|--:|
+| `GOOG`, 18 December 2026 | Scores with a number | 7 | 20 |
+| | `profitability` | blank | 95 |
+| `FWONA`, 10 January 2020 | Scores with a number | 19 | 13 |
+| | `value` | 73 | blank |
+| `BH`, 18 December 2026 | `value` | 44 | 36 |
+
+* **`HZN`, `NORD`, `DCM`, `SUPN`, `RAIN`, `ZYN` and `LION` point to another company ID,** as in the ratios. With one row of `PTCHF` these are 3,973 rows in `factors/accounting`, `factors/alternative` and `factors/comprehensive`, and 3,342 in each of the four regression tables.
+* **All other companies keep their scores.**
+
+### **Ratios: second share classes, tracking stocks and Biglari Holdings**
+
+**Live since: 2026-12-26**
+
+This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md). Rows, column names and types stay the same.
+
+* **Second share classes have their numbers.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had little more than a price, because our vendor files the statements of a company under one ticker only. They now have the numbers of their company, 54,671 weeks in all.
+* **Count a company once.** `GOOG` and `GOOGL` now show the same market value. Keep one `ticker` per `seid` and `date` before you rank, average or add up.
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company.** A tracking stock follows one part of a company. `FWONA` had the market value of its Formula One part beside the statements of all of Liberty Media, SiriusXM and the Atlanta Braves included. For 20 companies the market value and all that is made from it are blank now in those years, 4,249 weeks. [The companies and years](../realtime-datasets/schema/ratios-normal.md#before-you-use-it).
+* **Biglari Holdings (`BH`) is corrected since May 2018.** The vendor counts one class A share as one class B share, but it is worth five.
+
+| Ticker and week | | Before | Now |
+|---|---|--:|--:|
+| `GOOG`, 18 December 2026 | Columns with a number in `ratios/normal`, of 91 | 2 | 90 |
+| | Market value | blank | US$3,473 billion |
+| | Price to earnings | blank | 14.8 |
+| `FWONA`, 10 January 2020 | Columns with a number in `ratios/normal`, of 91 | 84 | 59 |
+| | Market value | US$13.7 billion | blank |
+| | Price to earnings | 123.5 | blank |
+| `FWONA`, 18 December 2026 | Market value | US$26.6 billion | US$26.6 billion |
+| `BH`, 18 December 2026 | Market value | US$1.03 billion | US$1.40 billion |
+| | Earnings per share | -US$84.87 | -US$16.97 |
+
+* **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again.
+* **All other companies keep their ratios and ranks.**
+
+### **Liquidity: one missing week is back, empty weeks are gone**
+
+**Live since: 2026-12-26**
+
+* **[`liquidity/market_opportunity`](../realtime-datasets/schema/liquidity-market_opportunity.md) has a row for 20 November 2026.** It comes from the window 9 to 13 November, so it holds three of that week's five trading days and the two before them. The numbers are of that time, taken from the Internet Archive, but we could not serve them before 26 December.
+* **`rolling_daily_vol` and `buy_pressure_log` of `liquidity/market_opportunity` have new values** for the weeks 27 November to 18 December 2026, because both use an average over four rows and the found week enters it. About 10,500 rows changed in each of the first three weeks (median change 14%, 11% and 9%), 629 in the last. The other columns of these weeks stay the same.
+* **The week of 25 December 2026 has new values in all columns of both tables.** The old ones were made before the week had ended.
+* **A week is served only when it is complete,** in both tables.
+* **The weeks 6 and 13 March 2026 are gone from [`liquidity/price_improvement`](../realtime-datasets/schema/liquidity-price_improvement.md).** They were 23,713 rows of zeros, because Cboe's files for these days are empty.
+* **Symbols that changed hands point to the right company.** 40,635 rows of `liquidity/price_improvement` and 15,468 of `liquidity/market_opportunity` have another `seid`, for example `TOWN` (TowneBank), `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
+* **A blank-cheque company (SPAC) and the business it became share one `seid`,** also in the years before the merger. 94 such companies (8,324 rows) had the shell's own ID until now.
+
 ### **Bankruptcy: no score for companies without a business**
 
 **Live since: 2026-12-26**

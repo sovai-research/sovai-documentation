@@ -1,21 +1,22 @@
-title = "Price breakout predictions, daily"
-source = "Daily adjusted closing prices and share volume of US listed companies from our market data vendor. SovAI scores them with eight sets of its own LightGBM models."
+title = "Price breakout scores, daily"
+source = "Daily prices, share volume, splits and dividends of US listed companies from our market data vendor. SovAI scores them with eight sets of its own LightGBM models, fitted anew for every quarter."
 date_means = "Trading day. The scores on a row use prices and volume up to and including that day's close."
 available = "The scores can be calculated after the close on `date`. `target` and `future_returns` are outcomes: they are known only 56 trading days later and must never be used as inputs."
-revisions = "Yes. Every refresh rescores about three and a half years of history with the same fixed models and replaces those rows. Older rows, and rows of companies that stopped trading, keep the score they had. Past scores are therefore not what was published at the time."
+revisions = "Hardly. The models of a quarter are stored and never fitted again, so a refresh repeats the old scores and adds days. A price that the vendor corrects later can still move the scores of that company. The outcomes are filled in 56 trading days after the row."
 frequency = "Daily rows, refreshed after each trading day."
-warning = "**Do not test a strategy on this history.** The scores up to 7 April 2026 come from models that were taught on the same history. And companies that stopped trading later are mostly missing: of 6,101 common stocks that traded in the first week of July 2023 with enough price history, 1,144 (19%) have no row, and they have nearly all stopped trading since."
-coverage = "US listed companies with more than 512 days of prices on the day of a run that were still trading then. The count is not that of the row's own date: at least 6% of the rows (311,470) had 512 days or fewer. A company that stopped trading keeps the rows it had."
+coverage = "US listed companies with about two years of daily prices on that day, those that stopped trading later included."
 seid = "Attached from the ticker and date."
 caveats = [
-  "Treat the history as in-sample. The models were fitted once, on prices up to 7 April 2026, and are not retrained. Only scores after that day are out of sample.",
-  "Drop the last 56 rows of each company before you look at `target` and `future_returns`. They hold fixed placeholders (1 and 0), not results. Dropping the newest 56 days is not enough: a company that stopped trading in the autumn of 2026 holds them on its own last 56 rows.",
-  "The level of `prediction` is too low to read as a probability. The original training code left out cases where the stock gained 5% or more over the next 56 days, so the scores rank stocks but do not say how often they rise.",
+  "**What it is worth.** The score is close to a low-volatility ranking (correlation 0.72), and plain low volatility (0.245) and last year's return (0.229) ranked the following 56 days better than it did (0.177) in the period tested, 14 January to 11 October 2022, which holds only about four independent periods.",
+  "**Past only.** The models of a quarter were fitted on outcomes that had closed before the quarter began. Prices and volume are those of the day, without knowledge of later splits. The 64 inputs and the model settings are those of the earlier version; they were not chosen anew for each quarter, and they were chosen with later years in view.",
+  "**The `ticker` column holds today's symbol for all years.** In the whole table, filter by `seid` or by today's symbol. A filter on an old symbol such as `FULC` finds nothing there; the rows are under `SLTE`. A call for the old symbol, `tickers=[\"FULC\"]`, still brings the history of the company that is `SLTE` today. Where two companies had a symbol one after the other, as with `BBBY`, each day shows the company that had it then, with its `seid`.",
+  "**Not in this table:** warrants, rights, units, preferred shares and notes, and every day on which a share has less than about two years of daily prices behind it. A company has no score in its first two years or so of prices: `SNOW` starts on 21 September 2022, `PLTR` on 5 October 2022, `COIN` on 19 April 2023, `ARM` on 23 September 2025 and `GEV` on 10 April 2026. A few traded companies have no row because our price file lacks the days needed, such as Commercial National Financial (`CNAF`), Diamondhead Casino (`DHCC`) and Northwest Biotherapeutics (`NWBO`).",
+  "**`target` and `future_returns` are empty until the outcome is known,** on the latest 56 trading days. For a company that stopped trading they run to its last trade.",
   "`bottom_prediction` and `top_prediction` are the range of the eight models. They are not a confidence interval.",
-  "The conformal interval is for the 0 or 1 outcome, not for the return. It is wide, and its lower end is often exactly 0.",
-  "**Most days before 11 May 2023 are nearly empty.** Of the 311 days in the table between 14 February 2022 and 10 May 2023, 190 hold fewer than 500 companies, half of them fewer than 27. A usual day holds about 5,000. 11 and 12 May 2023 hold 3,861 and 4,041 companies, and from 15 May 2023 on every day is full. From 14 January to 11 February 2022 there are only 15 days.",
+  "**The band is of no practical use.** `bottom_conformal` to `top_conformal` is said to hold 50% of outcomes and held 59% in the period tested. It is 0.91 wide on an outcome that is either 0 or 1.",
 ]
 code = [
+  "src/pipelines/price_breakout/stages/_walk_forward.py",
   "src/pipelines/price_breakout/stages/_breakout_model.py",
   "src/pipelines/price_breakout/stages/step1_fetch.py",
   "src/pipelines/price_breakout/stages/step4_export.py",
@@ -24,15 +25,15 @@ code = [
 
 [columns]
 date = "Trading day the row describes."
-target = "The outcome: 1 when the stock's return over the NEXT 56 trading days was zero or higher, otherwise 0. Placeholder of 1 on a company's last 56 rows."
-future_returns = "The outcome: return over the NEXT 56 trading days, from the adjusted close. Placeholder of 0 on a company's last 56 rows."
-prediction = "Average score of the eight models that the price will be higher in 56 trading days. Use it to rank stocks, not as a literal probability."
+target = "The outcome: 1 when the stock's return over the NEXT 56 trading days was zero or higher, otherwise 0. Empty until those 56 days have passed."
+future_returns = "The outcome: return over the NEXT 56 trading days, dividends included, or up to the last trade of a company that stopped trading. Empty until those 56 days have passed."
+prediction = "Average score of the eight models that the price will be higher in 56 trading days. Use it to rank stocks."
 bottom_prediction = "Lowest score among the eight models."
 top_prediction = "Highest score among the eight models."
 standard_deviation = "Disagreement between the eight models: the standard deviation of their scores."
-bottom_conformal = "Lower end of a 50% prediction interval, averaged over the eight models and cut off at 0."
-top_conformal = "Upper end of a 50% prediction interval, averaged over the eight models and cut off at 1."
-slope = "Trend of `prediction` over the last 60 trading days: the slope of a straight line through it, times 100. That holds from November 2023 on. Before, it was calculated in another way: 2% to 14% of the rows fit from August 2022 to September 2023, 55% in October 2023."
+bottom_conformal = "`prediction` minus half the width of the band, cut off at 0. The width is the one that would have held half of the earlier outcomes known when the quarter began."
+top_conformal = "`prediction` plus half the width of the band, cut off at 1."
+slope = "Trend of `prediction` over the last 60 trading days: the slope of a straight line through it, times 100."
 
 [units]
 target = "1 or 0"
@@ -46,7 +47,7 @@ top_conformal = "score (0 to 1)"
 slope = "percentage points per trading day"
 
 [endpoints."breakout"]
-title = "Price breakout predictions, daily"
+title = "Price breakout scores, daily"
 what = "One row per company and trading day: a model score for whether the price will be higher in 56 trading days, the spread between eight models, and the outcome once it is known."
 example = '''
 df = sov.data("breakout", tickers=["AAPL", "MSFT"], start_date="2025-01-01")
