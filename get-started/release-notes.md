@@ -10,6 +10,17 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Institutional holdings (13F): the day from which a row can be used**
+
+**Live since: DAY OF THE EXPORT**
+
+[`institutional/trading`](../realtime-datasets/schema/institutional-trading.md) and [`institutional/flow_prediction`](../realtime-datasets/schema/institutional-flow_prediction.md) have one new column at the end, `public_date`. All other columns and all rows are the same.
+
+* **Use a row from its `public_date`.** `date` is the end of the quarter, about eight weeks before anyone could know the row.
+* **For the two newest quarters it is later than we said.** On 25 December we wrote "from day 56" for every quarter. For 2026-06-30 and 2026-09-30 that was too early, the right day is 22 December 2026: our source took in reports of eight managers for 2026-06-30 after 25 November. All quarters before are at day 56.
+* **A few reports in 13 older quarters may have come later than the day says,** at most 0.021% of a quarter's holdings. The table's page has the amounts.
+* **Update the package to 0.3.1.** In 0.3.0 and older many analysis tools (`importance`, `cluster`, `pca`, `distance`, `select_features` and others) stop with an error on a second date column, and `anomalies` gives other scores. Without the update, use `df.drop(columns="public_date")` first.
+
 ### **Corrected history: company news**
 
 **Live since: 2026-12-25**

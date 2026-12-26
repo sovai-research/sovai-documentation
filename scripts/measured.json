@@ -15341,6 +15341,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "public_date",
+     "Datetime(time_unit='ns', time_zone=None)"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -15809,6 +15813,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "public_date",
+     "Datetime(time_unit='ns', time_zone=None)"
     ]
    ],
    "columns_checked_on": "the whole file",

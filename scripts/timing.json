@@ -284,7 +284,7 @@
      "served": "2026-11-25"
     }
    ],
-   "pointInTime": "Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.",
+   "pointInTime": "Yes, from the day in `public_date`: day 56 after the quarter end up to 2026-03-31, and 22 December 2026 for 2026-06-30 and 2026-09-30. Reports that the SEC's index shows to be later do not change a closed quarter. For a few reports we cannot tell: at most 0.021% of a quarter's holdings where we could check. Each flow prediction comes from a model that saw only outcomes known by then.",
    "pointInTimeBasis": "tested on the served files"
   },
   "insider-flow-prediction": {

@@ -6281,7 +6281,7 @@
       "pipeline": "funds_13f",
       "serving_bucket": "sovai-funds-13f-enam",
       "layout_version": "1.0.0",
-      "column_count": 4,
+      "column_count": 5,
       "columns": [
         {
           "name": "ticker",
@@ -6309,6 +6309,13 @@
           "dtype": "String",
           "nullable": true,
           "description": "",
+          "unit": ""
+        },
+        {
+          "name": "public_date",
+          "dtype": "Datetime[ns]",
+          "nullable": false,
+          "description": "First day the row can be used, the same for every row of a quarter. To 2026-03-31 it is 56 days after `date`: a quarter holds what was filed with the SEC up to day 55. From 2026-06-30 on it is the day after the newest copy of the source behind the row was fetched, because the source does not say when a number was filed. Not the date any one manager filed.",
           "unit": ""
         }
       ],
@@ -6342,7 +6349,7 @@
       "pipeline": "funds_13f",
       "serving_bucket": "sovai-funds-13f-enam",
       "layout_version": "1.0.0",
-      "column_count": 113,
+      "column_count": 114,
       "columns": [
         {
           "name": "ticker",
@@ -7133,6 +7140,13 @@
           "dtype": "String",
           "nullable": true,
           "description": "",
+          "unit": ""
+        },
+        {
+          "name": "public_date",
+          "dtype": "Datetime[ns]",
+          "nullable": false,
+          "description": "First day the row can be used, the same for every row of a quarter. To 2026-03-31 it is 56 days after `date`: a quarter holds what was filed with the SEC up to day 55. From 2026-06-30 on it is the day after the newest copy of the source behind the row was fetched, because the source does not say when a number was filed. Not the date any one manager filed.",
           "unit": ""
         }
       ],

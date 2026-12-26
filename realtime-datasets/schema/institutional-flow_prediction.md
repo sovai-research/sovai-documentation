@@ -36,7 +36,7 @@ df.tail()
 
 The calendar quarter end that the holdings describe. It is not the filing date.
 
-**When a row is known.** From day 56 after `date`. `date` is the end of the quarter. A quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year, so use a row from day 56.
+**When a row is known.** From `public_date`, one day for all rows of a quarter. Up to the quarter 2026-03-31 it is day 56 after `date`: a quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year. For 2026-06-30 and 2026-09-30 it is 22 December 2026. Our source took in reports of eight managers for 2026-06-30 after 25 November (US$46.6 billion, 0.057% of the quarter), and the flows of 2026-09-30 start from them. For later quarters it is the day after we fetched the copy of the source that the quarter is read from.
 
 **Can history change?** Seldom. The model of each quarter is fitted only on quarters whose outcome was known by then, so a new quarter does not change old scores. They move when the vendor corrects its data or when we repair a fault.
 
@@ -56,7 +56,9 @@ Attached from the ticker, using the dates each company held it. A fund's shares 
 
 ## Before you use it
 
-* Use a row from day 56 after `date`, not from `date` itself.
+* Use a row from `public_date`, not from `date`.
+* **A few reports may have come later than `public_date` says.** Between 25 November and 21 December 2026 our source changed the number of shares in reports of one to six managers in 13 of the older quarters. We cannot tell a correction by the vendor from an amendment that was filed late. These reports are worth US$14.2 billion for 2026-03-31, 3.0 for 2025-12-31, 10.0 for 2025-09-30, 7.6 for 2025-06-30, 7.7 for 2025-03-31, and at most 1.3 for eight quarters from 2018 to 2024. That is at most 0.021% of all holdings of a quarter. What changed from 25 August to 24 November 2026 we could not check.
+* **Package 0.3.0 and older: drop `public_date` before you use an analysis tool.** `importance`, `cluster`, `pca`, `distance`, `select_features` and others stop with an error when a table has a second date column, and `anomalies` gives other scores. `df.drop(columns="public_date")` helps. From 0.3.1 on the tools leave the column out.
 * **Expect little.** The rank correlation of the score with the return of the second quarter after `date` was 0.120 on average over the 38 quarters from 2016 to 2026. The size of the institutional holding alone (`totalvalue`) gives 0.097. Costs are not counted.
 * The score of a quarter comes from a model that saw only quarters whose outcome was known by then. The model's settings were chosen in 2026 so that scores stay stable, not for how well they predict.
 * **A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.
@@ -70,3 +72,4 @@ Attached from the ticker, using the dates each company held it. A fund's shares 
 | `date` | datetime | - | Calendar quarter end the holdings describe. |
 | `flow_prediction` | float32 | percentile, 0 to 1 | Rank within the quarter of the model's probability that the share beats the median stock in the second quarter after `date`. 1 is the most attractive. A relative rank, not a probability. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `public_date` | datetime | - | First day on which the row can be used, the same for every row of a quarter. Not the day on which any one manager filed. |
