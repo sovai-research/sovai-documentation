@@ -19,14 +19,41 @@ The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was b
 * **Every score knows only its past.** Each quarter is scored by models that were fitted on outcomes closed before it. Before, models fitted on prices up to April 2026 scored all history, so they had seen the outcomes they were scored on.
 * **Companies that stopped trading are in,** up to their last day.
 * **`target` and `future_returns` are empty until the outcome is known.** Before, the newest 56 trading days said "up" and a return of 0.
-* **More rows overall: N-ALL, before 5,282,296.** But N-LEAVE of the old rows are not there any more under their symbol and day:
-  * N-YOUNG are of shares with less than about two years of daily prices on that day. The score needs that much, so a share gets its first row after about two years of trading.
-  * N-SYMBOL stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them, until another company takes that symbol.
-  * N-RIGHTS are of warrants, rights, units, preferred shares and notes. These are no longer scored.
-  * The other N-OTHER are mostly days that our price file lacks.
-* **These companies and funds have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its notes), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), GAMCO Global Gold, Natural Resources & Income Trust (`GGN-PB`, 208), Northwest Biotherapeutics (`NWBO`, 201), Trailblazer Merger I (`TBMC`, 143), Spring Valley Acquisition II (`SVII`, 133), Haymaker Acquisition 4 (`HYAC`, 97), Ellsworth Growth & Income Fund (`ECF-PA`, 90), CN Healthy Food Tech (`UCFI`, 79), Legato Merger III (`LEGT`, 38) and Distoken Acquisition (`DIST`, 20).
+* **More rows overall: 6,551,919 of 7,412 tickers, before 5,282,296 of 6,584.** But 476,914 of the old rows are not there any more under their symbol and day:
+  * 290,010 are of shares with less than about two years of daily prices on that day. The score needs that much, so a share gets its first row after about two years of trading.
+  * 110,296 rows of 379 symbols stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them. Where two companies had a symbol one after the other, as with `BBBY`, each day shows the company that had it then, with its `seid`.
+  * 73,662 are of warrants, rights, units, preferred shares and notes. These are no longer scored.
+  * The other 2,946 are mostly days that our price file lacks.
+* **These have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its preferred shares `OCCIN` and `OCCIO`), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), Northwest Biotherapeutics (`NWBO`, 201), CN Healthy Food Tech (`UCFI`, 79), the preferred shares `GGN-PB` (208), `TFINP` (113) and `ECF-PA` (90), and 425 warrants, units and rights.
 * **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
 * **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
+
+### **Corrected history: company news**
+
+**Live since: 2026-12-25**
+
+Every day of [`news/daily`](../realtime-datasets/schema/news-daily.md) and its 15 single-measure tables was matched again. Column names and types stay the same. The three tables by theme are unchanged.
+
+* **Articles now stand under the company they name.** Before, about 5 of every 100 did. On a labelled sample it is now 93.4%, and 84.6% of the mentions are found.
+* **Far fewer mentions, for good reason.** The table has 12,966,026 rows of 31,219 tickers and 191 million mentions, before 32,781,560 rows of 39,153 tickers and 2,321 million. The rest were false matches.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+* **The break of 19 June 2026 is gone. There is one on 1 January 2019**, where the source of the names changes. From then on `sentiment` is a function of `tone` alone. Before this rebuild that was so only from 19 June 2026.
+* **Every row has a `seid`,** before 87.5%. A company has one history under one ticker: Bank of Montreal (`BMO`) and Deutsche Bank (`DB`), which ended in June 2026, run to 23 December.
+
+### **Corrected history: institutional holdings (13F)**
+
+**Live since: 2026-12-25**
+
+The history of [`institutional/trading`](../realtime-datasets/schema/institutional-trading.md) and [`institutional/flow_prediction`](../realtime-datasets/schema/institutional-flow_prediction.md) was built again. Column names and types stay the same, and it still ends on 30 September 2026.
+
+* **Companies that left the market are in.** The tables have 318,677 rows of 14,051 tickers, before 187,374 rows of 4,999. A stock is in from the first quarter in which ten managers held it until it stops trading.
+* **A quarter holds only what was filed by day 55 after its end.** Later reports and amendments no longer enter old quarters. Use a row from day 56.
+* **The flow and return columns work.** Before, they carried no information, because every price was zero. Each position is now valued at the close of the quarter's last trading day.
+* **`new_investments` and `divestments` now mean what they say.** Before, they were swapped.
+* **Each flow prediction comes from a model that saw only outcomes known by then.** Before, the model had been fitted on the history it scored. Expect little: its rank correlation with the return of the second quarter after `date` was 0.120 on average over the 38 quarters from 2016 to 2026. The size of the institutional holding alone (`totalvalue`) gives 0.097.
+* **Unknown is blank.** Before, gaps were filled. The put columns are blank where no manager holds options, and `overweight` is blank for funds.
+* **11,076 old rows are gone.** 7,733 lay after the stock had stopped trading, 3,179 before ten managers held it, 160 belong to four symbols without a US exchange close, such as `TCEHY` and `RHHBY`, and 4 are single quarters.
+* **Every row has a `seid`,** before 99.5%. Seven symbols moved to the right company, among them `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
 
 ### **Corrected history: box office**
 

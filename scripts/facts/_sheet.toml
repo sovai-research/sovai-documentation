@@ -210,7 +210,7 @@ is and when a row is first known. The short version:
 
 * **Dated on the day it became public:** prices (after the close), congressional trades (filing day), lobbying (posting day), patents (publication or grant day),
   insider trading (week of filing), short interest (15 to 21 days after settlement), news and Wikipedia views (a day or more after `date`).
-* **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (about 45 days). Each page gives the delay to add.
+* **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (use them from day 56 after the quarter). Each page gives the delay to add.
 * **Dated on the first Friday by which the company had filed:** accounting values, ratios, factor signals and corporate risk (except its score for changed numbers). They hold the numbers as first reported, and a blank where the filing says nothing. History contains filings the vendor added later: see [How stable is the history](history-stability.md).
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
@@ -223,8 +223,7 @@ is and when a row is first known. The short version:
 title = "Companies that left the market"
 text = """
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading, short selling and price breakout keep them too. The exceptions hold survivors only, so their history looks better than it was:
-13F holdings and government websites. Wikipedia views miss many companies that were bought or failed.
+corporate risk, bankruptcy, insider trading, short selling, 13F holdings and price breakout keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views miss many companies that were bought or failed.
 """
 
 [[section]]
@@ -240,8 +239,6 @@ title = "Known limits"
 text = """
 * Nothing refreshes by itself at the moment (since 2026-12-23): runs are started by hand.
 * The vendor's price, filing and ownership files change a little after the fact: of the quarterly accounts filed up to September 2024, 2.59% were added later and 0.41% changed. See [How stable is the history](history-stability.md).
-* 12.5% of company-news rows, all before 2026-06-19, have no `seid`.
-* Rows under a ticker that later moved to another company can name the wrong company in company news.
 * Box office stopped in March 2026, when our collection of the chart ended.
 * [Earnings surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) is served but not counted above: it ends on 2026-06-05, and about half of the companies that later failed or were bought are missing. Do not test a strategy on it.
 * Column descriptions on these pages come from the pipeline code. Where the code does not settle a meaning, the page says so.

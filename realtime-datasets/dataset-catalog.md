@@ -41,8 +41,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`house/documents`](schema/house-documents.md) | House trade filings | 2014-01-02 to 2026-12-17 | 8,510 | - | - |
 | [`house/hon`](schema/house-hon.md) | House filers | no date | 531 | - | - |
 | [`insider/trading`](schema/insider-trading.md) | Insider trading signals, weekly | 2008-12-26 to 2026-12-18 | 3,781,840 | 9,295 | 100% |
-| [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 187,374 | 4,033 | 99.5% |
-| [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 187,374 | 4,033 | 99.5% |
+| [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
+| [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
 | [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,532,711 | 8,628 | 99.9% |
 | [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,385,867 | 9,487 | 99.7% |
 | [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,439 | 56,918 | 97.8% |
@@ -51,25 +51,25 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`market/closeadj`](schema/market-closeadj.md) | Daily adjusted closing prices | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
 | [`market/prices`](schema/market-prices.md) | Daily stock prices and volume | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
 | [`movies/boxoffice`](schema/movies-boxoffice.md) | Box office, daily by film | 1997-07-01 to 2026-03-03 | 297,895 | 285 | 92.5% |
-| [`news/activeness`](schema/news-activeness.md) | News activeness, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/article_count`](schema/news-article_count.md) | News article count, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/associated_companies`](schema/news-associated_companies.md) | Organisations named alongside the company (text length), daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/associated_people`](schema/news-associated_people.md) | People named alongside the company (text length), daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/daily`](schema/news-daily.md) | News sentiment and tone, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/magnitude`](schema/news-magnitude.md) | News emotional magnitude, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/match_quality`](schema/news-match_quality.md) | News match quality, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/negative`](schema/news-negative.md) | News negative words, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/polarity`](schema/news-polarity.md) | News polarity, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
+| [`news/activeness`](schema/news-activeness.md) | News activeness, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/article_count`](schema/news-article_count.md) | News article count, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/associated_companies`](schema/news-associated_companies.md) | Organisations named alongside the company (text length), daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/associated_people`](schema/news-associated_people.md) | People named alongside the company (text length), daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/daily`](schema/news-daily.md) | News sentiment and tone, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/magnitude`](schema/news-magnitude.md) | News emotional magnitude, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/match_quality`](schema/news-match_quality.md) | News match quality, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/negative`](schema/news-negative.md) | News negative words, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/polarity`](schema/news-polarity.md) | News polarity, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`news/polarity_score`](schema/news-polarity_score.md) | News sentiment by theme, weighted by source trust, daily | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
-| [`news/positive`](schema/news-positive.md) | News positive words, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/pronouns`](schema/news-pronouns.md) | News self and group references, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/relevance`](schema/news-relevance.md) | News relevance, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/sentiment`](schema/news-sentiment.md) | News sentiment, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
+| [`news/positive`](schema/news-positive.md) | News positive words, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/pronouns`](schema/news-pronouns.md) | News self and group references, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/relevance`](schema/news-relevance.md) | News relevance, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/sentiment`](schema/news-sentiment.md) | News sentiment, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`news/sentiment_score`](schema/news-sentiment_score.md) | News sentiment by theme, daily | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
-| [`news/tone`](schema/news-tone.md) | News tone, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
+| [`news/tone`](schema/news-tone.md) | News tone, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`news/topic_probability`](schema/news-topic_probability.md) | News attention by theme, daily | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
-| [`news/within_article`](schema/news-within_article.md) | News mentions per article, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
-| [`news/word_count`](schema/news-word_count.md) | News word count, daily by company | 2017-01-01 to 2026-12-20 | 32,781,560 | 32,781 | 87.5% |
+| [`news/within_article`](schema/news-within_article.md) | News mentions per article, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
+| [`news/word_count`](schema/news-word_count.md) | News word count, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 388,884 | 98.7% |
 | [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,097 | 98.6% |
 | [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,177 | 99.9% |
