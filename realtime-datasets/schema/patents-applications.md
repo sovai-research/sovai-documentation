@@ -27,7 +27,7 @@ One row per published US patent application: its title, abstract, claims and ful
 | **Companies and organisations (SEIDs)** | 388,884 |
 | **Rows with a SEID** | 98.7% |
 | **Data through** | 2026-12-17, fresh when checked on 2026-12-21 |
-| **Frequency** | The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed once a week, on Friday. |
+| **Frequency** | The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed twice a month, on the 8th and the 22nd. |
 | **Filter by** | ticker, date |
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

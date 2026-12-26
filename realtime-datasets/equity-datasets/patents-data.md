@@ -23,7 +23,7 @@ icon: brackets-square
 
 **Point-in-time.** Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list.
 
-**Frequency.** The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed once a week, on Friday.
+**Frequency.** The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed twice a month, on the 8th and the 22nd.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
