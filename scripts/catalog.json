@@ -7435,7 +7435,7 @@
       "pipeline": "lobbying",
       "serving_bucket": "sovai-lobbying-enam",
       "layout_version": "1.0.0",
-      "column_count": 42,
+      "column_count": 43,
       "columns": [
         {
           "name": "subsidiary",
@@ -7704,6 +7704,13 @@
           "unit": ""
         },
         {
+          "name": "counts_until",
+          "dtype": null,
+          "nullable": true,
+          "description": "from this moment the report no longer counts in a company's total: an amendment replaced it, or the company's own report with an amount covers this firm's fee; null when it counts today",
+          "unit": ""
+        },
+        {
           "name": "ticker",
           "dtype": "String",
           "nullable": false,
@@ -7745,16 +7752,16 @@
         ],
         "aliases": []
       },
-      "row_count": 316110,
-      "seid_coverage": 0.9784475660927638,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 1536442,
+      "seid_coverage": 0.974880926191812,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-19",
-        "observed_at": "2026-12-21T15:25:46.599602+00:00",
+        "watermark": "2026-12-20",
+        "observed_at": "2026-12-26T15:04:34.077872+00:00",
         "tolerance_days": 7,
         "publish_lag_days": 0,
-        "detail": "32d41d22eeac"
+        "detail": "7c337b996167"
       }
     },
     {

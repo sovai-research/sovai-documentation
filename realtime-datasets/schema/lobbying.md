@@ -11,22 +11,22 @@ icon: table-columns
 One row per lobbying report: who paid, which firm did the work, how much, on which issues, before which government bodies and by which lobbyists.
 
 {% hint style="danger" %}
-**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. Before January 2022 every report says `lobbying_income` in `transaction_type`, also where an organisation paid for its own lobbying (156,349 reports). For those years use `performing_own_lobbying`. A corrected file is being prepared.
+**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared.
 {% endhint %}
 
 | | |
 |---|---|
 | **Call** | `sov.data("lobbying")` |
 | **History** | 2007-07-20 to 2026-12-20 |
-| **Rows** | 1,536,439 |
-| **Tickers** | 4,382 |
-| **Companies and organisations (SEIDs)** | 56,918 |
-| **Rows with a SEID** | 97.8% |
-| **Data through** | 2026-12-20, fresh when checked on 2026-12-21 |
+| **Rows** | 1,536,442 |
+| **Tickers** | 4,386 |
+| **Companies and organisations (SEIDs)** | 58,456 |
+| **Rows with a SEID** | 97.5% |
+| **Data through** | 2026-12-20, fresh when checked on 2026-12-26 |
 | **Frequency** | Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -62,11 +62,11 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 
 ## Before you use it
 
-* A filing that reports no amount is given a `spend` of 5,000 dollars. A `spend` of exactly 5,000 can therefore be a fill-in, not a reported figure.
-* Adding up `spend` can count the same money twice. A company that lobbies through an outside firm can report the cost as its own expense while the firm reports it as income. Keep one side: with `transaction_type` for reports from January 2022 on, with `performing_own_lobbying` for older ones, because every older report says `lobbying_income`.
+* A blank `spend` is not zero. The filer ticked "less than $5,000" instead of giving an amount. On the 25 half-year forms of 2008 without an amount the box means "less than $10,000". A sum skips blanks without saying so: count them next to the sum.
+* Adding up `spend` can count the same money twice. An organisation that files its own report must include what it paid its lobbying firms, and each firm reports the same fee as income. Add only the rows where `counts_until` is blank: the [guide](../equity-datasets/lobbying-data.md#how-to-add-up-amounts) shows how, also for a backtest.
+* An amendment is a row of its own next to the report it replaces. Adding both counts the quarter twice; `counts_until` marks the replaced one. Two plain reports for the same quarter are a different case: often the second belongs to the next quarter and carries the wrong label.
+* Filers round amounts of $5,000 or more to the nearest $10,000.
 * **Amounts are served as filed, typing errors included.** Waste Management reported 999,999,999 dollars for the second quarter of 2017, Medco Health 990 million for the first of 2009 and Alstom Transportation 350 million for the first of 2011. Twelve rows are above US$50 million. Two of them look right, the report and the amendment of the US Chamber of Commerce for the fourth quarter of 2009 (71,190,000). Leave the others out of sums.
-* An amendment is a row of its own next to the report it corrects. Adding both counts the quarter twice. Keep the newest filing per client, registrant and quarter.
-* `similarity` is 1.0 on rows with no match. Look at `ticker` and `source` first: 1.0 next to `PRIVATE` does not mean a certain match.
 * Company links use today's names and today's knowledge of who owns whom, also for old filings.
 * Details of the client and the registrant are as they stood when the filing was fetched, not when it was filed.
 * Without `tickers`, a request returns only filings linked to a listed company. Pass `source="private"` for filings with no listed company.
@@ -76,13 +76,13 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
 | `subsidiary` | text | - | Name of the company or subsidiary the client was matched to. The client's own name when there is no match. |
-| `similarity` | float64 | 0 to 1 | How close the client name is to the matched name, from 0 to 1. Filled with 1.0 when there is no match. |
+| `similarity` | float64 | 0 to 1 | How close the client name is to the matched name, from 0 to 1. Blank when no company was matched. |
 | `source` | text | - | Which list the match came from: listed, delisted, foreign, or private when there is no listed company. |
 | `filing_id` | text | - | The LDA service's ID of the filing. One per row. |
 | `client` | text | - | Name of the client the lobbying was done for, as filed. |
 | `client_description` | text | - | What the client does, in the filer's words. |
-| `spend` | float64 | US dollars | Amount reported for the period: the lobbying firm's income from the client or, if none is given, the filer's own lobbying expenses. Set to 5,000 when the filing gives no amount. |
-| `transaction_type` | text | - | What `spend` is, usable from January 2022 on. Every report from before says lobbying_income, also those of an organisation that lobbied for itself. lobbying_income: fees a firm received, also used when the filing names no expense method. direct_lobbying_expense, ngo_lobbying_expense and indirect_lobbying_expense: the filer's own expenses under LDA reporting methods A, B and C. |
+| `spend` | float64 | US dollars | Amount reported for the period: the lobbying firm's income from the client or, if none is given, the filer's own lobbying expenses. Blank when the filer ticked "less than $5,000" instead of giving an amount ("less than $10,000" on the half-year forms of 2008). |
+| `transaction_type` | text | - | What `spend` is. The box ticked on the filing decides, income or expenses, in all years. lobbying_income: fees a lobbying firm received from the client; also an own report that ticks the income box, or gives neither an amount nor a method. The other four are an organisation's own expenses: direct_lobbying_expense by the definition of the Lobbying Disclosure Act (method A), ngo_lobbying_expense by the tax rules for charities (method B), indirect_lobbying_expense by the tax rules for lobbying costs a business cannot deduct (method C), lobbying_expense when the report names no method (rare). Methods B and C can include lobbying of states and the public. |
 | `filing_type` | text | - | Type of report as the LDA service labels it, for example an amendment or a termination. |
 | `lobby_description` | list(string) | - | List: what was lobbied on, one text per activity. |
 | `issue_codes` | list(string) | - | List: the issue areas lobbied on, each as code and name. |
@@ -115,3 +115,4 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 | `ticker` | text | - | Ticker of the listed company the client belongs to, or PRIVATE when the client is not linked to one. |
 | `date` | datetime | - | Day the filing was posted and became public. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `counts_until` | datetime | - | Moment from which the report must no longer be added to its company's total: a later amendment replaced it, or the company's own report for the quarter includes it. Blank: it counts today. Earlier than `date_time`: it never counted. In a backtest a report counts on a day when it was posted by then and this is blank or later. |
