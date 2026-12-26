@@ -36,6 +36,18 @@ This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) an
 * **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again. In the factor tables the eight symbols still have the former ID.
 * **All other companies keep their ratios and ranks.**
 
+### **Liquidity: one missing week is back, empty weeks are gone**
+
+**Live since: 2026-12-26**
+
+* **[`liquidity/market_opportunity`](../realtime-datasets/schema/liquidity-market_opportunity.md) has a row for 20 November 2026.** It comes from the window 9 to 13 November, so it holds three of that week's five trading days and the two before them. The numbers are of that time, taken from the Internet Archive, but we could not serve them before 26 December.
+* **`rolling_daily_vol` and `buy_pressure_log` of `liquidity/market_opportunity` have new values** for the weeks 27 November to 18 December 2026, because both use an average over four rows and the found week enters it. About 10,500 rows changed in each of the first three weeks (median change 14%, 11% and 9%), 629 in the last. The other columns of these weeks stay the same.
+* **The week of 25 December 2026 has new values in all columns of both tables.** The old ones were made before the week had ended.
+* **A week is served only when it is complete,** in both tables.
+* **The weeks 6 and 13 March 2026 are gone from [`liquidity/price_improvement`](../realtime-datasets/schema/liquidity-price_improvement.md).** They were 23,713 rows of zeros, because Cboe's files for these days are empty.
+* **Symbols that changed hands point to the right company.** 40,635 rows of `liquidity/price_improvement` and 15,468 of `liquidity/market_opportunity` have another `seid`, for example `TOWN` (TowneBank), `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
+* **A blank-cheque company (SPAC) and the business it became share one `seid`,** also in the years before the merger. 94 such companies (8,324 rows) had the shell's own ID until now.
+
 ### **Bankruptcy: no score for companies without a business**
 
 **Live since: 2026-12-26**

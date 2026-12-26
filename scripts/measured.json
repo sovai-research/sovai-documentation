@@ -15913,12 +15913,12 @@
    "files": 1,
    "first": "2023-11-27",
    "last": "2026-12-25",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 1532711,
-   "seid_share": 0.9988,
-   "seids": 8628,
-   "tickers": 16575
+   "rows": 1543913,
+   "seid_share": 0.999,
+   "seids": 8640,
+   "tickers": 16605
   },
   "liquidity/price_improvement": {
    "columns": [
@@ -15957,12 +15957,12 @@
    "files": 1,
    "first": "2022-11-25",
    "last": "2026-12-25",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 2385867,
-   "seid_share": 0.9968,
-   "seids": 9487,
-   "tickers": 18454
+   "rows": 2362140,
+   "seid_share": 0.997,
+   "seids": 9559,
+   "tickers": 18466
   },
   "lobbying": {
    "columns": [
