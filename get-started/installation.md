@@ -27,7 +27,11 @@ sov.token_auth(token="add_your_token_here")
 sov.data("bankruptcy")
 ```
 
-`sov.token_auth()` saves the token in a file named `.env` in the working folder. Keep that file out of git. On a server, set the environment variable `SOVAI_API_KEY` instead.
+You do this once per computer. `sov.token_auth()` checks the token and saves it in your own settings folder: `~/.config/sovai/credentials`, on Windows `%APPDATA%\sovai\credentials`. On a server, set the environment variable `SOVAI_API_KEY` instead.
+
+{% hint style="info" %}
+**New in 0.3.1.** Up to version 0.3.0 the token went into a file `.env` in the working folder. Keep such a file out of git. It is still read, and before the settings folder.
+{% endhint %}
 
 {% hint style="success" %}
 **The best way to familiarize yourself with this powerful library is to head straight to the**[ **tutorial section.**](tutorials.md)
@@ -61,5 +65,5 @@ python -m ipykernel install --user --name yourenvname --display-name "display-na
 `pip` installs everything that is needed. The data package brings about 15 other packages. The full package brings about 160 and takes about 1.4 GB. The lists are on [PyPI](https://pypi.org/project/sovai/).
 
 {% hint style="info" %}
-This page describes version 0.3.0. Up to version 0.2.88, `pip install sovai` brought 135 packages. If your code uses one of them, such as `skfolio` or `s3fs`, install it yourself or take `sovai[full]`.
+This page describes version 0.3.1. Up to version 0.2.88, `pip install sovai` brought 135 packages. If your code uses one of them, such as `skfolio` or `s3fs`, install it yourself or take `sovai[full]`.
 {% endhint %}

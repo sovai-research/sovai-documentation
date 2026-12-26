@@ -93,6 +93,15 @@ This way you can name the company and date columns and see each step.
 
 * Each row describes the dates up to its own. From version 0.3.0 no row is dated in the future.
 * Two things come from all rows you pass. Each column is first brought to mean 0 and spread 1, so figures that depend on that scale, such as `absolute_energy`, change a little when newer dates come in; counts, such as `number_peaks`, do not. And a value that is unknown from the start takes the median of the column.
+* From version 0.3.1 the companies come in the order of your table, and columns with dates are left out. In 0.3.0 the order is another one at every call, and a second date column stops the tool.
+* **Known limit:** a column with the same value in every row can stop the tool with a `ShapeError`. This happens on small tables, for example on the work visas of one company. Leave such columns out, as below. When you pass one company, ignore `variation_coefficient`: it divides by the mean, which is then 0.
+
+```python
+visas = sov.data("visas/h1b", tickers="NVDA", start_date="2024-01-01")
+varied = [c for c in visas.select_dtypes("number") if visas[c].nunique() > 1]
+result = visas.extract_features(every="all", features=varied)
+print(result.head())
+```
 
 #### Statistical Features
 
