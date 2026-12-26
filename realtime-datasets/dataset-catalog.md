@@ -43,8 +43,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`insider/trading`](schema/insider-trading.md) | Insider trading signals, weekly | 2008-12-26 to 2026-12-18 | 3,781,840 | 9,295 | 100% |
 | [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
 | [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
-| [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,532,711 | 8,628 | 99.9% |
-| [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,385,867 | 9,487 | 99.7% |
+| [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,543,913 | 8,640 | 99.9% |
+| [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,362,140 | 9,559 | 99.7% |
 | [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,439 | 56,918 | 97.8% |
 | [`macro/features`](schema/macro-features.md) | US economic indicators, monthly panel | 1959-02-28 to 2026-11-30 | 814 | - | - |
 | [`macro/returns`](schema/macro-returns.md) | Asset class series for the allocation models, monthly and scaled | 1877-02-28 to 2026-11-30 | 1,798 | - | - |

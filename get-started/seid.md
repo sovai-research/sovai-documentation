@@ -151,7 +151,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) | 100% | 9,295 | from the ticker and date | not checked |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 100% | 10,054 | from the ticker and date | not checked |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 100% | 14,957 | from the ticker and date | not checked |
-| [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
+| [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,559 | from the ticker and date | not checked |
 | [News by company](../realtime-datasets/schema/news-daily.md) | 100% | 26,044 | by company name, older rows from the ticker | 93.4% of the links between article and company are right (91.1 to 95.5), on 6,800 mentions |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.4% | 3,633 | from the ticker and date, then Wikidata identifiers | not checked |
 | [Congressional trading](../realtime-datasets/schema/congress.md) | 94.7% | 3,924 | from the ticker and date | 99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others |

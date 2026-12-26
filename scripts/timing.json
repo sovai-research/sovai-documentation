@@ -336,13 +336,8 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.",
-   "pointInTimeBasis": "tested on the served files",
-   "ifCorrected": {
-    "status": "merged, waits for the next export",
-    "change": "self-cleaning-new #18",
-    "pointInTime": "Yes. Each row uses only exchange files that were public before its date."
-   }
+   "pointInTime": "Yes. Each row uses only exchange files that were public before its date. One row came late: the week of 20 November 2026 in `liquidity/market_opportunity` is served since 26 December 2026.",
+   "pointInTimeBasis": "tested on the served files"
   },
   "lobbying-data": {
    "endpoint": "lobbying",
