@@ -15,7 +15,7 @@ icon: microblog
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`lobbying`](../schema/lobbying.md) | 2007-07-20 to 2026-12-20 | 1,536,439 | 4,382 | 97.8% |
+| [`lobbying`](../schema/lobbying.md) | 2007-07-20 to 2026-12-20 | 1,536,442 | 4,386 | 97.5% |
 
 **Publication lag.** 0 to 2 days after the filing was posted (two exports).
 
@@ -23,7 +23,7 @@ icon: microblog
 
 **Frequency.** Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -120,7 +120,7 @@ Methods B and C can include lobbying of states and of the public, so do not comp
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`lobbying`](../schema/lobbying.md): US federal lobbying (40 columns)
+* [`lobbying`](../schema/lobbying.md): US federal lobbying (41 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

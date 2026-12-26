@@ -12,9 +12,9 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected amounts: lobbying**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-26**
 
-The reports in [`lobbying`](../realtime-datasets/schema/lobbying.md) are the same. One column is new at the end, `counts_until`; the others keep their names, types and order.
+The reports in [`lobbying`](../realtime-datasets/schema/lobbying.md) are the same, and three are new. One column is new, `counts_until`; the others keep their names, types and order.
 
 * **An amount the filer left blank is now blank.** The form lets a filer tick "less than $5,000" instead of giving an amount. Before, such rows showed 5,000 dollars, which nobody had reported: 376,301 rows, 14.3% of the rows of listed companies and 27.3% of the others. The 10,580 reports that really state $5,000 keep it.
 * **New column `counts_until`:** a plain sum counts an amended report twice, and the fees of lobbying firms twice. Add only the rows where this column is blank. For the listed companies all years together come to $26.8 billion that way, against a plain sum of $39.4 billion. [How to add up amounts](../realtime-datasets/equity-datasets/lobbying-data.md#how-to-add-up-amounts).
@@ -23,10 +23,25 @@ The reports in [`lobbying`](../realtime-datasets/schema/lobbying.md) are the sam
 * **More reports without asking for `source="private"`.** 17,227 reports of listed companies were kept with the private ones and came only when you asked for the ticker. They are in the main table now.
 * **Fewer wrong companies.** About 4,100 reports of other organisations no longer stand under a listed company: `BKNG` has 102 reports, before 611, and `EBAY` 523, before 844. FCA US stands under `STLA`, Ricoh USA under `7752.T`, Smiths Detection under `SMGZY`.
 * **46,888 reports of private organisations have an ID of their own.** Before, unlike organisations shared one `seid`.
-* **26 symbols end, with 1,115 reports.** Ask with the new symbol, or with the `seid`; the old one gives an empty answer. A number at the end marks a former listing under that symbol.
+* **26 symbols end, with 1,115 reports.** Ask with the new symbol, or with the `seid`. The old one gives an empty answer in most cases. Package 0.3.1 still finds `BAY` and the former listings by it, with a warning, but not `SAIL`, and for `SNDK` only 3 of the 17 reports. A number at the end marks a former listing under that symbol.
   * New symbol: `RTPPF` is `RIO`, `BKH` is `HZN`, `OMEX` is `AOMC`, `FULC` is `SLTE`, `LAB` is `TRLN`, `GETY` is `GYI`, `AFE.V` is `ANLDF`, `TIGO` is `MICCF`.
   * Symbol with a number: `ANS1`, `APC1`, `APPX1`, `ATCX1`, `IFLO1`, `ITG1`, `LMNX1`, `NUTR1`, `NVRI1`, `SAIL1`, `SNDK1`, `SUPN1`, `ULTI1`.
   * Now under `PRIVATE`: `BAY` (British Airways), and `JOYY`, `MIDD`, `SFSL` and `WNDW`, whose reports were of other clients.
+* **122 values of `seid` end too, with 1,649 reports.** They give an empty answer. Find the reports by ticker, or by the name in `client`.
+
+### **Corrected scores: clinical trials**
+
+**Live since: 2026-12-26**
+
+The trials in [`clinical/trials`](../realtime-datasets/schema/clinical-trials.md) and the columns are the same. The four score columns change on every row, and 5,816 of the 672,669 rows change `ticker` or `seid`.
+
+* **`success_prediction` knows only the past.** It is now the chance that a trial is completed and not stopped, from a model fitted on 1 January of the year of registration. Before, the model had been given the trial's current status and the reason it stopped, so it had seen the outcome. Example: study `NCT01739348`, registered in November 2012 and stopped in 2017, showed 0.06. From what was public before 2012 it is 0.91.
+* **It is now blank** for trials registered before 2008, already over when they were registered, or without a study type: 19% of rows.
+* **`duration_prediction`, `success_composite` and `economic_effect` are blank on every row.** From past information alone they said too little to be useful. `study_duration_days` still has the actual or planned length.
+* **It is a weak signal now, and that is the honest figure.** It says a little about which trials will be stopped, and nothing about whether the drug works. The [table by year](../realtime-datasets/sectorial-datasets/pharma-clinical-trials.md#how-good-is-it) shows how little: 0.55 to 0.72, where 0.5 is guessing and 1 is perfect. The old score looked much better only because it had seen the outcome.
+* **Do not compare scores from before and after.**
+* **3,627 rows lose their ticker, nearly all because that company is not the sponsor,** such as Cleveland Clinic under `CYH` or Moffitt under `CEGE`. Some of these sponsors are listed companies that we do not link yet: Daiichi Sankyo (596 rows), GE Healthcare (342) and Becton Dickinson (91). Use the sponsor's name for them.
+* **AstraZeneca has one symbol, `AZNCF`.** Its last 309 rows under `AZN` moved there; most were there before. A call with `tickers=["AZN"]` still gives them all.
 
 ### **Two new datasets: UK supplier payments and US union contracts**
 

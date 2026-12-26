@@ -18,15 +18,15 @@ One row per lobbying report: who paid, which firm did the work, how much, on whi
 |---|---|
 | **Call** | `sov.data("lobbying")` |
 | **History** | 2007-07-20 to 2026-12-20 |
-| **Rows** | 1,536,439 |
-| **Tickers** | 4,382 |
-| **Companies and organisations (SEIDs)** | 56,918 |
-| **Rows with a SEID** | 97.8% |
-| **Data through** | 2026-12-20, fresh when checked on 2026-12-21 |
+| **Rows** | 1,536,442 |
+| **Tickers** | 4,386 |
+| **Companies and organisations (SEIDs)** | 58,456 |
+| **Rows with a SEID** | 97.5% |
+| **Data through** | 2026-12-20, fresh when checked on 2026-12-26 |
 | **Frequency** | Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -115,3 +115,4 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 | `ticker` | text | - | Ticker of the listed company the client belongs to, or PRIVATE when the client is not linked to one. |
 | `date` | datetime | - | Day the filing was posted and became public. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `counts_until` | datetime | - | Moment from which the report must no longer be added to its company's total: a later amendment replaced it, or the company's own report for the quarter includes it. Blank: it counts today. Earlier than `date_time`: it never counted. In a backtest a report counts on a day when it was posted by then and this is blank or later. |

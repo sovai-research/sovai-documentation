@@ -1527,16 +1527,20 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [],
+   "empty_columns": [
+    "economic_effect",
+    "duration_prediction",
+    "success_composite"
+   ],
    "files": 1411,
    "first": "1999-09-17",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 672669,
-   "seid_share": 0.9918,
-   "seids": 34268,
-   "tickers": 2849
+   "seid_share": 0.9881,
+   "seids": 34619,
+   "tickers": 2796
   },
   "complaints/private": {
    "columns": [
@@ -16128,6 +16132,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "counts_until",
+     "Datetime(time_unit='us', time_zone='UTC')"
     ]
    ],
    "columns_checked_on": "every file",
@@ -16136,12 +16144,12 @@
    "files": 3,
    "first": "2007-07-20",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 1536439,
-   "seid_share": 0.9784,
-   "seids": 56918,
-   "tickers": 4382
+   "rows": 1536442,
+   "seid_share": 0.9749,
+   "seids": 58456,
+   "tickers": 4386
   },
   "macro/features": {
    "columns": [
