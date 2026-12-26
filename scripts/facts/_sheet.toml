@@ -135,13 +135,13 @@ match = "by employer name; an AI reviewer judged the frequent names one by one"
 [[dataset]]
 name = "Patent grants"
 main = "patents/grants"
-refresh = "weekly"
+refresh = "twice a month"
 match = "by organisation name"
 
 [[dataset]]
 name = "Patent applications"
 main = "patents/applications"
-refresh = "weekly"
+refresh = "twice a month"
 match = "by organisation name"
 
 [[dataset]]
