@@ -10,6 +10,23 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Corporate risk: symbols that changed hands show the right company**
+
+**Live since: 2026-12-26**
+
+Only `seid` changed. All rows and all other columns are as before.
+
+| Table | Rows with another `seid` | Tickers |
+|---|--:|--:|
+| [`corprisk/accounting`](../realtime-datasets/schema/corprisk-accounting.md) | 4,553 | 9 |
+| [`corprisk/risks`](../realtime-datasets/schema/corprisk-risks.md) | 4,560 | 9 |
+| [`corprisk/misstatements`](../realtime-datasets/schema/corprisk-misstatements.md) | 4,445 | 9 |
+| [`corprisk/events`](../realtime-datasets/schema/corprisk-events.md) | 872 | 20 |
+
+* **Most of these rows belong to `HZN`, `DCM` and `NORD`,** as in short selling, accounting and insider trading below.
+* **27 rows of `corprisk/events` had no `seid`.** They have one now.
+* If you joined one of these tables on `seid`, load the rows again and join again.
+
 ### **Short selling: symbols that changed hands show the right company**
 
 **Live since: 2026-12-26**
@@ -23,7 +40,6 @@ Only `seid` changed. All rows and all other columns are as before.
 
 * **Most of these rows belong to `HZN`, `DCM` and `NORD`,** as in accounting and insider trading below.
 * If you joined one of these tables on `seid`, load the rows again and join again.
-* Corporate risk does not have this correction yet.
 
 ### **Patents: `grant_length` only where the document prints a term**
 
