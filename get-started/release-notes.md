@@ -18,8 +18,29 @@ description: What changed in the data and in the sovai package.
 
 * **Use a row from its `public_date`.** `date` is the end of the quarter, about eight weeks before anyone could know the row.
 * **For the two newest quarters it is later than we said.** On 25 December we wrote "from day 56" for every quarter. For 2026-06-30 and 2026-09-30 that was too early, the right day is 22 December 2026: our source took in reports of eight managers for 2026-06-30 after 25 November. All quarters before are at day 56.
-* **A few reports in 13 older quarters may have come later than the day says,** at most 0.021% of a quarter's holdings. The table's page has the amounts.
+* **A few reports in 13 older quarters may have come later than the day says,** at most 0.021% of a quarter's holdings. A few lines have the number of a later amendment, at most 0.006% of a quarter in the books we could test. The table's page has the amounts.
 * **Update the package to 0.3.1.** In 0.3.0 and older many analysis tools (`importance`, `cluster`, `pca`, `distance`, `select_features` and others) stop with an error on a second date column, and `anomalies` gives other scores. Without the update, use `df.drop(columns="public_date")` first.
+
+### **Bankruptcy: no score for companies without a business**
+
+**Live since: 2026-12-26**
+
+* **Scores are blank for companies without revenue, research spending and property,** mostly blank-cheque companies (SPACs). They held 79 of the 100 highest scores of November 2026. 34,051 company months of 1,785 companies are blank now in [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md) and [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md), 324 of the 5,397 companies of November 2026 among them. The rows stay: 1,871,339, as before.
+* **A blank does not mean safe.** It means that there is no business to judge.
+* **The scores of 2023 to 2026 changed for all companies,** because the models of these years were fitted again without blank-cheque companies. In a month the order stays close (rank correlation 0.95 to 0.97); 4% of the scores move by more than 5 points and 1% by more than 10. That is as much as another random start of the same models moves them. Nearly all of it comes from `probability_rocket`; `probability_light` hardly moves (0.998).
+* **Scores to December 2022 did not change,** apart from the blanks.
+* **No look ahead before a merger any more.** A blank-cheque company gets a score from the month of its merger. Before, 612 company months read the accounts of the bought business too early.
+* **Nine symbols point to another company ID** (1,041 rows): `DCM`, `HAXS`, `HZN`, `LION`, `NORD`, `PTCHF`, `RAIN`, `SUPN` and `ZYN`.
+
+### **Congressional trading: more trades have their company**
+
+**Live since: 2026-12-26**
+
+* **561 trades in [`congress`](../realtime-datasets/schema/congress.md) that had no `seid` have one now, and 59 stand under another company.** 5.3% of the rows have no `seid`, before 5.6%. No other column changed.
+* **Paper filings:** a scan can show a symbol that the company had given up by then or did not have yet. Where we have read the page, the name on the paper decides. `tickers="META"` gives 770 trades now, before 671, because `FB` after June 2022 is Meta too. Fiserv trades of 2017 to 2021 stood under Expro, and Willis Towers Watson trades of 2016 to 2018 under Weight Watchers.
+* **Mergers:** 44 trades are dated up to seven days after the last trading day of a company, for example at the closing of a merger. They stand under that company, not under its successor.
+* **174 trades lost their `seid`:** the paper shows a bond, a fund or another security, not the company with that symbol.
+* **Still blank:** about 3,700 trades from paper filings with an old or misread symbol. We prefer a blank to a wrong company.
 
 ### **Corrected history: company news**
 
@@ -278,7 +299,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 What is new
 
 * **Company IDs:** `sov.seid()` turns a ticker, name, CIK, LEI, ISIN, CUSIP or FIGI into a [SEID](seid.md). `sov.entities()`, `sov.subsidiaries()` and `sov.parent()` look companies up. `sov.data(endpoint, seids=[...])` works on every dataset with a `seid` column.
-* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 117 congress trades of Block, where 0.2.88 gives 7. Another 17, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
+* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 129 congress trades of Block, where 0.2.88 gives 7. Another 5, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
 * **Dates:** a year or a month means all of it. `end_date="2024"` ended on the first of January. Every dataset has the same type of date, so any two join on `date`.
 * **`limit=`** keeps the newest rows on every dataset. It was ignored on most.
 * **`senators/transactions`** gives all 11,820 trades. 0.2.88 stops at the newest 5,000 without a word, unless you pass `limit=20000`.

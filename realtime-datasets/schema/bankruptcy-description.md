@@ -10,23 +10,19 @@ icon: table-columns
 
 One row per company and month with the label the models learn from: whether the company went bankrupt within the following 24 months.
 
-{% hint style="warning" %}
-**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, [leave them out](../../realtime-datasets/equity-datasets/bankruptcy-predictions.md#leave-out-blank-cheque-companies): no column marks them, but their accounts give them away. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("bankruptcy/description")` |
 | **History** | 1998-02-28 to 2026-11-30 |
 | **Rows** | 1,871,339 |
 | **Tickers** | 17,058 |
-| **Companies and organisations (SEIDs)** | 16,840 |
+| **Companies and organisations (SEIDs)** | 16,838 |
 | **Rows with a SEID** | 100% |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows, refreshed once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
