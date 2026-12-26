@@ -14,10 +14,10 @@ id = "boxoffice-ends"
 endpoints = '^movies/'
 text = "**Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only."
 
-[[notice]] # delete when the lobbying history has been exported again with the corrected owners and the kind of payment
+[[notice]] # delete when the lobbying history has been exported again with the owner lists of notes/status-2026-12-23: count the names below again on the live file
 id = "lobbying-owners"
 endpoints = '^lobbying$'
-text = "**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. Before January 2022 every report says `lobbying_income` in `transaction_type`, also where an organisation paid for its own lobbying (156,349 reports). For those years use `performing_own_lobbying`. A corrected file is being prepared."
+text = "**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared."
 
 [[notice]] # delete when the patents have been exported again with the subsidiaries under their owners
 id = "patents-owners"
