@@ -21,6 +21,22 @@ description: What changed in the data and in the sovai package.
 * **A few reports in 13 older quarters may have come later than the day says,** at most 0.021% of a quarter's holdings. A few lines have the number of a later amendment, at most 0.006% of a quarter in the books we could test. The table's page has the amounts.
 * **Update the package to 0.3.1.** In 0.3.0 and older many analysis tools (`importance`, `cluster`, `pca`, `distance`, `select_features` and others) stop with an error on a second date column, and `anomalies` gives other scores. Without the update, use `df.drop(columns="public_date")` first.
 
+### **Accounting and insider trading: symbols that changed hands show the right company**
+
+**Live since: 2026-12-26**
+
+Only `seid` changed. All rows and all other columns are as before.
+
+| Table | Rows with another `seid` | Tickers |
+|---|--:|--:|
+| [`accounting/weekly`](../realtime-datasets/schema/accounting-weekly.md) | 6,054 | 39 |
+| [`insider/trading`](../realtime-datasets/schema/insider-trading.md) | 1,377 | 4 |
+
+* **Most of these rows belong to `HZN`, `DCM` and `NORD`.** `HZN` is Bright Horizon Energy, the former Black Hills. Its rows from before the change of ticker carried the `seid` of Horizon Global, which had the ticker until 2023.
+* **278 rows of `accounting/weekly` had no `seid`.** They have one now.
+* If you joined one of these tables on `seid`, load the rows again and join again.
+* Short selling and corporate risk do not have this correction yet.
+
 ### **Prices: symbols that changed hands show today's company**
 
 **Live since: 2026-12-26**
