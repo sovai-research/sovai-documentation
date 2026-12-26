@@ -7,7 +7,7 @@ description: What changed in the data and in the sovai package.
 ## Data
 
 {% hint style="info" %}
-**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
+**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
 ### **Full history: government contracts**
@@ -17,6 +17,8 @@ description: What changed in the data and in the sovai package.
 All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/government-contracts.md) were built again from 1 October 2007. One column is new, `owner_basis`; the others keep their names and types. Numbers you saved before this date will differ.
 
 * **By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary now has a SEID of its own and the ticker of its listed parent. Northrop Grumman by its SEID was 81,058 rows and is now 11,945; by ticker (`NOC`) none was lost. For the whole group from a SEID: `sov.data("spending/transactions", tickers=list(sov.entities("SEID_E1E4V18HKFT5GX")["ticker"]))`.
+* **`seids=` is not complete for every private organisation yet.** It is for every company that is or was listed and for the FILL_LARGEST largest other organisations. For FILL_OLD_ORGS others it still gives the earlier history, with FILL_OLD_ROWS actions ($FILL_OLD_USD billion) missing. By ticker and by date everything is new. [How to get such an organisation](../realtime-datasets/equity-datasets/government-contracts.md#description).
+* **Some rows lose their company.** Most of them belonged to a company that did not own the business on that day. For FILL_WRONG_ROWS actions ($FILL_WRONG_USD billion) the old company was right and the loss is a fault that we know of; FILL_UNJUDGED_ROWS more ($FILL_UNJUDGED_USD billion) are not checked name by name.
 * **New column `owner_basis`.** `dated`: a record with dates says that the listed company owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked. The column is filled only for listed owners; the file of a private organisation may not have it yet.
 * **Every contract action is in [`spending/transactions`](../realtime-datasets/schema/spending-transactions.md).** Before, only one action per contract and fiscal year was kept, so a fiscal year held 27% to 42% of the dollars that agencies report. Now each year is within 1% of USAspending, in actions and in dollars. The page has [the table of all years](../realtime-datasets/equity-datasets/government-contracts.md#every-year-against-usaspending).
 * **More rows:** 95,450,399 actions, against 78,716,955 before.
@@ -24,7 +26,143 @@ All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/
 * **`naics_code` is six digits in every year.** Before, most years had it as "541330.0"; now it is "541330". If you filter on the old spelling, change it. `place_of_manufacture` and `recovered_materials_sustainability` carry the full text of the source in more rows.
 * **`subsidiary` is now always empty.** It held the parent that the source reports, which is no longer used to find the company.
 * **The other tables keep one row per contract and fiscal year,** now in its latest state of that year. Before, it was the first action listed in the yearly file.
+* **30,581 keys of actions are gone.** 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
 * **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide.
+
+### **Corrected scores: clinical trials**
+
+**Live since: 2026-12-26**
+
+The trials in [`clinical/trials`](../realtime-datasets/schema/clinical-trials.md) and the columns are the same. The four score columns change on every row, and 5,816 of the 672,669 rows change `ticker` or `seid`.
+
+* **`success_prediction` knows only the past.** It is now the chance that a trial is completed and not stopped, from a model fitted on 1 January of the year of registration. Before, the model had been given the trial's current status and the reason it stopped, so it had seen the outcome. Example: study `NCT01739348`, registered in November 2012 and stopped in 2017, showed 0.06. From what was public before 2012 it is 0.91.
+* **It is now blank** for trials registered before 2008, already over when they were registered, or without a study type: 19% of rows.
+* **`duration_prediction`, `success_composite` and `economic_effect` are blank on every row.** From past information alone they said too little to be useful. `study_duration_days` still has the actual or planned length.
+* **It is a weak signal now, and that is the honest figure.** It says a little about which trials will be stopped, and nothing about whether the drug works. The [table by year](../realtime-datasets/sectorial-datasets/pharma-clinical-trials.md#how-good-is-it) shows how little: 0.55 to 0.72, where 0.5 is guessing and 1 is perfect. The old score looked much better only because it had seen the outcome.
+* **Do not compare scores from before and after.**
+* **3,627 rows lose their ticker, nearly all because that company is not the sponsor,** such as Cleveland Clinic under `CYH` or Moffitt under `CEGE`. Some of these sponsors are listed companies that we do not link yet: Daiichi Sankyo (596 rows), GE Healthcare (342) and Becton Dickinson (91). Use the sponsor's name for them.
+* **AstraZeneca has one symbol, `AZNCF`.** Its last 309 rows under `AZN` moved there; most were there before. A call with `tickers=["AZN"]` still gives them all.
+
+### **Two new datasets: UK supplier payments and US union contracts**
+
+**Live since: 2026-12-26**
+
+Both hold what companies had to file. They are records, not trading signals.
+
+| Dataset | One row | Rows | From | Listed companies |
+|---|---|--:|---|--:|
+| [`payment/practices`](../realtime-datasets/schema/payment-practices.md) | a half-year report of a large UK company on how it pays its suppliers | 117,456 | November 2017 | 1,714 |
+| [`union/contracts`](../realtime-datasets/schema/union-contracts.md) | a notice that a US union contract is about to end or be negotiated | 156,480 | October 2017 | 1,448 |
+
+* **Each row has the listed company that owned the business on that day**, in `ticker` and `seid`. `company_basis` says how it was found. Rows without a listed owner stay in under `PRIVATE`.
+* **`date` in `union/contracts` is not the day the public knew.** For tests use `posted_date`.
+* **How to get them:** `sov.data("payment/practices", tickers=["BP"])` and `sov.data("union/contracts", tickers=["KR"])`. You need no new version of the package.
+* **Refreshed by hand for now.** The guides: [Supplier Payments](../realtime-datasets/equity-datasets/supplier-payments.md) and [Union Contracts](../realtime-datasets/equity-datasets/union-contracts.md).
+
+### **Short selling: symbols that changed hands show the right company**
+
+**Live since: 2026-12-26**
+
+Only `seid` changed. All rows and all other columns are as before.
+
+| Table | Rows with another `seid` | Tickers |
+|---|--:|--:|
+| [`short/over_shorted`](../realtime-datasets/schema/short-over_shorted.md) and [`short/maker`](../realtime-datasets/schema/short-maker.md) | 3,539 | 9 |
+| [`short/volume`](../realtime-datasets/schema/short-volume.md) | 2,979 | 20 |
+
+* **Most of these rows belong to `HZN`, `DCM` and `NORD`,** as in accounting and insider trading below.
+* If you joined one of these tables on `seid`, load the rows again and join again.
+* Corporate risk does not have this correction yet.
+
+### **Patents: `grant_length` only where the document prints a term**
+
+**Live since: 2026-12-26**
+
+* **`grant_length` in [`patents/grants`](../realtime-datasets/schema/patents-grants.md) is now blank on every grant that is not a design patent,** about 91% of the rows. Before, it showed 20 there, which no document prints. Design patents keep their 14 or 15 years. Nothing else changes.
+
+### **Institutional holdings (13F): the day from which a row can be used**
+
+**Live since: 2026-12-26**
+
+[`institutional/trading`](../realtime-datasets/schema/institutional-trading.md) and [`institutional/flow_prediction`](../realtime-datasets/schema/institutional-flow_prediction.md) have one new column at the end, `public_date`. All other columns and all rows are the same.
+
+* **Use a row from its `public_date`.** `date` is the end of the quarter, about eight weeks before anyone could know the row.
+* **For the two newest quarters it is later than we said.** On 25 December we wrote "from day 56" for every quarter. For 2026-06-30 and 2026-09-30 that was too early, the right day is 22 December 2026: our source took in reports of eight managers for 2026-06-30 after 25 November. All quarters before are at day 56.
+* **A few reports in 13 older quarters may have come later than the day says,** at most 0.021% of a quarter's holdings. A few lines have the number of a later amendment, at most 0.006% of a quarter in the books we could test. The table's page has the amounts.
+* **Update the package to 0.3.1.** In 0.3.0 and older many analysis tools (`importance`, `cluster`, `pca`, `distance`, `select_features` and others) stop with an error on a second date column, and `anomalies` gives other scores. Without the update, use `df.drop(columns="public_date")` first.
+
+### **Corrected history: Wikipedia views**
+
+**Live since: 2026-12-26**
+
+The whole history of [`wikipedia/views`](../realtime-datasets/schema/wikipedia-views.md) was built again. Column names and types stay the same, and it still ends on 19 December 2026. Before, an article was linked to whoever holds its symbol today. Now the article itself decides.
+
+| Views on one day | Day | Before | Now | What was wrong |
+|---|---|--:|--:|---|
+| Twitter (`TWTR`) | 15 June 2016 | 2 | 12,143 | counted under the side title "Twitter, Inc." |
+| LinkedIn (`LNKD`) | 15 June 2016 | 2 | 23,752 | counted under the side title "LinkedIn Corporation" |
+| Interactive Brokers (`IBKR`) | 18 December 2026 | 12 | 520 | counted under the side title "Interactive Brokers Group" |
+| Citigroup (`C`) | 18 December 2026 | 1,141 | 974 | the views of Chrysler were added |
+| Sony (`SONY`) | 18 December 2026 | no row | 2,663 | the company was missing |
+
+* **Fewer rows, for good reason: 12,719,209, before 14,672,847.** 3,954,648 rows are gone and 2,001,010 are new. The rows that are gone:
+
+| Rows | Why they are gone |
+|--:|---|
+| 2,003,364 | after the company was bought, merged, went bankrupt or was closed |
+| 1,025,152 | under 255 symbols that no longer answer, see below |
+| 555,393 | before the first trading day, or in the first 30 days |
+| 164,460 | the symbol belonged to another company on that day |
+| 107,473 | a second row for the same company and day |
+| 48,031 | the article was not about that company on that day |
+| 50,775 | smaller causes, for example days before the article was made |
+
+* **More companies: 4,509 tickers, before 3,689.** 820 more, among them Sony, Spotify, PDD, Trane, PayPal, Ferrari and SK hynix. Many are companies that were bought or failed: each has its rows up to its end.
+* **No rows before the listing.** Nobody could know the symbol then. Uber begins in June 2019 and Airbnb in January 2021, 30 days after each went public; both had rows from 2015 before. This concerns 404 symbols and 557,951 rows. The table above counts each row once, under its first cause, so its figure is a little lower.
+* **A company that only left the US exchange goes on,** for example PetroChina, ABB, NTT and Orange.
+* **Nearly all ranks changed slightly.** On 19 December 2026 the table has 3,001 companies, before 3,687, because those that ended are out. `relative_views` and the seven columns made from it rank against the companies of the day. Where the count of views is the same, `relative_views` moved by 0.011 in the middle case and by less than 0.042 in 95 of 100.
+* **The view counts of 131 tickers changed,** because the page was another one's or several pages were added up. For all others the counts are the same on the days that both tables have.
+* **Every company has one row a day.** Before, 127,235 rows were a second one. Rows without a `seid` fell from 91,283 to 26,759, all of eight companies.
+* **Old symbols still answer.** `GOOG`, `SYMC`, `WAG` and `FEYE` give the rows of their company, now up to its end. For Facebook ask for `META`, also for 2015.
+* **255 symbols give nothing any more.** No company that is still in the table has lost its symbol. The reasons:
+  * 189: the share stopped trading before August 2015, when the table begins.
+  * 45: the article was about another company, a brand or a part of the company.
+  * 8: companies listed abroad that ended long before, for example `CHEUY` and `DKMR`.
+  * 7: funds and indices, not companies: `ADX`, `DJI`, `NBI`, `PEO`, `QQQ`, `RUT` and `SOXX`.
+  * 6: the article was made only after the share had stopped trading: `BSI`, `CSSE`, `DESP`, `HMNY`, `PGTI` and `XONE`.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+
+Known faults that stay for now:
+
+* **Four Chinese companies end with their buy-out in New York,** like every company that was bought: Mindray (`MR`), Ming Yang (`MY`), Qihoo 360 (`QIHU`) and JA Solar (`JASO`), 14,662 rows. Their businesses went on, but the later years are not in the table.
+* **At least 7 small companies may end too early:** Ferrellgas, Pyxus, Qualstar, Westell, FalconStor, Nu Ride and Capstone, 11,487 rows. Our price data calls them bankrupt or closed, while Wikipedia still names a symbol over the counter.
+* **`STRZ` and `WCN` begin with the change of symbol.** The earlier days are under `LGF.B` and `BIN`, or ask by `seid` for all of them.
+
+### **Accounting and insider trading: symbols that changed hands show the right company**
+
+**Live since: 2026-12-26**
+
+Only `seid` changed. All rows and all other columns are as before.
+
+| Table | Rows with another `seid` | Tickers |
+|---|--:|--:|
+| [`accounting/weekly`](../realtime-datasets/schema/accounting-weekly.md) | 6,054 | 39 |
+| [`insider/trading`](../realtime-datasets/schema/insider-trading.md) | 1,377 | 4 |
+
+* **Most of these rows belong to `HZN`, `DCM` and `NORD`.** `HZN` is Bright Horizon Energy, the former Black Hills. Its rows from before the change of ticker carried the `seid` of Horizon Global, which had the ticker until 2023.
+* **278 rows of `accounting/weekly` had no `seid`.** They have one now.
+* If you joined one of these tables on `seid`, load the rows again and join again.
+
+### **Prices: symbols that changed hands show today's company**
+
+**Live since: 2026-12-26**
+
+This is about [`market/prices`](../realtime-datasets/schema/market-prices.md), [`market/closeadj`](../realtime-datasets/schema/market-closeadj.md) and `market/fundprices`. The whole tables keep all rows and all prices; only `seid` changed.
+
+* **Eight tickers point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, 19,186 rows in each of the two price tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. In `market/fundprices` it is seven tickers: `CHGX`, `DADS`, `ENDW`, `NVDW`, `OWNS`, `TSLW` and `XLKM`, 2,163 rows. If you joined on `seid`, load the rows again and join again.
+* **`tickers="ANT"` gives the company that has the ticker today.** Until now the API answered with a former one, whose rows ended in 2006. The same holds for `HYAC.U`, `LEDRU` and `RAPT1`. The former rows are under `ANT1`, `HYAC` and `HYAC.U1`, `LEDR` and `RAPT2`.
+* **Every ticker answers from its first day.** Until now the raw API needed about 30 trading days. This adds 42 tickers, `FBLL` and `AGXI` among them.
+* **`tickers="BIP"` is up to date again and whole.** It ended in October and November 2026, because Brookfield Infrastructure has a new permanent record and with it a new `seid` since 23 November. You get all days since 2008 now, each with the `seid` of its day. The package gives no rows any more for `BIP1`, the vendor's name for the former line, and a warning names the `seid` to ask for: use `BIP`. The `closeadj` of the former days takes in the dividend of 30 November now, factor 0.990716.
 
 ### **Corrected scores: consumer complaints**
 
@@ -376,6 +514,26 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 * **Expect other ranks.** Over the rows that both have, the old and the new `flow_prediction` have a rank correlation of 0.55, `market_impact` of 0.66 and `transaction_value` of 0.39.
 
 ## The sovai package
+
+### **Sovai 0.3.1**
+
+**Release Date: December 26, 2026**
+
+A small release with repairs only. No function, argument or column is new, and none is gone. Update with `pip install -U sovai`, or `pip install -U "sovai[full]"`.
+
+* **You sign in once per computer.** `sov.token_auth()` and `sov.basic_auth()` save the token in your own settings folder: `~/.config/sovai/credentials`, on Windows `%APPDATA%\sovai\credentials`. Before, they wrote it to a file `.env` in the folder you worked in, where it could end up in a git repository. **Look whether one of your repositories has such a file.** A `.env` you have is still read, and before the new place.
+* **`market/prices` and `market/closeadj` no longer give a paper the prices of another one.** For 127 notes, funds and preferred shares without rows of their own, 0.3.0 gives those of another paper of the same issuer, with a warning: `tickers="FNGU"` the Bank of Montreal, `tickers="FMCCJ"` the common share of Freddie Mac. Now you get no rows, and the warning says why. Funds are in `market/fundprices`, `FNGU` too.
+* **A former ticker is no longer taken for a fund.** `tickers="HBC"`, the old ticker of HSBC, gives all 6,900 days of HSBC in `market/prices`. 0.3.0 gives none.
+* **The analysis tools leave date columns out.** Several datasets have a second date, such as `transaction_date` in `congress` or `decision_date` in `visas/h1b`. 13 tools of 0.3.0 stop with an error there: `distance`, `relative_distance`, `cluster`, `cointegration`, `select_features`, `orthogonalize_features`, `neutralize_features`, `importance`, `feature_importance`, `importance_reorder`, `reduce_dimensions`, `extract_features` and `pca`.
+* **Run these four again if your table had a second date:** `anomalies`, `pca_regime_change`, `percentile` and `fractional_difference`. 0.3.0 gives a result without an error, but reads the date as a number.
+* **`extract_features` returns the companies in the order of your table.** The order was another one at every call.
+* **A SEID in `tickers=` gives what it gives in `seids=`,** also an ID that was merged into another one. 0.3.0 gives no rows for such an ID.
+* **A download that is cut off leaves nothing behind.** When a program was stopped while it read a whole dataset, older versions left the file in the temporary folder, up to gigabytes each time. You can delete every `sovai-*.parquet` there while no program is downloading.
+
+Known limits, the same as in 0.3.0
+
+* `extract_features` can stop with a `ShapeError` when a column has one and the same value in every row. This happens on small tables, for example on the `visas/h1b` of `NVDA` or `JPM` since 2024. [How to leave such columns out](../feature-processing/extract-features.md#before-you-use-it).
+* In other tables than `market/prices` and `market/closeadj`, most preferred shares and notes still get the rows of the common share of their company.
 
 ### **Sovai 0.3.0**
 

@@ -50,7 +50,7 @@ Every contract action and every order under a contract that USAspending publishe
 
 ## SEID
 
-Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -63,7 +63,7 @@ Matched by name and government identifier (UEI), because the source does not car
 * `federal_action_obligation` is money committed on the day of the action, not money paid. It can be negative.
 * Rows with `PRIVATE` as ticker are recipients with no listed company. Some early ones may have belonged to a listed company, but the business is known only under a later owner or name. We do not guess.
 * **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update.
-* Always pass a ticker. The tables are very large.
+* Always pass a ticker, a SEID or dates. The tables are very large.
 
 ## Columns
 

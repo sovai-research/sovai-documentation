@@ -6,7 +6,7 @@
     "index_version": "1.0.0"
   },
   "bundle_sha256": "3e7387c37e684625f673f33f48a4512ef7a3be9b9f9766ec928c5b3b4b9b45aa",
-  "pipeline_count": 25,
+  "pipeline_count": 27,
   "datasets": [
     {
       "endpoint": "accounting/weekly",
@@ -2666,28 +2666,28 @@
         {
           "name": "success_prediction",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "economic_effect",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "duration_prediction",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "success_composite",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -2719,16 +2719,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9918429420710632,
-      "master_vintage": null,
+      "row_count": 672669,
+      "seid_coverage": 0.9881026180781335,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-21",
-        "observed_at": "2026-12-21T09:41:36.771498+00:00",
+        "watermark": "2026-12-26",
+        "observed_at": "2026-12-26T14:21:04.111158+00:00",
         "tolerance_days": 7,
-        "publish_lag_days": -3,
-        "detail": "c5008c367913"
+        "publish_lag_days": -8,
+        "detail": "06b3364ce184"
       }
     },
     {
@@ -6281,7 +6281,7 @@
       "pipeline": "funds_13f",
       "serving_bucket": "sovai-funds-13f-enam",
       "layout_version": "1.0.0",
-      "column_count": 4,
+      "column_count": 5,
       "columns": [
         {
           "name": "ticker",
@@ -6310,6 +6310,13 @@
           "nullable": true,
           "description": "",
           "unit": ""
+        },
+        {
+          "name": "public_date",
+          "dtype": "Datetime[ns]",
+          "nullable": false,
+          "description": "First day the row can be used, the same for every row of a quarter. To 2026-03-31 it is 56 days after `date`: a quarter holds what was filed with the SEC up to day 55. From 2026-06-30 on it is the day after the newest copy of the source behind the row was fetched, because the source does not say when a number was filed. Not the date any one manager filed.",
+          "unit": ""
         }
       ],
       "provenance": {
@@ -6325,16 +6332,16 @@
         ],
         "aliases": []
       },
-      "row_count": 187374,
-      "seid_coverage": 0.9948178509291578,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 318677,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-09-30",
-        "observed_at": "2026-12-21T11:29:40.253690+00:00",
+        "observed_at": "2026-12-26T13:18:51.270602+00:00",
         "tolerance_days": 140,
         "publish_lag_days": 0,
-        "detail": "f24fd78f5926"
+        "detail": "59a328770b56"
       }
     },
     {
@@ -6342,7 +6349,7 @@
       "pipeline": "funds_13f",
       "serving_bucket": "sovai-funds-13f-enam",
       "layout_version": "1.0.0",
-      "column_count": 113,
+      "column_count": 114,
       "columns": [
         {
           "name": "ticker",
@@ -6908,7 +6915,7 @@
           "name": "growth_percentoftotal",
           "dtype": "Float32",
           "nullable": true,
-          "description": "",
+          "description": "Rank from 0 to 1 of the change over the quarter in the name's share of all 13F value, in points of the total: closing share minus opening share. Not a growth rate in percent.",
           "unit": ""
         },
         {
@@ -7134,6 +7141,13 @@
           "nullable": true,
           "description": "",
           "unit": ""
+        },
+        {
+          "name": "public_date",
+          "dtype": "Datetime[ns]",
+          "nullable": false,
+          "description": "First day the row can be used, the same for every row of a quarter. To 2026-03-31 it is 56 days after `date`: a quarter holds what was filed with the SEC up to day 55. From 2026-06-30 on it is the day after the newest copy of the source behind the row was fetched, because the source does not say when a number was filed. Not the date any one manager filed.",
+          "unit": ""
         }
       ],
       "provenance": {
@@ -7149,16 +7163,16 @@
         ],
         "aliases": []
       },
-      "row_count": 187374,
-      "seid_coverage": 0.9948178509291578,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 318677,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-09-30",
-        "observed_at": "2026-12-21T11:29:36.985180+00:00",
+        "observed_at": "2026-12-26T13:18:48.853619+00:00",
         "tolerance_days": 140,
         "publish_lag_days": 0,
-        "detail": "f24fd78f5926"
+        "detail": "59a328770b56"
       }
     },
     {
@@ -13741,6 +13755,245 @@
       }
     },
     {
+      "endpoint": "payment/practices",
+      "pipeline": "payment_practices",
+      "serving_bucket": "sovai-payment-practices-enam",
+      "layout_version": "1.0.0",
+      "column_count": 30,
+      "columns": [
+        {
+          "name": "ticker",
+          "dtype": "String",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "date",
+          "dtype": "Datetime[ns]",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "company",
+          "dtype": "String",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "company_number",
+          "dtype": "String",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "report_id",
+          "dtype": "Int64",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "revision",
+          "dtype": "Int64",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "rules",
+          "dtype": "Int64",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "period_start",
+          "dtype": "Datetime[ns]",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "period_end",
+          "dtype": "Datetime[ns]",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "average_days_to_pay",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "pct_paid_within_30_days",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "pct_paid_31_to_60_days",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "pct_paid_after_60_days",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "pct_not_paid_on_time",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "pct_late_due_to_dispute",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "gbp_paid_within_30_days",
+          "dtype": "Float64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "gbp_paid_31_to_60_days",
+          "dtype": "Float64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "gbp_paid_after_60_days",
+          "dtype": "Float64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "gbp_paid_late",
+          "dtype": "Float64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "standard_terms_shortest_days",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "standard_terms_longest_days",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "contract_terms_maximum_days",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "terms_changed",
+          "dtype": "Boolean",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "in_payment_code",
+          "dtype": "Boolean",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "e_invoicing_offered",
+          "dtype": "Boolean",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "supply_chain_finance_offered",
+          "dtype": "Boolean",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "charges_to_stay_supplier",
+          "dtype": "Boolean",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "report_url",
+          "dtype": "String",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "seid",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "company_basis",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        }
+      ],
+      "provenance": {
+        "has_ticker_path": false,
+        "has_date_path": false,
+        "has_year": false,
+        "has_seid": true,
+        "partition_cols_ticker": [],
+        "partition_cols_date": [],
+        "aliases": []
+      },
+      "row_count": 117456,
+      "seid_coverage": 0.5572469690777824,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
+      "freshness": {
+        "verdict": "fresh",
+        "watermark": "2026-12-24",
+        "observed_at": "2026-12-26T14:03:56.867037+00:00",
+        "tolerance_days": 14,
+        "publish_lag_days": 0,
+        "detail": "07a5be3b2528"
+      }
+    },
+    {
       "endpoint": "ratios/normal",
       "pipeline": "ratios",
       "serving_bucket": "sovai-ratios-enam",
@@ -17606,6 +17859,189 @@
         "tolerance_days": 2,
         "publish_lag_days": 0,
         "detail": "9555d978506c"
+      }
+    },
+    {
+      "endpoint": "union/contracts",
+      "pipeline": "union_contracts",
+      "serving_bucket": "sovai-union-contracts-enam",
+      "layout_version": "1.0.0",
+      "column_count": 22,
+      "columns": [
+        {
+          "name": "ticker",
+          "dtype": "String",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "date",
+          "dtype": "Datetime[ns]",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "notice_id",
+          "dtype": "String",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "notice_date",
+          "dtype": "Datetime[ns]",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "employer_name",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "employer_city",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "employer_state",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "union_name",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "location_city",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "location_state",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "expiration_date",
+          "dtype": "Datetime[ns]",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "naics_sector",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "industry",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "workers",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "establishment_workers",
+          "dtype": "Int64",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "filed_by",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "category",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "healthcare_related",
+          "dtype": "Boolean",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "posted_date",
+          "dtype": "Datetime[ns]",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "source_file",
+          "dtype": "String",
+          "nullable": false,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "seid",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
+          "name": "company_basis",
+          "dtype": "String",
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        }
+      ],
+      "provenance": {
+        "has_ticker_path": false,
+        "has_date_path": false,
+        "has_year": false,
+        "has_seid": true,
+        "partition_cols_ticker": [],
+        "partition_cols_date": [],
+        "aliases": []
+      },
+      "row_count": 156480,
+      "seid_coverage": 0.32285915132924337,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
+      "freshness": {
+        "verdict": "fresh",
+        "watermark": "2026-11-30",
+        "observed_at": "2026-12-26T13:46:10.959509+00:00",
+        "tolerance_days": 100,
+        "publish_lag_days": 0,
+        "detail": "49bd8b91f54b"
       }
     },
     {

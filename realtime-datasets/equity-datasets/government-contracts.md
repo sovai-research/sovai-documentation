@@ -38,6 +38,19 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 ## Description
 
 {% hint style="warning" %}
+**`seids=` is complete for every company that is or was listed, and for the FILL_LARGEST largest other organisations. For the rest it is not yet.** For FILL_OLD_ORGS other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before FILL_DATE. Together FILL_OLD_ROWS actions and $FILL_OLD_USD billion are missing there. Calls by ticker and by date are complete for everybody.
+
+To get such an organisation now, load the days and filter:
+
+```python
+df = sov.data("spending/transactions", start_date="2025-03-03", end_date="2025-03-07").reset_index()
+df = df[df["seid"] == "FILL_EXAMPLE_SEID"]
+```
+
+For example FILL_EXAMPLE_NAME: FILL_EXAMPLE_OLD actions by `seids=`, FILL_EXAMPLE_NEW in the full data.
+{% endhint %}
+
+{% hint style="info" %}
 **By `seid` you get the legal entity, by `ticker` the whole group.** Since the history was built again, a subsidiary has a SEID of its own and the ticker of its listed parent. Northrop Grumman by its SEID was 81,058 rows and is now 11,945: the actions signed by the parent itself. By ticker (`NOC`) none was lost.
 
 To get the whole group from a SEID, ask by its ticker:
@@ -63,7 +76,7 @@ Every contract action and every order under a contract that [USAspending](https:
 * **`date` is the day of the contract action,** not the day it was published. The publication day is not in the data.
 * **The newest three months are too low.** The Defense Department publishes 90 days late, and it signs about 70% of all contract actions. When a month ends, about 28% of its actions are public; one month later about 30%, two months later 32%, three months later 98%, four months later 99%. In dollars it is 35%, 39%, 41%, 98% and 99%. Single months differ. Do not read the drop at the end as a fall in spending.
 * **Past totals keep moving.** Agencies correct old actions for years.
-* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update.
+* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update. In the update of FILL_DATE 30,581 of the 78,716,955 old keys went: 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
 * **Typing errors that were taken back.** A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above
   $5 billion. For example $344.7 billion on 26 September 2013 and the same amount with a minus on the 27th, or $116.1 billion for Fluor on 24 August 2009, taken back on the 27th. Months and
   years come out right.
@@ -75,6 +88,7 @@ Every contract action and every order under a contract that [USAspending](https:
 * **`recipient_name` and `recipient_parent_name` are the names of today.** USAspending writes a new name or parent back to a recipient's first award. MicroPact, for example, stands as Tyler Federal in 2008, although Tyler Technologies bought it in 2019.
 * **`PRIVATE` means that no listed company was found.** Some early rows may have belonged to one, but the business is known only under a later owner or name. We do not guess. In fiscal years 2008 to
   2015 up to 484,000 rows have no listed company although one may have owned them, and up to 739,000 rows ($159 billion) in all years. (Estimate, to be counted again after the last load.)
+* **Known fault: some rows lost their listed company on days when its share traded.** We know of FILL_WRONG_ROWS actions ($FILL_WRONG_USD billion) that had the right company before and now stand under `PRIVATE`, for example some of Leidos, Kratos and L3Harris. Another FILL_UNJUDGED_ROWS actions ($FILL_UNJUDGED_USD billion) under FILL_UNJUDGED_NAMES names also lost their company, and we have not checked each name. Together that is less than 1% of the dollars that had a listed company.
 * **The reported name is not always the name of that day either.** An old contract carries the name that stood on the record at its last change.
 
 ### Every year against USAspending

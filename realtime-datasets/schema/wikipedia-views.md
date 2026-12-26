@@ -10,23 +10,19 @@ icon: table-columns
 
 One row per company and day: how often its English Wikipedia article was viewed, how that ranks against other companies, and whether attention is rising or fading. Use it as a measure of public interest in a company.
 
-{% hint style="warning" %}
-**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table. Five of the 200 largest companies of today have no row either: SK hynix, Sony, Spotify, PDD and Trane. PayPal and Ferrari are missing too. For a few companies the table counts a page that only forwards to the article, so their views are far too low: Interactive Brokers (`IBKR`) has about 10 a day, its article about 550; Banco Santander (`SAN`) has 90, its article about 430.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("wikipedia/views")` |
 | **History** | 2015-07-31 to 2026-12-19 |
-| **Rows** | 14,672,847 |
-| **Tickers** | 3,689 |
-| **Companies and organisations (SEIDs)** | 3,633 |
-| **Rows with a SEID** | 99.4% |
+| **Rows** | 12,719,209 |
+| **Tickers** | 4,509 |
+| **Companies and organisations (SEIDs)** | 4,467 |
+| **Rows with a SEID** | 99.8% |
 | **Data through** | 2026-12-19, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily rows, refreshed once a week on Friday. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -50,23 +46,30 @@ The calendar day on which the page was viewed. Weekends and holidays are include
 
 ## Source
 
-Daily page views from the Wikimedia Pageviews API, for the English Wikipedia article of each company. Companies, tickers and articles are linked through Wikidata. SovAI ranks the views across companies and measures short and long changes in attention. No trained model is used.
+Daily page views from the Wikimedia Pageviews API, for the English Wikipedia article of each company. The articles are found through Wikidata, and each one is matched to one listed company by its name and a second proof, such as the SEC number, LEI, ISIN or the listing named in the article. SovAI ranks the views across companies and measures short and long changes in attention. No trained model is used.
 
 ## Coverage
 
-Companies that Wikidata records as listed on the NYSE, Nasdaq or a US over-the-counter market, with a ticker and an English Wikipedia article. Some companies that have since been delisted are included, many are not. Companies without an English article are not.
+Companies with a share traded in the US and an English Wikipedia article, those that were bought or failed included, each for the days it had one. A few hundred companies that are listed abroad or over the counter are in too. Companies without an English article are not, and neither are funds and indices.
 
 ## SEID
 
-Attached from the ticker, using the dates each company held it. Where the ticker does not settle it, the company identifiers on Wikidata (such as CIK, LEI and ISIN) are used. A ticker later reused by another company is tied to the company the article is about. Empty when neither settles it. See [SEID](../../get-started/seid.md).
+That of the company the article is about, on that day. The symbol alone never decides. Empty for eight companies that our list of companies does not hold: `ALP-Q`, `BNKXF`, `GARAN`, `MSLP`, `NDTV`, `RDIRF`, `SGPRF` and `SKYTY`. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * Views include automated traffic. The count covers all agents, so crawlers and bots are in it, on desktop and mobile together.
 * The alpha and beta columns are measures of attention. They have nothing to do with market alpha or beta.
-* A company's current or last ticker is applied to its whole history. An early row can carry a ticker the company did not have on that day.
+* **One row per company and day.** The whole table shows a company under one ticker, its present or last one, so an early row can carry a ticker the company did not have on that day.
+* **Old symbols and second share classes answer too.** Ask for `SYMC`, `WAG`, `FEYE` or `GOOG` by `tickers` and you get the rows of their company. The whole table does not repeat them.
+* **Two companies can stand under one symbol, one after the other.** `SNOW` gives Intrawest until July 2017 and Snowflake from October 2020. Look at `seid` when you ask for a symbol that has been used twice.
+* **Rows begin with the listing and end with the company.** Before the listing nobody could know the symbol, so Uber and Airbnb have no earlier rows. They end when the company was bought, merged, went bankrupt or was closed, although people go on reading the article. A company that only left the US exchange goes on: PetroChina, ABB and NTT have rows to the last day.
+* **Some companies may run on too long.** Of a company that left the US exchange and ended later, our price data does not see the end. We looked it up for the well-known ones only.
+* **Some companies end early.** Four Chinese companies end with their buy-out in New York, although the business went on: Mindray (`MR`), Ming Yang (`MY`), Qihoo 360 (`QIHU`) and JA Solar (`JASO`). At least 7 small companies that our price data calls bankrupt or closed may still trade over the counter: Ferrellgas, Pyxus, Qualstar, Westell, FalconStor, Nu Ride and Capstone.
+* **Seven funds and indices have no page views here:** `ADX`, `DJI`, `NBI`, `PEO`, `QQQ`, `RUT` and `SOXX`. They are not companies.
+* **About 300 companies have no US price line,** because they are listed abroad or over the counter. The last trading day was looked up for 33 of them and is not confirmed for the others, so a few may run on too long.
 * The list of companies is taken from Wikidata as it stands on the day of the run. A company added to Wikidata later appears with its full history, and past ranks shift.
-* The first 30 days of each company are left out while the averages settle. Changes count available rows, so a day missing at the source is skipped rather than filled.
+* The first 30 days of each article are left out while the averages settle. So Uber begins 30 days after its listing. A company that moved to a new article has the same gap inside its history: Alphabet has no rows from 2 to 31 October 2015, Meta none from 28 October to 26 November 2021. Changes count available rows, so a day missing at the source is skipped rather than filled.
 * When a page was renamed, views under the older title are added for the days it was in use. Views of redirects and related pages are not counted.
 
 ## Columns

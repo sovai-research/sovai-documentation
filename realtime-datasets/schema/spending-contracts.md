@@ -54,7 +54,7 @@ Every contract action and every order under a contract that USAspending publishe
 
 ## SEID
 
-Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -65,7 +65,8 @@ Matched by name and government identifier (UEI), because the source does not car
 * `recipient_name` and `recipient_parent_name` are the names of today. USAspending writes a new name or a new parent back to a recipient's first award, so an old row can show a name that did not exist yet. `ticker` and `seid` name the company of that day, as far as it is known.
 * Some early rows stand under `PRIVATE` although the business belonged to a listed company, because it is known only under a later owner or name. We do not guess.
 * `source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.
-* Always pass a ticker. The tables are very large.
+* **By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary has a SEID of its own and the ticker of its listed parent. To add up a listed company, ask by ticker.
+* Always pass a ticker, a SEID or dates. The tables are very large.
 
 ## Columns
 

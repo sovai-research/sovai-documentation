@@ -26,3 +26,5 @@
 "realtime-datasets/sectorial-datasets/box-office-stats.md" = ["movies/boxoffice"]
 "realtime-datasets/sectorial-datasets/cfpb-complaints.md" = ["complaints/public", "complaints/private"]
 "realtime-datasets/sectorial-datasets/pharma-clinical-trials.md" = ["clinical/trials"]
+"realtime-datasets/equity-datasets/supplier-payments.md" = ["payment/practices"]
+"realtime-datasets/equity-datasets/union-contracts.md" = ["union/contracts"]

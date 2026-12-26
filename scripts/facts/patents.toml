@@ -87,7 +87,7 @@ kind = "USPTO kind code of the document, for example `B1` or `B2` for a granted 
 file_date = "Date the application was filed with the USPTO. The grant date is used when the file gives none."
 claims_num = "Number of claims. Stored as text here: convert it before doing arithmetic."
 drawings_num = "Number of drawings (figures). Stored as text here: convert it before doing arithmetic."
-grant_length = "Term of the patent as stated on the document. 20 is filled in when it states none, so it is not a reliable expiry measure. Extensions are not included."
+grant_length = "Term in years as printed on the document. Only design patents print one (14 or 15). Blank otherwise. It is not an expiry date."
 
 [endpoints."patents/grants".units]
 claims_num = "count"

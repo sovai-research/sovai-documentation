@@ -98,7 +98,7 @@ match = "none"
 name = "Wikipedia attention"
 main = "wikipedia/views"
 refresh = "weekly"
-match = "from the ticker and date, then Wikidata identifiers"
+match = "from the article: the name of the company and a second proof"
 
 [[dataset]]
 name = "Congressional trading"
@@ -119,6 +119,18 @@ name = "Lobbying"
 main = "lobbying"
 refresh = "daily"
 match = "by client name"
+
+[[dataset]]
+name = "UK supplier payments"
+main = "payment/practices"
+refresh = "by hand for now"
+match = "by company number and the registers of owners, then by name"
+
+[[dataset]]
+name = "US union contract notices"
+main = "union/contracts"
+refresh = "by hand for now"
+match = "by employer name; an AI reviewer judged the frequent names one by one"
 
 [[dataset]]
 name = "Patent grants"
@@ -210,7 +222,7 @@ is and when a row is first known. The short version:
 
 * **Dated on the day it became public:** prices (after the close), congressional trades (filing day), lobbying (posting day), patents (publication or grant day),
   insider trading (week of filing), short interest (15 to 21 days after settlement), news and Wikipedia views (a day or more after `date`).
-* **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (use them from day 56 after the quarter). Each page gives the delay to add.
+* **Dated on the event, known later:** contracts, complaints, visas, clinical trials, box office and 13F holdings (use a row from its `public_date`). Each page gives the delay to add.
 * **Dated on the first Friday by which the company had filed:** accounting values, ratios, factor signals and corporate risk (except its score for changed numbers). They hold the numbers as first reported, and a blank where the filing says nothing. History contains filings the vendor added later: see [How stable is the history](history-stability.md).
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
@@ -223,7 +235,7 @@ is and when a row is first known. The short version:
 title = "Companies that left the market"
 text = """
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading, short selling, 13F holdings and price breakout keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views miss many companies that were bought or failed.
+corporate risk, bankruptcy, insider trading, short selling, 13F holdings and price breakout keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views keep companies that were bought or failed, if they had an article while they traded.
 """
 
 [[section]]
