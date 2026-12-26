@@ -10,7 +10,7 @@ icon: microblog
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="danger" %}
-**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. A corrected file is being prepared.
+**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
@@ -60,46 +60,45 @@ df_ticker_lobbying = sov.data("lobbying", tickers=["WFC", "EXPGY"])
 
 ## How to add up amounts
 
-`spend` is what each report states. A plain sum is wrong in three ways, so take these steps first.
+`spend` is what each report states. A plain sum counts money twice:
 
-1. **An amendment replaces the earlier report.** Both are in the data.
-2. **A company's own report includes what it paid its lobbying firms.** The firms report the same fees again as their income. Where a company's own report for a quarter states an amount, count only that.
-3. **A blank means "less than $5,000".** The filer ticked a box instead of giving an amount. It is unknown and small, not zero. Show how many there are and what they could add at most.
+* **An amendment replaces the earlier report,** and both are in the data.
+* **A company's own report includes what it paid its lobbying firms,** and the firms report the same fees again as their income.
+
+The column `counts_until` solves both. It is the moment from which a report must no longer be added to its company's total. Blank means that it counts today.
 
 ```python
 import sovai as sov
 
 df = sov.data("lobbying", tickers=["WFC", "MSFT", "PFE"], start_date="2023-01-01").reset_index()
 
-# 1. Drop a report when a later amendment covers the same client, filer and quarter.
-key = ["client_id", "registrant_id", "quarter"]
-amended = df["date_time"].where(df["filing_type"].str.contains("Amendment"))
-last_amendment = amended.groupby([df[k] for k in key]).transform("max")
-df = df[~(df["date_time"] < last_amendment)]
-
-# 2. Where the company states an amount in its own report, leave out its firms' fees.
-own = df["transaction_type"] != "lobbying_income"
-stated = own & df["spend"].notna()
-has_own = stated.groupby([df["ticker"], df["quarter"]]).transform("any")
-df = df[own | ~has_own]
-
-# 3. Blanks are unknown amounts below $5,000. Count them, do not call them zero.
+df = df[df["counts_until"].isna()]          # leave out what was replaced or is counted elsewhere
 spend = df.groupby(["ticker", "quarter"])["spend"].agg(
     reported="sum", blanks=lambda x: x.isna().sum())
 spend["at_most"] = spend["reported"] + 5000 * spend["blanks"]
 spend.tail()
 ```
 
-`reported` is the sum of the stated amounts, and `at_most` adds $5,000 for every blank. On the listed companies of 2020 and 2021 the three steps turn a plain sum of $3.65 billion into $2.67 billion.
+`reported` is the sum of the stated amounts. A blank `spend` means "less than $5,000": the filer ticked a box instead of giving an amount. It is unknown and small, not zero, so `at_most` adds $5,000 for each. On the listed companies of 2020 and 2021 the column turns a plain sum of $3.83 billion into $2.80 billion.
 
-* **It is still an estimate.** Filers round to the nearest $10,000. A subsidiary may file its own report while the parent's firms report for the whole group; step 2 works on `ticker`, so it then leaves out too much.
-* **An own report without an amount does not replace the fees.** In the third quarter of 2022 ZTE's own report said "No Activity" while a firm reported fees of
-  $410,000. Step 2 keeps the fees.
-* **For a backtest, first keep the rows with `date_time` up to that day,** then take the steps. An amendment or an own report can come later than the report it replaces.
-* **Very large amounts can be typing errors.** One filer wrote $999,999,999 and corrected it to $200,000 the next day; step 1 handles that. An error that nobody corrected
-  stays in the table as filed.
-* **Private organisations** all have the ticker `PRIVATE`. Use `seid` in place of `ticker` in steps 2 and 3.
-* **The half-year forms of 2008** have no `quarter`, so the steps leave them out. A blank there means "less than $10,000".
+**For a backtest,** ask what was known on the day. An amendment or an own report can come later than the report it replaces:
+
+```python
+import pandas as pd
+
+day = pd.Timestamp("2024-06-30", tz="UTC")
+known = df_all[(df_all["date_time"] <= day)
+               & (df_all["counts_until"].isna() | (df_all["counts_until"] > day))]
+```
+
+Here `df_all` is the table before the first filter.
+
+* **When a report stops counting:** at a later amendment for the same client, filer and quarter; or, for the report of a lobbying firm, when the company posts its own report with an amount for that quarter. If the own report came first, `counts_until` is earlier than the firm's own `date_time`, and that report never counts.
+* **It is still an estimate.** Filers round to the nearest $10,000. A subsidiary may file its own report while the parent's firms report for the whole group; the firms' fees are then left out although the own report does not hold them all.
+* **An own report without an amount does not replace the fees.** In the third quarter of 2022 ZTE's own report said "No Activity" while a firm reported fees of $410,000. The fees count.
+* **Very large amounts can be typing errors.** One filer wrote $999,999,999 and corrected it to $200,000 the next day; the column handles that. An error that nobody corrected stays in the table as filed.
+* **Private organisations** all have the ticker `PRIVATE`. For them the company is the `seid`, so group by `seid`.
+* **The half-year forms of 2008** have no `quarter` and are never marked. A blank there means "less than $10,000".
 
 #### What the amount stands for
 

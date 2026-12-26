@@ -11,7 +11,7 @@ icon: table-columns
 One row per lobbying report: who paid, which firm did the work, how much, on which issues, before which government bodies and by which lobbyists.
 
 {% hint style="danger" %}
-**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. A corrected file is being prepared.
+**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared.
 {% endhint %}
 
 | | |
@@ -63,8 +63,8 @@ Matched by name, because filings carry no company ID. The client name is cleaned
 ## Before you use it
 
 * A blank `spend` is not zero. The filer ticked "less than $5,000" instead of giving an amount. On the 25 half-year forms of 2008 without an amount the box means "less than $10,000". A sum skips blanks without saying so: count them next to the sum.
-* Adding up `spend` can count the same money twice. An organisation that files its own report must include what it paid its lobbying firms, and each firm reports the same fee as income. The [guide](../equity-datasets/lobbying-data.md#how-to-add-up-amounts) shows how to keep one side.
-* An amendment is a row of its own next to the report it replaces. Adding both counts the quarter twice. Drop a report when a later amendment has the same `client_id`, `registrant_id` and `quarter`. Two plain reports for the same quarter are a different case: often the second belongs to the next quarter and carries the wrong label.
+* Adding up `spend` can count the same money twice. An organisation that files its own report must include what it paid its lobbying firms, and each firm reports the same fee as income. Add only the rows where `counts_until` is blank: the [guide](../equity-datasets/lobbying-data.md#how-to-add-up-amounts) shows how, also for a backtest.
+* An amendment is a row of its own next to the report it replaces. Adding both counts the quarter twice; `counts_until` marks the replaced one. Two plain reports for the same quarter are a different case: often the second belongs to the next quarter and carries the wrong label.
 * Filers round amounts of $5,000 or more to the nearest $10,000.
 * **Amounts are served as filed, typing errors included.** Waste Management reported 999,999,999 dollars for the second quarter of 2017, Medco Health 990 million for the first of 2009 and Alstom Transportation 350 million for the first of 2011. Twelve rows are above US$50 million. Two of them look right, the report and the amendment of the US Chamber of Commerce for the fourth quarter of 2009 (71,190,000). Leave the others out of sums.
 * Company links use today's names and today's knowledge of who owns whom, also for old filings.
