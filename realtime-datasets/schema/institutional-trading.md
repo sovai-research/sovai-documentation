@@ -18,11 +18,11 @@ One row per stock and quarter: 110 measures of who holds the stock and how that 
 | **Tickers** | 14,051 |
 | **Companies and organisations (SEIDs)** | 10,054 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-09-30, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-09-30, fresh when checked on 2026-12-26 |
 | **Frequency** | Quarterly rows, refreshed once a quarter from day 56 after its end (late February, May, August and November). |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -36,13 +36,13 @@ df[["totalvalue", "growth_shrholders", "overweight"]].tail()
 
 The calendar quarter end that the holdings describe. It is not the filing date.
 
-**When a row is known.** From day 56 after `date`. `date` is the end of the quarter. A quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year, so use a row from day 56.
+**When a row is known.** From `public_date`, one day for all rows of a quarter. Up to the quarter 2026-03-31 it is day 56 after `date`: a quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year. For 2026-06-30 and 2026-09-30 it is 22 December 2026. Our source took in reports of eight managers for 2026-06-30 after 25 November (US$46.6 billion, 0.057% of the quarter), and the flows of 2026-09-30 start from them. For later quarters it is the day after we fetched the copy of the source that the quarter is read from.
 
-**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
+**Publication lag.** At least 56 days after the quarter end (one export), to the day in `public_date`: 83 days for 2026-09-30 and 175 for 2026-06-30. A quarter holds what was filed with the SEC up to day 55 after it.
 
-**Point-in-time.** Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.
+**Point-in-time.** Yes, from the day in `public_date`: day 56 after the quarter end up to 2026-03-31, and 22 December 2026 for 2026-06-30 and 2026-09-30. Reports that the SEC's index shows to be later do not change a closed quarter. For a few reports we cannot tell: at most 0.021% of a quarter's holdings where we could check. Each flow prediction comes from a model that saw only outcomes known by then.
 
-**Can history change?** Seldom. A quarter is closed on day 55 after its end, and reports or amendments that come later do not change it. The numbers move when the vendor corrects its data or when we repair a fault. On 25 December 2026 the whole history was replaced by a corrected one: see the release notes.
+**Can history change?** Seldom. A quarter is closed on day 55 after its end, and reports or amendments that the SEC's index shows to be later do not change it. The numbers move when the vendor corrects its data or when we repair a fault. On 25 December 2026 the whole history was replaced by a corrected one: see the release notes.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -60,7 +60,10 @@ Attached from the ticker, using the dates each company held it. A fund's shares 
 
 ## Before you use it
 
-* Use a row from day 56 after `date`, not from `date` itself.
+* Use a row from `public_date`, not from `date`.
+* **A few reports may have come later than `public_date` says.** Between 25 November and 21 December 2026 our source changed the number of shares in reports of one to six managers in 13 of the older quarters. We cannot tell a correction by the vendor from an amendment that was filed late. These reports are worth US$14.2 billion for 2026-03-31, 3.0 for 2025-12-31, 10.0 for 2025-09-30, 7.6 for 2025-06-30, 7.7 for 2025-03-31, and at most 1.3 for eight quarters from 2018 to 2024. That is at most 0.021% of all holdings of a quarter. What changed from 25 August to 24 November 2026 we could not check line by line: from July to December the reports filed in time changed by at most 0.032% of a quarter, ordinary corrections included.
+* **A few lines have the number of a later amendment.** 4,559 reports were amended after the day. We could compare 1,394 of them in full with the first filing: 123 have some lines from the later one, together 0.012% of the value, and at most 0.006% of a quarter. For the other 3,165 the first filing was not at hand.
+* **Package 0.3.0 and older: drop `public_date` before you use an analysis tool.** `importance`, `cluster`, `pca`, `distance`, `select_features` and others stop with an error when a table has a second date column, and `anomalies` gives other scores. `df.drop(columns="public_date")` helps. From 0.3.1 on the tools leave the column out.
 * **A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.
 * Some managers file an empty report and reveal the book about a year later (Norges Bank does this in most quarters up to 2025). Those quarters are missing from the flows, and what was revealed later is not added to the old quarter.
 * **Blank means unknown or not there.** The put columns are blank for stocks on which no manager holds options (about 38 to 44% of rows), and `overweight` is blank for funds, which have no company market value (about 34%).
@@ -186,3 +189,4 @@ Attached from the ticker, using the dates each company held it. A fund's shares 
 | `derivative_overloaded` | float32 | percentile, 0 to 1 | Rank across stocks of the stock's options-to-shares rank minus that of its typical holder. A high rank means options are used more here than its holders usually do. |
 | `put_overloaded` | float32 | percentile, 0 to 1 | Rank across stocks of the stock's put/call rank minus that of its typical holder. A high rank means more puts here than its holders usually hold. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `public_date` | datetime | - | First day on which the row can be used, the same for every row of a quarter. Not the day on which any one manager filed. |

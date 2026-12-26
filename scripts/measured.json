@@ -15336,6 +15336,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "public_date",
+     "Datetime(time_unit='ns', time_zone=None)"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -15344,7 +15348,7 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-25",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 318677,
    "seid_share": 1.0,
@@ -15804,6 +15808,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "public_date",
+     "Datetime(time_unit='ns', time_zone=None)"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -15812,7 +15820,7 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-25",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 318677,
    "seid_share": 1.0,
