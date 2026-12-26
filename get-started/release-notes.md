@@ -24,29 +24,31 @@ The whole history of [`wikipedia/views`](../realtime-datasets/schema/wikipedia-v
 | Citigroup (`C`) | 18 December 2026 | 1,141 | 974 | the views of Chrysler were added |
 | Sony (`SONY`) | 18 December 2026 | no row | 2,663 | the company was missing |
 
-* **Fewer rows, for good reason: 12,368,013, before 14,672,847.** 4,174,654 rows are gone and 1,869,820 are new. The rows that are gone:
+* **Fewer rows, for good reason: 12,719,209, before 14,672,847.** 3,954,648 rows are gone and 2,001,010 are new. The rows that are gone:
 
 | Rows | Why they are gone |
 |--:|---|
-| 2,036,338 | after the last trading day of the share |
-| 1,035,438 | under 258 symbols that no longer answer, see below |
-| 555,493 | before the first trading day, or in the first 30 days |
-| 199,039 | the article was not about that company on that day |
-| 155,307 | the symbol belonged to another company on that day |
-| 102,813 | a second row for the same company and day |
-| 90,226 | smaller causes, for example days before the article was made |
+| 2,003,364 | after the company was bought, merged, went bankrupt or was closed |
+| 1,025,152 | under 255 symbols that no longer answer, see below |
+| 555,393 | before the first trading day, or in the first 30 days |
+| 164,460 | the symbol belonged to another company on that day |
+| 107,473 | a second row for the same company and day |
+| 48,031 | the article was not about that company on that day |
+| 50,775 | smaller causes, for example days before the article was made |
 
-* **More companies: 4,505 tickers, before 3,689.** 816 more, among them Sony, Spotify, PDD, Trane, PayPal, Ferrari and SK hynix. Many are companies that were bought or failed: each has its rows up to its last trading day.
-* **All ranks changed.** On 19 December 2026 the table has 2,807 companies, before 3,687, because those that no longer trade are out. `relative_views` and the seven columns made from it rank against the companies of the day, so they are new on every day.
+* **More companies: 4,509 tickers, before 3,689.** 820 more, among them Sony, Spotify, PDD, Trane, PayPal, Ferrari and SK hynix. Many are companies that were bought or failed: each has its rows up to its end.
+* **No rows before the listing.** Nobody could know the symbol then. Uber begins in June 2019 and Airbnb in January 2021, 30 days after each went public; both had rows from 2015 before.
+* **A company that only left the US exchange goes on,** for example PetroChina, ABB, NTT and Orange.
+* **All ranks moved a little.** On 19 December 2026 the table has 3,001 companies, before 3,687, because those that ended are out. `relative_views` and the seven columns made from it rank against the companies of the day. Where the count of views is the same, `relative_views` moved by 0.011 in the middle case and by less than 0.042 in 95 of 100.
 * **The view counts of 131 tickers changed,** because the page was another one's or several pages were added up. For all others the counts are the same on the days that both tables have.
 * **Every company has one row a day.** Before, 127,235 rows were a second one. Rows without a `seid` fell from 91,283 to 26,759, all of eight companies.
-* **Old symbols still answer.** `GOOG`, `SYMC`, `WAG` and `FEYE` give the rows of their company, now up to its last trading day. For Facebook ask for `META`, also for 2015.
-* **258 symbols give nothing any more.** No company that is still in the table has lost its symbol. The reasons:
-  * 191: the share stopped trading before August 2015, when the table begins.
+* **Old symbols still answer.** `GOOG`, `SYMC`, `WAG` and `FEYE` give the rows of their company, now up to its end. For Facebook ask for `META`, also for 2015.
+* **255 symbols give nothing any more.** No company that is still in the table has lost its symbol. The reasons:
+  * 189: the share stopped trading before August 2015, when the table begins.
   * 45: the article was about another company, a brand or a part of the company.
   * 8: companies listed abroad that ended long before, for example `CHEUY` and `DKMR`.
   * 7: funds and indices, not companies: `ADX`, `DJI`, `NBI`, `PEO`, `QQQ`, `RUT` and `SOXX`.
-  * 7: the article was made only after the share had stopped trading: `BSI`, `CSSE`, `DESP`, `HMNY`, `ICA`, `PGTI` and `XONE`.
+  * 6: the article was made only after the share had stopped trading: `BSI`, `CSSE`, `DESP`, `HMNY`, `PGTI` and `XONE`.
 * **Do not join old and new figures.** If you saved the old table, replace all of it.
 
 ### **Bankruptcy: no score for companies without a business**

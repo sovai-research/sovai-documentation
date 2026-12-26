@@ -50,7 +50,7 @@ Daily page views from the Wikimedia Pageviews API, for the English Wikipedia art
 
 ## Coverage
 
-Companies with a share traded in the US and an English Wikipedia article, those that were bought or failed included, each for the days on which its share traded. A few hundred companies that are listed abroad or over the counter are in too. Companies without an English article are not, and neither are funds and indices.
+Companies with a share traded in the US and an English Wikipedia article, those that were bought or failed included, each for the days it had one. A few hundred companies that are listed abroad or over the counter are in too. Companies without an English article are not, and neither are funds and indices.
 
 ## SEID
 
@@ -63,7 +63,8 @@ That of the company the article is about, on that day. The symbol alone never de
 * **One row per company and day.** The whole table shows a company under one ticker, its present or last one, so an early row can carry a ticker the company did not have on that day.
 * **Old symbols and second share classes answer too.** Ask for `SYMC`, `WAG`, `FEYE` or `GOOG` by `tickers` and you get the rows of their company. The whole table does not repeat them.
 * **Two companies can stand under one symbol, one after the other.** `SNOW` gives Intrawest until July 2017 and Snowflake from October 2020. Look at `seid` when you ask for a symbol that has been used twice.
-* **Rows end when the share stops trading,** although people go on reading the article. They begin with the listing, or on the day the article was made if that was later.
+* **Rows begin with the listing and end with the company.** Before the listing nobody could know the symbol, so Uber and Airbnb have no earlier rows. They end when the company was bought, merged, went bankrupt or was closed, although people go on reading the article. A company that only left the US exchange goes on: PetroChina, ABB and NTT have rows to the last day.
+* **Some companies may run on too long.** Of a company that left the US exchange and ended later, our price data does not see the end. We looked it up for the well-known ones only.
 * **About 300 companies have no US price line,** because they are listed abroad or over the counter. The last trading day was looked up for 33 of them and is not confirmed for the others, so a few may run on too long.
 * The list of companies is taken from Wikidata as it stands on the day of the run. A company added to Wikidata later appears with its full history, and past ranks shift.
 * The first 30 days of each article are left out while the averages settle. Changes count available rows, so a day missing at the source is skipped rather than filled.
