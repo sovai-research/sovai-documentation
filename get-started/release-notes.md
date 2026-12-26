@@ -10,6 +10,33 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Ratios and factor scores: second share classes, tracking stocks and Biglari Holdings**
+
+**Live since: date to be filled in on the day of publication**
+
+This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md), [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md), [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md). Rows, column names and types stay the same.
+
+* **Second share classes have their numbers.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had little more than a price, because our vendor files the statements of a company under one ticker only. They now have the numbers of their company, 54,671 weeks in all.
+* **Count a company once.** `GOOG` and `GOOGL` now show the same market value and the same scores. Keep one `ticker` per `seid` and `date` before you rank, average or add up.
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company.** A tracking stock follows one part of a company. `FWONA` had the market value of its Formula One part beside the statements of all of Liberty Media, SiriusXM and the Atlanta Braves included. For 20 companies the market value and all that is made from it are blank now in those years, 4,249 weeks. [The companies and years](../realtime-datasets/schema/ratios-normal.md#before-you-use-it).
+* **Biglari Holdings (`BH`) is corrected since May 2018.** The vendor counts one class A share as one class B share, but it is worth five.
+
+| Ticker and week | | Before | Now |
+|---|---|--:|--:|
+| `GOOG`, 18 December 2026 | Columns with a number in `ratios/normal`, of 91 | 2 | 90 |
+| | Market value | blank | US$3,473 billion |
+| | Price to earnings | blank | 14.8 |
+| | Scores with a number in `factors/accounting`, of 20 | 7 | 20 |
+| `FWONA`, 10 January 2020 | Columns with a number in `ratios/normal`, of 91 | 84 | 59 |
+| | Market value | US$13.7 billion | blank |
+| | Price to earnings | 123.5 | blank |
+| `FWONA`, 18 December 2026 | Market value | US$26.6 billion | US$26.6 billion |
+| `BH`, 18 December 2026 | Market value | US$1.03 billion | US$1.40 billion |
+| | Earnings per share | -US$84.87 | -US$16.97 |
+
+* **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two ratio tables, 3,973 in `factors/accounting`, `factors/alternative` and `factors/comprehensive`, and 3,342 in each of the four regression tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again.
+* **All other companies keep their ratios, ranks and scores.**
+
 ### **Bankruptcy: no score for companies without a business**
 
 **Live since: 2026-12-26**
