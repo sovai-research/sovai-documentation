@@ -10,16 +10,38 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
-### **Liquidity: one missing week is back, unfinished weeks stay out**
+### **Liquidity: one missing week is back, empty weeks are gone**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-26**
 
-* **[`liquidity/market_opportunity`](../realtime-datasets/schema/liquidity-market_opportunity.md) has a row for 20 November 2026.** It comes from the window 9 to 13 November, so it holds three of that week's five trading days and the two before them.
-* **`rolling_daily_vol` and `buy_pressure_log` have new values** on 27 November, 4 December and 11 December 2026, because both use the average volume of the last four rows.
-* **A week is served only when it is complete,** in both liquidity tables. Before, the newest row could hold part of its week.
+* **[`liquidity/market_opportunity`](../realtime-datasets/schema/liquidity-market_opportunity.md) has a row for 20 November 2026.** It comes from the window 9 to 13 November, so it holds three of that week's five trading days and the two before them. The numbers are of that time, taken from the Internet Archive, but we could not serve them before 26 December.
+* **`rolling_daily_vol` and `buy_pressure_log` of `liquidity/market_opportunity` have new values** for the weeks 27 November to 18 December 2026, because both use an average over four rows and the found week enters it. About 10,500 rows changed in each of the first three weeks (median change 14%, 11% and 9%), 629 in the last. The other columns of these weeks stay the same.
+* **The week of 25 December 2026 has new values in all columns of both tables.** The old ones were made before the week had ended.
+* **A week is served only when it is complete,** in both tables.
 * **The weeks 6 and 13 March 2026 are gone from [`liquidity/price_improvement`](../realtime-datasets/schema/liquidity-price_improvement.md).** They were 23,713 rows of zeros, because Cboe's files for these days are empty.
 * **Symbols that changed hands point to the right company.** 40,635 rows of `liquidity/price_improvement` and 15,468 of `liquidity/market_opportunity` have another `seid`, for example `TOWN` (TowneBank), `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
 * **A blank-cheque company (SPAC) and the business it became share one `seid`,** also in the years before the merger. 94 such companies (8,324 rows) had the shell's own ID until now.
+
+### **Bankruptcy: no score for companies without a business**
+
+**Live since: 2026-12-26**
+
+* **Scores are blank for companies without revenue, research spending and property,** mostly blank-cheque companies (SPACs). They held 79 of the 100 highest scores of November 2026. 34,051 company months of 1,785 companies are blank now in [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md) and [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md), 324 of the 5,397 companies of November 2026 among them. The rows stay: 1,871,339, as before.
+* **A blank does not mean safe.** It means that there is no business to judge.
+* **The scores of 2023 to 2026 changed for all companies,** because the models of these years were fitted again without blank-cheque companies. In a month the order stays close (rank correlation 0.95 to 0.97); 4% of the scores move by more than 5 points and 1% by more than 10. That is as much as another random start of the same models moves them. Nearly all of it comes from `probability_rocket`; `probability_light` hardly moves (0.998).
+* **Scores to December 2022 did not change,** apart from the blanks.
+* **No look ahead before a merger any more.** A blank-cheque company gets a score from the month of its merger. Before, 612 company months read the accounts of the bought business too early.
+* **Nine symbols point to another company ID** (1,041 rows): `DCM`, `HAXS`, `HZN`, `LION`, `NORD`, `PTCHF`, `RAIN`, `SUPN` and `ZYN`.
+
+### **Congressional trading: more trades have their company**
+
+**Live since: 2026-12-26**
+
+* **561 trades in [`congress`](../realtime-datasets/schema/congress.md) that had no `seid` have one now, and 59 stand under another company.** 5.3% of the rows have no `seid`, before 5.6%. No other column changed.
+* **Paper filings:** a scan can show a symbol that the company had given up by then or did not have yet. Where we have read the page, the name on the paper decides. `tickers="META"` gives 770 trades now, before 671, because `FB` after June 2022 is Meta too. Fiserv trades of 2017 to 2021 stood under Expro, and Willis Towers Watson trades of 2016 to 2018 under Weight Watchers.
+* **Mergers:** 44 trades are dated up to seven days after the last trading day of a company, for example at the closing of a merger. They stand under that company, not under its successor.
+* **174 trades lost their `seid`:** the paper shows a bond, a fund or another security, not the company with that symbol.
+* **Still blank:** about 3,700 trades from paper filings with an old or misread symbol. We prefer a blank to a wrong company.
 
 ### **Corrected history: company news**
 
@@ -278,7 +300,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 What is new
 
 * **Company IDs:** `sov.seid()` turns a ticker, name, CIK, LEI, ISIN, CUSIP or FIGI into a [SEID](seid.md). `sov.entities()`, `sov.subsidiaries()` and `sov.parent()` look companies up. `sov.data(endpoint, seids=[...])` works on every dataset with a `seid` column.
-* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 117 congress trades of Block, where 0.2.88 gives 7. Another 17, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
+* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 129 congress trades of Block, where 0.2.88 gives 7. Another 5, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
 * **Dates:** a year or a month means all of it. `end_date="2024"` ended on the first of January. Every dataset has the same type of date, so any two join on `date`.
 * **`limit=`** keeps the newest rows on every dataset. It was ignored on most.
 * **`senators/transactions`** gives all 11,820 trades. 0.2.88 stops at the newest 5,000 without a word, unless you pass `limit=20000`.

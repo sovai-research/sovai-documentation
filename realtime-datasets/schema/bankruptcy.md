@@ -10,23 +10,19 @@ icon: table-columns
 
 A monthly ranking of US companies by the chance of bankruptcy or liquidation within the next 24 months. Each year's scores come from models fitted only on outcomes known before that year. Use the order, not the percentage.
 
-{% hint style="warning" %}
-**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, [leave them out](../../realtime-datasets/equity-datasets/bankruptcy-predictions.md#leave-out-blank-cheque-companies): no column marks them, but their accounts give them away. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("bankruptcy")` |
 | **History** | 1998-02-28 to 2026-11-30 |
 | **Rows** | 1,871,339 |
 | **Tickers** | 17,058 |
-| **Companies and organisations (SEIDs)** | 16,840 |
+| **Companies and organisations (SEIDs)** | 16,838 |
 | **Rows with a SEID** | 100% |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows, refreshed once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -44,9 +40,9 @@ Month end. Every row describes the calendar month that ends on `date`.
 
 **Publication lag.** 21 to 25 days after the month end at the last two exports, which ran late in the month. The pipeline can serve a month from about the 2nd of the next one; that has not been measured.
 
-**Point-in-time.** Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).
+**Point-in-time.** Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.
 
-**Can history change?** A little. The models of a past year are stored and never fitted again. A past score moves when the vendor edits an old filing or price, and on a few hundred rows (541 measured) by up to 0.9 points when another processor computes it.
+**Can history change?** A little. The models of a past year are stored and not fitted again (one exception: those of 2023 to 2026, once, without blank-cheque companies, see the release notes). A past score moves when the vendor edits an old filing or price, and on a few hundred rows (541 measured) by up to 0.9 points when another processor computes it.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
@@ -67,13 +63,14 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 * **What counts as a failure:** the first of two events, dated at its month end: the vendor's action "bankruptcy or liquidation" (3,347 companies, 1998 to 2026), or the bankruptcy filing in the UCLA-LoPucki register of large public bankruptcies (to 2022). From the month of the failure on a company has no more rows, also if it traded on or came out of bankruptcy. Known gaps: 65 companies of the court register (770 rows; UAL 2002, Delta and Northwest 2005, Calpine 2005) stand as safe although they had filed, and Ameren (since December 2016) and PG&E (since April 2001) have no rows because a subsidiary filed.
 * **Failures are dated late.** The vendor dates a failure on the day the share is struck off. Against 513 court filings that is 3 months later in the middle and 20 months or more for one in ten (Enron 35, UAL 38, Kodak 20), so some of a company's last rows show a company already in bankruptcy.
 * **The horizon is 24 months.** The score is about bankruptcy or liquidation within the next 24 months.
-* **Mergers with blank-cheque companies look ahead.** In 612 company months the score reads the accounts of the business before the day of the merger, and almost only for mergers that succeeded. Leave such a company out until then.
-* **Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,123 rows); of 2007 it said 2.8% and 4.5% failed (65,598 rows).
-* **Single months can jump.** Among companies with both scores, Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of their rows (1,164 of 1,288,529). One month alone says little; look at several.
+* **Some companies have no score.** Scores are blank for companies without revenue, research spending and property, mostly blank-cheque companies (SPACs). A blank means that there is no business to judge, not that the company is safe. The row stays, with ticker, date and SEID. This concerns 34,051 company months of 1,785 companies (2.1% of all months since 2001, 11% in 2022, 5% in 2026) and 324 of the 5,397 companies of November 2026. A few ordinary companies are among them, for example NovaGold and Kinder Morgan Management, and 27 of the 1,990 that failed by 2020. The models of 2023 to 2026 do not learn from these companies either; for the older ones they were at most 1.4% of the failing months.
+* **Before a merger.** A blank-cheque company gets a score from the month in which our market data vendor dates its merger. The vendor adds the accounts of the bought business to the past afterwards; these are not used. Exception: 17 companies whose merger the vendor dates 15 months to 8 years late, such as Vantage Drilling, are scored on their accounts.
+* **Use the order, not the percentage.** The percentage is not calibrated from year to year: of all scored company months of 2003 it said 5.6% on average and 2.8% failed (68,010 rows); of 2007 it said 2.8% and 4.4% failed (65,298 rows).
+* **Single months can jump.** Among companies with both scores, Apple stood at place 66 of 100 in December 2015, 85 in January 2016 and 57 in February, only through the part of the score that reads the price history (`probability_rocket`). A jump of 15 places up that is gone the next month happens on 0.09% of their rows (1,184 of 1,283,093). One month alone says little; look at several.
 * **Scores start in January 2001.** Earlier months are empty, because no model could know them: the first models learn from failures that were known by the end of 2000.
 * `probability_convolution` and `probability_encoder` are always empty. Those two models were fitted once on all history and cannot be fitted on the past alone.
 * The settings of the models were chosen years ago, with later years in view. The fits themselves use only the past.
-* `probability_light` alone ranks a little better (0.917) than `probability` (0.909), on month ends from 2001 to 2020 with outcomes closed by the end of 2022.
+* `probability_light` alone ranks a little better (0.917) than `probability` (0.909), on month ends from 2001 to 2020 with outcomes closed by the end of 2022. Counted on all companies, before the blanks.
 * The last row of a company that left is dated the end of its last month, up to 30 days after its last trade: Protagenic (`PTIX`) last traded on 2 January 2026, and its last row is dated 31 January 2026.
 
 ## Columns
@@ -87,7 +84,7 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 | `probability_rocket` | float64 | percent | Score of the MiniRocket time-series model with a logistic head. Empty until a company has 24 months of history, and in years whose past held too few failures to fit it. |
 | `probability_encoder` | float64 | percent | Always empty. It held the score of an autoencoder model that was fitted once on all history. |
 | `probability_fundamental` | float64 | percent | Score of the model that sees only what the company filed, without market prices. Not part of the average. |
-| `probability` | float64 | percent | The score to rank by: the average of `probability_light` and `probability_rocket`, or `probability_light` alone where there is no rocket score. Not calibrated: see above. |
+| `probability` | float64 | percent | The score to rank by: the average of `probability_light` and `probability_rocket`, or `probability_light` alone where there is no rocket score. Blank for a company without a business. Not calibrated: see above. |
 | `sans_market` | float64 | percentage points | `probability_fundamental` minus `probability_light`: what the filings alone say more, or less, than filings and prices together. |
 | `volatility` | float64 | percentage points | Disagreement between the two models: the standard deviation of `probability_light` and `probability_rocket`. It is not the volatility of the share price. |
 | `multiplier` | float64 | ratio | `probability` divided by the score of a small reference LightGBM model. |

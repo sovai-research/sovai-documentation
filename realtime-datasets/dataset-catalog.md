@@ -17,14 +17,14 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`accounting/weekly`](schema/accounting-weekly.md) | Accounting values, weekly | 1993-12-24 to 2026-12-18 | 9,162,270 | 17,711 | 99.9% |
 | [`allocation/all`](schema/allocation-all.md) | Asset allocation weights, history and forecast | 1986-05-31 to 2034-11-30 | 583 | - | - |
 | [`allocation/returns`](schema/allocation-returns.md) | Asset class return scores, history and forecast | 1985-12-31 to 2034-11-30 | 588 | - | - |
-| [`bankruptcy`](schema/bankruptcy.md) | Bankruptcy probability, monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,840 | 100% |
-| [`bankruptcy/description`](schema/bankruptcy-description.md) | Bankruptcy training labels, monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,840 | 100% |
-| [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,840 | 100% |
+| [`bankruptcy`](schema/bankruptcy.md) | Bankruptcy probability, monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
+| [`bankruptcy/description`](schema/bankruptcy-description.md) | Bankruptcy training labels, monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
+| [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
 | [`breakout`](schema/breakout.md) | Price breakout predictions, daily | 2022-01-14 to 2026-12-18 | 5,282,296 | 5,348 | 99.8% |
 | [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,268 | 99.2% |
 | [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,718,213 | 7,546 | 96.4% |
 | [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,282,161 | 432 | 100% |
-| [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-22 | 119,574 | 3,933 | 94.4% |
+| [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-22 | 119,574 | 3,924 | 94.7% |
 | [`corprisk/accounting`](schema/corprisk-accounting.md) | Accounting red flags, weekly | 1998-01-02 to 2026-12-18 | 8,375,536 | 17,656 | 100% |
 | [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,692 | 99.9% |
 | [`corprisk/misstatements`](schema/corprisk-misstatements.md) | Numbers the company later reported differently, weekly | 1998-01-02 to 2026-12-18 | 7,572,392 | 16,173 | 100% |

@@ -38,7 +38,7 @@ In general a Friday, for the five-trading-day window that ended on the Tuesday b
 
 **When a row is known.** Cboe publishes a rolling window that ends the previous day, so a window ending on Tuesday is known on Wednesday, two days before `date`.
 
-**Can history change?** Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly. With the week of 20 November 2026 added, `rolling_daily_vol` and `buy_pressure_log` were computed again for the rows of 27 November, 4 December and 11 December 2026.
+**Can history change?** Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly. On 26 December 2026 the week of 20 November was added, and `rolling_daily_vol` and `buy_pressure_log` were computed again for the weeks of 27 November to 18 December 2026, because both use an average over four rows. The median change is 14%, 11% and 9% in the first three weeks; in the last one 629 rows changed.
 
 ## Source
 
@@ -50,15 +50,15 @@ Every symbol in the Cboe files, including funds, preferred shares and warrants. 
 
 ## SEID
 
-From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. A blank-cheque company (SPAC) and the business it merged with are one company here: the days of the shell carry the ID of the later company. `HYAC` up to 8 April 2026 has the ID of Suncrete, today `RMIX`, which that shell became; after that it is Haymaker Acquisition Corp. V. [Prices](market-prices.md), [`breakout`](breakout.md) and [`congress`](congress.md) do the same; [news](news-daily.md) keep the shell's own ID until the merger. See [SEID](../../get-started/seid.md).
+From the ticker and the date of the row: `ticker` is the one used in that week. For one or two weeks around the day a ticker changed hands, a row can carry the ID of its other holder. A blank-cheque company (SPAC) and the business it merged with are one company here: the days of the shell carry the ID of the later company. `HYAC` up to the row of 3 April 2026 has the ID of Suncrete, today `RMIX`, which that shell became; from 10 April 2026 it is Haymaker Acquisition Corp. V. So for a shell the ID knows the future. [Prices](market-prices.md), [`breakout`](breakout.md) and [`congress`](congress.md) do the same; [news](news-daily.md) keep the shell's own ID until the merger. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. No rows for the four weeks dated 5 to 26 April 2024, for the 14 weeks dated 31 July to 30 October 2026, and for 13 November 2026. Since 25 November 2026 every window is captured on the day it appears.
-* **Two rows rest on other days than their week.** The row dated 20 November 2026 comes from the window 9 to 13 November, taken from the Internet Archive's copy of Cboe's page. It holds three of that week's five trading days (11 to 13 November) and the two before them. The row dated 6 November 2026 comes from the window 27 October to 2 November.
+* **Two rows rest on other days than their week.** The row dated 20 November 2026 comes from the window 9 to 13 November, taken from the Internet Archive's copy of Cboe's page. It holds three of that week's five trading days (11 to 13 November) and the two before them. We serve it since 26 December 2026: leave it out of a test that must know only what a customer could have had. The row dated 6 November 2026 comes from the window 27 October to 2 November.
 * The words retail, institutional and algorithmic refer to groups of exchanges chosen by SovAI, not to who placed the orders. The groups overlap.
 * Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A quiet symbol shows 2 or 3 for each exchange that lists it, so 3 to 8, not 0.
-* A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks. So the three ratio columns are not the quotient of the two pressures on 117,385 rows (`retail_institute_ratio`), 92,706 (`algo_institute_ratio`) and 134,261 (`retail_algo_ratio`).
+* A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks. So the three ratio columns are not the quotient of the two pressures on 118,077 rows (`retail_institute_ratio`), 93,287 (`algo_institute_ratio`) and 134,968 (`retail_algo_ratio`).
 * `rolling_daily_vol` averages the last four rows, not the last four weeks. In the first rows after a gap it reaches back across the gap, for example into July 2026. `buy_pressure_log` uses it too.
 * `average_daily_vol` covers Cboe's exchanges only. It is much smaller than the stock's total daily volume.
 

@@ -44,9 +44,9 @@ A Friday, but the week it describes runs from Wednesday to Tuesday and ends thre
 
 **Publication lag.** None after the date in the row: it is the Friday after the week it covers (Wednesday to Tuesday), and rows were served 2 to 4 days before it.
 
-**Point-in-time.** Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.
+**Point-in-time.** Yes. Each row uses only exchange files that were public before its date. One row came late: the week of 20 November 2026 in `liquidity/market_opportunity` is served since 26 December 2026.
 
-**Can history change?** The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen.
+**Can history change?** A week is served only after it has ended, and its row can carry a Friday that has not come yet. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen.
 
 ## Source
 
@@ -58,14 +58,13 @@ Every symbol in the Cboe files, including funds, preferred shares and warrants. 
 
 ## SEID
 
-From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. A blank-cheque company (SPAC) and the business it merged with are one company here: the days of the shell carry the ID of the later company. `HYAC` up to 8 April 2026 has the ID of Suncrete, today `RMIX`, which that shell became; after that it is Haymaker Acquisition Corp. V. [Prices](market-prices.md), [`breakout`](breakout.md) and [`congress`](congress.md) do the same; [news](news-daily.md) keep the shell's own ID until the merger. See [SEID](../../get-started/seid.md).
+From the ticker and the date of the row: `ticker` is the one used in that week. For one or two weeks around the day a ticker changed hands, a row can carry the ID of its other holder. A blank-cheque company (SPAC) and the business it merged with are one company here: the days of the shell carry the ID of the later company. `HYAC` up to the row of 3 April 2026 has the ID of Suncrete, today `RMIX`, which that shell became; from 10 April 2026 it is Haymaker Acquisition Corp. V. So for a shell the ID knows the future. [Prices](market-prices.md), [`breakout`](breakout.md) and [`congress`](congress.md) do the same; [news](news-daily.md) keep the shell's own ID until the merger. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * **71 weeks are sums of fewer days, because Cboe's files for the other days are empty.** The two weeks dated 6 and 13 March 2026 have no file at all, so they have no rows. Of the 20 files of a full week, 11 have data in the week dated 27 February 2026 and 13 in that of 20 March 2026. All 15 weeks from 18 September to 25 December 2026 lack the Friday of two to four of the four exchanges. 52 other weeks from 15 November 2024 to 4 September 2026 lack one to three files, nearly always of a Friday. Leave these weeks out when you compare totals, or use the figures per share.
-* Drop the newest week, or any row dated in the future, unless the full Wednesday-to-Tuesday week has passed.
 * Weeks with no improved shares have 0 in the totals and nothing in the two per-share columns.
-* `total_price_improvement` can be negative: 4,358 rows, the lowest -1,391,106 dollars. And 3,991 rows average more than 1 dollar a share, the highest 143.39 (`VTWG`). Cap such values.
+* `total_price_improvement` can be negative: 4,356 rows, the lowest -1,391,106 dollars. And 3,989 rows average more than 1 dollar a share, the highest 143.39 (`VTWG`). Cap such values.
 * `price_improvement_per_share` treats a quiet exchange-day like a busy one. Use `average_price_improvement` for the size-weighted figure.
 
 ## Columns
