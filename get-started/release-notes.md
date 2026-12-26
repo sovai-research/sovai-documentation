@@ -25,6 +25,17 @@ The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-p
 * **Why the averages moved.** On rows of listed companies `culpability_score` goes from 0.20 to 0.22 on average and `total_risk_rating` from 0.11 to 0.18. On rows of unlisted companies `culpability_score` goes from 0.88 to 0.51 and `total_risk_rating` stays at 0.34. The complaints did not change. The scores did, for the reasons above.
 * **1,029 complaints stand under another company.** ID Analytics belonged to LifeLock and then to Gen before RELX bought it on 31 January 2020: 885 complaints move from `RELX` to `GEN` (855) and `LOCK` (30). 144 complaints about Duncan Solutions from the years before and after Navient owned it move from `NAVI` to `complaints/private`.
 
+### **Bankruptcy: no score for companies without a business**
+
+**Live since: 2026-12-26**
+
+* **Scores are blank for companies without revenue, research spending and property,** mostly blank-cheque companies (SPACs). They held 79 of the 100 highest scores of November 2026. 34,051 company months of 1,785 companies are blank now in [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md) and [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md), 324 of the 5,397 companies of November 2026 among them. The rows stay: 1,871,339, as before.
+* **A blank does not mean safe.** It means that there is no business to judge.
+* **The scores of 2023 to 2026 changed for all companies,** because the models of these years were fitted again without blank-cheque companies. In a month the order stays close (rank correlation 0.95 to 0.97); 4% of the scores move by more than 5 points and 1% by more than 10. That is as much as another random start of the same models moves them. Nearly all of it comes from `probability_rocket`; `probability_light` hardly moves (0.998).
+* **Scores to December 2022 did not change,** apart from the blanks.
+* **No look ahead before a merger any more.** A blank-cheque company gets a score from the month of its merger. Before, 612 company months read the accounts of the bought business too early.
+* **Nine symbols point to another company ID** (1,041 rows): `DCM`, `HAXS`, `HZN`, `LION`, `NORD`, `PTCHF`, `RAIN`, `SUPN` and `ZYN`.
+
 ### **Congressional trading: more trades have their company**
 
 **Live since: 2026-12-26**
