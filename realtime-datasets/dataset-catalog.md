@@ -21,7 +21,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`bankruptcy/description`](schema/bankruptcy-description.md) | Bankruptcy training labels, monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
 | [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
 | [`breakout`](schema/breakout.md) | Price breakout scores, daily | 2022-01-14 to 2026-12-18 | 6,551,919 | 6,636 | 100% |
-| [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,268 | 99.2% |
+| [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,619 | 98.8% |
 | [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,718,357 | 7,546 | 96.4% |
 | [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,282,017 | 434 | 100% |
 | [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-22 | 119,574 | 3,924 | 94.7% |

@@ -1527,16 +1527,20 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [],
+   "empty_columns": [
+    "economic_effect",
+    "duration_prediction",
+    "success_composite"
+   ],
    "files": 1411,
    "first": "1999-09-17",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 672669,
-   "seid_share": 0.9918,
-   "seids": 34268,
-   "tickers": 2849
+   "seid_share": 0.9881,
+   "seids": 34619,
+   "tickers": 2796
   },
   "complaints/private": {
    "columns": [

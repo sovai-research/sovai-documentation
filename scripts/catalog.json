@@ -2666,28 +2666,28 @@
         {
           "name": "success_prediction",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "economic_effect",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "duration_prediction",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "success_composite",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -2719,16 +2719,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9918429420710632,
-      "master_vintage": null,
+      "row_count": 672669,
+      "seid_coverage": 0.9881026180781335,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
-        "watermark": "2026-12-21",
-        "observed_at": "2026-12-21T09:41:36.771498+00:00",
+        "watermark": "2026-12-26",
+        "observed_at": "2026-12-26T14:21:04.111158+00:00",
         "tolerance_days": 7,
-        "publish_lag_days": -3,
-        "detail": "c5008c367913"
+        "publish_lag_days": -8,
+        "detail": "06b3364ce184"
       }
     },
     {

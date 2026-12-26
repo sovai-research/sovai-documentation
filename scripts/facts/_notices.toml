@@ -2,10 +2,6 @@
 # page and guide it covers, and as a line under "Known limits" on the data sheet. When the repair
 # has been published, delete the entry and run scripts/gen_catalog_docs.py: it is gone everywhere.
 
-[[notice]] # delete when the scores have been made again from what was known at registration, and re-exported
-id = "clinical-scores"
-endpoints = '^clinical/'
-text = "**Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected."
 
 [[notice]] # delete when the spending history has been rebuilt with every transaction
 id = "spending-incomplete"

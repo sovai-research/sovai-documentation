@@ -1,6 +1,6 @@
 ---
 description: >-
-  One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker.
+  One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. One column scores the chance that the trial is completed and not stopped.
 icon: table-columns
 ---
 
@@ -8,25 +8,21 @@ icon: table-columns
 
 # Clinical trials
 
-One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. Four columns hold model scores that have seen the outcome: do not use them as forecasts.
-
-{% hint style="danger" %}
-**Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected.
-{% endhint %}
+One row per clinical trial and sponsor: the registry record (design, phase, conditions, treatments, sites, dates, status) linked to the sponsor's ticker. One column scores the chance that the trial is completed and not stopped.
 
 | | |
 |---|---|
 | **Call** | `sov.data("clinical/trials")` |
-| **History** | 1999-09-17 to 2026-12-18. The table is filed by week, under its Friday. The newest `date` in a row is 16 December 2026 |
+| **History** | 1999-09-17 to 2026-12-18. Register read on 21 December 2026, with updates to 18 December |
 | **Rows** | 672,669 |
-| **Tickers** | 2,849 |
-| **Companies and organisations (SEIDs)** | 34,268 |
-| **Rows with a SEID** | 99.2% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Tickers** | 2,796 |
+| **Companies and organisations (SEIDs)** | 34,619 |
+| **Rows with a SEID** | 98.8% |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-26 |
 | **Frequency** | New and changed studies are picked up once a week, on Friday. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -40,17 +36,17 @@ df[["trial_id", "brief_title", "phase_category", "overall_status"]].tail()
 
 The day the study was first submitted to the registry. It is not the trial start, the result date, or the date of the values in the row.
 
-**When a row is known.** A study becomes public on `first_posted_date`, usually some days after `date`. The other fields hold the registry's latest version as of the last weekly run, so they were not known on `date`. A backtest can safely use only that the study exists, from `first_posted_date`.
+**When a row is known.** A study becomes public on `first_posted_date`, usually some days after `date`. The other fields hold the registry's latest version as of the last weekly run, so they were not known on `date`. A backtest can safely use only that the study exists and its `success_prediction`, both from `first_posted_date`.
 
 **Publication lag.** Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export.
 
-**Point-in-time.** Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.
+**Point-in-time.** Partly. A trial is public from `first_posted_date`, and `success_prediction` stays as it was given. Every other field shows today's version of the record, not the version of that day.
 
-**Can history change?** Yes, all of it, every week. Each run replaces every row with the current registry record, retrains the models and rescores every trial. Earlier versions of a record are not kept. `last_update_posted_date` shows when the registry record last changed.
+**Can history change?** Yes, the record fields, every week: each run replaces every row with the current registry record. Earlier versions of a record are not kept. `success_prediction` does not change once it is given. `last_update_posted_date` shows when the registry record last changed.
 
 ## Source
 
-Study records from the ClinicalTrials.gov registry. SovAI flattens the records, links each sponsor to a company, and scores every trial with its own LightGBM models.
+Study records from the ClinicalTrials.gov registry. SovAI flattens the records, links each sponsor to a company, and adds one score of its own.
 
 ## Coverage
 
@@ -65,9 +61,14 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 * **A read of the whole dataset (`full_history=True`) gives the private companies and those listed in the US today:** 176,402 of the 672,669 rows (110,553 with a version before 0.3.0, which left out the private ones). Companies listed abroad (9,115 rows) and companies no longer listed (7,485) are left out. A read by dates gives every sponsor. A read by ticker or SEID gives all trials of that sponsor; `tickers=["GOV"]` gives universities, hospitals and governments (measured 2026-12-23).
 * **Few trials from 3 October to 12 November 2025.** About 35 were submitted on a working day, against about 155 in August and September. Right after it, 230 to 530 a day came in. October 2025 has 1,066 rows, the months around it about 4,000 to 4,900. The US government was closed in those weeks, which is probably why.
 * Not point-in-time. Status, completion dates, enrolment, results and text are the latest values, shown on the day the study was first submitted. Using them as if known on `date` leaks the future.
-* **The four score columns have seen the outcome.** Their inputs include the trial's current status, the reason it stopped and whether results were posted, and the models score the same trials they were taught on.
-* `success_prediction` is a relative score. The model learns from a composite prediction score produced earlier, not from recorded approvals or endpoints that were met.
-* `duration_prediction` learns from the registry's own start and completion dates and also sees that same duration as an input. It is still far off: within 10% of `study_duration_days` on 13% of the rows, 42% away in the median, and below zero on some.
+* `success_prediction` is the chance that a trial is completed and not stopped. It does not say whether the drug works, whether it will be approved, or what a share will do. Each trial is scored with a model fitted on 1 January of the year it was registered, on endings that were public by then. A score once given does not change.
+* **It is a weak signal.** Take one trial that was stopped within four years and one that was not: the score puts the right one lower in 55 to 72 of 100 such pairs, for trials registered from 2008 to 2022. Guessing gives 50. The success rate of the phase alone gives 51 to 64. The score was better from 2009 on, but not by much, and no better in 2008. Use it as one hint among others, never alone. The [table by year](../sectorial-datasets/pharma-clinical-trials.md#how-good-is-it) is on the page of the dataset.
+* **Read `success_prediction` as a ranking, not as an exact probability.** For trials registered in 2012, the fifth with the highest scores averaged 97%; of those that have ended, 90% were completed. The lowest fifth averaged 72%, and 76% were completed. For 2008 the highest fifth averaged 99% against 86%.
+* **The score is about how a trial ends, whenever that is.** The four years are only our test. A trial whose status is unknown (17% of those registered from 2012 to 2018) teaches the model nothing and counts as not stopped in the test.
+* **One small look ahead is left in `success_prediction`.** Older versions of a registry record are not kept, so the model of a year learns only from trials whose record has not been edited since that 1 January: 24% of the trials finished by 2008, 40% by 2012 and 88% by 2022 (finished means completed or stopped a year or more before). No trial's own ending is used, but the chances are too high by up to about 4 points for trials registered from 2009 to 2013, and by about nothing from 2018 (our estimate). It makes the score weaker, not better.
+* `success_prediction` is blank on 19% of rows: trials registered before 2008, trials already over when they were registered, and trials without a study type.
+* **`duration_prediction`, `success_composite` and `economic_effect` are blank on every row.** From past information alone they said too little to be useful. The columns stay so that existing code keeps working. The actual or planned length is in `study_duration_days`.
+* The model reads today's version of the facts a sponsor stated at registration (phase, design, sponsor and so on). We hold no earlier versions. In our tests later edits did not lean towards the outcome.
 * `GOV` covers every unmatched sponsor that is not a company, including universities and hospitals, not only governments.
 * Dates given only as a month are set to the first of that month. Completion dates of unfinished trials are plans.
 * In `condition_keywords` a missing text appears as the word `nan` (240,040 rows).
@@ -149,9 +150,11 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 | `collaborators_name` | text | - | Names of the collaborators, separated by semicolons. |
 | `collaborators_class` | text | - | Registry class of each collaborator, separated by semicolons. |
 | `ipd_sharing` | text | - | Whether the sponsor plans to share participant-level data: YES, NO or UNDECIDED. |
-| `success_prediction` | float64 | score, 0 to 1 | Model score, 1 is the highest. Do not use it as a forecast: the model was given the trial's current status. |
-| `economic_effect` | float64 | score, 0 to 1 | Model score, 1 is the highest. No better than chance. |
-| `duration_prediction` | float64 | days | Model output for the length of the trial. The model saw the registry's own dates and is still far off. Do not use it as a forecast. |
-| `success_composite` | float64 | score, 0 to 1 | Do not use it as a forecast. Combined score: 50% `success_prediction`, 30% `economic_effect`, 10% short predicted duration and 10% phase, where later phases score higher. Scaled over all trials in the run. |
+| `success_prediction` | float64 | score, 0 to 1 | Chance that the trial is completed and not stopped, from 0 to 1, from what was public before the year of registration. Blank when too little was public. |
+| `economic_effect` | float64 | score, 0 to 1 | No longer filled. Blank on every row. |
+| `duration_prediction` | float64 | days | No longer filled. Blank on every row. |
+| `success_composite` | float64 | score, 0 to 1 | No longer filled. Blank on every row. |
 | `class` | text | - | Registry class of the sponsor in this row, such as INDUSTRY, OTHER or NIH. Always INDUSTRY for a collaborating company. |
 | `seid` | text | - | SovAI entity ID (SEID) of the sponsor. For a subsidiary it is the subsidiary's own ID, not the parent's. Empty when no match was accepted. |
+
+Empty (checked on 42 dates spread over the history): `economic_effect`, `duration_prediction`, `success_composite`.
