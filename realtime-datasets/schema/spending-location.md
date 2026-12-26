@@ -18,7 +18,7 @@ At most one row per award and fiscal year: where the recipient is based and wher
 | **Tickers** | 7,508 |
 | **Companies and organisations (SEIDs)** | 466,858 |
 | **Rows with a SEID** | 96.9% |
-| **Frequency** | Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little. |
+| **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker |
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.

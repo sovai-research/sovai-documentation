@@ -25,7 +25,7 @@ icon: file-signature
 
 **Point-in-time.** Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.
 
-**Frequency.** Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little.
+**Frequency.** Built to refresh once a month, on the 21st. The source itself publishes about once a month.
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 

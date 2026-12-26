@@ -19,7 +19,7 @@ One row per contract award in its latest known state: the most it can be worth, 
 | **Companies and organisations (SEIDs)** | 466,221 |
 | **Rows with a SEID** | 97.1% |
 | **Data through** | 2026-11-04 |
-| **Frequency** | Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little. |
+| **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker, date |
 
 Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
