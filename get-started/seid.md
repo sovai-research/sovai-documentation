@@ -145,7 +145,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 99.9% | 17,711 | from the ticker and date | not checked |
 | [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 99.9% | 18,176 | from the ticker and date | not checked |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 99.9% | 18,173 | from the ticker and date | not checked |
-| [Price breakout](../realtime-datasets/schema/breakout.md) | 99.8% | 5,348 | from the ticker and date | not checked |
+| [Price breakout](../realtime-datasets/schema/breakout.md) | 100% | 6,636 | from the ticker and date | not checked |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 100% | 16,838 | from the ticker | not checked |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 100% | 17,681 | from the ticker and date | not checked |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) | 100% | 9,295 | from the ticker and date | not checked |

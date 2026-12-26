@@ -20,7 +20,7 @@ Counted in the served files between 2026-12-23 and 2026-12-26.
 | [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 9.2 M | 17,936 | 17,711 | 99.9% | weekly |
 | [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 18,176 | 99.9% | weekly |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 18,173 | 99.9% | weekly |
-| [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 5.3 M | 6,584 | 5,348 | 99.8% | trading days |
+| [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 6.6 M | 7,412 | 6,636 | 100% | trading days |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1998-02-28 | 2026-11-30 | 1.9 M | 17,058 | 16,838 | 100% | monthly |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) (`corprisk/risks` and 3 more) | 1998-01-02 | 2026-12-18 | 8.6 M | 17,909 | 17,681 | 100% | weekly |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
@@ -67,7 +67,7 @@ The two questions to ask first: how many days after its date can a row be read, 
 | [Lobbying Data](../realtime-datasets/equity-datasets/lobbying-data.md) (`lobbying`) | 0 to 2 days after the filing was posted (two exports). | Yes. The date is the day the filing was posted, so it was public that day; the link to a company follows today's company list. |
 | [News Sentiment](../realtime-datasets/equity-datasets/news-sentiment.md) (`news/sentiment`) | 1 day (two exports). | Partly. A row uses only the articles of its day, which are complete the next day, but the table of company names that links them was made in December 2026. |
 | [Patents Data](../realtime-datasets/equity-datasets/patents-data.md) (`patents/grants`) | 6 days after the grant (one export). | Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list. |
-| [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Partly. Scores after 7 April 2026 are out of sample; earlier ones come from a model trained on that same history, and `target` and `future_returns` look ahead by design. |
+| [Price Breakout](../realtime-datasets/equity-datasets/price-breakout.md) (`breakout`) | 1 day on a weekday, 3 over a weekend (three exports). | Yes. Every score comes from models fitted on outcomes that had closed before its quarter. `target` and `future_returns` are outcomes and look ahead by design. |
 | [Risk Indicators](../realtime-datasets/equity-datasets/risk-indicators.md) (`corprisk/risks`) | 3 to 5 days after the week ends (three exports). | Partly. The accounting and event scores use only what was filed by that Friday, and every score is a place within its own week. The score for changed numbers uses the newest number the vendor has for an old quarter, counted from the filing one year later, so it can hold a later change. The sector is today's. |
 | [Short Selling](../realtime-datasets/equity-datasets/short-selling.md) (`short/over_shorted`) | 3 days after the week ends (one export). The short interest in a row is from a settlement 15 to 21 days before its date. | Yes, since the full rebuild of December 2026. Short interest enters after its publication, shares and volume are as traded on the day, and the over-shorted score comes from a model that saw only earlier weeks. |
 | [Wikipedia Views](../realtime-datasets/equity-datasets/wikipedia-views.md) (`wikipedia/views`) | 1 to 2 days (two exports). | Partly. View counts are those of the day, but past ranks are calculated again on every run with today's list of companies. |
@@ -99,7 +99,6 @@ is and when a row is first known. The short version:
 * **Dated on the first Friday by which the company had filed:** accounting values, ratios, factor signals and corporate risk (except its score for changed numbers). They hold the numbers as first reported, and a blank where the filing says nothing. History contains filings the vendor added later: see [How stable is the history](history-stability.md).
 * **Restated:** contract awards show the latest state of each award; the risk indexes are scaled with past data only, but most of their inputs are today's revised figures; economic indicators are today's vintage. Do not treat their history as what was known then.
 * **Model scores that were fitted or ranked on the history they describe.** They are not a track record:
-  * price breakout
   * institutional flow prediction
 
   In asset allocation the last 96 months are forecasts.
@@ -107,7 +106,7 @@ is and when a row is first known. The short version:
 ## Companies that left the market
 
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading, short selling and 13F holdings keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views miss many companies that were bought or failed. Price breakout holds a company only from the time a run first scored it.
+corporate risk, bankruptcy, insider trading, short selling, 13F holdings and price breakout keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views miss many companies that were bought or failed.
 
 ## Delivery
 
