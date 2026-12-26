@@ -1,6 +1,6 @@
 # API Overview
 
-Every public function of the `sovai` package, with its arguments and what it returns. The pages describe version 0.3.0. `sov.data()`, the company identifiers and the sign-in come with `pip install sovai`; plots, reports, tools and the methods on tables need `sovai[full]`.
+Every public function of the `sovai` package, with its arguments and what it returns. The pages describe version 0.3.1. `sov.data()`, the company identifiers and the sign-in come with `pip install sovai`; plots, reports, tools and the methods on tables need `sovai[full]`.
 
 ## Core API
 
@@ -20,7 +20,7 @@ Every public function of the `sovai` package, with its arguments and what it ret
 | --------------------------------------------------------------------- | -------------------------------- |
 | [`sov.token_auth()`](token-auth.md) | Authenticate with API token      |
 | [`sov.basic_auth()`](basic-auth.md) | Authenticate with email/password |
-| [`sov.read_key()`](api-config.md)   | Read token from .env file        |
+| [`sov.read_key()`](api-config.md)   | Read the token from a `.env` file |
 
 ## Extensions
 

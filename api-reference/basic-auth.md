@@ -12,7 +12,7 @@ API reference for sovai.basic\_auth
 def basic_auth(email: str, password: str) -> bool
 ```
 
-The basic authentication method retrieves the token from the API server and stores it in the ApiConfig and .env file in the root directory
+Sign in with email and password. The server sends your token, which is saved like that of [`token_auth()`](token-auth.md).
 
 **Returns:** `bool`
 

@@ -7,7 +7,7 @@ description: What changed in the data and in the sovai package.
 ## Data
 
 {% hint style="info" %}
-**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
+**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
 ### **Prices: symbols that changed hands show today's company**
@@ -20,6 +20,21 @@ This is about [`market/prices`](../realtime-datasets/schema/market-prices.md), [
 * **`tickers="ANT"` gives the company that has the ticker today.** Until now the API answered with a former one, whose rows ended in 2006. The same holds for `HYAC.U`, `LEDRU` and `RAPT1`. The former rows are under `ANT1`, `HYAC` and `HYAC.U1`, `LEDR` and `RAPT2`.
 * **Every ticker answers from its first day.** Until now the raw API needed about 30 trading days. This adds 42 tickers, `FBLL` and `AGXI` among them.
 * **`tickers="BIP"` is up to date again and whole.** It ended in October and November 2026, because Brookfield Infrastructure has a new permanent record and with it a new `seid` since 23 November. You get all days since 2008 now, each with the `seid` of its day. The package gives no rows any more for `BIP1`, the vendor's name for the former line, and a warning names the `seid` to ask for: use `BIP`. The `closeadj` of the former days takes in the dividend of 30 November now, factor 0.990716.
+
+### **Corrected scores: consumer complaints**
+
+**Live since: 2026-12-26**
+
+The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-public.md) and [`complaints/private`](../realtime-datasets/schema/complaints-private.md) are the same. The scores change for every year. Column names and types stay the same.
+
+* **`culpability_score` learns only from the past.** Each year is scored by a model that saw only complaints received more than 120 days before that year. Before, one model was fitted on all years, so a complaint of 2013 was scored with what happened up to 2026. `culpability_score` and `total_risk_rating` are now blank for 2011 and 2012 (67,158 complaints about listed companies and 7,746 others). Each year has its own model, so the level steps on 1 January. A small look ahead is left, because a company may add its public statement up to 180 days after a complaint: at worst 0.014 on a score on average.
+* **Of a company's public statements, only an admitted mistake counts against it.** Before, every statement did, even "Company believes it acted appropriately". Money paid, a late answer and a close without a word still count.
+* **`complaint_score` is blank where there is no text,** which is 90% of the rows of listed companies and 75% of the others. Before, it was 0, which read as "not severe".
+* **`total_risk_rating` is the average of `culpability_score` and `grievance_score`.** Before, `complaint_score` was in it too, with the 0 for a missing text, which pulled most rows towards zero. The average on rows of listed companies is now 0.18, before 0.11. Do not compare ratings from before and after.
+* **`consumer_consent_provided` and `consumer_disputed` are filled again,** on 51% and 3% of the rows of listed companies, consent for complaints received up to 5 December 2025, dispute up to 22 April 2017. Before, both were empty in every row, because the CFPB took them out of its file.
+* **`similarity` in `complaints/private` is blank where no company was matched** (22% of the rows). Before, it showed the number of a candidate that had been turned down.
+* **Why the averages moved.** On rows of listed companies `culpability_score` goes from 0.20 to 0.22 on average and `total_risk_rating` from 0.11 to 0.18. On rows of unlisted companies `culpability_score` goes from 0.88 to 0.51 and `total_risk_rating` stays at 0.34. The complaints did not change. The scores did, for the reasons above.
+* **1,029 complaints stand under another company.** ID Analytics belonged to LifeLock and then to Gen before RELX bought it on 31 January 2020: 885 complaints move from `RELX` to `GEN` (855) and `LOCK` (30). 144 complaints about Duncan Solutions from the years before and after Navient owned it move from `NAVI` to `complaints/private`.
 
 ### **Corrected history: price breakout**
 
@@ -356,6 +371,26 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 * **Expect other ranks.** Over the rows that both have, the old and the new `flow_prediction` have a rank correlation of 0.55, `market_impact` of 0.66 and `transaction_value` of 0.39.
 
 ## The sovai package
+
+### **Sovai 0.3.1**
+
+**Release Date: December 26, 2026**
+
+A small release with repairs only. No function, argument or column is new, and none is gone. Update with `pip install -U sovai`, or `pip install -U "sovai[full]"`.
+
+* **You sign in once per computer.** `sov.token_auth()` and `sov.basic_auth()` save the token in your own settings folder: `~/.config/sovai/credentials`, on Windows `%APPDATA%\sovai\credentials`. Before, they wrote it to a file `.env` in the folder you worked in, where it could end up in a git repository. **Look whether one of your repositories has such a file.** A `.env` you have is still read, and before the new place.
+* **`market/prices` and `market/closeadj` no longer give a paper the prices of another one.** For 127 notes, funds and preferred shares without rows of their own, 0.3.0 gives those of another paper of the same issuer, with a warning: `tickers="FNGU"` the Bank of Montreal, `tickers="FMCCJ"` the common share of Freddie Mac. Now you get no rows, and the warning says why. Funds are in `market/fundprices`, `FNGU` too.
+* **A former ticker is no longer taken for a fund.** `tickers="HBC"`, the old ticker of HSBC, gives all 6,900 days of HSBC in `market/prices`. 0.3.0 gives none.
+* **The analysis tools leave date columns out.** Several datasets have a second date, such as `transaction_date` in `congress` or `decision_date` in `visas/h1b`. 13 tools of 0.3.0 stop with an error there: `distance`, `relative_distance`, `cluster`, `cointegration`, `select_features`, `orthogonalize_features`, `neutralize_features`, `importance`, `feature_importance`, `importance_reorder`, `reduce_dimensions`, `extract_features` and `pca`.
+* **Run these four again if your table had a second date:** `anomalies`, `pca_regime_change`, `percentile` and `fractional_difference`. 0.3.0 gives a result without an error, but reads the date as a number.
+* **`extract_features` returns the companies in the order of your table.** The order was another one at every call.
+* **A SEID in `tickers=` gives what it gives in `seids=`,** also an ID that was merged into another one. 0.3.0 gives no rows for such an ID.
+* **A download that is cut off leaves nothing behind.** When a program was stopped while it read a whole dataset, older versions left the file in the temporary folder, up to gigabytes each time. You can delete every `sovai-*.parquet` there while no program is downloading.
+
+Known limits, the same as in 0.3.0
+
+* `extract_features` can stop with a `ShapeError` when a column has one and the same value in every row. This happens on small tables, for example on the `visas/h1b` of `NVDA` or `JPM` since 2024. [How to leave such columns out](../feature-processing/extract-features.md#before-you-use-it).
+* In other tables than `market/prices` and `market/closeadj`, most preferred shares and notes still get the rows of the common share of their company.
 
 ### **Sovai 0.3.0**
 
