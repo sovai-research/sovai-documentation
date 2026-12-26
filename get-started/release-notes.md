@@ -12,12 +12,12 @@ description: What changed in the data and in the sovai package.
 
 ### **Factor scores: second share classes, tracking stocks and Biglari Holdings**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-26**
 
 This is about [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md). They get the changes that the ratios got on 26 December. Rows, column names and types stay the same.
 
 * **Second share classes have their scores.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had only the seven scores made from prices. They now have the 13 others too, which are those of their company. The company is ranked once. Keep one `ticker` per `seid` and `date` before you form portfolios.
-* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company,** in up to seven scores. [Which scores and why](../realtime-datasets/schema/factors-accounting.md#before-you-use-it).
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company,** in up to seven scores, among them `value`, `profitability` and `small_size`; `FWONA` has no `low_depreciation_growth` until February 2028, because that score compares with two years before. [Which scores and why](../realtime-datasets/schema/factors-accounting.md#before-you-use-it).
 * **Biglari Holdings (`BH`) is corrected since May 2018.** Its market value was 26% too low.
 
 | Ticker and week | Of 20 scores | Before | Now |
@@ -28,7 +28,7 @@ This is about [`factors/accounting`](../realtime-datasets/schema/factors-account
 | | `value` | 73 | blank |
 | `BH`, 18 December 2026 | `value` | 44 | 36 |
 
-* **Eight symbols point to another company ID,** the same as in the ratios: 3,973 rows in `factors/accounting`, `factors/alternative` and `factors/comprehensive`, and 3,342 in each of the four regression tables.
+* **`HZN`, `NORD`, `DCM`, `SUPN`, `RAIN`, `ZYN` and `LION` point to another company ID,** as in the ratios. With one row of `PTCHF` these are 3,973 rows in `factors/accounting`, `factors/alternative` and `factors/comprehensive`, and 3,342 in each of the four regression tables.
 * **All other companies keep their scores.**
 
 ### **Ratios: second share classes, tracking stocks and Biglari Holdings**

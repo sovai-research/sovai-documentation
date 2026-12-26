@@ -16,13 +16,13 @@ One row per company and week: the 20 accounting and price scores, the five risk 
 | **History** | 1998-01-09 to 2026-12-18 |
 | **Rows** | 9,494,556 |
 | **Tickers** | 21,089 |
-| **Companies and organisations (SEIDs)** | 18,174 |
+| **Companies and organisations (SEIDs)** | 18,173 |
 | **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 

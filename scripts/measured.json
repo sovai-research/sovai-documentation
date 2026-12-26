@@ -2458,11 +2458,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/alternative": {
@@ -2506,11 +2506,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/coefficients": {
@@ -2638,11 +2638,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/comprehensive": {
@@ -2770,11 +2770,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/model_metrics": {
@@ -2826,11 +2826,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/standard_errors": {
@@ -2958,11 +2958,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/t_statistics": {
@@ -3090,11 +3090,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "government/traffic/agencies": {
