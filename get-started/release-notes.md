@@ -23,7 +23,7 @@ description: What changed in the data and in the sovai package.
 * **Some old companies have a symbol of their own now,** because another company uses the old one today. The old SanDisk is `SNDK1`, the old Ultimate Software `ULTI1`, the old SailPoint `SAIL1`. The filings of the new SanDisk (from 24 February 2025) and the new SailPoint (from 13 February 2025) stay under `SNDK` and `SAIL`, now with the SEID of the new company.
 * **104 symbols and 69 values of `seid` end.** They have no rows any more, because the filings stand under another symbol or under `PRIVATE`. Find the filings by the new symbol, or by the name in `employer_name`.
 * **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.
-* **Known fault that stays for now:** 34 filings of Altera Digital Health (June 2024 to July 2026) belong to Constellation Software (`CNSWF`) and stand under `PRIVATE`.
+* **Known fault that stays for now:** the filings of Altera Digital Health belong to Constellation Software (`CNSWF`) and stand under `PRIVATE`; 34 of them were right before.
 
 ### **Corporate risk: symbols that changed hands show the right company**
 
