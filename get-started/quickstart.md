@@ -59,7 +59,7 @@ sov.data("bankruptcy")
 
 ## Authenticate Account: <mark style="color:blue;">`token_auth()`</mark>
 
-There are two ways to log in with the token you were given.
+There are two ways to log in with the token you were given. The first one saves the token on your computer, so you need it only once. From version 0.3.1 it is kept in your own settings folder; before, in a file `.env` in the working folder.
 
 <pre class="language-python"><code class="lang-python">import sovai as sov
 

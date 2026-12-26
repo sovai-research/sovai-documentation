@@ -25,3 +25,7 @@ precision = "100% in the sample (97.5 to 100)"
 precision = "99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others"
 [dataset."news/daily"]
 precision = "93.4% of the links between article and company are right (91.1 to 95.5), on 6,800 mentions"
+[dataset."payment/practices"]
+precision = "97 to 98% of the rows with a ticker (samples of 120 to 150 rows, one AI reviewer)"
+[dataset."union/contracts"]
+precision = "about 98% of the rows with a ticker (150 rows, one AI reviewer)"

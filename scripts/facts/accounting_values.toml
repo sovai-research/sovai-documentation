@@ -5,7 +5,7 @@ available = "By the end of that Friday. A filing counts from the first Friday on
 revisions = "Not when a company files again: a new filing starts new rows and leaves the old ones alone, and an amended report counts from its own filing date. Only a change in the vendor's own record of the past changes a row."
 frequency = "Weekly rows, refreshed weekly. The numbers change when the company files, usually once a quarter."
 coverage = "US listed companies that file financial reports, including those that have left the market. A company's rows start with its first filing. They stop when its next report is 13 weeks overdue: 26 weeks after the last filing for a company that reports every quarter, 65 weeks for one that reports once a year. When it files after all, the rows come back in the week of that filing. The weeks between do not exist: there are 2,167 such gaps at 1,775 companies, half of them 10 weeks or shorter, the longest 616 weeks (measured 2026-12-23)."
-seid = "Attached from the ticker and date."
+seid = "From the present ticker. The table files a share under the ticker it has today, on all its days, so one ticker is one company throughout: `HZN` is Bright Horizon Energy, the former Black Hills, in 2015 too."
 caveats = [
   "**Blank means the filing did not state it.** Nothing is filled in from a later filing, an earlier quarter or an annual figure. Banks and insurers do not split their balance sheet into current and non-current, so about 19% of filings have those columns blank (measured 2026-12-23).",
   "A 0 is a 0 at the vendor: zero, or an item the company does not list, such as research spending.",
