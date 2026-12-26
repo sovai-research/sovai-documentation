@@ -35,7 +35,7 @@ One row per trial and sponsor: the registry record (design, phase, conditions, t
 
 ### The score
 
-`success_prediction` is the chance that a trial is completed and not stopped (terminated, withdrawn or suspended). It does not say whether the drug works, whether it will be approved, or what a share will do.
+`success_prediction` is the chance that a trial is completed and not stopped (terminated or withdrawn). It does not say whether the drug works, whether it will be approved, or what a share will do.
 
 **It is a weak signal.** Use it as one hint among others, never alone.
 
@@ -65,7 +65,9 @@ Take one trial that was stopped within four years and one that was not. How ofte
 | 2021 | 34,454 | 8% | 71 | 64 |
 | 2022 | 32,969 | 6% | 72 | 64 |
 
-Each year is judged on trials that its model had not seen. One small look ahead is left, because older versions of a registry record are not kept: see [the column page](../schema/clinical-trials.md#before-you-use-it). For trials registered up to 2013 the score is no better than the phase rate as an exact probability, only as a ranking.
+Each year is judged on trials that its model had not seen. One small look ahead is left, because older versions of a registry record are not kept: see [the column page](../schema/clinical-trials.md#before-you-use-it). The score is about how a trial ends, whenever that is; the four years are only the test.
+
+**Use it to rank trials, not as an exact probability.** As the chance of not being stopped within four years it was further off than the phase rate in every one of these years. In 2008 it did not rank better than the phase either, if trials without a phase simply get the average rate.
 
 `duration_prediction`, `success_composite` and `economic_effect` are blank on every row. From past information alone they said too little to be useful. The columns stay so that existing code keeps working. The actual or planned length is in `study_duration_days`.
 
