@@ -71,7 +71,7 @@ All documents in [`patents/applications`](../realtime-datasets/schema/patents-ap
 
 * **Subsidiaries now count for the listed company that owned them on the publication date.** Dell Products is under `DELL`, Schlumberger Technology under `SLB`, Capital One Services under `COF`, NXP B.V. under `NXPI` and ASML Netherlands under `ASML`. Covidien is under `COV` until Medtronic bought it and under `MDT` after that.
 * **Some large companies were missing and are now there,** such as Denso (`DNZOF`), Brother (`BRTHY`) and Konica Minolta (`4902.T`).
-* **A purchase counts from the day it closed,** not from the day it was announced. For a few small companies, such as Barrx and GATR, we do not have that day, and all their documents stand under the later owner.
+* **A purchase counts from the day it closed,** not from the day it was announced. For a few small companies, such as Barrx and GATR, we do not have that day: their earlier documents stand under the later owner too.
 * **Part of this is catching up:** 122,606 rows of the applications and 109,957 of the grants change because our company list has been corrected since they were written, most of them only in `seid`.
 * **If you count patents by company, load both tables again.** Older counts for these companies are too low.
 * **Still open:** about 9,300 documents of smaller subsidiaries stay under `PRIVATE`, such as Michelin's and Cartier's, and about 9,900 of owners that we do not have in the list, such as Funai and Epistar. Paramount's patents are under `PARA` and `SKYD`, not `PSKY`.
