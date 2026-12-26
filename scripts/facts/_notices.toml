@@ -32,8 +32,8 @@ id = "patents-owners"
 endpoints = '^patents/'
 text = "**Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing."
 
-[[notice]] # change when PR 91 is exported: only the smaller jump of grievance_score stays; the banks go when their owners are in the owner table
-id = "complaints-scores"
+[[notice]] # delete when these companies have their owners: count them again on the live file
+id = "complaints-owners"
 endpoints = '^complaints/'
-text = "**The scores jump on 24 April 2017 and on 25 August 2023, and some large banks stand in the table of unlisted companies.** On these two days the CFPB changed its list of products and issues. The average `culpability_score` of TransUnion falls from 0.97 to 0.46 at the first and from 0.42 to 0.07 at the second (28 days before and after). `grievance_score` and `total_risk_rating` move too. The jumps come from the new list, not from the companies. Compare companies on the same day, not one company across these days. Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right."
+text = "**Some large banks stand in the table of unlisted companies.** Huntington, BMO, BBVA USA, TD Bank (to October 2024), Nationstar (to October 2018), LexisNexis (to 2022) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. CoreLogic, Discover, Santander Consumer and Mr. Cooper keep their symbol after they were bought. Together that is about 0.6% of the rows. The number of complaints is right."
 
