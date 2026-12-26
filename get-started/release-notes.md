@@ -12,7 +12,7 @@ description: What changed in the data and in the sovai package.
 
 ### **Corrected scores: clinical trials**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-26**
 
 The trials in [`clinical/trials`](../realtime-datasets/schema/clinical-trials.md) and the columns are the same. The four score columns change on every row, and 5,816 of the 672,669 rows change `ticker` or `seid`.
 

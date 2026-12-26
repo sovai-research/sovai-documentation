@@ -15,14 +15,14 @@ One row per clinical trial and sponsor: the registry record (design, phase, cond
 | **Call** | `sov.data("clinical/trials")` |
 | **History** | 1999-09-17 to 2026-12-18. Register read on 21 December 2026, with updates to 18 December |
 | **Rows** | 672,669 |
-| **Tickers** | 2,849 |
-| **Companies and organisations (SEIDs)** | 34,268 |
-| **Rows with a SEID** | 99.2% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Tickers** | 2,796 |
+| **Companies and organisations (SEIDs)** | 34,619 |
+| **Rows with a SEID** | 98.8% |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-26 |
 | **Frequency** | New and changed studies are picked up once a week, on Friday. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -156,3 +156,5 @@ Attached by matching the sponsor's name to SovAI's list of companies, by exact n
 | `success_composite` | float64 | score, 0 to 1 | No longer filled. Blank on every row. |
 | `class` | text | - | Registry class of the sponsor in this row, such as INDUSTRY, OTHER or NIH. Always INDUSTRY for a collaborating company. |
 | `seid` | text | - | SovAI entity ID (SEID) of the sponsor. For a subsidiary it is the subsidiary's own ID, not the parent's. Empty when no match was accepted. |
+
+Empty (checked on 42 dates spread over the history): `economic_effect`, `duration_prediction`, `success_composite`.

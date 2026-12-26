@@ -36,7 +36,7 @@ Counted in the served files between 2026-12-23 and 2026-12-26.
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) (`patents/grants`) | 2005-01-04 | 2026-12-15 | 6.2 M | 13,176 | 376,097 | 98.6% | weekly |
 | [Patent applications](../realtime-datasets/schema/patents-applications.md) (`patents/applications`) | 2005-01-06 | 2026-12-17 | 6.2 M | 13,221 | 388,884 | 98.7% | weekly |
 | [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) (`visas/h1b`) | 2007-09-26 | 2026-09-30 | 9.7 M | 9,112 | 421,351 | 98.6% | monthly |
-| [Clinical trials](../realtime-datasets/schema/clinical-trials.md) (`clinical/trials`) | 1999-09-17 | 2026-12-18 | 672,669 | 2,849 | 34,268 | 99.2% | weekly |
+| [Clinical trials](../realtime-datasets/schema/clinical-trials.md) (`clinical/trials`) | 1999-09-17 | 2026-12-18 | 672,669 | 2,796 | 34,619 | 98.8% | weekly |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) (`complaints/public`) | 2011-12-01 | 2026-12-20 | 18.3 M | 405 | 434 | 100% | weekly |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) (`complaints/private`) | 2011-12-01 | 2026-12-19 | 1.7 M | - | 7,546 | 96.4% | weekly |
 | [Box office](../realtime-datasets/schema/movies-boxoffice.md) (`movies/boxoffice`) | 1997-07-01 | 2026-03-03 | 297,895 | 44 | 285 | 92.5% | stopped, our collection ended on 2026-03-03 |
