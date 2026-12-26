@@ -58,7 +58,7 @@ The chart cuts long titles, so the five films of a series can all be called `Pir
 
 <figure><img src="../../.gitbook/assets/box_office_stats_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The picture is from 26 December 2026.
 
 ## Columns
 

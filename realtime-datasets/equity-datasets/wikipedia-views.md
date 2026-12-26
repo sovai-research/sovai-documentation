@@ -53,7 +53,7 @@ df_news = sov.data("wikipedia/views", full_history=True)
 
 <figure><img src="../../.gitbook/assets/wikipedia_views_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The picture is from 26 December 2026.
 
 #### Filtered Dataset
 

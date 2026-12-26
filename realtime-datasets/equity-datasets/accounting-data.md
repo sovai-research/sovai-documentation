@@ -53,7 +53,7 @@ df_accounting = sov.data("accounting/weekly", tickers=["MSFT", "TSLA", "META"])
 
 <figure><img src="../../.gitbook/assets/accounting_data_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The picture is from 26 December 2026.
 
 #### Latest Data
 
