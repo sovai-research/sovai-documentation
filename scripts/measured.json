@@ -19600,6 +19600,142 @@
    "seids": 376097,
    "tickers": 13176
   },
+  "payment/practices": {
+   "columns": [
+    [
+     "ticker",
+     "String"
+    ],
+    [
+     "date",
+     "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "company",
+     "String"
+    ],
+    [
+     "company_number",
+     "String"
+    ],
+    [
+     "report_id",
+     "Int64"
+    ],
+    [
+     "revision",
+     "Int64"
+    ],
+    [
+     "rules",
+     "Int64"
+    ],
+    [
+     "period_start",
+     "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "period_end",
+     "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "average_days_to_pay",
+     "Int64"
+    ],
+    [
+     "pct_paid_within_30_days",
+     "Int64"
+    ],
+    [
+     "pct_paid_31_to_60_days",
+     "Int64"
+    ],
+    [
+     "pct_paid_after_60_days",
+     "Int64"
+    ],
+    [
+     "pct_not_paid_on_time",
+     "Int64"
+    ],
+    [
+     "pct_late_due_to_dispute",
+     "Int64"
+    ],
+    [
+     "gbp_paid_within_30_days",
+     "Float64"
+    ],
+    [
+     "gbp_paid_31_to_60_days",
+     "Float64"
+    ],
+    [
+     "gbp_paid_after_60_days",
+     "Float64"
+    ],
+    [
+     "gbp_paid_late",
+     "Float64"
+    ],
+    [
+     "standard_terms_shortest_days",
+     "Int64"
+    ],
+    [
+     "standard_terms_longest_days",
+     "Int64"
+    ],
+    [
+     "contract_terms_maximum_days",
+     "Int64"
+    ],
+    [
+     "terms_changed",
+     "Boolean"
+    ],
+    [
+     "in_payment_code",
+     "Boolean"
+    ],
+    [
+     "e_invoicing_offered",
+     "Boolean"
+    ],
+    [
+     "supply_chain_finance_offered",
+     "Boolean"
+    ],
+    [
+     "charges_to_stay_supplier",
+     "Boolean"
+    ],
+    [
+     "report_url",
+     "String"
+    ],
+    [
+     "seid",
+     "String"
+    ],
+    [
+     "company_basis",
+     "String"
+    ]
+   ],
+   "columns_checked_on": "the whole file",
+   "constant_columns": [],
+   "empty_columns": [],
+   "files": 1,
+   "first": "2017-11-07",
+   "last": "2026-12-24",
+   "measured_on": "2026-12-26",
+   "read_from": "file",
+   "rows": 117456,
+   "seid_share": 0.5572,
+   "seids": 2735,
+   "tickers": 1715
+  },
   "ratios/normal": {
    "columns": [
     [
@@ -21756,6 +21892,110 @@
    "seid_share": 0.9688,
    "seids": 466909,
    "tickers": 7517
+  },
+  "union/contracts": {
+   "columns": [
+    [
+     "ticker",
+     "String"
+    ],
+    [
+     "date",
+     "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "notice_id",
+     "String"
+    ],
+    [
+     "notice_date",
+     "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "employer_name",
+     "String"
+    ],
+    [
+     "employer_city",
+     "String"
+    ],
+    [
+     "employer_state",
+     "String"
+    ],
+    [
+     "union_name",
+     "String"
+    ],
+    [
+     "location_city",
+     "String"
+    ],
+    [
+     "location_state",
+     "String"
+    ],
+    [
+     "expiration_date",
+     "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "naics_sector",
+     "String"
+    ],
+    [
+     "industry",
+     "String"
+    ],
+    [
+     "workers",
+     "Int64"
+    ],
+    [
+     "establishment_workers",
+     "Int64"
+    ],
+    [
+     "filed_by",
+     "String"
+    ],
+    [
+     "category",
+     "String"
+    ],
+    [
+     "healthcare_related",
+     "Boolean"
+    ],
+    [
+     "posted_date",
+     "Datetime(time_unit='ns', time_zone=None)"
+    ],
+    [
+     "source_file",
+     "String"
+    ],
+    [
+     "seid",
+     "String"
+    ],
+    [
+     "company_basis",
+     "String"
+    ]
+   ],
+   "columns_checked_on": "the whole file",
+   "constant_columns": [],
+   "empty_columns": [],
+   "files": 1,
+   "first": "2017-10-02",
+   "last": "2026-11-30",
+   "measured_on": "2026-12-26",
+   "read_from": "file",
+   "rows": 156480,
+   "seid_share": 0.3229,
+   "seids": 8274,
+   "tickers": 1449
   },
   "visas/h1b": {
    "columns": [

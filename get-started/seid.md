@@ -157,6 +157,8 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Congressional trading](../realtime-datasets/schema/congress.md) | 94.7% | 3,924 | from the ticker and date | 99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
+| [UK supplier payments](../realtime-datasets/schema/payment-practices.md) | 55.7% | 2,735 | by company number and the registers of owners, then by name | 97 to 98% of the rows with a ticker (samples of 120 to 150 rows, one AI reviewer) |
+| [US union contract notices](../realtime-datasets/schema/union-contracts.md) | 32.3% | 8,274 | by employer name; an AI reviewer judged the frequent names one by one | about 98% of the rows with a ticker (150 rows, one AI reviewer) |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |
 | [Patent applications](../realtime-datasets/schema/patents-applications.md) | 98.7% | 388,884 | by organisation name | not checked |
 | [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.6% | 421,351 | by employer name | 98.0% (94.3 to 99.3) |

@@ -10,6 +10,22 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Two new datasets: UK supplier payments and US union contracts**
+
+**Live since: 2026-12-26**
+
+Both hold what companies had to file. They are records, not trading signals.
+
+| Dataset | One row | Rows | From | Listed companies |
+|---|---|--:|---|--:|
+| [`payment/practices`](../realtime-datasets/schema/payment-practices.md) | a half-year report of a large UK company on how it pays its suppliers | 117,456 | November 2017 | 1,714 |
+| [`union/contracts`](../realtime-datasets/schema/union-contracts.md) | a notice that a US union contract is about to end or be negotiated | 156,480 | October 2017 | 1,448 |
+
+* **Each row has the listed company that owned the business on that day**, in `ticker` and `seid`. `company_basis` says how it was found. Rows without a listed owner stay in under `PRIVATE`.
+* **`date` in `union/contracts` is not the day the public knew.** For tests use `posted_date`.
+* **How to get them:** `sov.data("payment/practices", tickers=["BP"])` and `sov.data("union/contracts", tickers=["KR"])`. You need no new version of the package.
+* **Refreshed by hand for now.** The guides: [Supplier Payments](../realtime-datasets/equity-datasets/supplier-payments.md) and [Union Contracts](../realtime-datasets/equity-datasets/union-contracts.md).
+
 ### **Short selling: symbols that changed hands show the right company**
 
 **Live since: 2026-12-26**

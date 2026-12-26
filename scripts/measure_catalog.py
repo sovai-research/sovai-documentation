@@ -46,12 +46,14 @@ FILES: dict[str, list[str]] = {
     "house/hon": ["processed/house_hon.parquet"],
     "insider/trading": ["dataframes/df_insider_selected.parquet"],
     "movies/boxoffice": ["boxoffice/df_movies_comb.parquet"],
+    "payment/practices": ["processed/payment_practices.parquet"],
     "risks": ["dataframes/other/all_series.parquet"],
     "risks/business": ["dataframes/other/all_series.parquet"],
     "risks/market": ["dataframes/other/all_series.parquet"],
     "risks/politics": ["dataframes/other/all_series.parquet"],
     "senators": ["processed/senate_filings.parquet"],
     "senators/transactions/scanned": ["processed/senate_scanned.parquet"],
+    "union/contracts": ["processed/union_contracts.parquet"],
     "wikipedia/views": ["dataframes/views.parquet"],
 }
 # Served by the API but not in any manifest.

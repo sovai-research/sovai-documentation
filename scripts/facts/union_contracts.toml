@@ -1,0 +1,60 @@
+source = "Notices of the US Federal Mediation and Conciliation Service (form F-7). A company or a union must send one before a labour contract ends or is reopened. The agency publishes them as monthly files. SovAI cleans dates and worker counts and links each employer to the listed company that owned it on that day. No trained model is used."
+date_means = "The day the agency recorded the notice. The public could read it only later: see `posted_date`."
+available = "The agency posts a month's file mostly 1 to 21 days after the month ends. In the autumn of 2025 it took up to 60 days. Here it appears after the next refresh."
+revisions = "A notice is not changed once published. The owner of an employer can be corrected later, so `ticker` and `seid` of an old row can change."
+frequency = "Monthly files. Refreshed by hand for now."
+coverage = "Private employers in the US with a union contract, large and small, since October 2017. About one notice in five belongs to a listed company. The others stay in under `PRIVATE`."
+seid = "The nearest listed company that owned the employer on the day of the notice. Filled also for some private employers that our list of companies holds. Empty when we do not know the employer."
+code = [
+  "src/pipelines/union_contracts/stages/step1_fetch.py",
+  "src/pipelines/union_contracts/stages/step2_build.py",
+  "src/pipelines/union_contracts/stages/step3_validate.py",
+  "src/pipelines/union_contracts/stages/step4_export.py",
+]
+
+[columns]
+date = "Day on which the agency recorded the notice."
+
+[endpoints."union/contracts"]
+title = "US union contract notices"
+what = "One row per notice that a union contract is about to end or be negotiated: the employer, the union, the place, the workers covered and the end date, linked to the listed owner. Use it to see which companies have labour talks ahead."
+caveats = [
+  "**A record, not a trading signal.** We tested returns, volatility, cash flow and margins after a notice. One result held: the operating margin is about 1 point lower after a company's first notice, but most of that fall had begun before it.",
+  "**`date` is not the day the public knew.** For tests use `posted_date`. It is empty before August 2021, because those files were uploaded again later: there, add two months to the end of the month.",
+  "**The owner is right in about 98% of 150 rows that were checked** (rows with a ticker, December 2026, judged one by one by one AI reviewer, not by an outside person). `company_basis` says how the owner was found, `reviewed name` being the surest.",
+  "**Do not add up `workers`.** Every local union of a national contract may write the number of the whole contract.",
+  "**A notice is not a strike.** Most contracts are renewed without one.",
+  "**`PRIVATE` means that we know no listed owner.** Ask with `tickers=[\"PRIVATE\"]` for those notices.",
+  "**The agency checks nothing that is typed into its form.** Dates that cannot be right and placeholder counts are blank here. Smaller errors remain, and one employer is spelled in many ways.",
+  "`establishment_workers` ended with the file of November 2022.",
+  "Names of the people who signed and street addresses are not included.",
+]
+example = '''
+df = sov.data("union/contracts", tickers=["UPS", "KR"], start_date="2023-01-01")
+df[["employer_name", "union_name", "expiration_date", "workers"]].tail()
+'''
+
+[endpoints."union/contracts".columns]
+notice_id = "Our own number for the notice, the same in every refresh."
+notice_date = "Date written on the notice by the sender."
+employer_name = "Employer as typed on the form."
+employer_city = "City of the employer."
+employer_state = "State of the employer, two letters."
+union_name = "Union as typed on the form."
+location_city = "City of the workplace."
+location_state = "State of the workplace, two letters."
+expiration_date = "Day on which the contract ends or can be reopened."
+naics_sector = "First two digits of the industry code (NAICS)."
+industry = "Industry as named by the agency."
+workers = "Workers covered by the contract, as typed."
+establishment_workers = "Workers at the workplace, as typed. Ended in November 2022."
+filed_by = "Who sent the notice, in the agency's words. `F-7 from Union` is by far the most common; a few come from the employer or from a labour board (`NLRB`, `FLRA`)."
+category = "Kind of notice: `Renegotiation`, `Reopener`, `Initial Contract` or `I & I`."
+healthcare_related = "True when the employer is in health care, where longer notice is required."
+posted_date = "First day on which the monthly file is known to have been public. Empty before August 2021."
+source_file = "Name of the agency's file the notice came from."
+company_basis = "How the owner was found: `reviewed name` (an AI reviewer read and judged the name), `like a reviewed name` (same address or signatory and a like name) or `name` (matched by our engine). Empty for `PRIVATE`."
+
+[endpoints."union/contracts".units]
+workers = "persons"
+establishment_workers = "persons"
