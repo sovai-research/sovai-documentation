@@ -10,11 +10,32 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Factor scores: second share classes, tracking stocks and Biglari Holdings**
+
+**Live since: 2026-12-26**
+
+This is about [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md). They get the changes that the ratios got on 26 December. Rows, column names and types stay the same.
+
+* **Second share classes have their scores.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had only the seven scores made from prices. They now have the 13 others too, which are those of their company. The company is ranked once. Keep one `ticker` per `seid` and `date` before you form portfolios.
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company,** in up to seven scores, among them `value`, `profitability` and `small_size`; `FWONA` has no `low_depreciation_growth` until February 2028, because that score compares with two years before. [Which scores and why](../realtime-datasets/schema/factors-accounting.md#before-you-use-it).
+* **Biglari Holdings (`BH`) is corrected since May 2018.** Its market value was 26% too low.
+
+| Ticker and week | Of 20 scores | Before | Now |
+|---|---|--:|--:|
+| `GOOG`, 18 December 2026 | Scores with a number | 7 | 20 |
+| | `profitability` | blank | 95 |
+| `FWONA`, 10 January 2020 | Scores with a number | 19 | 13 |
+| | `value` | 73 | blank |
+| `BH`, 18 December 2026 | `value` | 44 | 36 |
+
+* **`HZN`, `NORD`, `DCM`, `SUPN`, `RAIN`, `ZYN` and `LION` point to another company ID,** as in the ratios. With one row of `PTCHF` these are 3,973 rows in `factors/accounting`, `factors/alternative` and `factors/comprehensive`, and 3,342 in each of the four regression tables.
+* **All other companies keep their scores.**
+
 ### **Ratios: second share classes, tracking stocks and Biglari Holdings**
 
 **Live since: 2026-12-26**
 
-This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md). Rows, column names and types stay the same. The [factor scores](../realtime-datasets/schema/factors-accounting.md) do not have these changes yet; they get a note of their own.
+This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md). Rows, column names and types stay the same.
 
 * **Second share classes have their numbers.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had little more than a price, because our vendor files the statements of a company under one ticker only. They now have the numbers of their company, 54,671 weeks in all.
 * **Count a company once.** `GOOG` and `GOOGL` now show the same market value. Keep one `ticker` per `seid` and `date` before you rank, average or add up.
@@ -33,7 +54,7 @@ This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) an
 | `BH`, 18 December 2026 | Market value | US$1.03 billion | US$1.40 billion |
 | | Earnings per share | -US$84.87 | -US$16.97 |
 
-* **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again. In the factor tables the eight symbols still have the former ID.
+* **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again.
 * **All other companies keep their ratios and ranks.**
 
 ### **Liquidity: one missing week is back, empty weeks are gone**
