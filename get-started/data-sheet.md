@@ -18,7 +18,7 @@ Counted in the served files between 2026-12-23 and 2026-12-26.
 |---|---|---|--:|--:|--:|--:|---|
 | [Daily stock prices](../realtime-datasets/schema/market-prices.md) (`market/prices` and 1 more) | 1997-12-31 | 2026-12-18 | 45.8 M | 21,098 | 18,177 | 99.9% | trading days |
 | [Accounting values](../realtime-datasets/schema/accounting-weekly.md) (`accounting/weekly`) | 1993-12-24 | 2026-12-18 | 9.2 M | 17,936 | 17,711 | 99.9% | weekly |
-| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 18,177 | 99.9% | weekly |
+| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) (`ratios/normal` and 1 more) | 1998-01-02 | 2026-12-18 | 9.5 M | 21,098 | 18,176 | 99.9% | weekly |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) (`factors/comprehensive` and 6 more) | 1998-01-09 | 2026-12-18 | 9.5 M | 21,089 | 18,174 | 99.9% | weekly |
 | [Price breakout](../realtime-datasets/schema/breakout.md) (`breakout`) | 2022-01-14 | 2026-12-18 | 5.3 M | 6,584 | 5,348 | 99.8% | trading days |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) (`bankruptcy` and 2 more) | 1998-02-28 | 2026-11-30 | 1.9 M | 17,058 | 16,838 | 100% | monthly |
