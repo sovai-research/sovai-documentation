@@ -4,7 +4,7 @@ available = "By the end of that Friday. The unfinished week is never served. A f
 revisions = "A new week or a new filing leaves earlier rows alone. The vendor does add and correct old numbers, and a score is a place among the companies of its week, so the others of that week then move a little too."
 frequency = "Weekly rows, refreshed once a week on Saturday."
 coverage = "US listed companies with daily prices and filed fundamentals, including companies that have since been delisted."
-seid = "From the present ticker. The table files a share under the ticker it has today, on all its days, so one ticker is one company throughout: `HZN` is Bright Horizon Energy, the former Black Hills, in 2015 too. Empty when the ticker cannot be tied to one company."
+seid = "Attached from the ticker, using the dates each company held it. Empty when the ticker cannot be tied to one company."
 caveats = [
   "**Every score is a place within its own week.** 0.9 is above 90% of the companies of that date. A new week changes no earlier score.",
   "**Blank means unknown.** A score needs at least half of its parts, and `risk` two of its three. Nothing stands in for a missing number.",
