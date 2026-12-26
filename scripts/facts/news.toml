@@ -1,19 +1,20 @@
 title = "News sentiment and tone, by company"
-source = "Public GDELT files: the Global Knowledge Graph (article tone, people, organisations) and the Global Entity Graph (names found in each article). Up to 2026-06-18 the names, sentiment and magnitude came from the Google natural-language version of the entity graph, which then stopped. SovAI matches the names to listed companies, adds sentiment and theme scores, and averages everything to one value per day."
+source = "Public GDELT files: the Global Knowledge Graph (article tone, people, organisations) and the Global Entity Graph (names found in each article). Names come from GDELT's own entity graph since 2019-01-01, and from its Google natural-language version before that and on 1 to 5 October 2019. SovAI links the names to listed companies, adds sentiment and theme scores, and averages everything to one value per day."
 date_means = "The UTC calendar day on which GDELT recorded the articles, stored as midnight at the start of that day."
 available = "After the UTC day has ended. The pipeline is designed to run at 06:00 UTC and only scores a day that closed at least two hours earlier, so the row dated Monday can be used from Tuesday morning UTC. A UTC day ends at 19:00 or 20:00 New York time, so the row dated Monday contains news published after Monday's US market close. Trade on it from the next session, never at the same day's close."
-revisions = "Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed. `seid` can change when two entities are merged. Two dates matter: company data up to 2026-06-18 is a frozen copy from the original producer, and later days come from the current method."
+revisions = "Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed, as all days were in December 2026. `seid` can change when two entities are merged."
 frequency = "Daily, including weekends. Designed to refresh once a day."
-coverage = "Listed companies whose name was found in the day's news. A company has a row only on days when it was matched, so a missing row means no matched news, not neutral news. Names shared by up to five companies are credited to all of them; names shared by more are dropped."
-seid = "Attached together with the ticker by matching the company names found in articles to SovAI's entity list. For older rows it is looked up from the ticker. Empty when the company could not be placed with confidence."
+coverage = "Listed companies named in the day's news. A company has a row only on days when it was matched, so a missing row means no matched news, not neutral news. A name goes to one company, and only when the article gives evidence for it. As a rule no news is linked later than a year after a company's last trading day."
+seid = "The company the name in the article was linked to. Every row has one."
 caveats = [
-  "The method changed on 2026-06-18, when the natural-language feed behind the original data ended. From the next day `sentiment` is a straight-line function of `tone`, `magnitude` is estimated from word count and tone, and `relevance` and `within_article` are rescaled from a different entity list. Do not treat the series as continuous across that date.",
-  "From 2026-06-19 `sentiment` carries no information beyond `tone`. Using both as separate signals counts the same thing twice.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "**The source changes on 2019-01-01.** A typical day has about 57,000 matched mentions in November and December 2018 and 90,000 in January and February 2019, and `sentiment`, `magnitude`, `relevance` and `within_article` move too. The days of 1 to 5 October 2019 come from the old source as well, because the new one has no files for them. Compare days within one source.",
+  "From 2019-01-01 `sentiment` is a straight-line function of `tone` and carries no information beyond it (1 to 5 October 2019 excepted). Using both as separate signals counts the same thing twice. `magnitude` is estimated from word count and tone.",
+  "22 days have no rows, because GDELT has no files of names for them: 25 and 26 February 2017, 10, 12 and 13 April 2018, and 15 June to 1 July 2025. Some other days are thin, such as 27 February 2017, 11 April 2018 and six days between 31 October and 15 November 2020. Treat them as missing, not as days without news.",
+  "Facebook (`META`) and Twitter (`TWTR`) have by far the most mentions from 2019 on: the new source also reads names in the sharing links of web pages. Twitter goes from 66 thousand mentions in 2018 to 3.3 million in 2019. Do not read their counts as news.",
   "`associated_people` and `associated_companies` are not counts. They are the average length, in characters, of GDELT's list of people and list of organisations.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
-  "The match is made on the name in the article, not on the ticker. Companies named after common words or places can pick up unrelated articles.",
+  "The table of company names was made in December 2026 and is used for every day. Names have dates, and companies that left the market are in it, but it is not a list from the time.",
+  "The match is made on the name in the article, not on the ticker. A company named after a common word is linked only with more evidence, so it can have fewer articles than it should.",
 ]
 code = [
   "src/pipelines/news/stages/_gdelt_files.py",
@@ -31,11 +32,11 @@ code = [
 
 [columns]
 date = "UTC calendar day on which the articles were recorded, at midnight."
-match_quality = "How closely the name in the article matches the company's name: a text similarity score. Only matches above 80 are kept, so values run from 80 to 100."
-within_article = "Average number of times the company is mentioned in an article. From 2026-06-19 it is rescaled from another entity list to the old range."
-relevance = "How central the company is to the articles that mention it, from 0 (passing mention) to 1 (main subject). From 2026-06-19 it is rescaled from another entity list to the old range."
-magnitude = "Strength of emotion in the articles, positive and negative together. It is never negative and grows with the length of the text. From 2026-06-19 it is estimated from word count and tone."
-sentiment = "Sentiment of the articles, from -1 (negative) to 1 (positive). From 2026-06-19 it is computed from `tone` alone."
+match_quality = "How sure the link is between the name in the article and the company. Links below 90 are not kept, so values run from 90 to 100."
+within_article = "Average number of times the company is mentioned in an article. From 2019 it is rescaled from another entity list."
+relevance = "How central the company is to the articles that mention it, from 0 (passing mention) to 1 (main subject). From 2019 it is rescaled from another entity list."
+magnitude = "Strength of emotion in the articles, positive and negative together. It is never negative and grows with the length of the text. From 2019 it is estimated from word count and tone."
+sentiment = "Sentiment of the articles, from -1 (negative) to 1 (positive). From 2019 it is computed from `tone` alone."
 article_count = "Number of matched mentions behind the row: pairs of a name and an article. An article that uses two forms of the company's name counts twice."
 associated_people = "Average length, in characters, of GDELT's list of people in the articles. A longer list means more people are named, but it is not a count of people."
 associated_companies = "Average length, in characters, of GDELT's list of organisations in the articles. A longer list means more organisations are named, but it is not a count of organisations."
@@ -155,7 +156,7 @@ central_bank_digital_currencies = "Theme: central bank digital currencies."
 market_sentiment = "Theme: market sentiment."
 
 [units]
-match_quality = "points (80 to 100)"
+match_quality = "points (90 to 100)"
 within_article = "mentions per article"
 relevance = "score (0 to 1)"
 magnitude = "score (0 and up)"
@@ -183,10 +184,9 @@ df[["sentiment", "tone", "article_count"]].tail()
 title = "News match quality, daily by company"
 what = "One row per company and day with a single measure: how closely the names found in the articles match the company's name. It is the `match_quality` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/match_quality", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -197,10 +197,9 @@ df["match_quality"].tail()
 title = "News mentions per article, daily by company"
 what = "One row per company and day with a single measure: how often an article mentions the company, on average. It is the `within_article` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The method changed on 2026-06-18. From the next day `within_article` comes from a different entity list and is rescaled to the old range; the two versions only partly agree on which companies rank high. Do not treat the series as continuous across that date.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source changes on 2019-01-01, and the level of this measure with it (1 to 5 October 2019 come from the old source as well). Do not treat the series as continuous across that date.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/within_article", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -211,10 +210,9 @@ df["within_article"].tail()
 title = "News relevance, daily by company"
 what = "One row per company and day with a single measure: how central the company is to the articles that mention it. It is the `relevance` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The method changed on 2026-06-18. From the next day `relevance` comes from a different entity list and is rescaled to the old range; the two versions only partly agree on which companies rank high. Do not treat the series as continuous across that date.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source changes on 2019-01-01, and the level of this measure with it (1 to 5 October 2019 come from the old source as well). Do not treat the series as continuous across that date.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/relevance", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -225,10 +223,9 @@ df["relevance"].tail()
 title = "News emotional magnitude, daily by company"
 what = "One row per company and day with a single measure: how much emotion the articles contain, whatever its direction. It is the `magnitude` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The method changed on 2026-06-18. From the next day `magnitude` is estimated from word count, positive share and negative share, not measured directly. Do not treat the series as continuous across that date.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source changes on 2019-01-01. From then on `magnitude` is estimated from word count and tone, not measured directly (1 to 5 October 2019 excepted). Do not treat the series as continuous across that date.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/magnitude", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -239,10 +236,9 @@ df["magnitude"].tail()
 title = "News sentiment, daily by company"
 what = "One row per company and day with a single measure: how positive or negative the articles are, from -1 to 1. It is the `sentiment` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The method changed on 2026-06-18. From the next day `sentiment` is a straight-line function of `tone` and carries no information beyond it. Do not treat the series as continuous across that date.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source changes on 2019-01-01. From then on `sentiment` is a straight-line function of `tone` and carries no information beyond it (1 to 5 October 2019 excepted). Do not treat the series as continuous across that date.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/sentiment", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -253,10 +249,9 @@ df["sentiment"].tail()
 title = "News article count, daily by company"
 what = "One row per company and day with a single measure: how many name-and-article matches the company had. It is the `article_count` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "This is a count of matches, not of distinct articles: an article that uses two forms of the name counts twice, and one shared by several companies counts for each.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
+  "This is a count of matches, not of distinct articles: an article that uses two forms of the name counts twice.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/article_count", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -267,11 +262,10 @@ df["article_count"].tail()
 title = "People named alongside the company (text length), daily by company"
 what = "One row per company and day with a single measure: the average length, in characters, of the list of people named in the articles. It is the `associated_people` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "This is not a count. It is the average length, in characters, of GDELT's text list, so long names raise it too.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/associated_people", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -282,11 +276,10 @@ df["associated_people"].tail()
 title = "Organisations named alongside the company (text length), daily by company"
 what = "One row per company and day with a single measure: the average length, in characters, of the list of organisations named in the articles. It is the `associated_companies` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "This is not a count. It is the average length, in characters, of GDELT's text list, so long names raise it too.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/associated_companies", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -297,10 +290,9 @@ df["associated_companies"].tail()
 title = "News tone, daily by company"
 what = "One row per company and day with a single measure: the share of positive words minus the share of negative words. It is the `tone` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/tone", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -311,10 +303,9 @@ df["tone"].tail()
 title = "News positive words, daily by company"
 what = "One row per company and day with a single measure: the share of words with a positive tone. It is the `positive` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/positive", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -325,10 +316,9 @@ df["positive"].tail()
 title = "News negative words, daily by company"
 what = "One row per company and day with a single measure: the share of words with a negative tone. It is the `negative` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/negative", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -339,10 +329,9 @@ df["negative"].tail()
 title = "News polarity, daily by company"
 what = "One row per company and day with a single measure: the share of words that carry any tone, positive or negative. It is the `polarity` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/polarity", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -353,10 +342,9 @@ df["polarity"].tail()
 title = "News activeness, daily by company"
 what = "One row per company and day with a single measure: the share of active words. It is the `activeness` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/activeness", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -367,10 +355,9 @@ df["activeness"].tail()
 title = "News self and group references, daily by company"
 what = "One row per company and day with a single measure: the share of words that are self or group references. It is the `pronouns` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/pronouns", tickers=["AAPL", "TSLA"], start_date="2026-09-01")
@@ -381,10 +368,9 @@ df["pronouns"].tail()
 title = "News word count, daily by company"
 what = "One row per company and day with a single measure: the average number of words per article. It is the `word_count` column of `news/daily`, served on its own as a long table."
 caveats = [
-  "The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.",
-  "Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.",
+  "The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.",
   "Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.",
-  "Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.",
+  "The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.",
 ]
 example = '''
 df = sov.data("news/word_count", tickers=["AAPL", "TSLA"], start_date="2026-09-01")

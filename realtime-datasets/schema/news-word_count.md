@@ -10,27 +10,19 @@ icon: table-columns
 
 One row per company and day with a single measure: the average number of words per article. It is the `word_count` column of `news/daily`, served on its own as a long table.
 
-{% hint style="danger" %}
-**Do not use the per-company news figures until they are rebuilt.** Most articles are filed under the wrong company. We checked 14 days between June 2017 and December 2026, 9.9 million article counts in all: about 5 of every 100 belong to the company they are filed under, and no more than about 8 in 100 can. Example: on 3 July 2018 A.P. Moller-Maersk (`AMKAF`) shows 11,276 articles; our corrected matching finds 28. The others are mostly stories from the news agency AP. Counts, sentiment and tone per company are averages over those articles, so they are wrong too. The figures also miss companies: on the same days about 4 in 10 of the companies really named in the news have no row at all. A rebuild with a corrected matching rule is prepared. The three tables by theme are not affected.
-{% endhint %}
-
-{% hint style="danger" %}
-**Do not compare counts or averages across 19 June 2026.** Another source and method begin on that day, and the file changes. All article counts together are 80,021 on 18 June and 868,649 on 19 June. Amazon goes from 6 to 915 articles a day, Microsoft from 60 to 635 (average of the 90 days before and of all days since). 226 companies with news on at least 30 of the 90 days before have no rows after 18 June. Only days from 19 June 2026 on can be compared with each other. The days from 20 September 2024 to 18 June 2026 are also thin: a typical one covers about 3,300 companies, against 10,100 before and 16,700 after. 88 of them are fuller, and 15 June to 1 July 2025 is missing, because GDELT, the source, has no files for these 17 days. 14 June and 2 July 2025 are incomplete for the same reason (72 and 87 of the 96 files). Treat these days as missing, not as days without news. Also missing are 25 and 26 February 2017, 29 August 2017 and 10, 12 and 13 April 2018. Some of the largest companies have no rows at all before 19 June 2026: Prologis (`PLD`), Equinix (`EQIX`), American Tower (`AMT`), Simon Property (`SPG`), and Meta and Elevance under their present tickers (until then they are under `FB` and `ANTM`).
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("news/word_count")` |
-| **History** | 2017-01-01 to 2026-12-20 |
-| **Rows** | 32,781,560 |
-| **Tickers** | 39,153 |
-| **Companies and organisations (SEIDs)** | 32,781 |
-| **Rows with a SEID** | 87.5% |
-| **Data through** | 2026-12-20, fresh when checked on 2026-12-21 |
+| **History** | 2017-01-01 to 2026-12-23 |
+| **Rows** | 12,966,026 |
+| **Tickers** | 31,219 |
+| **Companies and organisations (SEIDs)** | 26,044 |
+| **Rows with a SEID** | 100% |
+| **Data through** | 2026-12-23, counted on 2026-12-25 |
 | **Frequency** | Daily, including weekends. Designed to refresh once a day. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -46,26 +38,25 @@ The UTC calendar day on which GDELT recorded the articles, stored as midnight at
 
 **When a row is known.** After the UTC day has ended. The pipeline is designed to run at 06:00 UTC and only scores a day that closed at least two hours earlier, so the row dated Monday can be used from Tuesday morning UTC. A UTC day ends at 19:00 or 20:00 New York time, so the row dated Monday contains news published after Monday's US market close. Trade on it from the next session, never at the same day's close.
 
-**Can history change?** Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed. `seid` can change when two entities are merged. Two dates matter: company data up to 2026-06-18 is a frozen copy from the original producer, and later days come from the current method.
+**Can history change?** Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed, as all days were in December 2026. `seid` can change when two entities are merged.
 
 ## Source
 
-Public GDELT files: the Global Knowledge Graph (article tone, people, organisations) and the Global Entity Graph (names found in each article). Up to 2026-06-18 the names, sentiment and magnitude came from the Google natural-language version of the entity graph, which then stopped. SovAI matches the names to listed companies, adds sentiment and theme scores, and averages everything to one value per day.
+Public GDELT files: the Global Knowledge Graph (article tone, people, organisations) and the Global Entity Graph (names found in each article). Names come from GDELT's own entity graph since 2019-01-01, and from its Google natural-language version before that and on 1 to 5 October 2019. SovAI links the names to listed companies, adds sentiment and theme scores, and averages everything to one value per day.
 
 ## Coverage
 
-Listed companies whose name was found in the day's news. A company has a row only on days when it was matched, so a missing row means no matched news, not neutral news. Names shared by up to five companies are credited to all of them; names shared by more are dropped.
+Listed companies named in the day's news. A company has a row only on days when it was matched, so a missing row means no matched news, not neutral news. A name goes to one company, and only when the article gives evidence for it. As a rule no news is linked later than a year after a company's last trading day.
 
 ## SEID
 
-Attached together with the ticker by matching the company names found in articles to SovAI's entity list. For older rows it is looked up from the ticker. Empty when the company could not be placed with confidence. See [SEID](../../get-started/seid.md).
+The company the name in the article was linked to. Every row has one. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The list of names behind the matching changed on 2026-06-18, so a company can be matched to a different set of articles from the next day.
-* Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.
+* The source of the names changes on 2019-01-01 (1 to 5 October 2019 come from the old one as well), so more mentions are found from then on. Compare days within one source.
 * Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.
-* Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.
+* The table of company names was made in December 2026 and is used for every day. Companies that left the market are in it, but it is not a list from the time.
 
 ## Columns
 

@@ -16,6 +16,43 @@ description: What changed in the data and in the sovai package.
 
 * **`grant_length` in [`patents/grants`](../realtime-datasets/schema/patents-grants.md) is now blank on every grant that is not a design patent,** about 91% of the rows. Before, it showed 20 there, which no document prints. Design patents keep their 14 or 15 years. Nothing else changes.
 
+### **Congressional trading: more trades have their company**
+
+**Live since: 2026-12-26**
+
+* **561 trades in [`congress`](../realtime-datasets/schema/congress.md) that had no `seid` have one now, and 59 stand under another company.** 5.3% of the rows have no `seid`, before 5.6%. No other column changed.
+* **Paper filings:** a scan can show a symbol that the company had given up by then or did not have yet. Where we have read the page, the name on the paper decides. `tickers="META"` gives 770 trades now, before 671, because `FB` after June 2022 is Meta too. Fiserv trades of 2017 to 2021 stood under Expro, and Willis Towers Watson trades of 2016 to 2018 under Weight Watchers.
+* **Mergers:** 44 trades are dated up to seven days after the last trading day of a company, for example at the closing of a merger. They stand under that company, not under its successor.
+* **174 trades lost their `seid`:** the paper shows a bond, a fund or another security, not the company with that symbol.
+* **Still blank:** about 3,700 trades from paper filings with an old or misread symbol. We prefer a blank to a wrong company.
+
+### **Corrected history: company news**
+
+**Live since: 2026-12-25**
+
+Every day of [`news/daily`](../realtime-datasets/schema/news-daily.md) and its 15 single-measure tables was matched again. Column names and types stay the same. The three tables by theme are unchanged.
+
+* **Articles now stand under the company they name.** Before, about 5 of every 100 did. On a labelled sample it is now 93.4%, and 84.6% of the mentions are found.
+* **Far fewer mentions, for good reason.** The table has 12,966,026 rows of 31,219 tickers and 191 million mentions, before 32,781,560 rows of 39,153 tickers and 2,321 million. The rest were false matches.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+* **The break of 19 June 2026 is gone. There is one on 1 January 2019**, where the source of the names changes. From then on `sentiment` is a function of `tone` alone. Before this rebuild that was so only from 19 June 2026.
+* **Every row has a `seid`,** before 87.5%. A company has one history under one ticker: Bank of Montreal (`BMO`) and Deutsche Bank (`DB`), which ended in June 2026, run to 23 December.
+
+### **Corrected history: institutional holdings (13F)**
+
+**Live since: 2026-12-25**
+
+The history of [`institutional/trading`](../realtime-datasets/schema/institutional-trading.md) and [`institutional/flow_prediction`](../realtime-datasets/schema/institutional-flow_prediction.md) was built again. Column names and types stay the same, and it still ends on 30 September 2026.
+
+* **Companies that left the market are in.** The tables have 318,677 rows of 14,051 tickers, before 187,374 rows of 4,999. A stock is in from the first quarter in which ten managers held it until it stops trading.
+* **A quarter holds only what was filed by day 55 after its end.** Later reports and amendments no longer enter old quarters. Use a row from day 56.
+* **The flow and return columns work.** Before, they carried no information, because every price was zero. Each position is now valued at the close of the quarter's last trading day.
+* **`new_investments` and `divestments` now mean what they say.** Before, they were swapped.
+* **Each flow prediction comes from a model that saw only outcomes known by then.** Before, the model had been fitted on the history it scored. Expect little: its rank correlation with the return of the second quarter after `date` was 0.120 on average over the 38 quarters from 2016 to 2026. The size of the institutional holding alone (`totalvalue`) gives 0.097.
+* **Unknown is blank.** Before, gaps were filled. The put columns are blank where no manager holds options, and `overweight` is blank for funds.
+* **11,076 old rows are gone.** 7,733 lay after the stock had stopped trading, 3,179 before ten managers held it, 160 belong to four symbols without a US exchange close, such as `TCEHY` and `RHHBY`, and 4 are single quarters.
+* **Every row has a `seid`,** before 99.5%. Seven symbols moved to the right company, among them `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
+
 ### **Corrected history: box office**
 
 **Live since: 2026-12-24**
@@ -246,7 +283,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 What is new
 
 * **Company IDs:** `sov.seid()` turns a ticker, name, CIK, LEI, ISIN, CUSIP or FIGI into a [SEID](seid.md). `sov.entities()`, `sov.subsidiaries()` and `sov.parent()` look companies up. `sov.data(endpoint, seids=[...])` works on every dataset with a `seid` column.
-* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 117 congress trades of Block, where 0.2.88 gives 7. Another 17, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
+* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 129 congress trades of Block, where 0.2.88 gives 7. Another 5, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
 * **Dates:** a year or a month means all of it. `end_date="2024"` ended on the first of January. Every dataset has the same type of date, so any two join on `date`.
 * **`limit=`** keeps the newest rows on every dataset. It was ignored on most.
 * **`senators/transactions`** gives all 11,820 trades. 0.2.88 stops at the newest 5,000 without a word, unless you pass `limit=20000`.
