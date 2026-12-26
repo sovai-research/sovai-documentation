@@ -14,8 +14,8 @@ One row per published US patent application: its title, abstract, claims and ful
 **The number of applications rises for a reason that has nothing to do with the companies.** An application that names no organisation is left out: 1,818,288 of 7,934,187, or 22.9%. That was about 76% in 2005, 49% in 2009, 27% in 2013, 12% in 2015, 6% in 2020 and 4% in 2026 (read in one week of each year). So nearly every company seems to apply for more from year to year. To count over time use `patents/grants`: 7.3% are left out there, about 10% in 2005 and 5% in 2026.
 {% endhint %}
 
-{% hint style="danger" %}
-**Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing.
+{% hint style="warning" %}
+**Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). The documents are all in the table, with the right name in `org_name`: only the owner is missing or old.
 {% endhint %}
 
 | | |
@@ -58,7 +58,7 @@ US filings only: documents published by the USPTO, whatever country the company 
 
 ## SEID
 
-Attached by matching the organisation name printed on the document to SovAI's list of companies, by exact name, known alias, or a close spelling with no rival. Names that this does not settle are compared by text similarity with listed, delisted and foreign companies and their subsidiaries, and a pair is accepted only when a language model confirmed it. A private organisation can have a `seid` with the ticker `PRIVATE`. A subsidiary's patents are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Empty when no match was accepted. See [SEID](../../get-started/seid.md).
+Attached by matching the organisation name printed on the document to SovAI's list of companies, by exact name, known alias, or a close spelling with no rival. Names that this does not settle are compared by text similarity with listed, delisted and foreign companies and their subsidiaries, and a pair is accepted only when a language model confirmed it. A private organisation can have a `seid` with the ticker `PRIVATE`. A subsidiary's patents are shown under the ticker of the listed company that owned it on the publication date. Their `seid` is that owner's, or in part of the rows still the subsidiary's own. Empty when no match was accepted. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -95,6 +95,6 @@ Attached by matching the organisation name printed on the document to SovAI's li
 | `publication_id` | text | - | USPTO publication number of the application. |
 | `file_name` | text | - | Name of the USPTO weekly file the row was read from. |
 | `file_date` | date | - | Date the application was filed with the USPTO. The publication date is used when the file gives none. |
-| `seid` | text | - | SovAI entity ID (SEID) of the organisation named on the document. For a subsidiary it is the subsidiary's own ID, not the parent's. Empty when no match was accepted. |
+| `seid` | text | - | SovAI entity ID (SEID) of the organisation named on the document. For a subsidiary it is the ID of the listed company that owned it on the publication date, or in part of the rows the subsidiary's own. For a whole group read by `ticker`. Empty when no match was accepted. |
 
 Empty (checked on 42 dates spread over the history): `naics`.

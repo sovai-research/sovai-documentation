@@ -46,8 +46,9 @@ joined = pd.merge_asof(lobbying.dropna(subset=["seid"]).sort_values("date"), rat
 Two things to know:
 
 * **Drop empty SEIDs before you join.** An empty `seid` means "not known", so two empty ones are not the same company.
-* **A subsidiary has its own SEID.** In contracts, lobbying, patents, visas, trials and complaints, `ticker` is the listed parent
+* **A subsidiary has its own SEID.** In contracts, lobbying, visas, trials and complaints, `ticker` is the listed parent
   and `seid` is the organisation itself. Lockheed Martin's contract rows hold three SEIDs under the ticker `LMT`.
+  In patents, `seid` is the parent's in most rows and the subsidiary's own in the rest.
   Join on `seid` for exactly one organisation; group by `ticker` for the whole group.
 
 ## Read by SEID
