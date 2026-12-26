@@ -10,13 +10,13 @@ icon: star-sharp-half-stroke
 <!-- BEGIN GENERATED: FACTS -->
 
 {% hint style="warning" %}
-**Some large banks stand in the table of unlisted companies.** Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right.
+**Some large banks stand in the table of unlisted companies.** Huntington, BMO, BBVA USA, TD Bank (to October 2024), Nationstar (to October 2018), LexisNexis (to 2022) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. CoreLogic, Discover, Santander Consumer and Mr. Cooper keep their symbol after they were bought. Together that is about 0.6% of the rows. The number of complaints is right.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`complaints/public`](../schema/complaints-public.md) | 2011-12-01 to 2026-12-20 | 18,282,161 | 403 | 100% |
-| [`complaints/private`](../schema/complaints-private.md) | 2011-12-01 to 2026-12-19 | 1,718,213 | - | 96.4% |
+| [`complaints/public`](../schema/complaints-public.md) | 2011-12-01 to 2026-12-20 | 18,282,017 | 405 | 100% |
+| [`complaints/private`](../schema/complaints-private.md) | 2011-12-01 to 2026-12-19 | 1,718,357 | - | 96.4% |
 
 **Publication lag.** 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.
 
@@ -24,7 +24,7 @@ icon: star-sharp-half-stroke
 
 **Frequency.** Daily events. Designed to refresh once a week, on Sunday.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
