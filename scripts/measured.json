@@ -15336,6 +15336,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "public_date",
+     "Datetime(time_unit='ns', time_zone=None)"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -15344,7 +15348,7 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-25",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 318677,
    "seid_share": 1.0,
@@ -15804,6 +15808,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "public_date",
+     "Datetime(time_unit='ns', time_zone=None)"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -15812,7 +15820,7 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-25",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 318677,
    "seid_share": 1.0,
@@ -21998,12 +22006,12 @@
    "files": 1,
    "first": "2015-07-31",
    "last": "2026-12-19",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 14672847,
-   "seid_share": 0.9938,
-   "seids": 3633,
-   "tickers": 3689
+   "rows": 12719209,
+   "seid_share": 0.9979,
+   "seids": 4467,
+   "tickers": 4509
   }
  },
  "seid_list": {

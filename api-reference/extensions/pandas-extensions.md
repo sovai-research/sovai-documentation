@@ -5,7 +5,9 @@ What `sov.data()` returns is a pandas DataFrame with these methods. They need `s
 **Module:** `sovai.extensions.pandas_extensions`
 
 {% hint style="info" %}
-This page describes version 0.3.0. Check yours with `sovai.__version__`.
+This page describes version 0.3.1. Check yours with `sovai.__version__`.
+
+The tools work on the columns with numbers. **From 0.3.1** they leave out columns with dates, such as `transaction_date` in `congress`. In 0.3.0, drop these columns first.
 {% endhint %}
 
 ## `CustomDataFrame`
@@ -264,7 +266,9 @@ def extract_features(
 )
 ```
 
-Numbers that describe the course of each column: peaks, streaks, complexity and about 25 more. Each column is first brought to mean 0 and spread 1 over the whole table, so figures that depend on that scale change a little when newer dates come in.
+Numbers that describe the course of each column: peaks, streaks, complexity and about 25 more. Each column is first brought to mean 0 and spread 1 over the whole table, so figures that depend on that scale change a little when newer dates come in. From version 0.3.1 the companies come in the order of your table.
+
+A column with the same value in every row can stop it with a `ShapeError`. [How to leave such columns out](../../feature-processing/extract-features.md#before-you-use-it).
 
 | Parameter | What it does |
 |---|---|

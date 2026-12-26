@@ -56,7 +56,7 @@ US listed companies that file financial reports, including those that have left 
 
 ## SEID
 
-Attached from the ticker and date. See [SEID](../../get-started/seid.md).
+From the present ticker. The table files a share under the ticker it has today, on all its days, so one ticker is one company throughout: `HZN` is Bright Horizon Energy, the former Black Hills, in 2015 too. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
