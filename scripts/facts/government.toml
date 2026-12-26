@@ -1,18 +1,21 @@
 title = "US government contracts"
-source = "The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master."
+source = "The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps every action on a prime contract and every order under one, splits them into eight tables and links each recipient to a company through its security master."
 date_means = "The action date: the day the agency signed the contract action, either the award itself or a later change to it."
 available = "Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate."
-revisions = "Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links."
+revisions = "Yes. Agencies add, correct and delete records for years after a contract action, so the total of a past year keeps moving. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Older years change only when the full history is rebuilt, which also renews the company links."
 frequency = "Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little."
-coverage = "Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts."
-seid = "Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none."
+coverage = "Every contract action and every order under a contract that USAspending publishes, from 1 October 2007 (the start of fiscal year 2008), for all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts. Fiscal year 2027 holds October to December 2026 so far."
+seid = "Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete."
 caveats = [
-  "Only one action per award and fiscal year is kept. The source lists every change to a contract, and SovAI keeps the first one listed for each award in each yearly file. Changes in the same year are missing, so adding up amounts gives less than the government really committed.",
+  "One row per award and fiscal year, in its latest state of that year. For amounts per company or per month use `spending/transactions`, which has every action.",
   "`date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.",
-  "Company links use today's names. Where a recipient is linked through its reported parent, that is the parent named in the file.",
-  "**A break in October 2014.** The number of rows doubles, from 1.86 million in fiscal year 2014 to 3.70 million in 2015, and the Defense Department's share is 31% to 55% before and 64% to 68% after. Do not read a trend across it.",
+  "**The newest three months are too low.** The Defense Department signs about 70% of all contract actions and publishes them 90 days late. When a month ends, about 28% of its actions are public; three months later it is 98%. A drop at the end of the data is that delay, not a fall in spending.",
+  "A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above $5 billion.",
+  "`recipient_name` and `recipient_parent_name` are the names of today. USAspending writes a new name or a new parent back to a recipient's first award, so an old row can show a name that did not exist yet. `ticker` and `seid` name the company of that day, as far as it is known.",
+  "Some early rows stand under `PRIVATE` although the business belonged to a listed company, because it is known only under a later owner or name. We do not guess.",
   "`source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.",
-  "Always pass a ticker. The tables are very large.",
+  "**By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary has a SEID of its own and the ticker of its listed parent. To add up a listed company, ask by ticker.",
+  "Always pass a ticker, a SEID or dates. The tables are very large.",
 ]
 code = [
   "src/pipelines/government/acquire.py",
@@ -32,14 +35,15 @@ source = "Whether the recipient is linked to a listed company: listed or private
 contract_award_unique_key = "USAspending's key of the award. Joins the spending tables to each other."
 last_modified_date = "Day the record was last changed at the source. The row in this form was not known before that day."
 recipient_uei = "Unique Entity Identifier of the recipient, the US government's ID for a contractor."
-recipient_parent_uei = "Unique Entity Identifier of the recipient's parent company, as reported."
-recipient_name = "Name of the company or organisation that received the contract."
-recipient_parent_name = "Name of the recipient's parent company, as reported."
+recipient_parent_uei = "Unique Entity Identifier of the recipient's parent company, as the source has it today."
+recipient_name = "Name of the company or organisation that received the contract, as the source writes it today. On old rows it can be a later name."
+recipient_parent_name = "Name of the recipient's parent company, as the source writes it today. It is not always the parent of that day."
 names = "Recipient name that was matched to the company."
-subsidiary = "Name of the reported parent, when the company was found through the parent. Empty otherwise."
+subsidiary = "Always empty. It held the parent that the source reports, which is no longer used to find the company."
+owner_basis = "How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet."
 similarity = "How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows."
 solicitation_procedures = "How the agency asked for offers, for example negotiated proposal or only one source."
-number_of_offers_received = "Number of offers the agency received. 999 on 1,857,540 rows is a filler, not a count, and 45% of the rows are empty. Take both out before you average."
+number_of_offers_received = "Number of offers the agency received. 999 is a filler, not a count, and many rows are empty. Take both out before you average."
 ticker_partitioned = "Copy of `ticker` used to store the data. Ignore it."
 date_partitioned = "Copy of `date` used to store the data. Ignore it."
 
@@ -55,10 +59,10 @@ available = "Not point-in-time. The table shows each award as it stands now, so 
 revisions = "Yes, by design. A newer action replaces the award's row and moves its date, so an award that was dated 2022 can disappear from 2022 and turn up in 2024. The older state is not kept here."
 caveats = [
   "Do not backtest on this table. It is restated to the latest state, and value, end dates and `date` all carry later knowledge.",
-  "`total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. They need every action of an award, and only one per fiscal year is kept.",
-  "`potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars: 11,767 awards stand above 100 billion and 859 below zero. Take them out before you add up.",
+  "`total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. Add up `spending/transactions` by `contract_award_unique_key` instead.",
+  "`potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars. Take values above 100 billion and below zero out before you add up.",
   "`time_to_start_performance` is negative when the latest action is a change made after the work began.",
-  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.",
+  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 there, or the value of a name comparison.",
 ]
 example = '''
 df = sov.data("spending/awards", tickers=["LMT"], start_date="2025-01-01")
@@ -91,18 +95,22 @@ time_to_start_performance = "days"
 
 [endpoints."spending/transactions"]
 title = "Government contract actions"
-what = "Contract actions with the money each one committed or took back. One row per award and fiscal year, not one per action (see caveats)."
+what = "Every contract action with the money it committed or took back. The only spending table with all actions, so the one to add up."
 caveats = [
-  "This is not a full list of actions. Of all the actions an award had in a fiscal year, only the first one listed in the yearly file is kept. Sums of `federal_action_obligation` are therefore too low, and a busy contract looks quiet.",
+  "**Keep the negative amounts when you add up.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.",
+  "**The newest three months are too low.** The Defense Department signs about 70% of all contract actions and publishes them 90 days late. When a month ends, about 28% of its actions are public; three months later it is 98%. A drop at the end of the data is that delay, not a fall in spending.",
+  "A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above $5 billion.",
+  "**Past totals keep moving.** Agencies correct old actions for years, so the sum of a past year can differ from the one you saved.",
   "`date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.",
-  "**A break in October 2014.** The number of rows doubles, from 1.86 million in fiscal year 2014 to 3.70 million in 2015, and the Defense Department's share is 31% to 55% before and 64% to 68% after. Do not read a trend across it.",
-  "`federal_action_obligation` is money committed, not money paid. Negative values take back earlier commitments.",
-  "Company links use today's names. Rows with `PRIVATE` as ticker are recipients with no listed company.",
-  "Always pass a ticker. The tables are very large.",
+  "**The number of actions jumps in October 2014,** from 2.5 million in fiscal year 2014 to 4.4 million in 2015, at USAspending as well. Do not read a trend in the number of rows across it.",
+  "`federal_action_obligation` is money committed on the day of the action, not money paid. It can be negative.",
+  "Rows with `PRIVATE` as ticker are recipients with no listed company. Some early ones may have belonged to a listed company, but the business is known only under a later owner or name. We do not guess.",
+  "**The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update.",
+  "Always pass a ticker, a SEID or dates. The tables are very large.",
 ]
 example = '''
 df = sov.data("spending/transactions", tickers=["LMT"], start_date="2025-01-01")
-df[["transaction_description", "federal_action_obligation"]].head()
+df["federal_action_obligation"].sum()  # negative amounts included
 '''
 
 [endpoints."spending/transactions".columns]
@@ -150,7 +158,7 @@ df["product_or_service_code_description"].value_counts().head()
 
 [endpoints."spending/product".columns]
 product_or_service_code_description = "Kind of product or service bought, from the government's product and service codes."
-naics_code = "Industry code (NAICS) of the contract, stored as text in two forms: 82% of the rows end in `.0`, such as `541512.0`, the others have six digits. Cut the `.0` off before you filter."
+naics_code = "Industry code (NAICS) of the contract, stored as text in two forms: with `.0` at the end, such as `541512.0`, or with six digits only. Cut the `.0` off before you filter."
 naics_description = "Name of the industry for `naics_code`."
 country_of_product_or_service_origin = "Country the product or service comes from."
 place_of_manufacture = "Whether the product was made in the US, and if not, which exception was used."
@@ -162,12 +170,12 @@ title = "Pay of contractors' top officers"
 what = "One row per award and fiscal year: the names and total pay of the recipient's five best-paid officers, where the recipient reports them."
 coverage = "All contract recipients, but few report officer pay, so most rows have empty officer columns."
 caveats = [
-  "The officer columns are filled on 8.6% of the rows. Drop empty rows first. 65 rows show pay above 1 billion dollars, the highest 33 trillion. These are mistakes of the filers.",
+  "The officer columns are empty on most rows. Drop empty rows first. A few rows show pay above 1 billion dollars, the highest 33 trillion. These are mistakes of the filers.",
   "Always pass a ticker or dates. Without them you get the newest day only.",
   "The same officers repeat on every award of a recipient. There is no award key here, so remove duplicates before you count.",
   "The year the pay relates to is not given.",
   "`date` is the date of the contract action, not of the pay report, and not the day the row became public.",
-  "Company links use today's names. Rows with `PRIVATE` as ticker are recipients with no listed company.",
+  "Rows with `PRIVATE` as ticker are recipients with no listed company.",
 ]
 example = '''
 df = sov.data("spending/compensation", tickers=["LMT"], start_date="2025-01-01")
@@ -195,7 +203,7 @@ caveats = [
   "Pass tickers only, no dates. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.",
   "A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.",
   "The link is today's. It does not say when the company bought the recipient.",
-  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.",
+  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 there, or the value of a name comparison.",
 ]
 example = '''
 df = sov.data("spending/entities", tickers=["LMT"])

@@ -10,10 +10,6 @@ icon: file-signature
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
 | [`spending/awards`](../schema/spending-awards.md) | 2007-10-01 to 2026-11-04 | 71,246,514 | 7,506 | 97.1% |
@@ -41,13 +37,92 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-Contracts of the US federal agencies since October 2007, in eight tables: awards, actions, terms, products, recipients, places, competition and officer pay. Each recipient is linked to a company where one fits.
+{% hint style="warning" %}
+**`seids=` is complete for every company that is or was listed, and for the FILL_LARGEST largest other organisations. For the rest it is not yet.** For FILL_OLD_ORGS other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before FILL_DATE. Together FILL_OLD_ROWS actions and $FILL_OLD_USD billion are missing there. Calls by ticker and by date are complete for everybody.
+
+To get such an organisation now, load the days and filter:
+
+```python
+df = sov.data("spending/transactions", start_date="2025-03-03", end_date="2025-03-07").reset_index()
+df = df[df["seid"] == "FILL_EXAMPLE_SEID"]
+```
+
+For example FILL_EXAMPLE_NAME: FILL_EXAMPLE_OLD actions by `seids=`, FILL_EXAMPLE_NEW in the full data.
+{% endhint %}
+
+{% hint style="info" %}
+**By `seid` you get the legal entity, by `ticker` the whole group.** Since the history was built again, a subsidiary has a SEID of its own and the ticker of its listed parent. Northrop Grumman by its SEID was 81,058 rows and is now 11,945: the actions signed by the parent itself. By ticker (`NOC`) none was lost.
+
+To get the whole group from a SEID, ask by its ticker:
+
+```python
+df = sov.data("spending/transactions", tickers=list(sov.entities("SEID_E1E4V18HKFT5GX")["ticker"]))
+```
+{% endhint %}
+
+Every contract action and every order under a contract that [USAspending](https://www.usaspending.gov/) publishes, from 1 October 2007 on, linked to the company that received it. A US fiscal year runs from October to September: fiscal year 2008 began on 1 October 2007. Grants and loans are not included.
+
+### Which table to use
+
+* **`spending/transactions` for amounts.** It is the only table with every action. Use it for sums per company, per month or per year.
+* **`spending/awards`** has one row per contract, in its latest state.
+* **`spending/entities`** is a list of companies and the recipients linked to them, without dates.
+* **The other five** have one row per contract and fiscal year, in its latest state of that year. They tell you which agency bought what, where and how.
+
+### Before you add up amounts
+
+* **Keep the negative amounts.** They are money taken back. Fiscal year 2025 has 268,935 such rows, together minus $53.3 billion.
+* **Amounts are obligations on the day of the action.** That is money committed, not money paid.
+* **`date` is the day of the contract action,** not the day it was published. The publication day is not in the data.
+* **The newest three months are too low.** The Defense Department publishes 90 days late, and it signs about 70% of all contract actions. When a month ends, about 28% of its actions are public; one month later about 30%, two months later 32%, three months later 98%, four months later 99%. In dollars it is 35%, 39%, 41%, 98% and 99%. Single months differ. Do not read the drop at the end as a fall in spending.
+* **Past totals keep moving.** Agencies correct old actions for years.
+* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update. In the update of FILL_DATE 30,581 of the 78,716,955 old keys went: 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
+* **Typing errors that were taken back.** A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above
+  $5 billion. For example $344.7 billion on 26 September 2013 and the same amount with a minus on the 27th, or $116.1 billion for Fluor on 24 August 2009, taken back on the 27th. Months and
+  years come out right.
+
+### Names and owners
+
+* **`ticker` and `seid` name the company of that day,** as far as it is known.
+* **`owner_basis` says how sure the owner of that day is.** `dated`: a record with dates says that the listed company owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. For a backtest that must not look ahead, keep the rows with `dated`. The column is filled only for listed owners; the file of a private organisation may not have it yet.
+* **`recipient_name` and `recipient_parent_name` are the names of today.** USAspending writes a new name or parent back to a recipient's first award. MicroPact, for example, stands as Tyler Federal in 2008, although Tyler Technologies bought it in 2019.
+* **`PRIVATE` means that no listed company was found.** Some early rows may have belonged to one, but the business is known only under a later owner or name. We do not guess. In fiscal years 2008 to
+  2015 up to 484,000 rows have no listed company although one may have owned them, and up to 739,000 rows ($159 billion) in all years. (Estimate, to be counted again after the last load.)
+* **Known fault: some rows lost their listed company on days when its share traded.** We know of FILL_WRONG_ROWS actions ($FILL_WRONG_USD billion) that had the right company before and now stand under `PRIVATE`, for example some of Leidos, Kratos and L3Harris. Another FILL_UNJUDGED_ROWS actions ($FILL_UNJUDGED_USD billion) under FILL_UNJUDGED_NAMES names also lost their company, and we have not checked each name. Together that is less than 1% of the dollars that had a listed company.
+* **The reported name is not always the name of that day either.** An old contract carries the name that stood on the record at its last change.
+
+### Every year against USAspending
+
+Counted on 23 December 2026 over all contract actions, before they are split by company. A second, independent count on a sample found every month within 0.3% on actions and 0.7% on dollars, and six whole years within 0.02% and 0.24%. The small surplus is most likely corrections that the website has already taken out; we have not checked it row by row. The row of 2026 is provisional: the Defense Department publishes the last week of that year, 24 to 30 September, by 29 December.
+
+| Fiscal year | Actions here | Actions at USAspending | $ billion here | $ billion at USAspending | Difference in $ |
+|---|--:|--:|--:|--:|--:|
+| 2008 | 4,505,731 | 4,505,619 | 541.90 | 541.71 | +0.04% |
+| 2009 | 3,497,696 | 3,497,568 | 540.84 | 540.28 | +0.10% |
+| 2010 | 3,543,907 | 3,543,502 | 561.22 | 560.27 | +0.17% |
+| 2011 | 3,408,506 | 3,407,914 | 539.91 | 538.61 | +0.24% |
+| 2012 | 3,129,635 | 3,129,000 | 520.84 | 520.26 | +0.11% |
+| 2013 | 2,515,098 | 2,514,273 | 463.61 | 463.18 | +0.09% |
+| 2014 | 2,528,560 | 2,526,933 | 446.31 | 445.66 | +0.15% |
+| 2015 | 4,375,344 | 4,372,563 | 439.99 | 438.56 | +0.33% |
+| 2016 | 4,821,998 | 4,817,966 | 475.38 | 472.86 | +0.53% |
+| 2017 | 4,913,401 | 4,906,660 | 510.44 | 506.76 | +0.73% |
+| 2018 | 5,619,747 | 5,616,573 | 556.04 | 554.12 | +0.35% |
+| 2019 | 6,488,982 | 6,487,514 | 589.77 | 587.91 | +0.32% |
+| 2020 | 6,306,723 | 6,305,402 | 671.43 | 669.89 | +0.23% |
+| 2021 | 6,405,618 | 6,404,106 | 645.43 | 644.27 | +0.18% |
+| 2022 | 6,668,148 | 6,667,193 | 694.72 | 694.17 | +0.08% |
+| 2023 | 6,693,910 | 6,693,181 | 760.33 | 760.04 | +0.04% |
+| 2024 | 6,692,927 | 6,692,265 | 755.94 | 755.71 | +0.03% |
+| 2025 | 6,640,150 | 6,639,697 | 793.55 | 792.95 | +0.08% |
+| 2026 (provisional) | 6,314,965 | 6,312,161 | 896.63 | 894.04 | +0.29% |
+| 2027 (October to December) | 379,353 | 379,353 | 45.24 | 45.24 | 0.00% |
 
 ## Data Access
 
 #### Contracts Data
 
-Data about contract award details, potential total value, federal action obligations, performance duration, and recipient details.
+Which agency bought, how the contract was put out to offers, how it is priced and what type it is. One row per contract and fiscal year.
 
 ```python
 import sovai as sov
@@ -60,7 +135,7 @@ Pictures are from 2024 and show the layout, not today's values.
 
 #### Transactions Data:
 
-The data includes information about individual transactions related to contracts, such as federal action obligations, transaction descriptions, and last modified dates.
+Every contract action: the money it committed or took back, what it is for, and when the record was last changed.
 
 ```python
 import sovai as sov
@@ -133,7 +208,7 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Cases
 
-* **Agencies**: see which agencies buy from a company. The amounts are incomplete (see the box above), so they do not show how much of its business comes from the government.
+* **Agencies**: see which agencies buy from a company.
 * **New awards**: follow award dates and amounts by company or by agency.
 * **Competition**: see how many offers a contract drew.
 * **Private suppliers**: `seid` identifies contractors that are not listed, so you can follow them by name change and owner.

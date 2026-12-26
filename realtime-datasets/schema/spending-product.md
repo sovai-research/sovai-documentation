@@ -10,10 +10,6 @@ icon: table-columns
 
 One row per award and fiscal year: what was bought, in which industry, and where it was made.
 
-{% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("spending/product")` |
@@ -42,28 +38,31 @@ The action date: the day the agency signed the contract action, either the award
 
 **When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
-**Can history change?** Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links.
+**Can history change?** Yes. Agencies add, correct and delete records for years after a contract action, so the total of a past year keeps moving. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Older years change only when the full history is rebuilt, which also renews the company links.
 
 ## Source
 
-The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master.
+The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps every action on a prime contract and every order under one, splits them into eight tables and links each recipient to a company through its security master.
 
 ## Coverage
 
-Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts.
+Every contract action and every order under a contract that USAspending publishes, from 1 October 2007 (the start of fiscal year 2008), for all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts. Fiscal year 2027 holds October to December 2026 so far.
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Only one action per award and fiscal year is kept. The source lists every change to a contract, and SovAI keeps the first one listed for each award in each yearly file. Changes in the same year are missing, so adding up amounts gives less than the government really committed.
+* One row per award and fiscal year, in its latest state of that year. For amounts per company or per month use `spending/transactions`, which has every action.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
-* Company links use today's names. Where a recipient is linked through its reported parent, that is the parent named in the file.
-* **A break in October 2014.** The number of rows doubles, from 1.86 million in fiscal year 2014 to 3.70 million in 2015, and the Defense Department's share is 31% to 55% before and 64% to 68% after. Do not read a trend across it.
+* **The newest three months are too low.** The Defense Department signs about 70% of all contract actions and publishes them 90 days late. When a month ends, about 28% of its actions are public; three months later it is 98%. A drop at the end of the data is that delay, not a fall in spending.
+* A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above $5 billion.
+* `recipient_name` and `recipient_parent_name` are the names of today. USAspending writes a new name or a new parent back to a recipient's first award, so an old row can show a name that did not exist yet. `ticker` and `seid` name the company of that day, as far as it is known.
+* Some early rows stand under `PRIVATE` although the business belonged to a listed company, because it is known only under a later owner or name. We do not guess.
 * `source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.
-* Always pass a ticker. The tables are very large.
+* **By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary has a SEID of its own and the ticker of its listed parent. To add up a listed company, ask by ticker.
+* Always pass a ticker, a SEID or dates. The tables are very large.
 
 ## Columns
 
@@ -72,7 +71,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |
 | `product_or_service_code_description` | text | - | Kind of product or service bought, from the government's product and service codes. |
-| `naics_code` | text | - | Industry code (NAICS) of the contract, stored as text in two forms: 82% of the rows end in `.0`, such as `541512.0`, the others have six digits. Cut the `.0` off before you filter. |
+| `naics_code` | text | - | Industry code (NAICS) of the contract, stored as text in two forms: with `.0` at the end, such as `541512.0`, or with six digits only. Cut the `.0` off before you filter. |
 | `naics_description` | text | - | Name of the industry for `naics_code`. |
 | `country_of_product_or_service_origin` | text | - | Country the product or service comes from. |
 | `place_of_manufacture` | text | - | Whether the product was made in the US, and if not, which exception was used. |
