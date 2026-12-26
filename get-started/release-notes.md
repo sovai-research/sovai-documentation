@@ -10,6 +10,21 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Work visas: offered pay corrected, and pay for a full year**
+
+**Live since: 2026-12-26**
+
+* **`predicted_pay` is now twice as high on 1.46 million filings, most of fiscal 2016 to 2018. Pay did not rise: our old figure was half the pay offered.** On these filings the employer named one figure and no upper end, and the government files write 0 for the upper end. `predicted_pay` is the middle of the two ends, so we had averaged the real figure with 0: an offer of 100,000 dollars showed as 50,000. Now it shows 100,000. The middle value of the pay filed by the year fell from 70,259 dollars in 2015 to 41,355 in 2016 and jumped from 55,000 in 2018 to 95,500 in 2019. That was this fault: it is 75,000, 77,000, 91,000 and 95,500 now.
+* **`wage_potential_increase` was minus the whole pay on the same filings.** It is 0 there now, and `wage_rate_of_pay_to` is the one figure given instead of 0.
+* **A new column, `yearly_pay`,** gives the middle of the offered pay range for a full year. It is the last column and is filled on about 94% of rows.
+* **Unknown is blank.** Before, it was 0 or empty text. This concerns pay, the pay units, the industry code and the counts of workers.
+* **`similarity` is blank where no comparison of names decided,** on 1,744,474 rows. Before, it said 1.0 there.
+* **Some filings moved to another company.** 49,213 rows (0.5%) change `ticker` or `seid`. 34,040 of them stood under a listed company and no longer do, most of them (23,906) filings of UST Global, which is not UST Inc. (`UST1`).
+* **Some old companies have a symbol of their own now,** because another company uses the old one today. The old SanDisk is `SNDK1`, the old Ultimate Software `ULTI1`, the old SailPoint `SAIL1`. The filings of the new SanDisk (from 24 February 2025) and the new SailPoint (from 13 February 2025) stay under `SNDK` and `SAIL`, now with the SEID of the new company.
+* **104 symbols and 69 values of `seid` end.** They have no rows any more, because the filings stand under another symbol or under `PRIVATE`. Find the filings by the new symbol, or by the name in `employer_name`.
+* **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.
+* **Known fault that stays for now:** the filings of Altera Digital Health belong to Constellation Software (`CNSWF`) and stand under `PRIVATE`; 34 of them were right before.
+
 ### **Corporate risk: symbols that changed hands show the right company**
 
 **Live since: 2026-12-26**

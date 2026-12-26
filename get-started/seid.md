@@ -161,7 +161,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [US union contract notices](../realtime-datasets/schema/union-contracts.md) | 32.3% | 8,274 | by employer name; an AI reviewer judged the frequent names one by one | about 98% of the rows with a ticker (150 rows, one AI reviewer) |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |
 | [Patent applications](../realtime-datasets/schema/patents-applications.md) | 98.7% | 388,884 | by organisation name | not checked |
-| [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.6% | 421,351 | by employer name | 98.0% (94.3 to 99.3) |
+| [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.3% | 423,398 | by employer name | 98.0% (94.3 to 99.3) |
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 98.8% | 34,619 | by sponsor name | 97.3% (93.3 to 99.0) |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 434 | by company name | 100% in the sample (97.5 to 100) |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.4% | 7,546 | by company name | not checked |

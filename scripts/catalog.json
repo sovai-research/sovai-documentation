@@ -18056,7 +18056,7 @@
       "pipeline": "foreign_employment",
       "serving_bucket": "sovai-foreign-employment-enam",
       "layout_version": "1.0.0",
-      "column_count": 44,
+      "column_count": 45,
       "columns": [
         {
           "name": "ticker",
@@ -18068,22 +18068,22 @@
         {
           "name": "subsidiary_name",
           "dtype": "String",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "employer_name",
           "dtype": "String",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "similarity",
           "dtype": "Float64",
-          "nullable": false,
-          "description": "match confidence in [0, 1]; PRIVATE fallback rows carry ~1.0",
+          "nullable": true,
+          "description": "match confidence in [0, 1]; null where no company was matched",
           "unit": ""
         },
         {
@@ -18194,21 +18194,21 @@
         {
           "name": "wage_rate_of_pay_from",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "wage_rate_of_pay_to",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "wage_unit_of_pay",
           "dtype": "String",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -18229,14 +18229,14 @@
         {
           "name": "worksite_state",
           "dtype": "String",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "prevailing_wage",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -18278,7 +18278,7 @@
         {
           "name": "naics_code",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -18292,70 +18292,70 @@
         {
           "name": "wage_potential_increase",
           "dtype": "Float32",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "predicted_pay",
           "dtype": "Float32",
-          "nullable": false,
-          "description": "",
+          "nullable": true,
+          "description": "midpoint of the pay offered, per wage_unit_of_pay",
           "unit": ""
         },
         {
           "name": "visa_name",
           "dtype": "String",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "total_worker_positions",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "new_employment",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "continued_employment",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "change_previous_employment",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "new_concurrent_employment",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "change_employer",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
         {
           "name": "amended_petition",
           "dtype": "Float64",
-          "nullable": false,
+          "nullable": true,
           "description": "",
           "unit": ""
         },
@@ -18364,6 +18364,13 @@
           "dtype": "String",
           "nullable": true,
           "description": "",
+          "unit": ""
+        },
+        {
+          "name": "yearly_pay",
+          "dtype": "Float32",
+          "nullable": true,
+          "description": "midpoint of the pay offered, for a full year (hour x 2,080 when filed as full-time, week x 52, two weeks x 26, month x 12); null when the unit is missing or cannot be right, or the pay is above 11 times the prevailing wage",
           "unit": ""
         }
       ],
@@ -18380,16 +18387,16 @@
         ],
         "aliases": []
       },
-      "row_count": null,
-      "seid_coverage": 0.9859479720058277,
-      "master_vintage": null,
+      "row_count": 9701162,
+      "seid_coverage": 0.9828330874177753,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-09-30",
-        "observed_at": "2026-12-21T14:47:37.794824+00:00",
+        "observed_at": "2026-12-26T17:21:21.389061+00:00",
         "tolerance_days": 100,
         "publish_lag_days": 0,
-        "detail": "c19cfab63b43"
+        "detail": "710369f3a7a9"
       }
     },
     {

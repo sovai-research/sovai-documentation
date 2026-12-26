@@ -22182,6 +22182,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "yearly_pay",
+     "Float32"
     ]
    ],
    "columns_checked_on": "42 dates spread over the history",
@@ -22190,12 +22194,12 @@
    "files": 6879,
    "first": "2007-09-26",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 9701162,
-   "seid_share": 0.9859,
-   "seids": 421351,
-   "tickers": 9112
+   "seid_share": 0.9828,
+   "seids": 423398,
+   "tickers": 9125
   },
   "wikipedia/views": {
    "columns": [
