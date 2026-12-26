@@ -19982,11 +19982,11 @@
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 9515654,
    "seid_share": 0.9999,
-   "seids": 18177,
+   "seids": 18176,
    "tickers": 21098
   },
   "ratios/relative": {
@@ -20374,11 +20374,11 @@
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 9515654,
    "seid_share": 0.9999,
-   "seids": 18177,
+   "seids": 18176,
    "tickers": 21098
   },
   "risks": {

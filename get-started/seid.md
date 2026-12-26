@@ -143,7 +143,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 |---|--:|--:|---|---|
 | [Daily stock prices](../realtime-datasets/schema/market-prices.md) | 99.9% | 18,177 | from the ticker and date | not checked |
 | [Accounting values](../realtime-datasets/schema/accounting-weekly.md) | 99.9% | 17,711 | from the ticker and date | not checked |
-| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 99.9% | 18,177 | from the ticker and date | not checked |
+| [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 99.9% | 18,176 | from the ticker and date | not checked |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 99.9% | 18,174 | from the ticker and date | not checked |
 | [Price breakout](../realtime-datasets/schema/breakout.md) | 99.8% | 5,348 | from the ticker and date | not checked |
 | [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 100% | 16,838 | from the ticker | not checked |
@@ -177,7 +177,7 @@ checked yet.
 
 * **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
   carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 1.3% in Wikipedia attention, 0.9% in `liquidity/market_opportunity` and about 0.1%
-  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through all of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. The repair is under way.
+  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through most of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. In ratios and bankruptcy they have their own now; the other tables follow.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
   91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling.

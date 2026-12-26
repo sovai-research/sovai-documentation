@@ -16,13 +16,13 @@ One row per company and week: price, volume, market capitalisation and 88 ratios
 | **History** | 1998-01-02 to 2026-12-18 |
 | **Rows** | 9,515,654 |
 | **Tickers** | 21,098 |
-| **Companies and organisations (SEIDs)** | 18,177 |
+| **Companies and organisations (SEIDs)** | 18,176 |
 | **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -60,6 +60,9 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Balances are those of the newest filing.** Four ratios use an average instead: return on assets, return on equity, return on invested capital and asset turnover divide by the mean of the last four quarter-ends.
 * **A company that reports by half-years or once a year** gets the year from its newest annual report, for at most 15 months after that report was filed. The balance sheet is the one in its newest filing, so it can be more recent than the income.
 * **You may see a step.** If a company that normally reports quarters leaves one quarter blank, its ratios use the last annual report for that filing. They then stay blank until four quarters are complete again.
+* **Two share classes, one company.** Where a company has two listed common classes, such as `GOOGL` and `GOOG`, `BRK.B` and `BRK.A` or `FOXA` and `FOX`, each has its own row. `market_cap` is that of the whole company, so it and the ratios of the company are the same on both. `closeadj`, `volume`, amounts per share and `dividend_yield` are those of the class. **Count a company once:** keep one `ticker` per `seid` and `date` before you rank, average or add up.
+* **Second classes with gaps.** `AKO.A`, `BBDO`, `BELFB`, `CIG.C`, `CRD.B`, `DGICB`, `GEF.B`, `HVT.A`, `UHAL.B` and a few classes that have ended have no amounts per share, `dividend_yield`, `dividend_payout_ratio` and `retention_ratio`: how much one share is worth in shares of the main class is not proven. Preferred shares, units and a few tracking stocks have only `closeadj` and `volume`.
+* **Tracking stocks are blank in some years.** A tracking stock follows one part of a company. The vendor puts the statements of the whole company beside the market value of that one part. For 20 companies `market_cap`, `free_cashflow_ps` and every ratio made from a market value are blank as long as another part was listed too: `FWONA` (April 2016 to February 2026), `LBTYA` (July 2015 to February 2018), `QVCAQ` (June 2006 to November 2011 and August 2012 to May 2018), `DELL` (September 2016 to March 2019), `FNF` (July 2014 to February 2018), `L` (February 2002 to July 2008), `ABI1`, `APOL`, `BCO`, `CCTYQ`, `CVC`, `GP1`, `MRO`, `MTLQQ`, `QMCO`, `S2`, `SNC1`, `T1`, `TCOMA` and `ZD1`, the last 14 between 1998 and 2008. Ratios made from the statements alone, such as margins, stay: they are those of the whole company.
 * **Mergers with blank-cheque companies look ahead.** In the same weeks as in [`accounting/weekly`](accounting-weekly.md) (2,752 rows there) the ratios are those of the business before the day of the merger. Leave such a company out until then.
 * **Blank means unknown:** the filing did not state a number the ratio needs, or the ratio divides by zero. A 0 is a real 0, for example no dividends paid.
 * A loss or negative equity gives a negative ratio. A negative `price_to_earnings` is not cheap: leave those rows out, or use the earnings over the price.
