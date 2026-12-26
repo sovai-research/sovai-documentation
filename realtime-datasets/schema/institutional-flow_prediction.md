@@ -18,11 +18,11 @@ One row per stock and quarter: the model's rank of the chance that the share doe
 | **Tickers** | 14,051 |
 | **Companies and organisations (SEIDs)** | 10,054 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-09-30, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-09-30, fresh when checked on 2026-12-26 |
 | **Frequency** | Quarterly rows, refreshed once a quarter from day 56 after its end (late February, May, August and November). |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 

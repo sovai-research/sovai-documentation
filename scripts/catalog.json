@@ -6332,16 +6332,16 @@
         ],
         "aliases": []
       },
-      "row_count": 187374,
-      "seid_coverage": 0.9948178509291578,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 318677,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-09-30",
-        "observed_at": "2026-12-21T11:29:40.253690+00:00",
+        "observed_at": "2026-12-26T13:18:51.270602+00:00",
         "tolerance_days": 140,
         "publish_lag_days": 0,
-        "detail": "f24fd78f5926"
+        "detail": "59a328770b56"
       }
     },
     {
@@ -6915,7 +6915,7 @@
           "name": "growth_percentoftotal",
           "dtype": "Float32",
           "nullable": true,
-          "description": "",
+          "description": "Rank from 0 to 1 of the change over the quarter in the name's share of all 13F value, in points of the total: closing share minus opening share. Not a growth rate in percent.",
           "unit": ""
         },
         {
@@ -7163,16 +7163,16 @@
         ],
         "aliases": []
       },
-      "row_count": 187374,
-      "seid_coverage": 0.9948178509291578,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 318677,
+      "seid_coverage": 1.0,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "fresh",
         "watermark": "2026-09-30",
-        "observed_at": "2026-12-21T11:29:36.985180+00:00",
+        "observed_at": "2026-12-26T13:18:48.853619+00:00",
         "tolerance_days": 140,
         "publish_lag_days": 0,
-        "detail": "f24fd78f5926"
+        "detail": "59a328770b56"
       }
     },
     {
