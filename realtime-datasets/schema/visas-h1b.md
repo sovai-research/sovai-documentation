@@ -10,30 +10,26 @@ icon: table-columns
 
 One row per labor condition application: which employer wants to hire a foreign worker, for which job, where, at what pay, and how the Department of Labor decided. It shows where companies plan to hire skilled staff and what they offer.
 
-{% hint style="danger" %}
-**Do not use `predicted_pay` and `wage_potential_increase` on rows where `wage_rate_of_pay_to` is 0.** There the employer gave no upper end, and both columns count it as zero: `predicted_pay` is half the pay offered and `wage_potential_increase` is minus the whole pay. That is so on 1,456,318 rows, 15% of all: 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. Use `wage_rate_of_pay_from` there. A corrected file is prepared.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("visas/h1b")` |
 | **History** | 2007-09-26 to 2026-09-30 |
 | **Rows** | 9,701,162 |
-| **Tickers** | 9,112 |
-| **Companies and organisations (SEIDs)** | 421,351 |
-| **Rows with a SEID** | 98.6% |
-| **Data through** | 2026-09-30, fresh when checked on 2026-12-21 |
+| **Tickers** | 9,125 |
+| **Companies and organisations (SEIDs)** | 423,398 |
+| **Rows with a SEID** | 98.3% |
+| **Data through** | 2026-09-30, fresh when checked on 2026-12-26 |
 | **Frequency** | The department publishes quarterly. Built to refresh once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
 ```python
 import sovai as sov
 df = sov.data("visas/h1b", tickers=["MSFT", "TSLA"], start_date="2023-01-01")
-df[["employer_name", "job_title", "case_status", "wage_rate_of_pay_from", "wage_unit_of_pay"]].head()
+df[["employer_name", "job_title", "case_status", "yearly_pay"]].head()
 ```
 
 ## What the date means
@@ -65,11 +61,14 @@ Matched by name, because the files carry no company ID. The employer name is cle
 * An application is not a visa, an approval or a hire. It is a step an employer must take first, one application can cover several workers, and many never lead to a hire.
 * **October 2025 is almost empty.** From 2 to 30 October 2025 only 17 applications were received, and the whole month has 1,209, against about 35,000 in August or September. The US government was closed then, which is probably why.
 * `case_status` is the latest status. A later withdrawal is shown on the original dates, so filtering on certified cases uses later knowledge.
-* Missing numbers are stored as 0, and missing text as an empty string or as null, depending on the column. A 0 in a wage, in `prevailing_wage`, in `naics_code` or in a worker count can mean not reported. Drop zeros before you average.
+* **Blank means unknown.** The filing did not say, or the form did not ask yet.
+* **Use `yearly_pay` to compare or average pay.** The other pay columns are in the unit that the filer named, an hour, a week, two weeks, a month or a year.
+* **When `yearly_pay` is blank:** the filing names no pay unit (all of fiscal 2010); part-time hourly pay; hourly pay without a mark whether the job is full-time, which is all of fiscal 2008 and most of 2009 and 2016 (97,438 rows); a yearly salary filed under a shorter unit, such as 65,000 dollars a month (218 rows); and pay above 11 times the prevailing wage of the filing, which also blanks a few real salaries (1,055 rows filed by the year).
+* Filers' mistakes stay as filed, such as a yearly wage marked as hourly or a figure with a digit too many: on 1,606 rows the upper end of the pay is over five times the lower one. The words `N/A` or `NA` stand in 108 employer names, job titles and occupation codes.
+* **Numbers of `predicted_pay` saved before the correction are half the pay offered on 1.46 million filings,** 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. The employer had named no upper end, the government files write 0 for it, and the middle was taken of the pay and 0. Load those years again.
+* Where the employer gave one figure and no upper end, `wage_rate_of_pay_to` is that figure and `wage_potential_increase` is 0, as it is where both ends are the same (7,290,770 rows together). It does not mean that no rise is planned.
 * `predicted_pay` is not a prediction. It is the middle of the offered pay range.
-* Pay is in the unit named by `wage_unit_of_pay` and is not turned into yearly pay. Filers' mistakes, such as a yearly wage marked as hourly, are kept: 114 rows show pay above 10 million dollars.
 * `subsidiary_name` is one company name of the matched group. It can be a different subsidiary from the one that applied. Use `employer_name` for the applicant.
-* `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 28% of them, and on the others the value of a name comparison, 0.79 or more.
 * Company links use today's names and today's knowledge of who owns whom, also for old applications.
 * The department changed its forms over the years, so some columns are filled only for some years.
 
@@ -80,7 +79,7 @@ Matched by name, because the files carry no company ID. The employer name is cle
 | `ticker` | text | - | Ticker of the listed company the employer belongs to, or PRIVATE when the employer is not linked to one. |
 | `subsidiary_name` | text | - | A company name linked to the matched ticker. Not always the unit that applied. The cleaned employer name when there is no such link. |
 | `employer_name` | text | - | Name of the employer as filed. |
-| `similarity` | float64 | 0 to 1 | How close the employer name is to the matched name, from 0 to 1. Says nothing on `PRIVATE` rows, where it is 1.0 or the value of a name comparison. |
+| `similarity` | float64 | 0 to 1 | How close the employer name is to the matched name, from 0 to 1. Blank on 1,744,474 rows, where no such comparison decided: 1,577,935 of them got their company from the security master, the others have none. |
 | `source` | text | - | Which list the match came from: listed, delisted, foreign, or private when there is no listed company. |
 | `case_number` | text | - | The department's number for the application. One per row. |
 | `case_status` | text | - | Latest status of the case, in lower case: certified, denied, withdrawn or certified-withdrawn (certified first, withdrawn later). 16 rows hold a rarer status, such as rejected. |
@@ -96,28 +95,29 @@ Matched by name, because the files carry no company ID. The employer name is cle
 | `soc_code` | text | - | Occupation code of the job in the US Standard Occupational Classification. |
 | `soc_title` | text | - | Name of the occupation for `soc_code`. |
 | `job_title` | text | - | Job title as written by the employer. |
-| `wage_rate_of_pay_from` | float32 | US dollars per `wage_unit_of_pay` | Lowest pay offered, per `wage_unit_of_pay`. 0 can mean not reported. |
-| `wage_rate_of_pay_to` | float32 | US dollars per `wage_unit_of_pay` | Highest pay offered, per `wage_unit_of_pay`. When no upper end was given it is 0 on 1,456,867 rows, nearly all from 2015 to 2018. |
-| `wage_unit_of_pay` | text | - | Time unit of the offered pay, as filed and in many spellings: `Year`, `yr` and `YR`; `Hour`, `hr` and `HR`; `Month`, `mth` and `MTH`; `Week`, `wk` and `WK`; `Bi-Weekly`, `bi` and `BI` (two weeks). Empty on 333,017 rows. |
-| `full_time_position` | text | - | Whether the job is full time: `Y` or `N`. Empty on 1,624,357 rows. |
+| `wage_rate_of_pay_from` | float32 | US dollars per `wage_unit_of_pay` | Lower end of the offered pay, per `wage_unit_of_pay`. |
+| `wage_rate_of_pay_to` | float32 | US dollars per `wage_unit_of_pay` | Upper end of the offered pay, per `wage_unit_of_pay`. Equal to the lower end when the filing gives one figure. |
+| `wage_unit_of_pay` | text | - | Time unit of the offered pay: Year, Month, Bi-Weekly, Week or Hour. Blank when the filing names none. |
+| `full_time_position` | text | - | Whether the job is full time: `Y` or `N`. Blank on 1,624,357 rows. |
 | `worksite_address2` | text | - | Second address line of the place of work. Mostly empty. |
 | `worksite_state` | text | - | State of the place of work. |
-| `prevailing_wage` | float32 | US dollars per `pw_unit_of_pay` | The usual wage for the job in that area, which the employer must at least match, per `pw_unit_of_pay`. 0 can mean not reported. |
-| `pw_unit_of_pay` | text | - | Time unit of `prevailing_wage`. |
+| `prevailing_wage` | float32 | US dollars per `pw_unit_of_pay` | The usual wage for the job in that area, which the employer must at least match, per `pw_unit_of_pay`. Blank when not reported. |
+| `pw_unit_of_pay` | text | - | Time unit of `prevailing_wage`: Year, Month, Bi-Weekly, Week or Hour. Blank when the filing names none. |
 | `pw_survey_name` | text | - | Survey `prevailing_wage` was taken from, as named in the application. |
 | `pw_other_source` | text | - | Source of `prevailing_wage` as written by the filer. Free text with many spellings. |
 | `pw_oes_year` | float32 | - | Year of the wage data behind `prevailing_wage`. |
 | `pw_survey_publisher` | text | - | Publisher of that wage survey. |
-| `naics_code` | float32 | - | Industry code of the employer (NAICS), stored as a number. 0 can mean not reported, and some values are not valid codes. |
+| `naics_code` | float32 | - | Industry code of the employer (NAICS), stored as a number. Blank when not reported. Some values are not valid codes. |
 | `unique_id` | text | - | Row key: case number, occupation code and worksite state joined by underscores. |
 | `wage_potential_increase` | float32 | US dollars per `wage_unit_of_pay` | Width of the offered pay range: `wage_rate_of_pay_to` minus `wage_rate_of_pay_from`, per `wage_unit_of_pay`. |
-| `predicted_pay` | float32 | US dollars per `wage_unit_of_pay` | Middle of the offered pay range: the average of `wage_rate_of_pay_from` and `wage_rate_of_pay_to`, per `wage_unit_of_pay`. Not a model output. |
+| `predicted_pay` | float32 | US dollars per `wage_unit_of_pay` | Middle of the offered pay range: the average of `wage_rate_of_pay_from` and `wage_rate_of_pay_to`, per `wage_unit_of_pay`. Where the employer gave one figure and no upper end, it is that figure. Not a model output. |
 | `visa_name` | text | - | The employer name in lower case without punctuation. Despite the column name it says nothing about the visa. |
 | `total_worker_positions` | float64 | workers | Number of workers the application asks for. |
-| `new_employment` | float64 | workers | Number of those workers who are new hires. |
-| `continued_employment` | float64 | workers | Number of those workers who stay in the same job with the same employer. |
-| `change_previous_employment` | float64 | workers | Number of those workers whose already approved job with the employer changes. |
-| `new_concurrent_employment` | float64 | workers | Number of those workers who take this job next to one with another employer. |
-| `change_employer` | float64 | workers | Number of those workers who move from another employer. |
-| `amended_petition` | float64 | workers | Number of those workers covered by a changed petition. |
+| `new_employment` | float64 | workers | Number of those workers who are new hires. Blank on the 3.9 million filings made before the form asked for it. |
+| `continued_employment` | float64 | workers | Number of those workers who stay in the same job with the same employer. Blank on the 3.9 million filings made before the form asked for it. |
+| `change_previous_employment` | float64 | workers | Number of those workers whose already approved job with the employer changes. Blank on the 3.9 million filings made before the form asked for it. |
+| `new_concurrent_employment` | float64 | workers | Number of those workers who take this job next to one with another employer. Blank on the 3.9 million filings made before the form asked for it. |
+| `change_employer` | float64 | workers | Number of those workers who move from another employer. Blank on the 3.9 million filings made before the form asked for it. |
+| `amended_petition` | float64 | workers | Number of those workers covered by a changed petition. Blank on the 3.9 million filings made before the form asked for it. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `yearly_pay` | float32 | US dollars per year | Middle of the offered pay range, for a full year. Hourly pay is multiplied by 2,080 (40 hours a week, 52 weeks), weekly pay by 52, two-weekly by 26, monthly by 12. Filled on 9,078,339 rows, 93.6%. Blank where the unit or the hours are not known or cannot be right. |
