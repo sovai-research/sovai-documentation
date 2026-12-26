@@ -14,15 +14,15 @@ One row per company and day: how often its English Wikipedia article was viewed,
 |---|---|
 | **Call** | `sov.data("wikipedia/views")` |
 | **History** | 2015-07-31 to 2026-12-19 |
-| **Rows** | 14,672,847 |
-| **Tickers** | 3,689 |
-| **Companies and organisations (SEIDs)** | 3,633 |
-| **Rows with a SEID** | 99.4% |
+| **Rows** | 12,719,209 |
+| **Tickers** | 4,509 |
+| **Companies and organisations (SEIDs)** | 4,467 |
+| **Rows with a SEID** | 99.8% |
 | **Data through** | 2026-12-19, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily rows, refreshed once a week on Friday. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -69,7 +69,7 @@ That of the company the article is about, on that day. The symbol alone never de
 * **Seven funds and indices have no page views here:** `ADX`, `DJI`, `NBI`, `PEO`, `QQQ`, `RUT` and `SOXX`. They are not companies.
 * **About 300 companies have no US price line,** because they are listed abroad or over the counter. The last trading day was looked up for 33 of them and is not confirmed for the others, so a few may run on too long.
 * The list of companies is taken from Wikidata as it stands on the day of the run. A company added to Wikidata later appears with its full history, and past ranks shift.
-* The first 30 days of each article are left out while the averages settle. Changes count available rows, so a day missing at the source is skipped rather than filled.
+* The first 30 days of each article are left out while the averages settle. So Uber begins 30 days after its listing. A company that moved to a new article has the same gap inside its history: Alphabet has no rows from 2 to 31 October 2015, Meta none from 28 October to 26 November 2021. Changes count available rows, so a day missing at the source is skipped rather than filled.
 * When a page was renamed, views under the older title are added for the days it was in use. Views of redirects and related pages are not counted.
 
 ## Columns

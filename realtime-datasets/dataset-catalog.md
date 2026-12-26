@@ -22,8 +22,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
 | [`breakout`](schema/breakout.md) | Price breakout scores, daily | 2022-01-14 to 2026-12-18 | 6,551,919 | 6,636 | 100% |
 | [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,268 | 99.2% |
-| [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,718,213 | 7,546 | 96.4% |
-| [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,282,161 | 432 | 100% |
+| [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,718,357 | 7,546 | 96.4% |
+| [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,282,017 | 434 | 100% |
 | [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-22 | 119,574 | 3,924 | 94.7% |
 | [`corprisk/accounting`](schema/corprisk-accounting.md) | Accounting red flags, weekly | 1998-01-02 to 2026-12-18 | 8,375,536 | 17,656 | 100% |
 | [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,692 | 99.9% |
@@ -92,4 +92,4 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`spending/product`](schema/spending-product.md) | Government contract products | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/transactions`](schema/spending-transactions.md) | Government contract actions | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`visas/h1b`](schema/visas-h1b.md) | Work visa applications (H-1B, H-1B1, E-3) | 2007-09-26 to 2026-09-30 | 9,701,162 | 421,351 | 98.6% |
-| [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,633 | 99.4% |
+| [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 12,719,209 | 4,467 | 99.8% |

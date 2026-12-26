@@ -30,7 +30,7 @@ caveats = [
   "**Seven funds and indices have no page views here:** `ADX`, `DJI`, `NBI`, `PEO`, `QQQ`, `RUT` and `SOXX`. They are not companies.",
   "**About 300 companies have no US price line,** because they are listed abroad or over the counter. The last trading day was looked up for 33 of them and is not confirmed for the others, so a few may run on too long.",
   "The list of companies is taken from Wikidata as it stands on the day of the run. A company added to Wikidata later appears with its full history, and past ranks shift.",
-  "The first 30 days of each article are left out while the averages settle. Changes count available rows, so a day missing at the source is skipped rather than filled.",
+  "The first 30 days of each article are left out while the averages settle. So Uber begins 30 days after its listing. A company that moved to a new article has the same gap inside its history: Alphabet has no rows from 2 to 31 October 2015, Meta none from 28 October to 26 November 2021. Changes count available rows, so a day missing at the source is skipped rather than filled.",
   "When a page was renamed, views under the older title are added for the days it was in use. Views of redirects and related pages are not counted.",
 ]
 example = '''
