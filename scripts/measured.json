@@ -1648,16 +1648,14 @@
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
    "empty_columns": [
-    "consumer_consent_provided",
-    "consumer_disputed",
     "selected_name"
    ],
    "files": 5491,
    "first": "2011-12-01",
    "last": "2026-12-19",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
-   "rows": 1718213,
+   "rows": 1718357,
    "seid_share": 0.9638,
    "seids": 7546,
    "tickers": 1
@@ -1771,19 +1769,16 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [
-    "consumer_consent_provided",
-    "consumer_disputed"
-   ],
+   "empty_columns": [],
    "files": 5497,
    "first": "2011-12-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
-   "rows": 18282161,
+   "rows": 18282017,
    "seid_share": 1.0,
-   "seids": 432,
-   "tickers": 403
+   "seids": 434,
+   "tickers": 405
   },
   "congress": {
    "columns": [

@@ -635,7 +635,7 @@
     },
     "rows": "copy of 2026-11-25 against the copy of 2026-12-21; some older complaints are removed again later"
    },
-   "pointInTime": "Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still.",
+   "pointInTime": "Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer is known later still.",
    "pointInTimeBasis": "tested on the served files"
   },
   "pharma-clinical-trials": {

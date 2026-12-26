@@ -161,7 +161,7 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Patent applications](../realtime-datasets/schema/patents-applications.md) | 98.7% | 388,884 | by organisation name | not checked |
 | [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.6% | 421,351 | by employer name | 98.0% (94.3 to 99.3) |
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | 97.3% (93.3 to 99.0) |
-| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 432 | by company name | 100% in the sample (97.5 to 100) |
+| [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 434 | by company name | 100% in the sample (97.5 to 100) |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.4% | 7,546 | by company name | not checked |
 | [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 92.5% | 285 | by distributor name and date | not checked |
 
