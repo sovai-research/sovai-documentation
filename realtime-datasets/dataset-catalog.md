@@ -24,7 +24,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,268 | 99.2% |
 | [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,718,213 | 7,546 | 96.4% |
 | [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,282,161 | 432 | 100% |
-| [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-22 | 119,574 | 3,933 | 94.4% |
+| [`congress`](schema/congress.md) | Congressional trading | 2014-01-03 to 2026-12-22 | 119,574 | 3,924 | 94.7% |
 | [`corprisk/accounting`](schema/corprisk-accounting.md) | Accounting red flags, weekly | 1998-01-02 to 2026-12-18 | 8,375,536 | 17,656 | 100% |
 | [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,692 | 99.9% |
 | [`corprisk/misstatements`](schema/corprisk-misstatements.md) | Numbers the company later reported differently, weekly | 1998-01-02 to 2026-12-18 | 7,572,392 | 16,173 | 100% |

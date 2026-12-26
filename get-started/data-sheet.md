@@ -30,7 +30,7 @@ Counted in the served files between 2026-12-23 and 2026-12-26.
 | [News by company](../realtime-datasets/schema/news-daily.md) (`news/daily` and 15 more) | 2017-01-01 | 2026-12-23 | 13.0 M | 31,219 | 26,044 | 100% | daily |
 | [News by theme](../realtime-datasets/schema/news-sentiment_score.md) (`news/sentiment_score` and 2 more) | 2016-07-01 | 2026-12-20 | 42,075 | - | - | - | daily |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) (`wikipedia/views`) | 2015-07-31 | 2026-12-19 | 14.7 M | 3,689 | 3,633 | 99.4% | weekly |
-| [Congressional trading](../realtime-datasets/schema/congress.md) (`congress` and 4 more) | 2014-01-03 | 2026-12-22 | 119,574 | 5,202 | 3,933 | 94.4% | daily |
+| [Congressional trading](../realtime-datasets/schema/congress.md) (`congress` and 4 more) | 2014-01-03 | 2026-12-22 | 119,574 | 5,202 | 3,924 | 94.7% | daily |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) (`spending/awards` and 7 more) | 2007-10-01 | 2026-11-04 | 71.2 M | 7,506 | 466,221 | 97.1% | weekly |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) (`lobbying`) | 2007-07-20 | 2026-12-20 | 1.5 M | 4,382 | 56,918 | 97.8% | daily |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) (`patents/grants`) | 2005-01-04 | 2026-12-15 | 6.2 M | 13,176 | 376,097 | 98.6% | weekly |

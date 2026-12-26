@@ -1866,11 +1866,11 @@
    "files": 1,
    "first": "2014-01-03",
    "last": "2026-12-22",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 119574,
-   "seid_share": 0.9439,
-   "seids": 3933,
+   "seid_share": 0.9471,
+   "seids": 3924,
    "tickers": 5202
   },
   "corprisk/accounting": {
