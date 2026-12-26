@@ -98,7 +98,7 @@ match = "none"
 name = "Wikipedia attention"
 main = "wikipedia/views"
 refresh = "weekly"
-match = "from the ticker and date, then Wikidata identifiers"
+match = "from the article: the name of the company and a second proof"
 
 [[dataset]]
 name = "Congressional trading"
@@ -224,7 +224,7 @@ is and when a row is first known. The short version:
 title = "Companies that left the market"
 text = """
 Most company tables keep them. On 2026-12-23, 14,761 of the 21,098 tickers in `market/prices` had stopped trading, and accounting values, ratios, factor signals,
-corporate risk, bankruptcy, insider trading, short selling and 13F holdings keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views miss many companies that were bought or failed. Price breakout holds a company only from the time a run first scored it.
+corporate risk, bankruptcy, insider trading, short selling and 13F holdings keep them too. Government websites hold survivors only, so their history looks better than it was. Wikipedia views keep companies that were bought or failed, if they had an article while they traded. Price breakout holds a company only from the time a run first scored it.
 """
 
 [[section]]

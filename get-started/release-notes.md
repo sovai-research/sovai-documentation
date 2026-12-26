@@ -10,6 +10,45 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Corrected history: Wikipedia views**
+
+**Live since: date to be filled in on the day of publication**
+
+The whole history of [`wikipedia/views`](../realtime-datasets/schema/wikipedia-views.md) was built again. Column names and types stay the same, and it still ends on 19 December 2026. Before, an article was linked to whoever holds its symbol today. Now the article itself decides.
+
+| Views on one day | Day | Before | Now | What was wrong |
+|---|---|--:|--:|---|
+| Twitter (`TWTR`) | 15 June 2016 | 2 | 12,143 | counted under the side title "Twitter, Inc." |
+| LinkedIn (`LNKD`) | 15 June 2016 | 2 | 23,752 | counted under the side title "LinkedIn Corporation" |
+| Interactive Brokers (`IBKR`) | 18 December 2026 | 12 | 520 | counted under the side title "Interactive Brokers Group" |
+| Citigroup (`C`) | 18 December 2026 | 1,141 | 974 | the views of Chrysler were added |
+| Sony (`SONY`) | 18 December 2026 | no row | 2,663 | the company was missing |
+
+* **Fewer rows, for good reason: 12,368,013, before 14,672,847.** 4,174,654 rows are gone and 1,869,820 are new. The rows that are gone:
+
+| Rows | Why they are gone |
+|--:|---|
+| 2,036,338 | after the last trading day of the share |
+| 1,035,438 | under 258 symbols that no longer answer, see below |
+| 555,493 | before the first trading day, or in the first 30 days |
+| 199,039 | the article was not about that company on that day |
+| 155,307 | the symbol belonged to another company on that day |
+| 102,813 | a second row for the same company and day |
+| 90,226 | smaller causes, for example days before the article was made |
+
+* **More companies: 4,505 tickers, before 3,689.** 816 more, among them Sony, Spotify, PDD, Trane, PayPal, Ferrari and SK hynix. Many are companies that were bought or failed: each has its rows up to its last trading day.
+* **All ranks changed.** On 19 December 2026 the table has 2,807 companies, before 3,687, because those that no longer trade are out. `relative_views` and the seven columns made from it rank against the companies of the day, so they are new on every day.
+* **The view counts of 131 tickers changed,** because the page was another one's or several pages were added up. For all others the counts are the same on the days that both tables have.
+* **Every company has one row a day.** Before, 127,235 rows were a second one. Rows without a `seid` fell from 91,283 to 26,759, all of eight companies.
+* **Old symbols still answer.** `GOOG`, `SYMC`, `WAG` and `FEYE` give the rows of their company, now up to its last trading day. For Facebook ask for `META`, also for 2015.
+* **258 symbols give nothing any more.** No company that is still in the table has lost its symbol. The reasons:
+  * 191: the share stopped trading before August 2015, when the table begins.
+  * 45: the article was about another company, a brand or a part of the company.
+  * 8: companies listed abroad that ended long before, for example `CHEUY` and `DKMR`.
+  * 7: funds and indices, not companies: `ADX`, `DJI`, `NBI`, `PEO`, `QQQ`, `RUT` and `SOXX`.
+  * 7: the article was made only after the share had stopped trading: `BSI`, `CSSE`, `DESP`, `HMNY`, `ICA`, `PGTI` and `XONE`.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+
 ### **Bankruptcy: no score for companies without a business**
 
 **Live since: 2026-12-26**
