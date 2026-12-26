@@ -157,6 +157,8 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Congressional trading](../realtime-datasets/schema/congress.md) | 94.7% | 3,924 | from the ticker and date | 99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
+| [UK supplier payments](../realtime-datasets/schema/payment-practices.md) | 55.7% | 2,735 | by company number and the registers of owners, then by name | 97 to 98% of the rows with a ticker (samples of 120 to 150 rows, one AI reviewer) |
+| [US union contract notices](../realtime-datasets/schema/union-contracts.md) | 32.3% | 8,274 | by employer name; an AI reviewer judged the frequent names one by one | about 98% of the rows with a ticker (150 rows, one AI reviewer) |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |
 | [Patent applications](../realtime-datasets/schema/patents-applications.md) | 98.7% | 388,884 | by organisation name | not checked |
 | [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) | 98.6% | 421,351 | by employer name | 98.0% (94.3 to 99.3) |
@@ -177,7 +179,7 @@ checked yet.
 
 * **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
   carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 0.9% in `liquidity/market_opportunity` and about 0.1%
-  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through most of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. They have their own now in prices, accounting, insider trading, ratios, factors and bankruptcy; the other tables follow.
+  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through most of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. They have their own now in prices, accounting, insider trading, short selling, ratios, factors and bankruptcy; the other tables follow.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`
   and 91.6% in `liquidity/market_opportunity`, against 99% or more in insider trading, bankruptcy and short selling. Wikipedia attention has been built again since and is not in these two counts.

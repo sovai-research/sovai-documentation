@@ -24,6 +24,37 @@ The trials in [`clinical/trials`](../realtime-datasets/schema/clinical-trials.md
 * **3,627 rows lose their ticker, nearly all because that company is not the sponsor,** such as Cleveland Clinic under `CYH` or Moffitt under `CEGE`. Some of these sponsors are listed companies that we do not link yet: Daiichi Sankyo (596 rows), GE Healthcare (342) and Becton Dickinson (91). Use the sponsor's name for them.
 * **AstraZeneca has one symbol, `AZNCF`.** Its last 309 rows under `AZN` moved there; most were there before. A call with `tickers=["AZN"]` still gives them all.
 
+### **Two new datasets: UK supplier payments and US union contracts**
+
+**Live since: 2026-12-26**
+
+Both hold what companies had to file. They are records, not trading signals.
+
+| Dataset | One row | Rows | From | Listed companies |
+|---|---|--:|---|--:|
+| [`payment/practices`](../realtime-datasets/schema/payment-practices.md) | a half-year report of a large UK company on how it pays its suppliers | 117,456 | November 2017 | 1,714 |
+| [`union/contracts`](../realtime-datasets/schema/union-contracts.md) | a notice that a US union contract is about to end or be negotiated | 156,480 | October 2017 | 1,448 |
+
+* **Each row has the listed company that owned the business on that day**, in `ticker` and `seid`. `company_basis` says how it was found. Rows without a listed owner stay in under `PRIVATE`.
+* **`date` in `union/contracts` is not the day the public knew.** For tests use `posted_date`.
+* **How to get them:** `sov.data("payment/practices", tickers=["BP"])` and `sov.data("union/contracts", tickers=["KR"])`. You need no new version of the package.
+* **Refreshed by hand for now.** The guides: [Supplier Payments](../realtime-datasets/equity-datasets/supplier-payments.md) and [Union Contracts](../realtime-datasets/equity-datasets/union-contracts.md).
+
+### **Short selling: symbols that changed hands show the right company**
+
+**Live since: 2026-12-26**
+
+Only `seid` changed. All rows and all other columns are as before.
+
+| Table | Rows with another `seid` | Tickers |
+|---|--:|--:|
+| [`short/over_shorted`](../realtime-datasets/schema/short-over_shorted.md) and [`short/maker`](../realtime-datasets/schema/short-maker.md) | 3,539 | 9 |
+| [`short/volume`](../realtime-datasets/schema/short-volume.md) | 2,979 | 20 |
+
+* **Most of these rows belong to `HZN`, `DCM` and `NORD`,** as in accounting and insider trading below.
+* If you joined one of these tables on `seid`, load the rows again and join again.
+* Corporate risk does not have this correction yet.
+
 ### **Patents: `grant_length` only where the document prints a term**
 
 **Live since: 2026-12-26**
@@ -102,7 +133,6 @@ Only `seid` changed. All rows and all other columns are as before.
 * **Most of these rows belong to `HZN`, `DCM` and `NORD`.** `HZN` is Bright Horizon Energy, the former Black Hills. Its rows from before the change of ticker carried the `seid` of Horizon Global, which had the ticker until 2023.
 * **278 rows of `accounting/weekly` had no `seid`.** They have one now.
 * If you joined one of these tables on `seid`, load the rows again and join again.
-* Short selling and corporate risk do not have this correction yet.
 
 ### **Prices: symbols that changed hands show today's company**
 

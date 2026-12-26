@@ -1,0 +1,78 @@
+source = "Reports that large UK companies must file twice a year on how they pay their suppliers, from the government's register \"Check when large businesses pay their suppliers\" (Open Government Licence v3.0). SovAI cleans the figures and links each reporting company to the listed company that owned it on the filing day, through the company number and the ownership registers of Companies House and GLEIF. No trained model is used."
+date_means = "The day the report was filed. From that day on anybody could read it. The half year it describes is in `period_start` and `period_end`."
+available = "On the filing day at the register. A company has 30 days after the end of its half year to file. Here a report appears after the next refresh."
+revisions = "A report is not changed once filed. A company can file the same period again: every filing is kept, and `revision` counts them. The owner of a company can be corrected later, so `ticker` and `seid` of an old row can change."
+frequency = "New reports arrive every working day, most of them in January and July. Refreshed by hand for now."
+coverage = "UK companies and partnerships above two of three limits for turnover, balance sheet and staff, since November 2017. About half of the reports belong to a listed company, British or foreign. The others stay in under `PRIVATE`."
+seid = "The nearest listed company that owned the reporting company on the filing day. Empty when no listed company did, or when we could not tell."
+code = [
+  "src/pipelines/payment_practices/stages/step1_fetch.py",
+  "src/pipelines/payment_practices/stages/step2_build.py",
+  "src/pipelines/payment_practices/stages/step3_validate.py",
+  "src/pipelines/payment_practices/stages/step4_export.py",
+]
+
+[columns]
+date = "Day on which the report was filed."
+
+[endpoints."payment/practices"]
+title = "UK supplier payment reports"
+what = "One row per report: how many days a large UK company takes to pay its suppliers, what share it pays late, and its standard terms, linked to the listed owner. Use it to compare how groups treat suppliers, or as a record for credit and governance work."
+caveats = [
+  "**A record, not a trading signal.** We tested whether late or slowing payment is followed by lower returns, higher volatility, weaker cash flow or failure. We found no effect we could measure.",
+  "**The owner is right in 97 to 98% of the rows that were checked** (samples of 120 to 150 rows with a ticker, December 2026, judged one by one by one AI reviewer, not by an outside person). `company_basis` says how the owner was found. `company number` is the surest and `name` the least sure.",
+  "**One listed company often has many rows on one day,** one for each reporting subsidiary. Average or weigh them yourself.",
+  "**`PRIVATE` means that we know no listed owner.** Ask with `tickers=[\"PRIVATE\"]` for those reports. Funds, lenders and equal joint ventures are not counted as owners.",
+  "**The register checks nothing it is sent.** Averages above 365 days and periods longer than 400 days are blank here. Smaller typing errors remain.",
+  "**Amounts in pounds and the share late because of a dispute exist only under the rules of 2025** (`rules` 2 and 3). They are blank before.",
+  "Some reports have no figures, because the company had no contracts that count. Their measures are blank.",
+  "The free-text answers are not included, because many hold names and e-mail addresses of staff.",
+]
+example = '''
+df = sov.data("payment/practices", tickers=["BP", "SHEL"], start_date="2024-01-01")
+df[["company", "average_days_to_pay", "pct_not_paid_on_time"]].tail()
+'''
+
+[endpoints."payment/practices".columns]
+company = "Name of the company that filed the report."
+company_number = "Its number at Companies House, 8 characters."
+report_id = "Number of the report in the government register."
+revision = "1 for the first report on this period, 2 when the company filed the period again, and so on."
+rules = "Version of the reporting rules the company answered: 1, 2 or 3. Versions 2 and 3 ask for more."
+period_start = "First day of the period the report describes."
+period_end = "Last day of that period."
+average_days_to_pay = "Average number of days from receiving an invoice to paying it."
+pct_paid_within_30_days = "Share of invoices paid within 30 days."
+pct_paid_31_to_60_days = "Share of invoices paid in 31 to 60 days."
+pct_paid_after_60_days = "Share of invoices paid after more than 60 days."
+pct_not_paid_on_time = "Share of invoices not paid within the agreed terms."
+pct_late_due_to_dispute = "Share of the late payments that were late because of a dispute."
+gbp_paid_within_30_days = "Value of invoices paid within 30 days."
+gbp_paid_31_to_60_days = "Value of invoices paid in 31 to 60 days."
+gbp_paid_after_60_days = "Value of invoices paid after more than 60 days."
+gbp_paid_late = "Value of invoices not paid within the agreed terms."
+standard_terms_shortest_days = "Shortest standard payment period the company offers."
+standard_terms_longest_days = "Longest standard payment period, where the company gives a range."
+contract_terms_maximum_days = "Longest payment period agreed in any contract."
+terms_changed = "True when the standard terms changed in the period."
+in_payment_code = "True when the company says it has signed a code of conduct on payment."
+e_invoicing_offered = "True when suppliers can send invoices electronically."
+supply_chain_finance_offered = "True when suppliers can get paid early through a bank or lender."
+charges_to_stay_supplier = "True when the company takes money off invoices for staying on its list of suppliers."
+report_url = "Address of the report in the government register."
+company_basis = "How the owner was found: `company number` (the reporter itself is listed), `registered parent` (an owner in the UK register or GLEIF) or `name` (a name that was looked up). Empty for `PRIVATE`."
+
+[endpoints."payment/practices".units]
+average_days_to_pay = "days"
+pct_paid_within_30_days = "percent, 0 to 100"
+pct_paid_31_to_60_days = "percent, 0 to 100"
+pct_paid_after_60_days = "percent, 0 to 100"
+pct_not_paid_on_time = "percent, 0 to 100"
+pct_late_due_to_dispute = "percent, 0 to 100"
+gbp_paid_within_30_days = "GBP"
+gbp_paid_31_to_60_days = "GBP"
+gbp_paid_after_60_days = "GBP"
+gbp_paid_late = "GBP"
+standard_terms_shortest_days = "days"
+standard_terms_longest_days = "days"
+contract_terms_maximum_days = "days"
