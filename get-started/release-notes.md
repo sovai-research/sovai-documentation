@@ -20,7 +20,7 @@ The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was b
 * **Companies that stopped trading are in,** up to their last day.
 * **`target` and `future_returns` are empty until the outcome is known.** Before, the newest 56 trading days said "up" and a return of 0.
 * **More rows overall: 6,551,919 of 7,412 tickers, before 5,282,296 of 6,584.** But 476,914 of the old rows are not there any more under their symbol and day:
-  * 290,010 are of shares with less than about two years of daily prices on that day. The score needs that much, so a share gets its first row after about two years of trading.
+  * 290,010 are of shares with less than about two years of daily prices on that day. The score needs that much, so a company has no score in its first two years or so of prices. The first two years of `GEV`, `SNOW`, `COIN`, `ARM` and `PLTR` are not there any more.
   * 110,296 rows of 379 symbols stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them. Where two companies had a symbol one after the other, as with `BBBY`, each day shows the company that had it then, with its `seid`.
   * 73,662 are of warrants, rights, units, preferred shares and notes. These are no longer scored.
   * The other 2,946 are mostly days that our price file lacks.
