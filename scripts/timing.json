@@ -272,7 +272,7 @@
   "institutional-trading": {
    "endpoint": "institutional/trading",
    "docs": "realtime-datasets/equity-datasets/institutional-trading",
-   "publicationLag": "56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.",
+   "publicationLag": "At least 56 days after the quarter end (one export), to the day in `public_date`: 83 days for 2026-09-30 and 175 for 2026-06-30. A quarter holds what was filed with the SEC up to day 55 after it.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 56,
@@ -284,7 +284,7 @@
      "served": "2026-11-25"
     }
    ],
-   "pointInTime": "Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.",
+   "pointInTime": "Yes, from the day in `public_date`: day 56 after the quarter end up to 2026-03-31, and 22 December 2026 for 2026-06-30 and 2026-09-30. Reports that the SEC's index shows to be later do not change a closed quarter. For a few reports we cannot tell: at most 0.021% of a quarter's holdings where we could check. Each flow prediction comes from a model that saw only outcomes known by then.",
    "pointInTimeBasis": "tested on the served files"
   },
   "insider-flow-prediction": {
@@ -687,6 +687,42 @@
    ],
    "pointInTime": "Partly. `closeunadj` is the price as traded on the day, and later splits and dividends do not change it. All other prices and `volume` are adjusted again for the whole history after every split, and `closeadj` after every cash dividend and spinoff too. On a sample of trading days, 1.08% of the split-adjusted rows changed by more than 1% between 8 October and 21 December 2026, and 0.07% of the rows as traded.",
    "pointInTimeBasis": "tested on the provider's files of 8 October and 21 December 2026; the lag from the exports of the price files"
+  },
+  "supplier-payments": {
+   "endpoint": "payment/practices",
+   "docs": "realtime-datasets/equity-datasets/supplier-payments",
+   "publicationLag": "2 days after the newest report was filed (one export).",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 2,
+    "max": 2
+   },
+   "exports": [
+    {
+     "newestRow": "2026-12-24",
+     "served": "2026-12-26"
+    }
+   ],
+   "pointInTime": "Yes. The date is the filing day, so the report was public that day; the link to a listed owner follows today's knowledge of who owned the company then.",
+   "pointInTimeBasis": "from the register's own filing dates"
+  },
+  "union-contracts": {
+   "endpoint": "union/contracts",
+   "docs": "realtime-datasets/equity-datasets/union-contracts",
+   "publicationLag": "26 days after the newest notice was recorded (one export). The agency publishes once a month.",
+   "publicationLagMeasured": true,
+   "lagDays": {
+    "min": 26,
+    "max": 26
+   },
+   "exports": [
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-26"
+    }
+   ],
+   "pointInTime": "Partly. The date is the day the agency recorded the notice, not the day it was public. `posted_date` is that day; it is empty before August 2021.",
+   "pointInTimeBasis": "from the upload dates of the agency's files"
   }
  }
 }

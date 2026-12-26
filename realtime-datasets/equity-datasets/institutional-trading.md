@@ -15,15 +15,15 @@ icon: piano-keyboard
 | [`institutional/trading`](../schema/institutional-trading.md) | 2016-12-31 to 2026-09-30 | 318,677 | 14,051 | 100% |
 | [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md) | 2016-12-31 to 2026-09-30 | 318,677 | 14,051 | 100% |
 
-**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
+**Publication lag.** At least 56 days after the quarter end (one export), to the day in `public_date`: 83 days for 2026-09-30 and 175 for 2026-06-30. A quarter holds what was filed with the SEC up to day 55 after it.
 
-**Point-in-time.** Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.
+**Point-in-time.** Yes, from the day in `public_date`: day 56 after the quarter end up to 2026-03-31, and 22 December 2026 for 2026-06-30 and 2026-09-30. Reports that the SEC's index shows to be later do not change a closed quarter. For a few reports we cannot tell: at most 0.021% of a quarter's holdings where we could check. Each flow prediction comes from a model that saw only outcomes known by then.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 **Frequency.** Quarterly rows, refreshed once a quarter from day 56 after its end (late February, May, August and November).
 
-Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -66,6 +66,18 @@ import sovai as sov
 df_institute = sov.data("institutional/trading", start_date="2004-04-30", tickers=["MSFT"])
 ```
 
+#### Only what was known on a day
+
+`date` is the end of the quarter, about eight weeks before anyone could know the row. For a backtest, keep the rows whose `public_date` has come:
+
+```python
+import sovai as sov
+df_institute = sov.data("institutional/trading", tickers=["MSFT"], full_history=True)
+known = df_institute[df_institute["public_date"] <= "2026-11-01"]
+```
+
+The newest quarter in `known` is then 31 March 2026.
+
 ## Reports
 
 ### Grouped ranking
@@ -105,8 +117,8 @@ sov.plot("institutional", chart_type="flows")
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`institutional/trading`](../schema/institutional-trading.md): Institutional trading signals (13F), quarterly (113 columns)
-* [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md): Institutional flow prediction (13F), quarterly (4 columns)
+* [`institutional/trading`](../schema/institutional-trading.md): Institutional trading signals (13F), quarterly (114 columns)
+* [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md): Institutional flow prediction (13F), quarterly (5 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

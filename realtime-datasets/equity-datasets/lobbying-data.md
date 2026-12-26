@@ -95,6 +95,8 @@ Here `df_all` is the table before the first filter.
 
 * **When a report stops counting:** at a later amendment for the same client, filer and quarter; or, for the report of a lobbying firm, when the company posts its own report with an amount for that quarter. If the own report came first, `counts_until` is earlier than the firm's own `date_time`, and that report never counts.
 * **It is still an estimate.** Filers round to the nearest $10,000. A subsidiary may file its own report while the parent's firms report for the whole group; the firms' fees are then left out although the own report does not hold them all.
+* **Two plain reports for the same quarter count twice.** Neither is marked as an amendment, and often the second is the next quarter's report with the wrong label. There are 7,514 cases, $471 million at most.
+* **A few fees are left out although the own report belongs to another part of the group.** A former company and today's can share a ticker with two `seid` values: 5,928 reports, $270 million.
 * **An own report without an amount does not replace the fees.** In the third quarter of 2022 ZTE's own report said "No Activity" while a firm reported fees of $410,000. The fees count.
 * **Very large amounts can be typing errors.** One filer wrote $999,999,999 and corrected it to $200,000 the next day; the column handles that. An error that nobody corrected stays in the table as filed.
 * **Private organisations** all have the ticker `PRIVATE`. For them the company is the `seid`, so group by `seid`.

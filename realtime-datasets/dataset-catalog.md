@@ -8,7 +8,7 @@ icon: table-list
 
 # Dataset Catalog
 
-79 datasets. Load any of them with `sov.data("<name>")`. Open a name for the source, what the date means, when a row is known, every column and an example.
+81 datasets. Load any of them with `sov.data("<name>")`. Open a name for the source, what the date means, when a row is known, every column and an example.
 
 The numbers were counted in the served files; each page gives the day. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
@@ -72,6 +72,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`news/word_count`](schema/news-word_count.md) | News word count, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 388,884 | 98.7% |
 | [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,097 | 98.6% |
+| [`payment/practices`](schema/payment-practices.md) | UK supplier payment reports | 2017-11-07 to 2026-12-24 | 117,456 | 2,735 | 55.7% |
 | [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
 | [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
 | [`risks`](schema/risks.md) | Turing risk index, all series | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
@@ -91,5 +92,6 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`spending/location`](schema/spending-location.md) | Government contract locations | 2007-10-01 to 2026-11-04 | 78,701,394 | 466,858 | 96.9% |
 | [`spending/product`](schema/spending-product.md) | Government contract products | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/transactions`](schema/spending-transactions.md) | Government contract actions | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
+| [`union/contracts`](schema/union-contracts.md) | US union contract notices | 2017-10-02 to 2026-11-30 | 156,480 | 8,274 | 32.3% |
 | [`visas/h1b`](schema/visas-h1b.md) | Work visa applications (H-1B, H-1B1, E-3) | 2007-09-26 to 2026-09-30 | 9,701,162 | 421,351 | 98.6% |
-| [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 14,672,847 | 3,633 | 99.4% |
+| [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 12,719,209 | 4,467 | 99.8% |
