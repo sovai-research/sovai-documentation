@@ -27,6 +27,36 @@ Only `seid` changed. All rows and all other columns are as before.
 * **27 rows of `corprisk/events` had no `seid`.** They have one now.
 * If you joined one of these tables on `seid`, load the rows again and join again.
 
+### **Corrected scores: clinical trials**
+
+**Live since: 2026-12-26**
+
+The trials in [`clinical/trials`](../realtime-datasets/schema/clinical-trials.md) and the columns are the same. The four score columns change on every row, and 5,816 of the 672,669 rows change `ticker` or `seid`.
+
+* **`success_prediction` knows only the past.** It is now the chance that a trial is completed and not stopped, from a model fitted on 1 January of the year of registration. Before, the model had been given the trial's current status and the reason it stopped, so it had seen the outcome. Example: study `NCT01739348`, registered in November 2012 and stopped in 2017, showed 0.06. From what was public before 2012 it is 0.91.
+* **It is now blank** for trials registered before 2008, already over when they were registered, or without a study type: 19% of rows.
+* **`duration_prediction`, `success_composite` and `economic_effect` are blank on every row.** From past information alone they said too little to be useful. `study_duration_days` still has the actual or planned length.
+* **It is a weak signal now, and that is the honest figure.** It says a little about which trials will be stopped, and nothing about whether the drug works. The [table by year](../realtime-datasets/sectorial-datasets/pharma-clinical-trials.md#how-good-is-it) shows how little: 0.55 to 0.72, where 0.5 is guessing and 1 is perfect. The old score looked much better only because it had seen the outcome.
+* **Do not compare scores from before and after.**
+* **3,627 rows lose their ticker, nearly all because that company is not the sponsor,** such as Cleveland Clinic under `CYH` or Moffitt under `CEGE`. Some of these sponsors are listed companies that we do not link yet: Daiichi Sankyo (596 rows), GE Healthcare (342) and Becton Dickinson (91). Use the sponsor's name for them.
+* **AstraZeneca has one symbol, `AZNCF`.** Its last 309 rows under `AZN` moved there; most were there before. A call with `tickers=["AZN"]` still gives them all.
+
+### **Two new datasets: UK supplier payments and US union contracts**
+
+**Live since: 2026-12-26**
+
+Both hold what companies had to file. They are records, not trading signals.
+
+| Dataset | One row | Rows | From | Listed companies |
+|---|---|--:|---|--:|
+| [`payment/practices`](../realtime-datasets/schema/payment-practices.md) | a half-year report of a large UK company on how it pays its suppliers | 117,456 | November 2017 | 1,714 |
+| [`union/contracts`](../realtime-datasets/schema/union-contracts.md) | a notice that a US union contract is about to end or be negotiated | 156,480 | October 2017 | 1,448 |
+
+* **Each row has the listed company that owned the business on that day**, in `ticker` and `seid`. `company_basis` says how it was found. Rows without a listed owner stay in under `PRIVATE`.
+* **`date` in `union/contracts` is not the day the public knew.** For tests use `posted_date`.
+* **How to get them:** `sov.data("payment/practices", tickers=["BP"])` and `sov.data("union/contracts", tickers=["KR"])`. You need no new version of the package.
+* **Refreshed by hand for now.** The guides: [Supplier Payments](../realtime-datasets/equity-datasets/supplier-payments.md) and [Union Contracts](../realtime-datasets/equity-datasets/union-contracts.md).
+
 ### **Short selling: symbols that changed hands show the right company**
 
 **Live since: 2026-12-26**

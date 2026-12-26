@@ -121,6 +121,18 @@ refresh = "daily"
 match = "by client name"
 
 [[dataset]]
+name = "UK supplier payments"
+main = "payment/practices"
+refresh = "by hand for now"
+match = "by company number and the registers of owners, then by name"
+
+[[dataset]]
+name = "US union contract notices"
+main = "union/contracts"
+refresh = "by hand for now"
+match = "by employer name; an AI reviewer judged the frequent names one by one"
+
+[[dataset]]
 name = "Patent grants"
 main = "patents/grants"
 refresh = "weekly"
