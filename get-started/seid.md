@@ -179,7 +179,7 @@ checked yet.
 
 * **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
   carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 0.9% in `liquidity/market_opportunity` and about 0.1%
-  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through most of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. They have their own now in prices, accounting, insider trading, short selling, ratios, factors and bankruptcy; the other tables follow.
+  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through most of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. They have their own now in prices, accounting, insider trading, short selling, corporate risk, ratios, factors and bankruptcy; the other tables follow.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`
   and 91.6% in `liquidity/market_opportunity`, against 99% or more in insider trading, bankruptcy and short selling. Wikipedia attention has been built again since and is not in these two counts.

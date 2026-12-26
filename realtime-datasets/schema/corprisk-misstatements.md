@@ -52,7 +52,7 @@ US listed companies with daily prices and filed fundamentals, including companie
 
 ## SEID
 
-Attached from the ticker, using the dates each company held it. Empty when the ticker cannot be tied to one company. See [SEID](../../get-started/seid.md).
+From the present ticker. The table files a share under the ticker it has today, on all its days, so one ticker is one company throughout: `HZN` is Bright Horizon Energy, the former Black Hills, in 2015 too. Empty when the ticker cannot be tied to one company. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
