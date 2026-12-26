@@ -10,6 +10,24 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Corrected history: price breakout**
+
+**Live since: 2026-12-26**
+
+The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each quarter is scored by models that were fitted on outcomes closed before it. Before, models fitted on prices up to April 2026 scored all history, so they had seen the outcomes they were scored on.
+* **Companies that stopped trading are in,** up to their last day.
+* **`target` and `future_returns` are empty until the outcome is known.** Before, the newest 56 trading days said "up" and a return of 0.
+* **More rows overall: 6,551,919 of 7,412 tickers, before 5,282,296 of 6,584.** But 476,914 of the old rows are not there any more under their symbol and day:
+  * 290,010 are of shares with less than about two years of daily prices on that day. The score needs that much, so a company has no score in its first two years or so of prices. The first two years of `GEV`, `SNOW`, `COIN`, `ARM` and `PLTR` are not there any more.
+  * 110,296 rows of 379 symbols stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them. Where two companies had a symbol one after the other, as with `BBBY`, each day shows the company that had it then, with its `seid`.
+  * 73,662 are of warrants, rights, units, preferred shares and notes. These are no longer scored.
+  * The other 2,946 are mostly days that our price file lacks.
+* **These have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its preferred shares `OCCIN` and `OCCIO`), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), Northwest Biotherapeutics (`NWBO`, 201), CN Healthy Food Tech (`UCFI`, 79), the preferred shares `GGN-PB` (208), `TFINP` (113) and `ECF-PA` (90), and 425 warrants, units and rights.
+* **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
+* **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
+
 ### **Factor scores: second share classes, tracking stocks and Biglari Holdings**
 
 **Live since: 2026-12-26**

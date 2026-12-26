@@ -1203,12 +1203,12 @@
    "files": 1,
    "first": "2022-01-14",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 5282296,
-   "seid_share": 0.9976,
-   "seids": 5348,
-   "tickers": 6584
+   "rows": 6551919,
+   "seid_share": 1.0,
+   "seids": 6636,
+   "tickers": 7412
   },
   "clinical/trials": {
    "columns": [
