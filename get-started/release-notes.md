@@ -10,6 +10,12 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Patents: `grant_length` only where the document prints a term**
+
+**Live since: 2026-12-26**
+
+* **`grant_length` in [`patents/grants`](../realtime-datasets/schema/patents-grants.md) is now blank on every grant that is not a design patent,** about 91% of the rows. Before, it showed 20 there, which no document prints. Design patents keep their 14 or 15 years. Nothing else changes.
+
 ### **Institutional holdings (13F): the day from which a row can be used**
 
 **Live since: 2026-12-26**
