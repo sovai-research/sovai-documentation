@@ -21,6 +21,53 @@ description: What changed in the data and in the sovai package.
 * **A few reports in 13 older quarters may have come later than the day says,** at most 0.021% of a quarter's holdings. A few lines have the number of a later amendment, at most 0.006% of a quarter in the books we could test. The table's page has the amounts.
 * **Update the package to 0.3.1.** In 0.3.0 and older many analysis tools (`importance`, `cluster`, `pca`, `distance`, `select_features` and others) stop with an error on a second date column, and `anomalies` gives other scores. Without the update, use `df.drop(columns="public_date")` first.
 
+### **Corrected history: Wikipedia views**
+
+**Live since: 2026-12-26**
+
+The whole history of [`wikipedia/views`](../realtime-datasets/schema/wikipedia-views.md) was built again. Column names and types stay the same, and it still ends on 19 December 2026. Before, an article was linked to whoever holds its symbol today. Now the article itself decides.
+
+| Views on one day | Day | Before | Now | What was wrong |
+|---|---|--:|--:|---|
+| Twitter (`TWTR`) | 15 June 2016 | 2 | 12,143 | counted under the side title "Twitter, Inc." |
+| LinkedIn (`LNKD`) | 15 June 2016 | 2 | 23,752 | counted under the side title "LinkedIn Corporation" |
+| Interactive Brokers (`IBKR`) | 18 December 2026 | 12 | 520 | counted under the side title "Interactive Brokers Group" |
+| Citigroup (`C`) | 18 December 2026 | 1,141 | 974 | the views of Chrysler were added |
+| Sony (`SONY`) | 18 December 2026 | no row | 2,663 | the company was missing |
+
+* **Fewer rows, for good reason: 12,719,209, before 14,672,847.** 3,954,648 rows are gone and 2,001,010 are new. The rows that are gone:
+
+| Rows | Why they are gone |
+|--:|---|
+| 2,003,364 | after the company was bought, merged, went bankrupt or was closed |
+| 1,025,152 | under 255 symbols that no longer answer, see below |
+| 555,393 | before the first trading day, or in the first 30 days |
+| 164,460 | the symbol belonged to another company on that day |
+| 107,473 | a second row for the same company and day |
+| 48,031 | the article was not about that company on that day |
+| 50,775 | smaller causes, for example days before the article was made |
+
+* **More companies: 4,509 tickers, before 3,689.** 820 more, among them Sony, Spotify, PDD, Trane, PayPal, Ferrari and SK hynix. Many are companies that were bought or failed: each has its rows up to its end.
+* **No rows before the listing.** Nobody could know the symbol then. Uber begins in June 2019 and Airbnb in January 2021, 30 days after each went public; both had rows from 2015 before. This concerns 404 symbols and 557,951 rows. The table above counts each row once, under its first cause, so its figure is a little lower.
+* **A company that only left the US exchange goes on,** for example PetroChina, ABB, NTT and Orange.
+* **Nearly all ranks changed slightly.** On 19 December 2026 the table has 3,001 companies, before 3,687, because those that ended are out. `relative_views` and the seven columns made from it rank against the companies of the day. Where the count of views is the same, `relative_views` moved by 0.011 in the middle case and by less than 0.042 in 95 of 100.
+* **The view counts of 131 tickers changed,** because the page was another one's or several pages were added up. For all others the counts are the same on the days that both tables have.
+* **Every company has one row a day.** Before, 127,235 rows were a second one. Rows without a `seid` fell from 91,283 to 26,759, all of eight companies.
+* **Old symbols still answer.** `GOOG`, `SYMC`, `WAG` and `FEYE` give the rows of their company, now up to its end. For Facebook ask for `META`, also for 2015.
+* **255 symbols give nothing any more.** No company that is still in the table has lost its symbol. The reasons:
+  * 189: the share stopped trading before August 2015, when the table begins.
+  * 45: the article was about another company, a brand or a part of the company.
+  * 8: companies listed abroad that ended long before, for example `CHEUY` and `DKMR`.
+  * 7: funds and indices, not companies: `ADX`, `DJI`, `NBI`, `PEO`, `QQQ`, `RUT` and `SOXX`.
+  * 6: the article was made only after the share had stopped trading: `BSI`, `CSSE`, `DESP`, `HMNY`, `PGTI` and `XONE`.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+
+Known faults that stay for now:
+
+* **Four Chinese companies end with their buy-out in New York,** like every company that was bought: Mindray (`MR`), Ming Yang (`MY`), Qihoo 360 (`QIHU`) and JA Solar (`JASO`), 14,662 rows. Their businesses went on, but the later years are not in the table.
+* **At least 7 small companies may end too early:** Ferrellgas, Pyxus, Qualstar, Westell, FalconStor, Nu Ride and Capstone, 11,487 rows. Our price data calls them bankrupt or closed, while Wikipedia still names a symbol over the counter.
+* **`STRZ` and `WCN` begin with the change of symbol.** The earlier days are under `LGF.B` and `BIN`, or ask by `seid` for all of them.
+
 ### **Accounting and insider trading: symbols that changed hands show the right company**
 
 **Live since: 2026-12-26**
