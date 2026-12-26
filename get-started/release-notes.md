@@ -12,9 +12,24 @@ description: What changed in the data and in the sovai package.
 
 ### **Patents: `grant_length` only where the document prints a term**
 
-**Live since: date to be filled in on the day of publication**
+**Live since: 2026-12-26**
 
 * **`grant_length` in [`patents/grants`](../realtime-datasets/schema/patents-grants.md) is now blank on every grant that is not a design patent,** about 91% of the rows. Before, it showed 20 there, which no document prints. Design patents keep their 14 or 15 years. Nothing else changes.
+
+### **Corrected scores: consumer complaints**
+
+**Live since: 2026-12-26**
+
+The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-public.md) and [`complaints/private`](../realtime-datasets/schema/complaints-private.md) are the same. The scores change for every year. Column names and types stay the same.
+
+* **`culpability_score` learns only from the past.** Each year is scored by a model that saw only complaints received more than 120 days before that year. Before, one model was fitted on all years, so a complaint of 2013 was scored with what happened up to 2026. `culpability_score` and `total_risk_rating` are now blank for 2011 and 2012 (67,158 complaints about listed companies and 7,746 others). Each year has its own model, so the level steps on 1 January. A small look ahead is left, because a company may add its public statement up to 180 days after a complaint: at worst 0.014 on a score on average.
+* **Of a company's public statements, only an admitted mistake counts against it.** Before, every statement did, even "Company believes it acted appropriately". Money paid, a late answer and a close without a word still count.
+* **`complaint_score` is blank where there is no text,** which is 90% of the rows of listed companies and 75% of the others. Before, it was 0, which read as "not severe".
+* **`total_risk_rating` is the average of `culpability_score` and `grievance_score`.** Before, `complaint_score` was in it too, with the 0 for a missing text, which pulled most rows towards zero. The average on rows of listed companies is now 0.18, before 0.11. Do not compare ratings from before and after.
+* **`consumer_consent_provided` and `consumer_disputed` are filled again,** on 51% and 3% of the rows of listed companies, consent for complaints received up to 5 December 2025, dispute up to 22 April 2017. Before, both were empty in every row, because the CFPB took them out of its file.
+* **`similarity` in `complaints/private` is blank where no company was matched** (22% of the rows). Before, it showed the number of a candidate that had been turned down.
+* **Why the averages moved.** On rows of listed companies `culpability_score` goes from 0.20 to 0.22 on average and `total_risk_rating` from 0.11 to 0.18. On rows of unlisted companies `culpability_score` goes from 0.88 to 0.51 and `total_risk_rating` stays at 0.34. The complaints did not change. The scores did, for the reasons above.
+* **1,029 complaints stand under another company.** ID Analytics belonged to LifeLock and then to Gen before RELX bought it on 31 January 2020: 885 complaints move from `RELX` to `GEN` (855) and `LOCK` (30). 144 complaints about Duncan Solutions from the years before and after Navient owned it move from `NAVI` to `complaints/private`.
 
 ### **Corrected history: price breakout**
 

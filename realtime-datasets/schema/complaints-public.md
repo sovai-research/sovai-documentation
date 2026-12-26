@@ -11,22 +11,22 @@ icon: table-columns
 One row per complaint about a listed company or one of its subsidiaries: what it was about, how the company responded, and four risk scores. A company can have many rows on the same day.
 
 {% hint style="warning" %}
-**The scores jump on 24 April 2017 and on 25 August 2023, and some large banks stand in the table of unlisted companies.** On these two days the CFPB changed its list of products and issues. The average `culpability_score` of TransUnion falls from 0.97 to 0.46 at the first and from 0.42 to 0.07 at the second (28 days before and after). `grievance_score` and `total_risk_rating` move too. The jumps come from the new list, not from the companies. Compare companies on the same day, not one company across these days. Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right.
+**Some large banks stand in the table of unlisted companies.** Huntington, BMO, BBVA USA, TD Bank (to October 2024), Nationstar (to October 2018), LexisNexis (to 2022) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. CoreLogic, Discover, Santander Consumer and Mr. Cooper keep their symbol after they were bought. Together that is about 0.6% of the rows. The number of complaints is right.
 {% endhint %}
 
 | | |
 |---|---|
 | **Call** | `sov.data("complaints/public")` |
 | **History** | 2011-12-01 to 2026-12-20 |
-| **Rows** | 18,282,161 |
-| **Tickers** | 403 |
-| **Companies and organisations (SEIDs)** | 432 |
+| **Rows** | 18,282,017 |
+| **Tickers** | 405 |
+| **Companies and organisations (SEIDs)** | 434 |
 | **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-20, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily events. Designed to refresh once a week, on Sunday. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -40,17 +40,17 @@ df[["company", "product", "issue", "total_risk_rating"]].tail()
 
 The day the CFPB received the complaint.
 
-**When a row is known.** Later than `date`. The complaint is first passed to the company (`date_sent_to_company`) and only then published, and the table does not record the publication day. Allow several weeks after `date` in a backtest. The company's response, the timely flag and the dispute flag are known later still, and the risk scores use them.
+**When a row is known.** Later than `date`. The complaint is first passed to the company (`date_sent_to_company`) and only then published, and the table does not record the publication day. Allow several weeks after `date` in a backtest. The company's response, the timely flag and the dispute flag are known later still, and the consumer's text is published only after the company has answered, so `complaint_score` is late too. `culpability_score` and `grievance_score` use only what the consumer filled in.
 
 **Publication lag.** 1 day for the first complaints of a day, about 15 days until nearly all are in. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old.
 
-**Point-in-time.** Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer and the risk scores are known later still.
+**Point-in-time.** Partly. Rows are dated on the day the complaint arrived, but it is published later, and the company's answer is known later still.
 
-**Can history change?** Yes. The complete database is downloaded again at each refresh. Responses change after filing (for example from in progress to closed), new complaints arrive for past days, company matches are redone with the current entity list, and the scores are recalculated by models fitted again on all complaints.
+**Can history change?** Yes. The complete database is downloaded again at each refresh. Responses change after filing (for example from in progress to closed), new complaints arrive for past days, company matches are redone with the current entity list, and the scores are calculated again. A score of a past year rests only on complaints from before that year, so new complaints do not change it.
 
 ## Source
 
-The public complaint database of the US Consumer Financial Protection Bureau (CFPB). SovAI matches the company names to listed companies and adds four risk scores from its own models.
+The public complaint database of the US Consumer Financial Protection Bureau (CFPB). SovAI matches the company names to listed companies and adds four risk scores from its own models. Consent and dispute come from the CFPB's file of 9 December 2025, the last one that we hold with both fields.
 
 ## Coverage
 
@@ -63,14 +63,21 @@ Attached by matching the company name in the complaint to SovAI's entity list. O
 ## Before you use it
 
 * The newest days fill up slowly. On 25 November 2026 the table held 39% of the complaints of the last 4 days, 68% of those 4 to 7 days old and 92% of those 8 to 14 days old. Leave out the last 15 days when you count.
-* `culpability_score` looks ahead. It is trained on how the company responded, whether it was on time and whether the consumer disputed the answer, which are all known only after `date`. It is also scored on the same complaints it was trained on.
+* **`culpability_score` ranks complaints; it is not a percentage.** The chance is stretched (raised to the power 0.2). `culpability_score ** 5` gives the chance back.
+* **`culpability_score` says nothing about relief without money.** It is made for money paid, late answers, closes without a word and admitted faults. There it tells bad endings from the others better every time we looked: 0.68 in 2013, 0.78 in 2015, 0.91 in 2020 and 0.94 in 2022, where 0.5 is guessing and 1 is perfect. For relief of any kind it was no better than guessing in 2018 (0.50) and pointed the wrong way in 2022 (0.25).
+* **Compare companies on one date, not one company over the years.** Each year has its own model, so the level of `culpability_score` and `total_risk_rating` steps on 1 January. The same kind of complaint scored 0.74 in December 2013 and 0.52 in January 2014.
+* **A small look ahead is left in `culpability_score`.** The model of a year learns from complaints received more than 120 days before 1 January, but a company may add its public statement up to 180 days after the complaint. In the worst case that moves a score by 0.010 on average in 2016, 0.014 in 2018 and 0.007 in 2021, and the average of a year by 0.002 at most. The answer to the row's own complaint is never used.
+* **2011 and 2012 have no `culpability_score` and no `total_risk_rating`,** because there was no earlier year to learn from.
 * The CFPB stopped publishing the consumers' own texts between late August and mid October 2026, for the whole database. Older texts are carried over from an earlier copy. The newest complaint with a text is from 19 March 2026, and texts are already few from January 2026 on.
-* A complaint without a text has a `complaint_score` of exactly 0. That is a filler, not a neutral reading, and it pulls `total_risk_rating` towards zero. Filter on `consumer_complaint_narrative` before you use either.
-* `grievance_score` reads only the product and issue categories, so all complaints with the same categories get the same score.
-* The text model behind `complaint_score` and `grievance_score` was trained on a small set of example sentences, not on labelled complaints.
-* `culpability_score` is scaled with the minimum and maximum of the whole database, so its level can shift between refreshes.
-* `consumer_consent_provided` and `consumer_disputed` are empty, because the CFPB removed both from its file.
-* Complaint counts follow company size and changes in how the CFPB collects complaints. Scale them by the company's size. For the scores see the note on 24 April 2017 and 25 August 2023 at the top.
+* `complaint_score` is blank where the complaint has no text: on 90% of the rows of `complaints/public` and 75% of those of `complaints/private`. New complaints have none.
+* **`grievance_score` moves on 24 April 2017 and 25 August 2023.** It rates the wording of the CFPB's issue names, so all complaints with the same product and issue have the same score. The CFPB renamed them on these two days, so `grievance_score`, and with it `total_risk_rating`, can move without any change at the company. The average `grievance_score` of TransUnion goes from 0.265 to 0.132 on the second day, its `total_risk_rating` from 0.256 to 0.198. Compare within a period, or compare companies on the same day.
+* **Do not compare `total_risk_rating` from before and after the export of 26 December 2026.** It is the average of `culpability_score` and `grievance_score`. Until that export it was the average of three scores, and a complaint without a text counted with a text score of 0. That pulled most rows towards zero. Since then the average on rows of listed companies is 0.18, before it was 0.11.
+* **`complaint_score` measures how a text sounds. It is not a forecast.** A high score does not mean that the consumer was more likely to get money back. It is the other way round. In 2015, 2.8% of the most severe fifth of texts were paid money, against 15.1% of the least severe fifth. In 2022 it was 0.9% against 7.0%. Inside one product almost no link is left.
+* `complaint_score` comes from a language model that compares the first 400 characters of the text with 30 example sentences written by us, 15 severe and 15 less severe. Texts with the same first 400 characters always get the same score. `grievance_score` does the same with the product and the issue named in the row. They learn nothing from complaints or from how complaints ended, so they do not look ahead.
+* The CFPB took `consumer_consent_provided` and `consumer_disputed` out of its file in 2026. We keep them from its file of 9 December 2025. In that file the last complaint with a consent is from 5 December 2025, and the last one with a dispute from 22 April 2017, when the CFPB stopped asking. Both are blank after these days. They are filled on 51% and 3% of the rows of `complaints/public`.
+* **Rows can be equal in every column. Do not remove repeats when you count complaints:** each is a complaint with its own number at the CFPB. In `complaints/public` 2,351,002 of 18,282,017 rows are equal to an earlier row (12.9%), in `complaints/private` 28,632 of 1,718,357 (1.7%). None of them has a text.
+* Credit Karma stands under `INTU` for every year. Intuit bought it on 3 December 2020, so its 1,027 complaints from before that day do not belong to Intuit.
+* Complaint counts follow company size and changes in how the CFPB collects complaints. Scale them by the company's size.
 
 ## Columns
 
@@ -80,10 +87,10 @@ Attached by matching the company name in the complaint to SovAI's entity list. O
 | `date` | datetime | - | Day the CFPB received the complaint. |
 | `company` | text | - | Company name as recorded by the CFPB, in lower case. |
 | `bloomberg_share_id` | text | - | Legacy column. It repeats the SovAI entity ID and is not a Bloomberg identifier. Use `seid`. |
-| `culpability_score` | float64 | score (0 to 1) | How likely the company is at fault: the modelled chance that the complaint ended with relief, a late or bare closing, a dispute or a public statement by the company, rescaled to run from 0 to 1. Higher is worse. |
-| `complaint_score` | float64 | score (-1 to 1) | Severity of the consumer's own text: chance of severe minus chance of less severe, from -1 to 1. Exactly 0 when there is no text. |
+| `culpability_score` | float64 | score (0 to 1) | The chance that the complaint ends badly for the company: it pays money, answers late, closes without a word, or says in public that it made a mistake. Each year is scored by a model that saw only complaints received more than 120 days before that year. Stretched to the power 0.2, so use it to rank. Higher is worse. Blank for 2011 and 2012. |
+| `complaint_score` | float64 | score (-1 to 1) | Severity of the consumer's own text: chance of severe minus chance of less severe, from -1 to 1. Blank where the complaint has no text, never 0 for a missing one. |
 | `grievance_score` | float64 | score (-1 to 1) | Severity of the complaint's categories (product, sub-product, issue, sub-issue): chance of severe minus chance of less severe, from -1 to 1. |
-| `total_risk_rating` | float64 | score (-0.67 to 1) | Average of `culpability_score`, `complaint_score` and `grievance_score`. Higher is worse. |
+| `total_risk_rating` | float64 | score (-0.5 to 1) | Average of `culpability_score` and `grievance_score`. Higher is worse. Blank where `culpability_score` is blank. |
 | `product` | text | - | Financial product the complaint is about. |
 | `sub_product` | text | - | More specific type of the product. |
 | `issue` | text | - | Main issue in the complaint. |
@@ -93,14 +100,12 @@ Attached by matching the company name in the complaint to SovAI's entity list. O
 | `state` | text | - | US state of the consumer. |
 | `zip_code` | text | - | ZIP code of the consumer, as text. It can be partly or fully masked with X. |
 | `tags` | text | - | Consumer group the complaint is tagged with, such as Servicemember or Older American. |
-| `consumer_consent_provided` | text | - | Whether the consumer agreed to publish the text. Empty since the CFPB removed the field. |
+| `consumer_consent_provided` | text | - | Whether the consumer agreed to publish the text. Blank for complaints received after 5 December 2025. |
 | `submitted_via` | text | - | Channel used to submit the complaint, such as Web, Phone or Referral. |
 | `date_sent_to_company` | datetime | - | Day the CFPB sent the complaint to the company. |
 | `company_response_to_consumer` | text | - | How the company responded, such as closed with explanation or closed with monetary relief. |
 | `timely_response` | text | - | Yes when the company answered in time, otherwise No. |
-| `consumer_disputed` | text | - | Whether the consumer disputed the company's response. Empty since the CFPB removed the field. |
+| `consumer_disputed` | text | - | Whether the consumer disputed the company's response. Asked only until 22 April 2017, blank after that. |
 | `selected_name` | text | - | Company name used for the match. |
-| `similarity` | float64 | score (0 to 1) | Confidence of the name match, from 0 to 1. It is 0 when the company was linked through its parent instead of by its own name. |
+| `similarity` | float64 | score (0 to 1) | How sure the match to the listed company is, from 0 to 1. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
-
-Empty (checked on 42 dates spread over the history): `consumer_consent_provided`, `consumer_disputed`.
