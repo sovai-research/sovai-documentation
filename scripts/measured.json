@@ -16132,6 +16132,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "counts_until",
+     "Datetime(time_unit='us', time_zone='UTC')"
     ]
    ],
    "columns_checked_on": "every file",
@@ -16140,12 +16144,12 @@
    "files": 3,
    "first": "2007-07-20",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 1536439,
-   "seid_share": 0.9784,
-   "seids": 56918,
-   "tickers": 4382
+   "rows": 1536442,
+   "seid_share": 0.9749,
+   "seids": 58456,
+   "tickers": 4386
   },
   "macro/features": {
    "columns": [
