@@ -16,13 +16,13 @@ One row per reported trade by a member of the US House or Senate: who traded, wh
 | **History** | 2014-01-03 to 2026-12-22 |
 | **Rows** | 119,574 |
 | **Tickers** | 5,202 |
-| **Companies and organisations (SEIDs)** | 3,933 |
-| **Rows with a SEID** | 94.4% |
+| **Companies and organisations (SEIDs)** | 3,924 |
+| **Rows with a SEID** | 94.7% |
 | **Data through** | 2026-12-22, fresh when checked on 2026-12-23 |
 | **Frequency** | Trades arrive as members file. Built to refresh daily. |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -54,7 +54,7 @@ Trades by members of the House and the Senate that the source ties to a ticker. 
 
 ## SEID
 
-Attached from the ticker and date through SovAI's security master. It is empty when no company we know held that symbol on the day of the trade, unless the filing itself names the company. A blank means "not certain", not "no company": 5.6% of the rows have none, 11.0% of those from scanned filings (Michael McCaul 19.0%, Ro Khanna 4.5%), 0.8% of the House rows in text form and 1.05% of the Senate rows. The ticker stays as the source gives it, so join on `seid`, not on `ticker`. See [SEID](../../get-started/seid.md).
+The company that held the symbol on the day of the trade, from SovAI's security master. A trade dated up to seven days after a company's last trading day, for example at the closing of a merger, goes to that company and not to its successor, if nobody else held the symbol by then. On a scanned filing this is done only where the page itself names the company. `seid` is empty when no company we know held the symbol, unless the filing names the company. A blank means "not certain", not "no company": 5.3% of the rows have none, 10.4% of those from scanned filings (Michael McCaul 18.4%, Ro Khanna 3.9%), 0.8% of the House rows in text form and 0.7% of the Senate rows. The ticker stays as the source gives it, so join on `seid`, not on `ticker`. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -66,12 +66,13 @@ Attached from the ticker and date through SovAI's security master. It is empty w
 * **Rows can look exactly the same and still be separate trades.** A filing lists a trade once for each account (the member, spouse, child, joint, trust), and the source does not say which account. Do not drop repeats: about 13,500 rows, 11% of the table, repeat another row.
 * An amended filing brings the same trade again under its later filing day. This concerns at most about 700 rows (0.6%). We opened 66 repeated rows of House filings: 62 were separate trades, 1 was such a repeat, 3 could not be settled. Repeats in Senate filings were not checked.
 * **Nearly half of the rows (56,079 of 119,574) come from scanned filings,** almost all of Ro Khanna (30,024 rows) and Michael McCaul (24,560 rows), who file on paper only. In a scan the ticker and the dates are read by machine. We compared 200 scanned rows that have a SEID with the paper: in 2 the company was wrong (1.0%, 95% range 0.1% to 3.6%), both of the 73 rows of McCaul, none of the 121 of Khanna. In 200 rows from text filings and the Senate none was wrong. The [guide](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) shows how to leave the scans out.
-* **The ticker of a scanned row is wrong more often than its SEID:** in 118 of the 2,651 rows of 12 scans that we read against the paper (4.5%; McCaul about 8%, Khanna 1.5%). Some of these lines are bonds or private funds and not shares. Dates on scanned rows can be off by some days; how often, we have not measured.
-* **Some trades from scanned paper filings carry a wrong company,** because the line on the scan was misread or matched to the wrong symbol. Often it is a bond or a fund: New York City bonds stand under `NYC`, the symbol of American Strategic Investment, and bonds of Allegheny County under `ALE`, the symbol of Allete. Michael McCaul's filings are the most affected. We are correcting them. Until then, [leave the scans out](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) where a wrong company would matter.
+* **The ticker of a scanned row is wrong more often than its SEID:** in 118 of the 2,651 rows of 12 scans that we read against the paper (4.5%; McCaul about 8%, Khanna 1.5%). Some of these lines are bonds or private funds and not shares. Dates on scanned rows can be off by some days; how often, we have not measured. 510 trades in the table, 394 of them from scans, are dated on a weekend, and in one filing we found day and month swapped.
+* **Old or misread symbols on paper have no `seid`.** The symbol on a scanned filing can be one that its company had given up or did not have yet, or it can be misread. If no company used it on the day of the trade, `seid` stays blank until the page has been read, and also after that where the page does not settle it. About 3,700 of the 119,574 trades are blank for this reason, and about six new ones come in a month. We prefer a blank to a wrong company.
+* **Some trades from scanned paper filings carry a wrong company,** because the line on the scan was misread or matched to the wrong symbol. Often it is a bond or a fund. Most of the cases we found are corrected and have no `seid` now, for example New York City bonds under `NYC`, the symbol of American Strategic Investment. Pages we have not read can hold more of them, most of all Michael McCaul's. [Leave the scans out](../equity-datasets/congressional-data.md#leave-out-the-filings-on-paper) where a wrong company would matter.
 * Dow Chemical before September 2017 stands under the SEID of DuPont de Nemours, as in our other tables.
 * The source loaded four House filings of 2025 twice and read some lines differently the second time. We keep what stands in either version, so about 22 trades (an estimate) stand in the table twice, once with a different date, size or ticker.
 * The source has a history feed and a feed of new filings. A trade that is in both is served once.
-* **The ticker is the one on the form, so a renamed company stands under two.** Asking for `META` also returns the rows filed as `FB` that carry the same `seid`, 671 rows in all. Another 118 rows filed as `FB` after the change of June 2022 have no `seid`: you get them only when you ask for `FB` alone.
+* **The ticker is the one on the form, so a renamed company stands under two.** Asking for `META` also returns the rows filed as `FB` that carry the same `seid`, 770 rows in all. Another 19 rows filed as `FB` after the change of June 2022 have no `seid`: you get them only when you ask for `FB` alone.
 * Tickers are not cleaned. A few hold text that is not a ticker, such as a bond's maturity date.
 * `days_to_report` can be negative or run to years. Those are filing or data-entry errors at the source, kept as they came.
 

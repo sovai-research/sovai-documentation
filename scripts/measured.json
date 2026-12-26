@@ -492,11 +492,11 @@
    "files": 1,
    "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 1871339,
    "seid_share": 1.0,
-   "seids": 16840,
+   "seids": 16838,
    "tickers": 17058
   },
   "bankruptcy/description": {
@@ -528,11 +528,11 @@
    "files": 1,
    "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 1871339,
    "seid_share": 1.0,
-   "seids": 16840,
+   "seids": 16838,
    "tickers": 17058
   },
   "bankruptcy/shapleys": {
@@ -1139,11 +1139,11 @@
    "files": 1,
    "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 1871339,
    "seid_share": 1.0,
-   "seids": 16840,
+   "seids": 16838,
    "tickers": 17058
   },
   "breakout": {
@@ -1203,12 +1203,12 @@
    "files": 1,
    "first": "2022-01-14",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 5282296,
-   "seid_share": 0.9976,
-   "seids": 5348,
-   "tickers": 6584
+   "rows": 6551919,
+   "seid_share": 1.0,
+   "seids": 6636,
+   "tickers": 7412
   },
   "clinical/trials": {
    "columns": [
@@ -1648,16 +1648,14 @@
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
    "empty_columns": [
-    "consumer_consent_provided",
-    "consumer_disputed",
     "selected_name"
    ],
    "files": 5491,
    "first": "2011-12-01",
    "last": "2026-12-19",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
-   "rows": 1718213,
+   "rows": 1718357,
    "seid_share": 0.9638,
    "seids": 7546,
    "tickers": 1
@@ -1771,19 +1769,16 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [
-    "consumer_consent_provided",
-    "consumer_disputed"
-   ],
+   "empty_columns": [],
    "files": 5497,
    "first": "2011-12-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
-   "rows": 18282161,
+   "rows": 18282017,
    "seid_share": 1.0,
-   "seids": 432,
-   "tickers": 403
+   "seids": 434,
+   "tickers": 405
   },
   "congress": {
    "columns": [
@@ -1866,11 +1861,11 @@
    "files": 1,
    "first": "2014-01-03",
    "last": "2026-12-22",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 119574,
-   "seid_share": 0.9439,
-   "seids": 3933,
+   "seid_share": 0.9471,
+   "seids": 3924,
    "tickers": 5202
   },
   "corprisk/accounting": {
@@ -2458,11 +2453,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/alternative": {
@@ -2506,11 +2501,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/coefficients": {
@@ -2638,11 +2633,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/comprehensive": {
@@ -2770,11 +2765,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/model_metrics": {
@@ -2826,11 +2821,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/standard_errors": {
@@ -2958,11 +2953,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/t_statistics": {
@@ -3090,11 +3085,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "government/traffic/agencies": {
@@ -15349,12 +15344,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "institutional/trading": {
    "columns": [
@@ -15817,12 +15812,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "liquidity/market_opportunity": {
    "columns": [
@@ -15913,12 +15908,12 @@
    "files": 1,
    "first": "2023-11-27",
    "last": "2026-12-25",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 1532711,
-   "seid_share": 0.9988,
-   "seids": 8628,
-   "tickers": 16575
+   "rows": 1543913,
+   "seid_share": 0.999,
+   "seids": 8640,
+   "tickers": 16605
   },
   "liquidity/price_improvement": {
    "columns": [
@@ -15957,12 +15952,12 @@
    "files": 1,
    "first": "2022-11-25",
    "last": "2026-12-25",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 2385867,
-   "seid_share": 0.9968,
-   "seids": 9487,
-   "tickers": 18454
+   "rows": 2362140,
+   "seid_share": 0.997,
+   "seids": 9559,
+   "tickers": 18466
   },
   "lobbying": {
    "columns": [
@@ -17494,13 +17489,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/article_count": {
    "columns": [
@@ -17526,13 +17521,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/associated_companies": {
    "columns": [
@@ -17558,13 +17553,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/associated_people": {
    "columns": [
@@ -17590,13 +17585,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/daily": {
    "columns": [
@@ -17678,13 +17673,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/magnitude": {
    "columns": [
@@ -17710,13 +17705,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/match_quality": {
    "columns": [
@@ -17742,13 +17737,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/negative": {
    "columns": [
@@ -17774,13 +17769,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/polarity": {
    "columns": [
@@ -17806,13 +17801,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/polarity_score": {
    "columns": [
@@ -18255,7 +18250,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -18283,13 +18278,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/pronouns": {
    "columns": [
@@ -18315,13 +18310,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/relevance": {
    "columns": [
@@ -18347,13 +18342,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/sentiment": {
    "columns": [
@@ -18379,13 +18374,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/sentiment_score": {
    "columns": [
@@ -18828,7 +18823,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -18856,13 +18851,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/topic_probability": {
    "columns": [
@@ -19305,7 +19300,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -19333,13 +19328,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/word_count": {
    "columns": [
@@ -19365,13 +19360,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "patents/applications": {
    "columns": [
@@ -19982,11 +19977,11 @@
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 9515654,
    "seid_share": 0.9999,
-   "seids": 18177,
+   "seids": 18176,
    "tickers": 21098
   },
   "ratios/relative": {
@@ -20374,11 +20369,11 @@
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 9515654,
    "seid_share": 0.9999,
-   "seids": 18177,
+   "seids": 18176,
    "tickers": 21098
   },
   "risks": {

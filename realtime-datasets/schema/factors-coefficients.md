@@ -16,13 +16,13 @@ One row per company and week: the company's loading on each of 25 factors, from 
 | **History** | 2000-01-07 to 2026-12-18 |
 | **Rows** | 7,482,229 |
 | **Tickers** | 16,844 |
-| **Companies and organisations (SEIDs)** | 15,171 |
+| **Companies and organisations (SEIDs)** | 15,170 |
 | **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 

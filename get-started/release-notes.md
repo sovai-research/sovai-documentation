@@ -14,14 +14,157 @@ description: What changed in the data and in the sovai package.
 
 **Live since: date to be filled in on the day of publication**
 
-All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/government-contracts.md) were built again from 1 October 2007. Column names and types stay the same. Numbers you saved before this date will differ.
+All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/government-contracts.md) were built again from 1 October 2007. One column is new, `owner_basis`; the others keep their names and types. Numbers you saved before this date will differ.
 
+* **By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary now has a SEID of its own and the ticker of its listed parent. Northrop Grumman by its SEID was 81,058 rows and is now 11,945; by ticker (`NOC`) none was lost. For the whole group from a SEID: `sov.data("spending/transactions", tickers=list(sov.entities("SEID_E1E4V18HKFT5GX")["ticker"]))`.
+* **New column `owner_basis`.** `dated`: a record with dates says that the listed company owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked. The column is filled only for listed owners; the file of a private organisation may not have it yet.
 * **Every contract action is in [`spending/transactions`](../realtime-datasets/schema/spending-transactions.md).** Before, only one action per contract and fiscal year was kept, so a fiscal year held 27% to 42% of the dollars that agencies report. Now each year is within 1% of USAspending, in actions and in dollars. The page has [the table of all years](../realtime-datasets/equity-datasets/government-contracts.md#every-year-against-usaspending).
 * **More rows:** 95,450,399 actions, against 78,716,955 before.
 * **The holes are filled:** 7 May to 30 September 2024, 8 to 30 September 2025 and the months from September 2026 on. Before, the months from May to September 2024 held 10% to 37% of their actions, and September 2025 held 39%. Now every month from October 2022 to November 2026 is within 0.3% of USAspending in actions and within 0.8% in dollars.
 * **`subsidiary` is now always empty.** It held the parent that the source reports, which is no longer used to find the company.
 * **The other tables keep one row per contract and fiscal year,** now in its latest state of that year. Before, it was the first action listed in the yearly file.
 * **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide.
+
+### **Corrected scores: consumer complaints**
+
+**Live since: 2026-12-26**
+
+The complaints in [`complaints/public`](../realtime-datasets/schema/complaints-public.md) and [`complaints/private`](../realtime-datasets/schema/complaints-private.md) are the same. The scores change for every year. Column names and types stay the same.
+
+* **`culpability_score` learns only from the past.** Each year is scored by a model that saw only complaints received more than 120 days before that year. Before, one model was fitted on all years, so a complaint of 2013 was scored with what happened up to 2026. `culpability_score` and `total_risk_rating` are now blank for 2011 and 2012 (67,158 complaints about listed companies and 7,746 others). Each year has its own model, so the level steps on 1 January. A small look ahead is left, because a company may add its public statement up to 180 days after a complaint: at worst 0.014 on a score on average.
+* **Of a company's public statements, only an admitted mistake counts against it.** Before, every statement did, even "Company believes it acted appropriately". Money paid, a late answer and a close without a word still count.
+* **`complaint_score` is blank where there is no text,** which is 90% of the rows of listed companies and 75% of the others. Before, it was 0, which read as "not severe".
+* **`total_risk_rating` is the average of `culpability_score` and `grievance_score`.** Before, `complaint_score` was in it too, with the 0 for a missing text, which pulled most rows towards zero. The average on rows of listed companies is now 0.18, before 0.11. Do not compare ratings from before and after.
+* **`consumer_consent_provided` and `consumer_disputed` are filled again,** on 51% and 3% of the rows of listed companies, consent for complaints received up to 5 December 2025, dispute up to 22 April 2017. Before, both were empty in every row, because the CFPB took them out of its file.
+* **`similarity` in `complaints/private` is blank where no company was matched** (22% of the rows). Before, it showed the number of a candidate that had been turned down.
+* **Why the averages moved.** On rows of listed companies `culpability_score` goes from 0.20 to 0.22 on average and `total_risk_rating` from 0.11 to 0.18. On rows of unlisted companies `culpability_score` goes from 0.88 to 0.51 and `total_risk_rating` stays at 0.34. The complaints did not change. The scores did, for the reasons above.
+* **1,029 complaints stand under another company.** ID Analytics belonged to LifeLock and then to Gen before RELX bought it on 31 January 2020: 885 complaints move from `RELX` to `GEN` (855) and `LOCK` (30). 144 complaints about Duncan Solutions from the years before and after Navient owned it move from `NAVI` to `complaints/private`.
+
+### **Corrected history: price breakout**
+
+**Live since: 2026-12-26**
+
+The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each quarter is scored by models that were fitted on outcomes closed before it. Before, models fitted on prices up to April 2026 scored all history, so they had seen the outcomes they were scored on.
+* **Companies that stopped trading are in,** up to their last day.
+* **`target` and `future_returns` are empty until the outcome is known.** Before, the newest 56 trading days said "up" and a return of 0.
+* **More rows overall: 6,551,919 of 7,412 tickers, before 5,282,296 of 6,584.** But 476,914 of the old rows are not there any more under their symbol and day:
+  * 290,010 are of shares with less than about two years of daily prices on that day. The score needs that much, so a company has no score in its first two years or so of prices. The first two years of `GEV`, `SNOW`, `COIN`, `ARM` and `PLTR` are not there any more.
+  * 110,296 rows of 379 symbols stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them. Where two companies had a symbol one after the other, as with `BBBY`, each day shows the company that had it then, with its `seid`.
+  * 73,662 are of warrants, rights, units, preferred shares and notes. These are no longer scored.
+  * The other 2,946 are mostly days that our price file lacks.
+* **These have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its preferred shares `OCCIN` and `OCCIO`), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), Northwest Biotherapeutics (`NWBO`, 201), CN Healthy Food Tech (`UCFI`, 79), the preferred shares `GGN-PB` (208), `TFINP` (113) and `ECF-PA` (90), and 425 warrants, units and rights.
+* **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
+* **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
+
+### **Factor scores: second share classes, tracking stocks and Biglari Holdings**
+
+**Live since: 2026-12-26**
+
+This is about [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md). They get the changes that the ratios got on 26 December. Rows, column names and types stay the same.
+
+* **Second share classes have their scores.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had only the seven scores made from prices. They now have the 13 others too, which are those of their company. The company is ranked once. Keep one `ticker` per `seid` and `date` before you form portfolios.
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company,** in up to seven scores, among them `value`, `profitability` and `small_size`; `FWONA` has no `low_depreciation_growth` until February 2028, because that score compares with two years before. [Which scores and why](../realtime-datasets/schema/factors-accounting.md#before-you-use-it).
+* **Biglari Holdings (`BH`) is corrected since May 2018.** Its market value was 26% too low.
+
+| Ticker and week | Of 20 scores | Before | Now |
+|---|---|--:|--:|
+| `GOOG`, 18 December 2026 | Scores with a number | 7 | 20 |
+| | `profitability` | blank | 95 |
+| `FWONA`, 10 January 2020 | Scores with a number | 19 | 13 |
+| | `value` | 73 | blank |
+| `BH`, 18 December 2026 | `value` | 44 | 36 |
+
+* **`HZN`, `NORD`, `DCM`, `SUPN`, `RAIN`, `ZYN` and `LION` point to another company ID,** as in the ratios. With one row of `PTCHF` these are 3,973 rows in `factors/accounting`, `factors/alternative` and `factors/comprehensive`, and 3,342 in each of the four regression tables.
+* **All other companies keep their scores.**
+
+### **Ratios: second share classes, tracking stocks and Biglari Holdings**
+
+**Live since: 2026-12-26**
+
+This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md). Rows, column names and types stay the same.
+
+* **Second share classes have their numbers.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had little more than a price, because our vendor files the statements of a company under one ticker only. They now have the numbers of their company, 54,671 weeks in all.
+* **Count a company once.** `GOOG` and `GOOGL` now show the same market value. Keep one `ticker` per `seid` and `date` before you rank, average or add up.
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company.** A tracking stock follows one part of a company. `FWONA` had the market value of its Formula One part beside the statements of all of Liberty Media, SiriusXM and the Atlanta Braves included. For 20 companies the market value and all that is made from it are blank now in those years, 4,249 weeks. [The companies and years](../realtime-datasets/schema/ratios-normal.md#before-you-use-it).
+* **Biglari Holdings (`BH`) is corrected since May 2018.** The vendor counts one class A share as one class B share, but it is worth five.
+
+| Ticker and week | | Before | Now |
+|---|---|--:|--:|
+| `GOOG`, 18 December 2026 | Columns with a number in `ratios/normal`, of 91 | 2 | 90 |
+| | Market value | blank | US$3,473 billion |
+| | Price to earnings | blank | 14.8 |
+| `FWONA`, 10 January 2020 | Columns with a number in `ratios/normal`, of 91 | 84 | 59 |
+| | Market value | US$13.7 billion | blank |
+| | Price to earnings | 123.5 | blank |
+| `FWONA`, 18 December 2026 | Market value | US$26.6 billion | US$26.6 billion |
+| `BH`, 18 December 2026 | Market value | US$1.03 billion | US$1.40 billion |
+| | Earnings per share | -US$84.87 | -US$16.97 |
+
+* **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again.
+* **All other companies keep their ratios and ranks.**
+
+### **Liquidity: one missing week is back, empty weeks are gone**
+
+**Live since: 2026-12-26**
+
+* **[`liquidity/market_opportunity`](../realtime-datasets/schema/liquidity-market_opportunity.md) has a row for 20 November 2026.** It comes from the window 9 to 13 November, so it holds three of that week's five trading days and the two before them. The numbers are of that time, taken from the Internet Archive, but we could not serve them before 26 December.
+* **`rolling_daily_vol` and `buy_pressure_log` of `liquidity/market_opportunity` have new values** for the weeks 27 November to 18 December 2026, because both use an average over four rows and the found week enters it. About 10,500 rows changed in each of the first three weeks (median change 14%, 11% and 9%), 629 in the last. The other columns of these weeks stay the same.
+* **The week of 25 December 2026 has new values in all columns of both tables.** The old ones were made before the week had ended.
+* **A week is served only when it is complete,** in both tables.
+* **The weeks 6 and 13 March 2026 are gone from [`liquidity/price_improvement`](../realtime-datasets/schema/liquidity-price_improvement.md).** They were 23,713 rows of zeros, because Cboe's files for these days are empty.
+* **Symbols that changed hands point to the right company.** 40,635 rows of `liquidity/price_improvement` and 15,468 of `liquidity/market_opportunity` have another `seid`, for example `TOWN` (TowneBank), `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
+* **A blank-cheque company (SPAC) and the business it became share one `seid`,** also in the years before the merger. 94 such companies (8,324 rows) had the shell's own ID until now.
+
+### **Bankruptcy: no score for companies without a business**
+
+**Live since: 2026-12-26**
+
+* **Scores are blank for companies without revenue, research spending and property,** mostly blank-cheque companies (SPACs). They held 79 of the 100 highest scores of November 2026. 34,051 company months of 1,785 companies are blank now in [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md) and [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md), 324 of the 5,397 companies of November 2026 among them. The rows stay: 1,871,339, as before.
+* **A blank does not mean safe.** It means that there is no business to judge.
+* **The scores of 2023 to 2026 changed for all companies,** because the models of these years were fitted again without blank-cheque companies. In a month the order stays close (rank correlation 0.95 to 0.97); 4% of the scores move by more than 5 points and 1% by more than 10. That is as much as another random start of the same models moves them. Nearly all of it comes from `probability_rocket`; `probability_light` hardly moves (0.998).
+* **Scores to December 2022 did not change,** apart from the blanks.
+* **No look ahead before a merger any more.** A blank-cheque company gets a score from the month of its merger. Before, 612 company months read the accounts of the bought business too early.
+* **Nine symbols point to another company ID** (1,041 rows): `DCM`, `HAXS`, `HZN`, `LION`, `NORD`, `PTCHF`, `RAIN`, `SUPN` and `ZYN`.
+
+### **Congressional trading: more trades have their company**
+
+**Live since: 2026-12-26**
+
+* **561 trades in [`congress`](../realtime-datasets/schema/congress.md) that had no `seid` have one now, and 59 stand under another company.** 5.3% of the rows have no `seid`, before 5.6%. No other column changed.
+* **Paper filings:** a scan can show a symbol that the company had given up by then or did not have yet. Where we have read the page, the name on the paper decides. `tickers="META"` gives 770 trades now, before 671, because `FB` after June 2022 is Meta too. Fiserv trades of 2017 to 2021 stood under Expro, and Willis Towers Watson trades of 2016 to 2018 under Weight Watchers.
+* **Mergers:** 44 trades are dated up to seven days after the last trading day of a company, for example at the closing of a merger. They stand under that company, not under its successor.
+* **174 trades lost their `seid`:** the paper shows a bond, a fund or another security, not the company with that symbol.
+* **Still blank:** about 3,700 trades from paper filings with an old or misread symbol. We prefer a blank to a wrong company.
+
+### **Corrected history: company news**
+
+**Live since: 2026-12-25**
+
+Every day of [`news/daily`](../realtime-datasets/schema/news-daily.md) and its 15 single-measure tables was matched again. Column names and types stay the same. The three tables by theme are unchanged.
+
+* **Articles now stand under the company they name.** Before, about 5 of every 100 did. On a labelled sample it is now 93.4%, and 84.6% of the mentions are found.
+* **Far fewer mentions, for good reason.** The table has 12,966,026 rows of 31,219 tickers and 191 million mentions, before 32,781,560 rows of 39,153 tickers and 2,321 million. The rest were false matches.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+* **The break of 19 June 2026 is gone. There is one on 1 January 2019**, where the source of the names changes. From then on `sentiment` is a function of `tone` alone. Before this rebuild that was so only from 19 June 2026.
+* **Every row has a `seid`,** before 87.5%. A company has one history under one ticker: Bank of Montreal (`BMO`) and Deutsche Bank (`DB`), which ended in June 2026, run to 23 December.
+
+### **Corrected history: institutional holdings (13F)**
+
+**Live since: 2026-12-25**
+
+The history of [`institutional/trading`](../realtime-datasets/schema/institutional-trading.md) and [`institutional/flow_prediction`](../realtime-datasets/schema/institutional-flow_prediction.md) was built again. Column names and types stay the same, and it still ends on 30 September 2026.
+
+* **Companies that left the market are in.** The tables have 318,677 rows of 14,051 tickers, before 187,374 rows of 4,999. A stock is in from the first quarter in which ten managers held it until it stops trading.
+* **A quarter holds only what was filed by day 55 after its end.** Later reports and amendments no longer enter old quarters. Use a row from day 56.
+* **The flow and return columns work.** Before, they carried no information, because every price was zero. Each position is now valued at the close of the quarter's last trading day.
+* **`new_investments` and `divestments` now mean what they say.** Before, they were swapped.
+* **Each flow prediction comes from a model that saw only outcomes known by then.** Before, the model had been fitted on the history it scored. Expect little: its rank correlation with the return of the second quarter after `date` was 0.120 on average over the 38 quarters from 2016 to 2026. The size of the institutional holding alone (`totalvalue`) gives 0.097.
+* **Unknown is blank.** Before, gaps were filled. The put columns are blank where no manager holds options, and `overweight` is blank for funds.
+* **11,076 old rows are gone.** 7,733 lay after the stock had stopped trading, 3,179 before ten managers held it, 160 belong to four symbols without a US exchange close, such as `TCEHY` and `RHHBY`, and 4 are single quarters.
+* **Every row has a `seid`,** before 99.5%. Seven symbols moved to the right company, among them `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
+
 ### **Corrected history: box office**
 
 **Live since: 2026-12-24**
@@ -252,7 +395,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 What is new
 
 * **Company IDs:** `sov.seid()` turns a ticker, name, CIK, LEI, ISIN, CUSIP or FIGI into a [SEID](seid.md). `sov.entities()`, `sov.subsidiaries()` and `sov.parent()` look companies up. `sov.data(endpoint, seids=[...])` works on every dataset with a `seid` column.
-* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 117 congress trades of Block, where 0.2.88 gives 7. Another 17, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
+* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 129 congress trades of Block, where 0.2.88 gives 7. Another 5, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
 * **Dates:** a year or a month means all of it. `end_date="2024"` ended on the first of January. Every dataset has the same type of date, so any two join on `date`.
 * **`limit=`** keeps the newest rows on every dataset. It was ignored on most.
 * **`senators/transactions`** gives all 11,820 trades. 0.2.88 stops at the newest 5,000 without a word, unless you pass `limit=20000`.

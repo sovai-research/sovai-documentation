@@ -37,6 +37,16 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
+{% hint style="warning" %}
+**By `seid` you get the legal entity, by `ticker` the whole group.** Since the history was built again, a subsidiary has a SEID of its own and the ticker of its listed parent. Northrop Grumman by its SEID was 81,058 rows and is now 11,945: the actions signed by the parent itself. By ticker (`NOC`) none was lost.
+
+To get the whole group from a SEID, ask by its ticker:
+
+```python
+df = sov.data("spending/transactions", tickers=list(sov.entities("SEID_E1E4V18HKFT5GX")["ticker"]))
+```
+{% endhint %}
+
 Every contract action and every order under a contract that [USAspending](https://www.usaspending.gov/) publishes, from 1 October 2007 on, linked to the company that received it. A US fiscal year runs from October to September: fiscal year 2008 began on 1 October 2007. Grants and loans are not included.
 
 ### Which table to use
@@ -61,6 +71,7 @@ Every contract action and every order under a contract that [USAspending](https:
 ### Names and owners
 
 * **`ticker` and `seid` name the company of that day,** as far as it is known.
+* **`owner_basis` says how sure the owner of that day is.** `dated`: a record with dates says that the listed company owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. For a backtest that must not look ahead, keep the rows with `dated`. The column is filled only for listed owners; the file of a private organisation may not have it yet.
 * **`recipient_name` and `recipient_parent_name` are the names of today.** USAspending writes a new name or parent back to a recipient's first award. MicroPact, for example, stands as Tyler Federal in 2008, although Tyler Technologies bought it in 2019.
 * **`PRIVATE` means that no listed company was found.** Some early rows may have belonged to one, but the business is known only under a later owner or name. We do not guess. In fiscal years 2008 to
   2015 up to 484,000 rows have no listed company although one may have owned them, and up to 739,000 rows ($159 billion) in all years. (Estimate, to be counted again after the last load.)
@@ -183,7 +194,7 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Cases
 
-* **Agencies**: see which agencies buy from a company. The amounts are incomplete (see the box above), so they do not show how much of its business comes from the government.
+* **Agencies**: see which agencies buy from a company.
 * **New awards**: follow award dates and amounts by company or by agency.
 * **Competition**: see how many offers a contract drew.
 * **Private suppliers**: `seid` identifies contractors that are not listed, so you can follow them by name change and owner.

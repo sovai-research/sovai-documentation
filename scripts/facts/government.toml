@@ -14,7 +14,8 @@ caveats = [
   "`recipient_name` and `recipient_parent_name` are the names of today. USAspending writes a new name or a new parent back to a recipient's first award, so an old row can show a name that did not exist yet. `ticker` and `seid` name the company of that day, as far as it is known.",
   "Some early rows stand under `PRIVATE` although the business belonged to a listed company, because it is known only under a later owner or name. We do not guess.",
   "`source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.",
-  "Always pass a ticker. The tables are very large.",
+  "**By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary has a SEID of its own and the ticker of its listed parent. To add up a listed company, ask by ticker.",
+  "Always pass a ticker or a SEID. The tables are very large.",
 ]
 code = [
   "src/pipelines/government/acquire.py",
@@ -39,6 +40,7 @@ recipient_name = "Name of the company or organisation that received the contract
 recipient_parent_name = "Name of the recipient's parent company, as the source writes it today. It is not always the parent of that day."
 names = "Recipient name that was matched to the company."
 subsidiary = "Always empty. It held the parent that the source reports, which is no longer used to find the company."
+owner_basis = "How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet."
 similarity = "How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows."
 solicitation_procedures = "How the agency asked for offers, for example negotiated proposal or only one source."
 number_of_offers_received = "Number of offers the agency received. 999 is a filler, not a count, and many rows are empty. Take both out before you average."
