@@ -16,13 +16,13 @@ One row per company and week: the 20 accounting and price scores, the five risk 
 | **History** | 1998-01-09 to 2026-12-18 |
 | **Rows** | 9,494,556 |
 | **Tickers** | 21,089 |
-| **Companies and organisations (SEIDs)** | 18,174 |
+| **Companies and organisations (SEIDs)** | 18,173 |
 | **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -59,6 +59,8 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * High always means more of what the name says. `solvency` 100 is the least debt, `illiquidity` 100 the hardest to trade, `small_size` 100 the smallest, `low_rnd` 100 no research spending.
 * A score needs at least half of its inputs. **Blank means unknown:** nothing stands in for a missing score, neither 50 nor the company's own average.
 * **A late company keeps its row.** When its next report is 13 weeks overdue, the scores that need the filing go blank until it files again. The price scores go on.
+* **Two share classes, one company.** `GOOG`, `BRK.A`, `FOX` and other second common classes have the scores of their company, which is ranked once, by its main class. The seven scores made from price and volume alone are those of the class: `illiquidity`, `momentum_long_term`, `momentum_medium_term`, `momentum`, `short_term_reversal`, `price_volatility` and `bounce_dip`. Keep one `ticker` per `seid` and `date` before you form portfolios.
+* **Tracking stocks are blank in some years.** For 20 companies such as `FWONA` (April 2016 to February 2026) the vendor puts the statements of the whole company beside the market value of one part, as long as another part was listed too. In those weeks `profitability`, `value`, `solvency`, `small_size`, `low_equity_issuance`, `low_depreciation_growth` and `low_rnd` are blank: made from the inputs that are left they would mean something else than for other companies. `low_rnd` stays where the company has no research, `solvency` where it has no debt. `low_depreciation_growth` stays blank for two more years and `low_equity_issuance` for 35 more weeks, because they compare with that time. [The companies](ratios-normal.md#before-you-use-it).
 * `returns` is the return of the same week as the scores, not of the week after. Shift it forward by one week per company before testing a score.
 * Income and cash flow are those of the last year, by the same rule as in `ratios/normal`: the annual figure, or the last four quarters as first reported. Balances are those of the newest filing. `profitability` divides by the last balance sheet, where return on assets and return on equity in `ratios/normal` divide by an average.
 * Companies with the same value share one score, the lowest place of the group. A company that pays no dividend scores 1 on `dividend_yield` (about half of them), and one that spends nothing on research scores 100 on `low_rnd` (48%).

@@ -15,7 +15,7 @@ icon: piano-keyboard
 | [`institutional/trading`](../schema/institutional-trading.md) | 2016-12-31 to 2026-09-30 | 318,677 | 14,051 | 100% |
 | [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md) | 2016-12-31 to 2026-09-30 | 318,677 | 14,051 | 100% |
 
-**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
+**Publication lag.** At least 56 days after the quarter end (one export), to the day in `public_date`: 83 days for 2026-09-30 and 175 for 2026-06-30. A quarter holds what was filed with the SEC up to day 55 after it.
 
 **Point-in-time.** Yes, from the day in `public_date`: day 56 after the quarter end up to 2026-03-31, and 22 December 2026 for 2026-06-30 and 2026-09-30. Reports that the SEC's index shows to be later do not change a closed quarter. For a few reports we cannot tell: at most 0.021% of a quarter's holdings where we could check. Each flow prediction comes from a model that saw only outcomes known by then.
 

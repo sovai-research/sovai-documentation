@@ -1203,12 +1203,12 @@
    "files": 1,
    "first": "2022-01-14",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 5282296,
-   "seid_share": 0.9976,
-   "seids": 5348,
-   "tickers": 6584
+   "rows": 6551919,
+   "seid_share": 1.0,
+   "seids": 6636,
+   "tickers": 7412
   },
   "clinical/trials": {
    "columns": [
@@ -2458,11 +2458,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/alternative": {
@@ -2506,11 +2506,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/coefficients": {
@@ -2638,11 +2638,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/comprehensive": {
@@ -2770,11 +2770,11 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
-   "seids": 18174,
+   "seids": 18173,
    "tickers": 21089
   },
   "factors/model_metrics": {
@@ -2826,11 +2826,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/standard_errors": {
@@ -2958,11 +2958,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "factors/t_statistics": {
@@ -3090,11 +3090,11 @@
    "files": 1,
    "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-24",
+   "measured_on": "2026-12-26",
    "read_from": "file",
    "rows": 7482229,
    "seid_share": 1.0,
-   "seids": 15171,
+   "seids": 15170,
    "tickers": 16844
   },
   "government/traffic/agencies": {
@@ -15921,12 +15921,12 @@
    "files": 1,
    "first": "2023-11-27",
    "last": "2026-12-25",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 1532711,
-   "seid_share": 0.9988,
-   "seids": 8628,
-   "tickers": 16575
+   "rows": 1543913,
+   "seid_share": 0.999,
+   "seids": 8640,
+   "tickers": 16605
   },
   "liquidity/price_improvement": {
    "columns": [
@@ -15965,12 +15965,12 @@
    "files": 1,
    "first": "2022-11-25",
    "last": "2026-12-25",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "file",
-   "rows": 2385867,
-   "seid_share": 0.9968,
-   "seids": 9487,
-   "tickers": 18454
+   "rows": 2362140,
+   "seid_share": 0.997,
+   "seids": 9559,
+   "tickers": 18466
   },
   "lobbying": {
    "columns": [
@@ -19990,11 +19990,11 @@
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 9515654,
    "seid_share": 0.9999,
-   "seids": 18177,
+   "seids": 18176,
    "tickers": 21098
   },
   "ratios/relative": {
@@ -20382,11 +20382,11 @@
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-26",
    "read_from": "date tree",
    "rows": 9515654,
    "seid_share": 0.9999,
-   "seids": 18177,
+   "seids": 18176,
    "tickers": 21098
   },
   "risks": {

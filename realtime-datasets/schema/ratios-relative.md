@@ -16,13 +16,13 @@ One row per company and week: each of the 91 columns of `ratios/normal` as a per
 | **History** | 1998-01-02 to 2026-12-18 |
 | **Rows** | 9,515,654 |
 | **Tickers** | 21,098 |
-| **Companies and organisations (SEIDs)** | 18,177 |
+| **Companies and organisations (SEIDs)** | 18,176 |
 | **Rows with a SEID** | 99.9% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -63,6 +63,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Mergers with blank-cheque companies look ahead** in the weeks before they close: see the note on [`ratios/normal`](ratios-normal.md).
 * A high rank means a high raw value, not a good one. A high rank on `debt_ratio` means more debt.
 * **Blank means unknown.** A ratio that is blank in `ratios/normal` has no rank, and it does not count in the ranks of the others.
+* **A company is ranked once.** A second share class such as `GOOG` or `BRK.A` gets the rank of its company and does not count in the ranks of the others. Its `closeadj` and `volume` are ranked on their own.
 * A rank of 1 is the highest value of the date. Companies with the same value share the average of their places.
 * A loss gives a negative `price_to_earnings`, which ranks at the low end, next to cheap companies.
 * `closeadj`, `volume` and the four per-share amounts are ranked in the units of that day: as traded, not adjusted for later splits. Their ranks depend on how many shares a company chose to have, so they say little.

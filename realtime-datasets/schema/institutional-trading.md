@@ -38,7 +38,7 @@ The calendar quarter end that the holdings describe. It is not the filing date.
 
 **When a row is known.** From `public_date`, one day for all rows of a quarter. Up to the quarter 2026-03-31 it is day 56 after `date`: a quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year. For 2026-06-30 and 2026-09-30 it is 22 December 2026. Our source took in reports of eight managers for 2026-06-30 after 25 November (US$46.6 billion, 0.057% of the quarter), and the flows of 2026-09-30 start from them. For later quarters it is the day after we fetched the copy of the source that the quarter is read from.
 
-**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
+**Publication lag.** At least 56 days after the quarter end (one export), to the day in `public_date`: 83 days for 2026-09-30 and 175 for 2026-06-30. A quarter holds what was filed with the SEC up to day 55 after it.
 
 **Point-in-time.** Yes, from the day in `public_date`: day 56 after the quarter end up to 2026-03-31, and 22 December 2026 for 2026-06-30 and 2026-09-30. Reports that the SEC's index shows to be later do not change a closed quarter. For a few reports we cannot tell: at most 0.021% of a quarter's holdings where we could check. Each flow prediction comes from a model that saw only outcomes known by then.
 
