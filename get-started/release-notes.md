@@ -7,12 +7,12 @@ description: What changed in the data and in the sovai package.
 ## Data
 
 {% hint style="info" %}
-**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
+**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
 ### **Institutional holdings (13F): the day from which a row can be used**
 
-**Live since: DAY OF THE EXPORT**
+**Live since: 2026-12-26**
 
 [`institutional/trading`](../realtime-datasets/schema/institutional-trading.md) and [`institutional/flow_prediction`](../realtime-datasets/schema/institutional-flow_prediction.md) have one new column at the end, `public_date`. All other columns and all rows are the same.
 
@@ -20,6 +20,17 @@ description: What changed in the data and in the sovai package.
 * **For the two newest quarters it is later than we said.** On 25 December we wrote "from day 56" for every quarter. For 2026-06-30 and 2026-09-30 that was too early, the right day is 22 December 2026: our source took in reports of eight managers for 2026-06-30 after 25 November. All quarters before are at day 56.
 * **A few reports in 13 older quarters may have come later than the day says,** at most 0.021% of a quarter's holdings. A few lines have the number of a later amendment, at most 0.006% of a quarter in the books we could test. The table's page has the amounts.
 * **Update the package to 0.3.1.** In 0.3.0 and older many analysis tools (`importance`, `cluster`, `pca`, `distance`, `select_features` and others) stop with an error on a second date column, and `anomalies` gives other scores. Without the update, use `df.drop(columns="public_date")` first.
+
+### **Prices: symbols that changed hands show today's company**
+
+**Live since: 2026-12-26**
+
+This is about [`market/prices`](../realtime-datasets/schema/market-prices.md), [`market/closeadj`](../realtime-datasets/schema/market-closeadj.md) and `market/fundprices`. The whole tables keep all rows and all prices; only `seid` changed.
+
+* **Eight tickers point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, 19,186 rows in each of the two price tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. In `market/fundprices` it is seven tickers: `CHGX`, `DADS`, `ENDW`, `NVDW`, `OWNS`, `TSLW` and `XLKM`, 2,163 rows. If you joined on `seid`, load the rows again and join again.
+* **`tickers="ANT"` gives the company that has the ticker today.** Until now the API answered with a former one, whose rows ended in 2006. The same holds for `HYAC.U`, `LEDRU` and `RAPT1`. The former rows are under `ANT1`, `HYAC` and `HYAC.U1`, `LEDR` and `RAPT2`.
+* **Every ticker answers from its first day.** Until now the raw API needed about 30 trading days. This adds 42 tickers, `FBLL` and `AGXI` among them.
+* **`tickers="BIP"` is up to date again and whole.** It ended in October and November 2026, because Brookfield Infrastructure has a new permanent record and with it a new `seid` since 23 November. You get all days since 2008 now, each with the `seid` of its day. The package gives no rows any more for `BIP1`, the vendor's name for the former line, and a warning names the `seid` to ask for: use `BIP`. The `closeadj` of the former days takes in the dividend of 30 November now, factor 0.990716.
 
 ### **Corrected scores: consumer complaints**
 
@@ -371,6 +382,26 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 * **Expect other ranks.** Over the rows that both have, the old and the new `flow_prediction` have a rank correlation of 0.55, `market_impact` of 0.66 and `transaction_value` of 0.39.
 
 ## The sovai package
+
+### **Sovai 0.3.1**
+
+**Release Date: December 26, 2026**
+
+A small release with repairs only. No function, argument or column is new, and none is gone. Update with `pip install -U sovai`, or `pip install -U "sovai[full]"`.
+
+* **You sign in once per computer.** `sov.token_auth()` and `sov.basic_auth()` save the token in your own settings folder: `~/.config/sovai/credentials`, on Windows `%APPDATA%\sovai\credentials`. Before, they wrote it to a file `.env` in the folder you worked in, where it could end up in a git repository. **Look whether one of your repositories has such a file.** A `.env` you have is still read, and before the new place.
+* **`market/prices` and `market/closeadj` no longer give a paper the prices of another one.** For 127 notes, funds and preferred shares without rows of their own, 0.3.0 gives those of another paper of the same issuer, with a warning: `tickers="FNGU"` the Bank of Montreal, `tickers="FMCCJ"` the common share of Freddie Mac. Now you get no rows, and the warning says why. Funds are in `market/fundprices`, `FNGU` too.
+* **A former ticker is no longer taken for a fund.** `tickers="HBC"`, the old ticker of HSBC, gives all 6,900 days of HSBC in `market/prices`. 0.3.0 gives none.
+* **The analysis tools leave date columns out.** Several datasets have a second date, such as `transaction_date` in `congress` or `decision_date` in `visas/h1b`. 13 tools of 0.3.0 stop with an error there: `distance`, `relative_distance`, `cluster`, `cointegration`, `select_features`, `orthogonalize_features`, `neutralize_features`, `importance`, `feature_importance`, `importance_reorder`, `reduce_dimensions`, `extract_features` and `pca`.
+* **Run these four again if your table had a second date:** `anomalies`, `pca_regime_change`, `percentile` and `fractional_difference`. 0.3.0 gives a result without an error, but reads the date as a number.
+* **`extract_features` returns the companies in the order of your table.** The order was another one at every call.
+* **A SEID in `tickers=` gives what it gives in `seids=`,** also an ID that was merged into another one. 0.3.0 gives no rows for such an ID.
+* **A download that is cut off leaves nothing behind.** When a program was stopped while it read a whole dataset, older versions left the file in the temporary folder, up to gigabytes each time. You can delete every `sovai-*.parquet` there while no program is downloading.
+
+Known limits, the same as in 0.3.0
+
+* `extract_features` can stop with a `ShapeError` when a column has one and the same value in every row. This happens on small tables, for example on the `visas/h1b` of `NVDA` or `JPM` since 2024. [How to leave such columns out](../feature-processing/extract-features.md#before-you-use-it).
+* In other tables than `market/prices` and `market/closeadj`, most preferred shares and notes still get the rows of the common share of their company.
 
 ### **Sovai 0.3.0**
 
