@@ -43,8 +43,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`insider/trading`](schema/insider-trading.md) | Insider trading signals, weekly | 2008-12-26 to 2026-12-18 | 3,781,840 | 9,295 | 100% |
 | [`institutional/flow_prediction`](schema/institutional-flow_prediction.md) | Institutional flow prediction (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
 | [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
-| [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,532,711 | 8,628 | 99.9% |
-| [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,385,867 | 9,487 | 99.7% |
+| [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,543,913 | 8,640 | 99.9% |
+| [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,362,140 | 9,559 | 99.7% |
 | [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,439 | 56,918 | 97.8% |
 | [`macro/features`](schema/macro-features.md) | US economic indicators, monthly panel | 1959-02-28 to 2026-11-30 | 814 | - | - |
 | [`macro/returns`](schema/macro-returns.md) | Asset class series for the allocation models, monthly and scaled | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
@@ -72,8 +72,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`news/word_count`](schema/news-word_count.md) | News word count, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 388,884 | 98.7% |
 | [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,097 | 98.6% |
-| [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,177 | 99.9% |
-| [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,177 | 99.9% |
+| [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
+| [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
 | [`risks`](schema/risks.md) | Turing risk index, all series | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`risks/business`](schema/risks-business.md) | Business risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
 | [`risks/market`](schema/risks-market.md) | Market risk | 1960-01-01 to 2026-12-23 | 24,464 | - | - |
