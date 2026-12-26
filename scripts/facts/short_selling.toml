@@ -1,6 +1,6 @@
 title = "Short selling, weekly"
 frequency = "Weekly rows, refreshed weekly."
-seid = "Attached from the ticker and date."
+seid = "From the present ticker. The table files a share under the ticker it has today, on all its days, so one ticker is one company throughout: `HZN` is Bright Horizon Energy, the former Black Hills, in 2015 too."
 code = [
   "src/pipelines/short_selling/stages/_point_in_time.py",
   "src/pipelines/short_selling/stages/_walk_forward.py",
