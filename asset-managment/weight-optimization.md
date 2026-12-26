@@ -47,7 +47,9 @@ portfolio = df_select.weight_optimization()
 ```
 
 {% hint style="info" %}
-This page describes version 0.3.0. Older versions gave other weights and better-looking results: they chose the settings of each model by how it did over the whole history.
+The numbers and tables on this page are from a run on 26 December 2026 with version 0.3.1. A later run can differ a little when past prices are corrected. The pictures are from 23 December 2026 with version 0.3.0: they show how a chart looks, and their companies and values differ from the tables.
+
+Versions before 0.3.0 gave other weights and better-looking results: they chose the settings of each model by how it did over the whole history.
 In 0.2.88, `daily_weights` also had wrong dates. If you tested a strategy with it, test it again.
 {% endhint %}
 
@@ -57,9 +59,9 @@ It returns the portfolios, or raises an error that says why. `n_jobs=-1` uses ev
 
 * Four portfolios: hierarchical risk parity (`HRP`), hierarchical equal risk contribution (`HERC`), nested clusters (`NCO`) and equal weights (`EQUAL`).
 * Each is fitted on 252 days and tested on the 90 days after them. Then both windows move on by 90 days. The settings are fixed.
-* **How the companies here were chosen:** by size in January 2021 and by the returns of 2021, so before the first test day. Two of the 100 are missing because they left the exchange and their prices end.
+* **How the companies here were chosen:** by size in January 2021 and by the returns of 2021, so before the first test day. Four of the 100 drop out because their prices end early: CHL and DCMYY in early 2021, BBL and RDS.B in January 2022. 96 remain.
   The figures below show what the module prints. They are no evidence of skill.
-* **Choose your companies the same way.** `select_stocks("mega")` takes the companies that are largest today, and so the winners. With those, equal weights reach a Sharpe ratio of 1.01 over the same days, not 0.50.
+* **Choose your companies the same way.** `select_stocks("mega")` takes the companies that are largest today, and so the winners. With those, equal weights reach a Sharpe ratio of 0.94 over the same days, not 0.53.
 
 ## Overall Portfolio Analysis
 
@@ -115,12 +117,12 @@ portfolio.performance_report
 
 |                               |    HRP |   HERC |    NCO |  EQUAL |
 | ----------------------------- | -----: | -----: | -----: | -----: |
-| Annualized Mean               |  5.75% | 12.75% |  6.58% |  7.98% |
-| Annualized Standard Deviation | 14.19% | 21.19% | 14.16% | 16.01% |
-| CVaR at 95%                   |  1.95% |  3.00% |  1.84% |  2.16% |
-| MAX Drawdown                  | 19.27% | 37.00% | 19.24% | 17.27% |
-| Annualized Sharpe Ratio       |   0.41 |   0.60 |   0.46 |   0.50 |
-| Annualized Sortino Ratio      |   0.57 |   0.88 |   0.67 |   0.71 |
+| Annualized Mean               |  7.77% | 11.18% |  7.28% |  8.68% |
+| Annualized Standard Deviation | 14.57% | 19.70% | 14.84% | 16.32% |
+| CVaR at 95%                   |  2.01% |  2.67% |  1.97% |  2.20% |
+| MAX Drawdown                  | 21.22% | 32.15% | 18.86% | 18.15% |
+| Annualized Sharpe Ratio       |   0.53 |   0.57 |   0.49 |   0.53 |
+| Annualized Sortino Ratio      |   0.76 |   0.83 |   0.70 |   0.76 |
 | Number of Portfolios          |     14 |     14 |     14 |     14 |
 
 ## Model-Specific Analysis
@@ -147,9 +149,9 @@ portfolio["NCO"].backtest_report
 
 |         | Mean   | Annualized Mean | Annualized Standard Deviation |
 | ------- | -----: | --------------: | ----------------------------: |
-| path_20 | 0.053% |          13.36% |                        14.76% |
-| path_23 | 0.049% |          12.42% |                        14.36% |
-| path_10 | 0.047% |          11.79% |                        18.52% |
+| path_23 | 0.057% |          14.28% |                        15.10% |
+| path_20 | 0.053% |          13.26% |                        16.18% |
+| path_21 | 0.050% |          12.63% |                        15.04% |
 
 ### **Rolling Sharpe Ratio**
 
@@ -219,9 +221,9 @@ The weights for tomorrow, fitted on the last 252 days. The first ten of 25:
 portfolio["NCO"].recommended_allocation
 ```
 
-|            |    VZ |   AMT |   DHR |  NFLX |   NVO |   SNY |   NKE |    TM |  TSLA |   IBM |
+|            |  ABBV |    VZ |   MMM |  NFLX |   NVO |   DHR |   SNY |   NKE |    TM |  TSLA |
 | ---------- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
-| 2026-12-18 | 0.064 | 0.030 | 0.044 | 0.016 | 0.010 | 0.066 | 0.000 | 0.046 | 0.093 | 0.010 |
+| 2026-12-18 | 0.091 | 0.065 | 0.016 | 0.019 | 0.011 | 0.047 | 0.059 | 0.000 | 0.044 | 0.092 |
 
 ### **Sharpe Ratio Distribution**
 
@@ -241,11 +243,11 @@ The weights of each test day, fitted on the 252 days before its period of 90 day
 portfolio["NCO"].daily_weights
 ```
 
-| date       |    VZ |   AMT |   DHR |  NFLX |   NVO |
+| date       |  ABBV |    VZ |   MMM |  NFLX |   NVO |
 | ---------- | ----: | ----: | ----: | ----: | ----: |
-| 2022-01-04 | 0.078 | 0.090 | 0.033 | 0.012 | 0.025 |
+| 2022-01-04 | 0.044 | 0.091 | 0.027 | 0.026 | 0.021 |
 | …          |       |       |       |       |       |
-| 2022-05-12 | 0.078 | 0.090 | 0.033 | 0.012 | 0.025 |
-| 2022-05-13 | 0.063 | 0.068 | 0.025 | 0.003 | 0.027 |
+| 2022-05-12 | 0.044 | 0.091 | 0.027 | 0.026 | 0.021 |
+| 2022-05-13 | 0.069 | 0.092 | 0.001 | 0.043 | 0.023 |
 | …          |       |       |       |       |       |
-| 2026-12-18 | 0.078 | 0.066 | 0.018 | 0.031 | 0.005 |
+| 2026-12-18 | 0.062 | 0.080 | 0.032 | 0.033 | 0.008 |
