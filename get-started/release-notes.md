@@ -21,7 +21,9 @@ description: What changed in the data and in the sovai package.
 * **`similarity` is blank where no comparison of names decided,** on 1,744,474 rows. Before, it said 1.0 there.
 * **Some filings moved to another company.** 49,213 rows (0.5%) change `ticker` or `seid`. 34,040 of them stood under a listed company and no longer do, most of them (23,906) filings of UST Global, which is not UST Inc. (`UST1`).
 * **Some old companies have a symbol of their own now,** because another company uses the old one today. The old SanDisk is `SNDK1`, the old Ultimate Software `ULTI1`, the old SailPoint `SAIL1`. The filings of the new SanDisk (from 24 February 2025) and the new SailPoint (from 13 February 2025) stay under `SNDK` and `SAIL`, now with the SEID of the new company.
-* **104 symbols and 69 values of `seid` end.** They have no rows any more, because the filings stand under another symbol or under `PRIVATE`. Find the filings by the new symbol, or by the name in `employer_name`.
+* **T-Mobile US, United Airlines, PG&E and Altria have their filings under their own symbol.** 7,829 filings changed company: `TMUS` has 5,466 filings (before 25), `UAL` 503 (6), `PCG` 551 (1) and `MO` 184 (30). T-Mobile's filings up to 30 April 2013 stand under Deutsche Telekom (`DTEGF`), its owner until then.
+* **71 filings of SanDisk from its years under Western Digital moved to `WDC`,** and 84 of SailPoint from its years as an unlisted company to `PRIVATE`.
+* **106 symbols and 75 values of `seid` end.** They have no rows any more, because the filings stand under another symbol or under `PRIVATE`. Find the filings by the new symbol, or by the name in `employer_name`.
 * **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.
 * **Known fault that stays for now:** the filings of Altera Digital Health belong to Constellation Software (`CNSWF`) and stand under `PRIVATE`; 34 of them were right before.
 
@@ -49,17 +51,18 @@ Only `seid` changed. All rows and all other columns are as before.
 The reports in [`lobbying`](../realtime-datasets/schema/lobbying.md) are the same, and three are new. One column is new, `counts_until`; the others keep their names, types and order.
 
 * **An amount the filer left blank is now blank.** The form lets a filer tick "less than $5,000" instead of giving an amount. Before, such rows showed 5,000 dollars, which nobody had reported: 376,301 rows, 14.3% of the rows of listed companies and 27.3% of the others. The 10,580 reports that really state $5,000 keep it.
-* **New column `counts_until`:** a plain sum counts an amended report twice, and the fees of lobbying firms twice. Add only the rows where this column is blank. For the listed companies all years together come to $26.8 billion that way, against a plain sum of $39.4 billion. [How to add up amounts](../realtime-datasets/equity-datasets/lobbying-data.md#how-to-add-up-amounts).
+* **New column `counts_until`:** a plain sum counts an amended report twice, and the fees of lobbying firms twice. Add only the rows where this column is blank. For the listed companies all years together come to $26.9 billion that way, against a plain sum of $39.7 billion. [How to add up amounts](../realtime-datasets/equity-datasets/lobbying-data.md#how-to-add-up-amounts).
 * **Own reports are labelled as expenses in every year.** Before, `transaction_type` called all but one of the own reports of 2008 to 2021 `lobbying_income`; 153,000 reports have the right label now. New is a fifth value, `lobbying_expense`, for the 19 own reports that name no method.
 * **`similarity` is blank where no company was matched.** Before, it was 1.0, which read as a perfect match.
 * **More reports without asking for `source="private"`.** 17,227 reports of listed companies were kept with the private ones and came only when you asked for the ticker. They are in the main table now.
+* **T-Mobile US, United Airlines, PG&E and Altria have their reports under their own symbol.** 3,674 reports changed company: `TMUS` has 1,622 reports (before 754), `UAL` 601 (33), `PCG` 511 (58) and `MO` 1,841 (470). T-Mobile's reports up to 30 April 2013 stand under Deutsche Telekom (`DTEGF`), its owner until then. 85 reports under United's name from before its merger with Continental on 1 October 2010 stay under `CAL1`; 20 of them were filed for Continental.
 * **Fewer wrong companies.** About 4,100 reports of other organisations no longer stand under a listed company: `BKNG` has 102 reports, before 611, and `EBAY` 523, before 844. FCA US stands under `STLA`, Ricoh USA under `7752.T`, Smiths Detection under `SMGZY`.
 * **46,888 reports of private organisations have an ID of their own.** Before, unlike organisations shared one `seid`.
-* **26 symbols end, with 1,115 reports.** Ask with the new symbol, or with the `seid`. The old one gives an empty answer in most cases. Package 0.3.1 still finds `BAY` and the former listings by it, with a warning, but not `SAIL`, and for `SNDK` only 3 of the 17 reports. A number at the end marks a former listing under that symbol.
-  * New symbol: `RTPPF` is `RIO`, `BKH` is `HZN`, `OMEX` is `AOMC`, `FULC` is `SLTE`, `LAB` is `TRLN`, `GETY` is `GYI`, `AFE.V` is `ANLDF`, `TIGO` is `MICCF`.
-  * Symbol with a number: `ANS1`, `APC1`, `APPX1`, `ATCX1`, `IFLO1`, `ITG1`, `LMNX1`, `NUTR1`, `NVRI1`, `SAIL1`, `SNDK1`, `SUPN1`, `ULTI1`.
+* **26 symbols end, with 2,589 reports.** Ask with the new symbol, or with the `seid`. The old one gives an empty answer in most cases. Package 0.3.1 still finds `BAY` and the former listings by it, with a warning. A number at the end marks a former listing under that symbol.
+  * New symbol: `VSTR1` is `TMUS`, `PCG6.F` is `PCG`, `RTPPF` is `RIO`, `BKH` is `HZN`, `OMEX` is `AOMC`, `FULC` is `SLTE`, `LAB` is `TRLN`, `GETY` is `GYI`, `AFE.V` is `ANLDF`, `TIGO` is `MICCF`.
+  * Symbol with a number: `ANS1`, `APC1`, `APPX1`, `ATCX1`, `IFLO1`, `ITG1`, `LMNX1`, `NUTR1`, `NVRI1`, `SUPN1`, `ULTI1`.
   * Now under `PRIVATE`: `BAY` (British Airways), and `JOYY`, `MIDD`, `SFSL` and `WNDW`, whose reports were of other clients.
-* **122 values of `seid` end too, with 1,649 reports.** They give an empty answer. Find the reports by ticker, or by the name in `client`.
+* **133 values of `seid` end too, with 3,367 reports.** They give an empty answer. Find the reports by ticker, or by the name in `client`.
 
 ### **Corrected scores: clinical trials**
 
