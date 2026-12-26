@@ -16,13 +16,13 @@ One row per company and month: how much each of the model's 143 inputs pushed th
 | **History** | 1998-02-28 to 2026-11-30 |
 | **Rows** | 1,871,339 |
 | **Tickers** | 17,058 |
-| **Companies and organisations (SEIDs)** | 16,840 |
+| **Companies and organisations (SEIDs)** | 16,838 |
 | **Rows with a SEID** | 100% |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows, refreshed once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
