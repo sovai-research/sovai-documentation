@@ -6,7 +6,7 @@ description: >-
 # Company Identifiers
 
 {% hint style="info" %}
-These functions come with version 0.3.0, which is not released yet. `pip` installs 0.2.88 today, and none of the calls on this page work with it.
+These functions need version 0.3.0. Check yours with `sovai.__version__`.
 {% endhint %}
 
 [SEID](../get-started/seid.md) is SovAI's permanent ID for one organisation. These functions turn any identifier into a SEID, look an
@@ -36,6 +36,12 @@ sov.seid("FB", date="2015-06-30")                     # the company that used FB
 | `identifiers` | One identifier, or a list, Series or Index. Kinds can be mixed. A name must match exactly, apart from case, punctuation and endings such as "Inc". |
 | `kind` | `"ticker"`, `"name"`, `"cik"`, `"lei"`, `"isin"`, `"cusip"` or `"figi"`. By default it is recognised from the way the identifier is written; a value with only digits is read as a CIK. |
 | `date` | Who used the ticker on this day. By default the company that uses it now, or else the last one that did. |
+
+A ticker can change hands. Without a date you get today's holder, and a warning names the company that had it before:
+
+> 'FB' now means PROSHARES TRUST; until 2022-06-08 it was META PLATFORMS, INC. For the company of a day, give the day: sovai.seid('FB', date='2022-06-08').
+
+`entities()` warns in the same way.
 
 ## `entities()`
 

@@ -1,6 +1,6 @@
 {
- "measuredOn": "2026-12-23",
- "note": "There is no automatic refresh at the moment. Every lag was measured at exports started by hand between 8 October and 23 December 2026, so it shows what has happened, not a promise. In every dataset the ticker and SEID follow today's company list.",
+ "measuredOn": "2026-12-24",
+ "note": "There is no automatic refresh at the moment. Every lag was measured at exports started by hand between 8 October and 24 December 2026, so it shows what has happened, not a promise. In every dataset the ticker and SEID follow today's company list.",
  "fields": {
   "publicationLag": "Text to show: days from the date in the row to the day the row was served. Starts with 'Not measured' when it could not be measured.",
   "lagDays": "Smallest and largest number of days in `exports`. Negative: the row was served before its date.",
@@ -37,7 +37,7 @@
      "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later.",
+   "pointInTime": "Yes, by filing date. Each row holds only what the company had filed by that Friday, as first reported, and stays blank where the filing says nothing. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "bankruptcy-predictions": {
@@ -57,9 +57,13 @@
     {
      "newestRow": "2026-11-30",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-11-30",
+     "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Partly. Company figures enter in the month they were filed, but the scores before 2025 come from models trained on that same history.",
+   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the served files"
   },
   "employee-visa": {
@@ -90,15 +94,15 @@
   "earnings-surprise": {
    "endpoint": "earnings/surprise",
    "docs": "realtime-datasets/equity-datasets/earnings-surprise",
-   "publicationLag": "Not measured. The served table has not been refreshed since the run history begins; its newest row is 17 July 2026.",
+   "publicationLag": "Not measured. The table is not updated: it ends on 5 June 2026, where our copies of the vendor's feed end. A report enters on the first trading day after it was out.",
    "publicationLagMeasured": false,
-   "pointInTime": "No. In 93% of the rows the reported earnings came out after the date in the row, and the past scores are in-sample.",
-   "pointInTimeBasis": "tested on the served files"
+   "pointInTime": "Partly. A row holds only reports that a filing shows were out by then, but the estimate is that of the first copy we kept, not of the day, and about half of the companies that later failed or were bought are missing.",
+   "pointInTimeBasis": "built again with the inputs cut on six days"
   },
   "congressional-data": {
    "endpoint": "congress",
    "docs": "realtime-datasets/equity-datasets/congressional-data",
-   "publicationLag": "1 to 6 days after the report was filed (three exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.",
+   "publicationLag": "1 to 6 days after the report was filed (four exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 1,
@@ -116,6 +120,10 @@
     {
      "newestRow": "2026-12-17",
      "served": "2026-12-21"
+    },
+    {
+     "newestRow": "2026-12-22",
+     "served": "2026-12-24"
     }
    ],
    "sourceDelay": {
@@ -179,7 +187,7 @@
    "publicationLagMeasured": true,
    "lagDays": {
     "min": -2,
-    "max": 5
+    "max": 6
    },
    "exports": [
     {
@@ -193,9 +201,13 @@
     {
      "newestRow": "2026-12-18",
      "served": "2026-12-23"
+    },
+    {
+     "newestRow": "2026-12-18",
+     "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later.",
+   "pointInTime": "Yes, by filing date, for the 20 accounting and price scores: only what was filed and traded by that Friday. The three risk-index scores can change when a publisher revises the figures behind those indexes. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "financial-ratios": {
@@ -225,13 +237,13 @@
      "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.",
+   "pointInTime": "Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
    "pointInTimeBasis": "tested on the corrected files before publication"
   },
   "government-contracts": {
    "endpoint": "spending/contracts",
    "docs": "realtime-datasets/equity-datasets/government-contracts",
-   "publicationLag": "Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026.",
+   "publicationLag": "About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 22 days old at the last export with new data, on 26 November 2026.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 22,
@@ -244,11 +256,15 @@
     }
    ],
    "sourceDelay": {
-    "from": "contract action",
-    "to": "first reported",
-    "medianDays": 20,
-    "p90Days": 92,
-    "rows": "official archive"
+    "from": "end of the month of the contract action",
+    "to": "public",
+    "shareOfActionsPublic": {
+     "monthEnd": 0.28,
+     "oneMonthLater": 0.3,
+     "twoMonthsLater": 0.32,
+     "threeMonthsLater": 0.98
+    },
+    "rows": "derived from the first-report day of 2.6 million sampled records, fiscal years 2023 to 2025, and the 90-day Defense rule"
    },
    "pointInTime": "Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.",
    "pointInTimeBasis": "tested on the served files"
@@ -256,7 +272,7 @@
   "institutional-trading": {
    "endpoint": "institutional/trading",
    "docs": "realtime-datasets/equity-datasets/institutional-trading",
-   "publicationLag": "56 days after the quarter end (one export). Funds have 45 days to file.",
+   "publicationLag": "56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.",
    "publicationLagMeasured": true,
    "lagDays": {
     "min": 56,
@@ -268,7 +284,7 @@
      "served": "2026-11-25"
     }
    ],
-   "pointInTime": "No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.",
+   "pointInTime": "Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.",
    "pointInTimeBasis": "tested on the served files"
   },
   "insider-flow-prediction": {
@@ -369,7 +385,7 @@
      "served": "2026-12-21"
     }
    ],
-   "pointInTime": "Partly. A row uses only the articles of its day, which are complete the next day, but the history to 18 June 2026 was made with an older method and is thin from November 2024.",
+   "pointInTime": "Partly. A row uses only the articles of its day, which are complete the next day, but the table of company names that links them was made in December 2026.",
    "pointInTimeBasis": "read from the pipeline code, not tested"
   },
   "patents": {
@@ -465,7 +481,7 @@
      "served": "2026-12-23"
     }
    ],
-   "pointInTime": "Yes, since the full rebuild of December 2026. Short interest enters after its publication, and shares and volume are as traded on the day. The columns of the over-shorted model are empty in this release.",
+   "pointInTime": "Yes, since the full rebuild of December 2026. Short interest enters after its publication, shares and volume are as traded on the day, and the over-shorted score comes from a model that saw only earlier weeks.",
    "pointInTimeBasis": "rebuilt with inputs cut at 2010-06-18, 2018-12-21 and 2026-06-19: no row up to those dates changed; rebuilt after a made-up later split of every company: no value changed"
   },
   "wikipedia-views": {
@@ -513,7 +529,7 @@
      "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Partly. Each past month comes from models trained on earlier months only, but on today's revised economic figures. The last 96 months are forecasts.",
+   "pointInTime": "Partly. Each past month comes from models trained on earlier months only, with small exceptions listed on the page, and on today's revised economic figures. The last 96 months are forecasts.",
    "pointInTimeBasis": "each month was made again from earlier months"
   },
   "core-economic-data": {
@@ -589,7 +605,7 @@
   "box-office-stats": {
    "endpoint": "movies/boxoffice",
    "docs": "realtime-datasets/sectorial-datasets/box-office-stats",
-   "publicationLag": "Not measured. The source stopped on 3 March 2026, before the run history begins.",
+   "publicationLag": "Not measured. Our collection of the chart stopped on 3 March 2026, before the run history begins.",
    "publicationLagMeasured": false,
    "pointInTime": "Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored.",
    "pointInTimeBasis": "read from the pipeline code, not tested"

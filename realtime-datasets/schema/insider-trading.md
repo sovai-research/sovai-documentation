@@ -18,7 +18,7 @@ One row per company and week: 68 measures of insider buying, selling, grants and
 | **Tickers** | 9,363 |
 | **Companies and organisations (SEIDs)** | 9,295 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week. |
 | **Filter by** | ticker, date |
 
@@ -52,7 +52,7 @@ Insider transactions reported to the SEC on Forms 3, 4 and 5, and daily share pr
 
 ## Coverage
 
-US listed companies with insider filings and daily prices. A new filer starts one year after its first filing. The rows of a company end 52 weeks after its last filing and come back when an insider files again. The source misses the filings of some companies for years, for example Noble from 2010 to 2020.
+US listed companies with insider filings and daily prices. A new filer starts one year after its first reported trade. The rows of a company end 52 weeks after its last filing and come back when an insider files again. Some well-known companies have no rows for years, because the source misses their filings or because their insiders did not have to file with the SEC. The largest are named under Before you use it.
 
 ## SEID
 
@@ -65,7 +65,12 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 * Companies that failed within three years have a row 4.8 points less often than others of the same size and day. Their insiders had filed nothing for a year, which was public at the time.
 * **`market_impact` is more than buying and selling.** It also counts grants, options exercised and shares given up for tax, so a high rank need not mean that insiders bought.
 * Measured skill of `flow_prediction`, on years up to 2022 only: the mean weekly rank correlation with the return of the 13 weeks that follow was 0.087 (666 weeks, January 2010 to September 2022, standard deviation 0.089). The 13-week returns overlap, so the weeks are not independent, and companies that stopped trading within the 13 weeks are not counted.
+* 2.0% of the trades (162,042 of 8,040,516) do not count, because the share had no price in the ten days before: it was not listed yet, or no longer.
 * A trade counts once, on the day it was first filed. Amendments that repeat it and joint filers who report the same market trade are left out. Filings without a trade date (holdings only) are not counted.
+* **Filings that the source misses.** It has no filing of Merck before 7 August 2026, so Merck has no rows until the end of July 2027. It has none of Johnson Controls between 7 September 2016 and 4 August 2026, so those rows stop on 1 September 2017 and start again on 7 August 2026. It has none of Noble from March 2010 until the old shares were delisted in February 2021. Among companies worth US$10 billion or more for at least a year, Merck and Johnson Controls are the only two gaps of this kind that we found. Open Text, a Canadian company, has no filing in the source either, and we could not establish why. Smaller companies were not checked one by one.
+* **Do not use the 46 rows of Schering-Plough (`SGP1`, December 2008 to November 2009).** The source files the trades of Merck's insiders of those years under that symbol, so the rows mix two companies.
+* **Foreign companies.** Their officers and directors file with the SEC only since 18 March 2026, so the first of them, such as Taiwan Semiconductor, Toyota and Alibaba, enter in March 2027. The SEC exempted companies from Canada, Chile, the European Economic Area, South Korea, Switzerland and the United Kingdom that report under similar rules at home, and in May 2026 also those from Australia, India and Singapore. Most companies from those countries, for example ASML, Novartis, Shell and Royal Bank of Canada, have no filing in the source and no rows. A foreign company that turns into a US domestic filer starts about a year later, for example Teva in January 2019, NXP in July 2020, Atlassian in September 2023 and CNH in February 2026.
+* First Republic Bank and Signature Bank have no rows. Their insiders reported to the FDIC, not to the SEC.
 * Trades are compared with the closing price of their own day as it was traded. The stated price of an open-market trade is within 5% of that close for 92% of trades. Most of the rest are trades of another class of shares, private or block prices, or typing errors. For up to 16 companies the source's own closing price is wrong by a split, for example CRTD from 2018 to August 2020 (three times too high) and ELYS in 2015 and 2016 (half). A stated price or strike above five times the close is taken as an error, and the trade then has no value.
 * For foreign companies with a depositary receipt (ADR) in the US, insiders report ordinary shares. Their share counts, and the dollar values made from them, are too high by the number of shares per receipt.
 * Option grants are valued with a fixed 2% interest rate and 20% volatility. Treat the market impact of grants as a rough scale, not a fair value.

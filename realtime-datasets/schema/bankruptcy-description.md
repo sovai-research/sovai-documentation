@@ -10,19 +10,23 @@ icon: table-columns
 
 One row per company and month with the label the models learn from: whether the company went bankrupt within the following 24 months.
 
+{% hint style="warning" %}
+**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, [leave them out](../../realtime-datasets/equity-datasets/bankruptcy-predictions.md#leave-out-blank-cheque-companies): no column marks them, but their accounts give them away. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("bankruptcy/description")` |
-| **History** | 1997-12-31 to 2026-11-30 |
-| **Rows** | 1,840,715 |
-| **Tickers** | 14,464 |
-| **Companies and organisations (SEIDs)** | 14,122 |
-| **Rows with a SEID** | 98.9% |
+| **History** | 1998-02-28 to 2026-11-30 |
+| **Rows** | 1,871,339 |
+| **Tickers** | 17,058 |
+| **Companies and organisations (SEIDs)** | 16,840 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-11-30, fresh when checked on 2026-12-21 |
 | **Frequency** | Monthly rows, refreshed once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -37,17 +41,17 @@ Month end. Every row describes the calendar month that ends on `date`.
 
 **When a row is known.** Not point-in-time. The label looks up to 24 months ahead, so it must never be used as a signal.
 
-**Can history change?** Yes. A new bankruptcy changes the label of the 24 months before it.
+**Can history change?** Yes. The label of a month is empty until its 24 months have passed, unless the company has failed already.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models.
+Daily prices, valuation ratios and quarterly fundamentals of US listed companies from our market data vendor. Past bankruptcies used as labels come from the Florida-UCLA-LoPucki Bankruptcy Research Database (filings up to August 2022) and the bankruptcy and liquidation events of our market data vendor. SovAI builds the monthly features and scores them with its own models, one set for each calendar year.
 
 ## Coverage
 
-US listed companies with prices and filed fundamentals: more than 25 daily prices and more than 23 months of history. Rows stop at the month a bankruptcy is filed.
+US listed companies with prices and filed fundamentals, from the month in which they have more than 25 daily prices. A month without SEC figures known by then has no row: 288,544 of 2,170,367 company months (13.3%). Companies that later failed or were bought are in, until the month of the failure.
 
 ## SEID
 
@@ -63,6 +67,6 @@ Attached from the ticker. See [SEID](../../get-started/seid.md).
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | Month end the row describes. |
-| `target` | float64 | - | 1 when a bankruptcy was filed within the 24 months after `date`, otherwise 0. |
+| `target` | float64 | - | 1 when the company went bankrupt or was liquidated within the 24 months after `date`, 0 when it did not, empty while the 24 months are still running. |
 | `id` | text | - | Row key: ticker and date joined by an underscore. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

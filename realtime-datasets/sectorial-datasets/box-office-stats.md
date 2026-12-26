@@ -1,7 +1,7 @@
 ---
 description: >-
-  This dataset contains information about movie producers, their movies, and the
-  corresponding box office performance.
+  Daily ticket sales of films from 1997 to March 2026, with their distributor
+  and the listed company that owned it on that day.
 icon: camera-movie
 ---
 
@@ -9,31 +9,31 @@ icon: camera-movie
 
 <!-- BEGIN GENERATED: FACTS -->
 
+{% hint style="warning" %}
+**Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only.
+{% endhint %}
+
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`movies/boxoffice`](../schema/movies-boxoffice.md) | 1997-07-01 to 2026-03-03 | 238,362 | 40 | 99.3% |
+| [`movies/boxoffice`](../schema/movies-boxoffice.md) | 1997-07-01 to 2026-03-03 | 297,895 | 44 | 92.5% |
 
-**Publication lag.** Not measured. The source stopped on 3 March 2026, before the run history begins.
+**Publication lag.** Not measured. Our collection of the chart stopped on 3 March 2026, before the run history begins.
 
 **Point-in-time.** Partly. Figures are stored as first collected and cover the full day, so they were known the next day at the earliest, and the publication day is not stored. (Read from the pipeline code, not tested.)
 
-**Frequency.** Daily rows. Not currently updated: the source has published nothing since 2026-03-03.
+**Frequency.** Daily rows. Not currently updated: our collection of the chart ended on 2026-03-03.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
-
-{% hint style="warning" %}
-This dataset is not currently updated: the data ends on 2026-03-03 because the source stopped publishing.
-{% endhint %}
 
 `Tutorials` are the best documentation — [<mark style="color:blue;">`Box Office Movie Analysis Tutorial`</mark>](https://colab.research.google.com/github/sovai-research/sovai-public/blob/main/notebooks/datasets/Movies%20Box%20Office.ipynb)
 
 ## Description
 
-This dataset provides detailed box office performance data for movies, including daily revenue, theater counts, and distributor information.
+The daily box office chart, one row per film and day: ticket sales, number of theatres and days since release.
 
-It links movies to their producer companies via ticker symbols, enabling analysis of box office success across different production studios and distributors over time.
+Each film is linked to its distributor, and the distributor to the listed company that owned it on that day. A studio that was sold therefore changes its ticker: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023. Films of private distributors are under `Private`. Where the owner is not known, `ticker` is empty and the film is still there.
 
 ## Data Access
 
@@ -43,6 +43,18 @@ It links movies to their producer companies via ticker symbols, enabling analysi
 import sovai as sov 
 df_movies = sov.data("movies/boxoffice")
 ```
+
+#### Adding up ticket sales
+
+Previews stand in the table twice, once on their own evening and once in the film's first day. Leave the rows with `days_in_release` = 0 out:
+
+```python
+days = df_movies[df_movies["days_in_release"] > 0]
+days.groupby(["title", "release_date"])["gross"].sum().nlargest(5)     # by film
+days.groupby("ticker")["gross"].sum().nlargest(5)                      # by owner on the day
+```
+
+The chart cuts long titles, so the five films of a series can all be called `Pirates of the Caribbean:…`. That is why the first line needs `release_date`.
 
 <figure><img src="../../.gitbook/assets/box_office_stats_1 (2).png" alt=""><figcaption></figcaption></figure>
 
@@ -58,31 +70,4 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 <!-- END GENERATED: COLUMNS -->
 
-### Dataset Structure
-
-The dataset is organized as a table with 228,484 rows and 15 columns. Each row represents a specific movie's box office performance on a particular date.
-
-### Data Types
-
-The dataset contains the following data types:
-
-* String: ticker, title, distributor, parent\_company, distributor\_address, distributor\_website
-* Date: date, release\_date
-* Integer: gross, theaters, total\_gross, days\_in\_release
-* Float: percent\_yd, percent\_lw, per\_theater
-
-### Missing Values
-
-If a movie does not have any data for a particular column on a specific date, the corresponding cell may contain missing values.
-
-### Example Rows
-
-Here are a few example rows from the dataset:
-
-| ticker | date       | title             | distributor   | gross  | percent\_yd | percent\_lw | theaters | per\_theater | total\_gross | days\_in\_release | parent\_company                       | distributor\_address                              | distributor\_website        | release\_date |
-| ------ | ---------- | ----------------- | ------------- | ------ | ----------- | ----------- | -------- | ------------ | ------------ | ----------------- | ------------------------------------- | ------------------------------------------------- | --------------------------- | ------------- |
-| 600579 | 2011-02-11 | Raymond Did It    | Plastic Age … | 2999   | 0.0         | 0.0         | 1.0      | 2999.0       | 2999         | 1                 | KraussMaffei Group                    | 7295 Tellier St, Montreal, Quebec H1N 3S9, CA     | https://plastic-age.com/en/ | 2011-02-10    |
-| 600579 | 2011-02-12 | Raymond Did It    | Plastic Age … | 193    | -0.94       | 0.0         | 1.0      | 193.0        | 3192         | 2                 | KraussMaffei Group                    | 7295 Tellier St, Montreal, Quebec H1N 3S9, CA     | https://plastic-age.com/en/ | 2011-02-10    |
-| ZEEL   | 2022-03-18 | The Kashmir Files | Zee Studios   | 413000 | 0.0         | 0.0         | 230.0    | 1796.0       | 413000       | 1                 | Zee Entertainment Enterprises Limited | Laxmi Industrial Estate, Off New Link Road, An... | https://www.zee.com/        | 2022-03-17    |
-
-This data dictionary provides an overview of the movie producer and movie dataset, including the column descriptions, data types, examples, and sample rows.
+Missing numbers are stored as 0, not as a blank.

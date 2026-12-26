@@ -10,27 +10,19 @@ icon: table-columns
 
 One row per company and day: 15 measures of the day's news about the company, such as sentiment, tone, relevance and number of matches. Each value is an average over the articles matched to the company.
 
-{% hint style="danger" %}
-**Do not use the per-company news figures until they are rebuilt.** Most articles are filed under the wrong company. We checked 14 days between June 2017 and December 2026, 9.9 million article counts in all: about 5 of every 100 belong to the company they are filed under, and no more than about 8 in 100 can. Example: on 3 July 2018 A.P. Moller-Maersk (`AMKAF`) shows 11,276 articles; our corrected matching finds 28. The others are mostly stories from the news agency AP. Counts, sentiment and tone per company are averages over those articles, so they are wrong too. The figures also miss companies: on the same days about 4 in 10 of the companies really named in the news have no row at all. A rebuild with a corrected matching rule is prepared. The three tables by theme are not affected.
-{% endhint %}
-
-{% hint style="warning" %}
-**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("news/daily")` |
-| **History** | 2017-01-01 to 2026-12-20 |
-| **Rows** | 32,781,560 |
-| **Tickers** | 39,153 |
-| **Companies and organisations (SEIDs)** | 32,781 |
-| **Rows with a SEID** | 87.5% |
-| **Data through** | 2026-12-20, fresh when checked on 2026-12-21 |
+| **History** | 2017-01-01 to 2026-12-23 |
+| **Rows** | 12,966,026 |
+| **Tickers** | 31,219 |
+| **Companies and organisations (SEIDs)** | 26,044 |
+| **Rows with a SEID** | 100% |
+| **Data through** | 2026-12-23, counted on 2026-12-25 |
 | **Frequency** | Daily, including weekends. Designed to refresh once a day. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -46,29 +38,30 @@ The UTC calendar day on which GDELT recorded the articles, stored as midnight at
 
 **When a row is known.** After the UTC day has ended. The pipeline is designed to run at 06:00 UTC and only scores a day that closed at least two hours earlier, so the row dated Monday can be used from Tuesday morning UTC. A UTC day ends at 19:00 or 20:00 New York time, so the row dated Monday contains news published after Monday's US market close. Trade on it from the next session, never at the same day's close.
 
-**Can history change?** Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed. `seid` can change when two entities are merged. Two dates matter: company data up to 2026-06-18 is a frozen copy from the original producer, and later days come from the current method.
+**Can history change?** Rarely. A day is scored once and stored. Each run publishes the last seven days again from the stored results, so the values stay the same unless a day is deliberately recomputed, as all days were in December 2026. `seid` can change when two entities are merged.
 
 ## Source
 
-Public GDELT files: the Global Knowledge Graph (article tone, people, organisations) and the Global Entity Graph (names found in each article). Up to 2026-06-18 the names, sentiment and magnitude came from the Google natural-language version of the entity graph, which then stopped. SovAI matches the names to listed companies, adds sentiment and theme scores, and averages everything to one value per day.
+Public GDELT files: the Global Knowledge Graph (article tone, people, organisations) and the Global Entity Graph (names found in each article). Names come from GDELT's own entity graph since 2019-01-01, and from its Google natural-language version before that and on 1 to 5 October 2019. SovAI links the names to listed companies, adds sentiment and theme scores, and averages everything to one value per day.
 
 ## Coverage
 
-Listed companies whose name was found in the day's news. A company has a row only on days when it was matched, so a missing row means no matched news, not neutral news. Names shared by up to five companies are credited to all of them; names shared by more are dropped.
+Listed companies named in the day's news. A company has a row only on days when it was matched, so a missing row means no matched news, not neutral news. A name goes to one company, and only when the article gives evidence for it. As a rule no news is linked later than a year after a company's last trading day.
 
 ## SEID
 
-Attached together with the ticker by matching the company names found in articles to SovAI's entity list. For older rows it is looked up from the ticker. Empty when the company could not be placed with confidence. See [SEID](../../get-started/seid.md).
+The company the name in the article was linked to. Every row has one. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* The method changed on 2026-06-18, when the natural-language feed behind the original data ended. From the next day `sentiment` is a straight-line function of `tone`, `magnitude` is estimated from word count and tone, and `relevance` and `within_article` are rescaled from a different entity list. Do not treat the series as continuous across that date.
-* From 2026-06-19 `sentiment` carries no information beyond `tone`. Using both as separate signals counts the same thing twice.
-* Up to 2026-06-18 the matching step could give an unmatched name to a different company: an empty match was filled with the next one in the list. Some of the older rows therefore include articles about something else, which affects the values and `article_count`.
+* **The source changes on 2019-01-01.** A typical day has about 57,000 matched mentions in November and December 2018 and 90,000 in January and February 2019, and `sentiment`, `magnitude`, `relevance` and `within_article` move too. The days of 1 to 5 October 2019 come from the old source as well, because the new one has no files for them. Compare days within one source.
+* From 2019-01-01 `sentiment` is a straight-line function of `tone` and carries no information beyond it (1 to 5 October 2019 excepted). Using both as separate signals counts the same thing twice. `magnitude` is estimated from word count and tone.
+* 22 days have no rows, because GDELT has no files of names for them: 25 and 26 February 2017, 10, 12 and 13 April 2018, and 15 June to 1 July 2025. Some other days are thin, such as 27 February 2017, 11 April 2018 and six days between 31 October and 15 November 2020. Treat them as missing, not as days without news.
+* Facebook (`META`) and Twitter (`TWTR`) have by far the most mentions from 2019 on: the new source also reads names in the sharing links of web pages. Twitter goes from 66 thousand mentions in 2018 to 3.3 million in 2019. Do not read their counts as news.
 * `associated_people` and `associated_companies` are not counts. They are the average length, in characters, of GDELT's list of people and list of organisations.
 * Missing inputs are filled with that day's median over all matches, so there are no empty values and a filled value cannot be told from a real one.
-* Companies were matched with a fixed company list for the history and with today's list for new days. Neither is a point-in-time list, so companies that disappeared can be missing from older days.
-* The match is made on the name in the article, not on the ticker. Companies named after common words or places can pick up unrelated articles.
+* The table of company names was made in December 2026 and is used for every day. Names have dates, and companies that left the market are in it, but it is not a list from the time.
+* The match is made on the name in the article, not on the ticker. A company named after a common word is linked only with more evidence, so it can have fewer articles than it should.
 
 ## Columns
 
@@ -76,11 +69,11 @@ Attached together with the ticker by matching the company names found in article
 |---|---|---|---|
 | `ticker` | text | - | Exchange ticker of the listed company the row belongs to. |
 | `date` | datetime | - | UTC calendar day on which the articles were recorded, at midnight. |
-| `match_quality` | float32 | points (80 to 100) | How closely the name in the article matches the company's name: a text similarity score. Only matches above 80 are kept, so values run from 80 to 100. |
-| `within_article` | int32 | mentions per article | Average number of times the company is mentioned in an article. From 2026-06-19 it is rescaled from another entity list to the old range. |
-| `relevance` | float32 | score (0 to 1) | How central the company is to the articles that mention it, from 0 (passing mention) to 1 (main subject). From 2026-06-19 it is rescaled from another entity list to the old range. |
-| `magnitude` | float32 | score (0 and up) | Strength of emotion in the articles, positive and negative together. It is never negative and grows with the length of the text. From 2026-06-19 it is estimated from word count and tone. |
-| `sentiment` | float32 | score (-1 to 1) | Sentiment of the articles, from -1 (negative) to 1 (positive). From 2026-06-19 it is computed from `tone` alone. |
+| `match_quality` | float32 | points (90 to 100) | How sure the link is between the name in the article and the company. Links below 90 are not kept, so values run from 90 to 100. |
+| `within_article` | int32 | mentions per article | Average number of times the company is mentioned in an article. From 2019 it is rescaled from another entity list. |
+| `relevance` | float32 | score (0 to 1) | How central the company is to the articles that mention it, from 0 (passing mention) to 1 (main subject). From 2019 it is rescaled from another entity list. |
+| `magnitude` | float32 | score (0 and up) | Strength of emotion in the articles, positive and negative together. It is never negative and grows with the length of the text. From 2019 it is estimated from word count and tone. |
+| `sentiment` | float32 | score (-1 to 1) | Sentiment of the articles, from -1 (negative) to 1 (positive). From 2019 it is computed from `tone` alone. |
 | `article_count` | int32 | count | Number of matched mentions behind the row: pairs of a name and an article. An article that uses two forms of the company's name counts twice. |
 | `associated_people` | int32 | characters | Average length, in characters, of GDELT's list of people in the articles. A longer list means more people are named, but it is not a count of people. |
 | `associated_companies` | int32 | characters | Average length, in characters, of GDELT's list of organisations in the articles. A longer list means more organisations are named, but it is not a count of organisations. |

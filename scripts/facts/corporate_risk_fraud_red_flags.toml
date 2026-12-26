@@ -31,6 +31,7 @@ caveats = [
   "**The company later reported a different number. That is all this measures.** The reason can be a correction, a reclassification or a sold division. It is not evidence that the company made a misstatement, whatever the name of the column or table says.",
   "**`events` keeps its last value until the company's next event,** however long that takes: it is older than 180 days on 5.9% of rows and older than 1,000 days on 0.6%.",
   "**`accounting` and failure.** Among companies of the same size it separates later failures from survivors, better than a loss, the debt share or Altman's z alone; market value and last year's return rank them better over all companies. [The full comparison](../equity-datasets/risk-indicators.md#what-the-scores-say-about-failure). `misstatement` says nothing about failure.",
+  "**A low score is no all-clear.** In the three months before the bankruptcy filing `risk` was 0.32 on average for Enron (filed 2 December 2001) and 0.26 for Lehman Brothers (15 September 2008), both below the middle of the scale.",
   "**The vendor corrects old numbers.** The same weeks, built from its files of September 2024 and of December 2026, differ by more than 0.05 on 1.7% of rows for `risk`, 0.7% for `accounting` and 3.1% for `misstatement`. This is an upper bound, because renamed companies are counted too.",
   "**The sector is the one the company has today,** applied to its whole history. The vendor moved more than 2,400 companies to another sector between April and December 2026. That shifts `risk_ind_adjs` by more than 10 places on 1.0% of rows. `risk` has no sector in it, so use it for history.",
 ]
@@ -133,6 +134,7 @@ caveats = [
   "**13 kinds count as good news and lower `average`:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. They enter it as 1 minus their value. The other 26 raise it. This was decided before the result was seen. `definitiveagreement` shows its limit: companies that failed within a year had more of these agreements, not fewer.",
   "**Five kinds are practically always 0:** `creditenhancementchange`, `attorneynoticereceipt`, `distributionfailure`, `securitiesactupdate` and `servicertrusteechange`. The source has 3 to 11 filings of each in all years.",
   "**The sector is the one the company has today,** applied to its whole history. The vendor moved more than 2,400 companies to another sector between April and December 2026. That shifts `industry_adj_avg` by more than 10 places on 2.6% of rows. `average` and the event columns have no sector in them, so use them for history.",
+  "158 of the 2,096,580 rows have no `seid` (counted 2026-12-24). 16 of them, all of 2026, stand under the ticker `ELRY`, for which the source names no company.",
 ]
 example = '''
 df = sov.data("corprisk/events", tickers=["AAPL", "TSLA"], start_date="2024-01-01")

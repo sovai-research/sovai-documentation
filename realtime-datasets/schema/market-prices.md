@@ -51,7 +51,7 @@ Daily equity prices from our market data vendor. SovAI publishes the vendor's fi
 
 ## Coverage
 
-Stocks in the US equity price table of our market data vendor. When you ask for tickers, stocks with fewer than 30 price rows are left out.
+Stocks in the US equity price table of our market data vendor. On the raw API a share answers by ticker only after about 30 trading days in our file: on 18 December 2026 that held for 47 shares. Until then the answer is empty, as for `FBLL`, or holds the company's rows under its earlier ticker: `AGXI` gives those of `ATEK`. Package 0.2.88 returns the share itself from `market/prices`.
 
 ## SEID
 
@@ -64,9 +64,11 @@ From the ticker and the date: the company the share belongs to. The table is fil
 * Stocks with many reverse splits show extremely large adjusted prices in their early years. They are correct, but they distort averages.
 * **Three splits that the source does not list.** The earlier prices are not adjusted for them, so the day reads as a huge rise: `ALTO` on 7 January 2004 (`close` 51.45 to 240.45), `TPLMQ` on 29 March 2005 (1.00 to 7.00) and `QVCGB` on 27 May 2025 (3.905 to 198.01, its last row). The share counts in the filings fit a reverse split of 1 for 5 for `ALTO` and roughly 1 for 7 for `TPLMQ`; for `QVCGB` only the size of the step fits one, of 1 for 50. Leave these days out of return calculations.
 * **`volume` in `market/prices` can be too high before October 2014.** At a spin-off or a special dividend in those years the source raised the earlier volume of some companies: proven for 129 companies, typically by 1.2 times, at most 8.8 times. For Abbott before 2013 it is 2.1 times. For more companies it could not be tested.
+* **You can ignore the line `Error loading ... HTTP Error 403: Forbidden`.** For each ticker package 0.2.88 first looks in an old store that is closed now, prints this line, and then reads the rows from the present one. No rows are missing: `AAPL` from 1 January 2025 has all 493 trading days up to 18 December 2026.
+* **`seids=` misses 34 of the 6,188 tickers of 18 December 2026. Ask for these by ticker.** The table has their ID, but the company list does not yet link the ID to the ticker. For 25 companies the call gives no row and a warning. For the others it gives only other listings of the company, without a warning: the ID of Webull returns its warrant `BULLW`, not the share `BULL`. The tickers: `ACCL`, `AKTS`, `ARX`, `ATHR`, `BEBE`, `BULL`, `CAI`, `CAST`, `CRE`, `CV`, `ETS`, `FMFC`, `HMH`, `JCAP`, `KG`, `LGN`, `LSE`, `MAIR`, `MB`, `MGN`, `MWH`, `NHP`, `NP`, `PS`, `REF`, `RNA`, `SMA`, `STRD`, `TACO`, `TGE`, `TMS`, `TOPP`, `TRAD`, `VG`.
 * Without tickers and without dates you get only the latest day. Give a `start_date` or tickers to get history.
 * A ticker that disappears from the provider's file keeps its last published prices in ticker requests, and those are then no longer adjusted for new events.
-* Prices of funds are not here: no call returns them yet, and `SPY` gives an empty table.
+* Prices of ETFs, other funds and indexes are in a table of their own, from version 0.3.0 of the package: `sov.data("market/fundprices", tickers=["SPY", "^GSPC"])`. Its `seid` is that of the trust that runs the fund, not of the fund, and it is empty for an index.
 
 ## Columns
 

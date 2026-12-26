@@ -485,16 +485,19 @@
    "constant_columns": [
     "version"
    ],
-   "empty_columns": [],
+   "empty_columns": [
+    "probability_convolution",
+    "probability_encoder"
+   ],
    "files": 1,
-   "first": "1997-12-31",
+   "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 1840715,
-   "seid_share": 0.9891,
-   "seids": 14122,
-   "tickers": 14464
+   "rows": 1871339,
+   "seid_share": 1.0,
+   "seids": 16840,
+   "tickers": 17058
   },
   "bankruptcy/description": {
    "columns": [
@@ -523,14 +526,14 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1997-12-31",
+   "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 1840715,
-   "seid_share": 0.9891,
-   "seids": 14122,
-   "tickers": 14464
+   "rows": 1871339,
+   "seid_share": 1.0,
+   "seids": 16840,
+   "tickers": 17058
   },
   "bankruptcy/shapleys": {
    "columns": [
@@ -1128,17 +1131,20 @@
     ]
    ],
    "columns_checked_on": "the whole file",
-   "constant_columns": [],
+   "constant_columns": [
+    "sharefactor",
+    "version"
+   ],
    "empty_columns": [],
    "files": 1,
-   "first": "1997-12-31",
+   "first": "1998-02-28",
    "last": "2026-11-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 1856930,
-   "seid_share": 0.9969,
-   "seids": 14232,
-   "tickers": 14705
+   "rows": 1871339,
+   "seid_share": 1.0,
+   "seids": 16840,
+   "tickers": 17058
   },
   "breakout": {
    "columns": [
@@ -1859,13 +1865,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2014-01-03",
-   "last": "2026-12-17",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-22",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 103122,
-   "seid_share": 0.9929,
-   "seids": 4299,
-   "tickers": 5174
+   "rows": 119574,
+   "seid_share": 0.9439,
+   "seids": 3933,
+   "tickers": 5202
   },
   "corprisk/accounting": {
    "columns": [
@@ -2452,7 +2458,7 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
@@ -2500,7 +2506,7 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
@@ -2630,14 +2636,14 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1998-09-11",
+   "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 8764882,
-   "seid_share": 0.9892,
-   "seids": 17435,
-   "tickers": 20221
+   "rows": 7482229,
+   "seid_share": 1.0,
+   "seids": 15171,
+   "tickers": 16844
   },
   "factors/comprehensive": {
    "columns": [
@@ -2764,7 +2770,7 @@
    "files": 1,
    "first": "1998-01-09",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
    "rows": 9494556,
    "seid_share": 0.9999,
@@ -2818,14 +2824,14 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1999-05-14",
+   "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 8079542,
-   "seid_share": 0.9894,
-   "seids": 16336,
-   "tickers": 18740
+   "rows": 7482229,
+   "seid_share": 1.0,
+   "seids": 15171,
+   "tickers": 16844
   },
   "factors/standard_errors": {
    "columns": [
@@ -2950,14 +2956,14 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1998-09-11",
+   "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 8764882,
-   "seid_share": 0.9892,
-   "seids": 17435,
-   "tickers": 20221
+   "rows": 7482229,
+   "seid_share": 1.0,
+   "seids": 15171,
+   "tickers": 16844
   },
   "factors/t_statistics": {
    "columns": [
@@ -3082,14 +3088,14 @@
    "constant_columns": [],
    "empty_columns": [],
    "files": 1,
-   "first": "1998-09-11",
+   "first": "2000-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 8764882,
-   "seid_share": 0.9892,
-   "seids": 17435,
-   "tickers": 20221
+   "rows": 7482229,
+   "seid_share": 1.0,
+   "seids": 15171,
+   "tickers": 16844
   },
   "government/traffic/agencies": {
    "columns": [
@@ -15343,12 +15349,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "institutional/trading": {
    "columns": [
@@ -15811,12 +15817,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "liquidity/market_opportunity": {
    "columns": [
@@ -17457,12 +17463,12 @@
    "files": 1,
    "first": "1997-07-01",
    "last": "2026-03-03",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "file",
-   "rows": 238362,
-   "seid_share": 0.993,
-   "seids": 293,
-   "tickers": 40
+   "rows": 297895,
+   "seid_share": 0.925,
+   "seids": 285,
+   "tickers": 44
   },
   "news/activeness": {
    "columns": [
@@ -17488,13 +17494,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/article_count": {
    "columns": [
@@ -17520,13 +17526,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/associated_companies": {
    "columns": [
@@ -17552,13 +17558,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/associated_people": {
    "columns": [
@@ -17584,13 +17590,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/daily": {
    "columns": [
@@ -17672,13 +17678,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/magnitude": {
    "columns": [
@@ -17704,13 +17710,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/match_quality": {
    "columns": [
@@ -17736,13 +17742,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/negative": {
    "columns": [
@@ -17768,13 +17774,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/polarity": {
    "columns": [
@@ -17800,13 +17806,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/polarity_score": {
    "columns": [
@@ -18249,7 +18255,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -18277,13 +18283,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/pronouns": {
    "columns": [
@@ -18309,13 +18315,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/relevance": {
    "columns": [
@@ -18341,13 +18347,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/sentiment": {
    "columns": [
@@ -18373,13 +18379,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/sentiment_score": {
    "columns": [
@@ -18822,7 +18828,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -18850,13 +18856,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/topic_probability": {
    "columns": [
@@ -19299,7 +19305,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -19327,13 +19333,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/word_count": {
    "columns": [
@@ -19359,13 +19365,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "patents/applications": {
    "columns": [
@@ -20631,62 +20637,6 @@
   "risks/business": {
    "columns": [
     [
-     "VIX",
-     "Float64"
-    ],
-    [
-     "HS",
-     "Float64"
-    ],
-    [
-     "MA",
-     "Float64"
-    ],
-    [
-     "EWMA",
-     "Float64"
-    ],
-    [
-     "GARCH",
-     "Float64"
-    ],
-    [
-     "ENSEMBLE",
-     "Float64"
-    ],
-    [
-     "RECESSION_6",
-     "Float64"
-    ],
-    [
-     "RECESSION_12",
-     "Float64"
-    ],
-    [
-     "RECESSION_24",
-     "Float64"
-    ],
-    [
-     "TURBULENCE",
-     "Float64"
-    ],
-    [
-     "SYSTEMIC",
-     "Float64"
-    ],
-    [
-     "CAPE",
-     "Float64"
-    ],
-    [
-     "MARKET_RISK",
-     "Float64"
-    ],
-    [
-     "SP500",
-     "Float64"
-    ],
-    [
      "ADS_BUSINESS_NEG",
      "Float64"
     ],
@@ -20712,10 +20662,6 @@
     ],
     [
      "AAII_NEG",
-     "Float64"
-    ],
-    [
-     "WEI_NEG",
      "Float64"
     ],
     [
@@ -20808,62 +20754,6 @@
     ],
     [
      "BUSINESS_RISK",
-     "Float64"
-    ],
-    [
-     "US_POLICY_UNC_D",
-     "Float64"
-    ],
-    [
-     "UK_POLICY_UNC_D",
-     "Float64"
-    ],
-    [
-     "CHINA_POLICY_UNC_M",
-     "Float64"
-    ],
-    [
-     "US_MARKET_UNC_D",
-     "Float64"
-    ],
-    [
-     "US_POLICY_VOL_M",
-     "Float64"
-    ],
-    [
-     "GLOBAL_POLICY_UNC_M",
-     "Float64"
-    ],
-    [
-     "US_SOVEREIGN_UNC_M",
-     "Float64"
-    ],
-    [
-     "GEO_UNC_D",
-     "Float64"
-    ],
-    [
-     "GEO_UNC_M",
-     "Float64"
-    ],
-    [
-     "GEO_EQUAL_M",
-     "Float64"
-    ],
-    [
-     "WEB_SEARCH_UNC_M",
-     "Float64"
-    ],
-    [
-     "THINKTANK_UNC_M",
-     "Float64"
-    ],
-    [
-     "POLITICAL_RISK",
-     "Float64"
-    ],
-    [
-     "TURING_RISK",
      "Float64"
     ],
     [
@@ -20936,190 +20826,6 @@
      "Float64"
     ],
     [
-     "SP500",
-     "Float64"
-    ],
-    [
-     "ADS_BUSINESS_NEG",
-     "Float64"
-    ],
-    [
-     "CREDIT_SPREAD",
-     "Float64"
-    ],
-    [
-     "TERM_SPREAD",
-     "Float64"
-    ],
-    [
-     "NEWS_SENT_NEG",
-     "Float64"
-    ],
-    [
-     "CORP_BOND_DISTRESS",
-     "Float64"
-    ],
-    [
-     "NAIIM_NEG",
-     "Float64"
-    ],
-    [
-     "AAII_NEG",
-     "Float64"
-    ],
-    [
-     "WEI_NEG",
-     "Float64"
-    ],
-    [
-     "ATLANTA_UNC",
-     "Float64"
-    ],
-    [
-     "CFSEC_NEG",
-     "Float64"
-    ],
-    [
-     "CFNAI_FNEG",
-     "Float64"
-    ],
-    [
-     "BUILDING_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "CONSUMER_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "INDUSTRY_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "MAIN_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "RETAIL_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "SERVICES_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "MAN_NY_NEG",
-     "Float64"
-    ],
-    [
-     "MAN_PHIL_NEG",
-     "Float64"
-    ],
-    [
-     "MICS_ICS_NEG",
-     "Float64"
-    ],
-    [
-     "MICS_ICC_NEG",
-     "Float64"
-    ],
-    [
-     "MICS_ICE_NEG",
-     "Float64"
-    ],
-    [
-     "NEW_TRUCKS",
-     "Float64"
-    ],
-    [
-     "NEW_HOMES",
-     "Float64"
-    ],
-    [
-     "MISERY_INDEX",
-     "Float64"
-    ],
-    [
-     "HOUSING_AFFORD_NEG",
-     "Float64"
-    ],
-    [
-     "NONMAN_OUTLOOK_NEG",
-     "Float64"
-    ],
-    [
-     "MAN_TEX_NEG",
-     "Float64"
-    ],
-    [
-     "ZEW_SENT_NEG",
-     "Float64"
-    ],
-    [
-     "ZEW_ACTUAL_NEG",
-     "Float64"
-    ],
-    [
-     "BUSINESS_RISK",
-     "Float64"
-    ],
-    [
-     "US_POLICY_UNC_D",
-     "Float64"
-    ],
-    [
-     "UK_POLICY_UNC_D",
-     "Float64"
-    ],
-    [
-     "CHINA_POLICY_UNC_M",
-     "Float64"
-    ],
-    [
-     "US_MARKET_UNC_D",
-     "Float64"
-    ],
-    [
-     "US_POLICY_VOL_M",
-     "Float64"
-    ],
-    [
-     "GLOBAL_POLICY_UNC_M",
-     "Float64"
-    ],
-    [
-     "US_SOVEREIGN_UNC_M",
-     "Float64"
-    ],
-    [
-     "GEO_UNC_D",
-     "Float64"
-    ],
-    [
-     "GEO_UNC_M",
-     "Float64"
-    ],
-    [
-     "GEO_EQUAL_M",
-     "Float64"
-    ],
-    [
-     "WEB_SEARCH_UNC_M",
-     "Float64"
-    ],
-    [
-     "THINKTANK_UNC_M",
-     "Float64"
-    ],
-    [
-     "POLITICAL_RISK",
-     "Float64"
-    ],
-    [
-     "TURING_RISK",
-     "Float64"
-    ],
-    [
      "Date",
      "Datetime(time_unit='ns', time_zone=None)"
     ]
@@ -21137,186 +20843,6 @@
   "risks/politics": {
    "columns": [
     [
-     "VIX",
-     "Float64"
-    ],
-    [
-     "HS",
-     "Float64"
-    ],
-    [
-     "MA",
-     "Float64"
-    ],
-    [
-     "EWMA",
-     "Float64"
-    ],
-    [
-     "GARCH",
-     "Float64"
-    ],
-    [
-     "ENSEMBLE",
-     "Float64"
-    ],
-    [
-     "RECESSION_6",
-     "Float64"
-    ],
-    [
-     "RECESSION_12",
-     "Float64"
-    ],
-    [
-     "RECESSION_24",
-     "Float64"
-    ],
-    [
-     "TURBULENCE",
-     "Float64"
-    ],
-    [
-     "SYSTEMIC",
-     "Float64"
-    ],
-    [
-     "CAPE",
-     "Float64"
-    ],
-    [
-     "MARKET_RISK",
-     "Float64"
-    ],
-    [
-     "SP500",
-     "Float64"
-    ],
-    [
-     "ADS_BUSINESS_NEG",
-     "Float64"
-    ],
-    [
-     "CREDIT_SPREAD",
-     "Float64"
-    ],
-    [
-     "TERM_SPREAD",
-     "Float64"
-    ],
-    [
-     "NEWS_SENT_NEG",
-     "Float64"
-    ],
-    [
-     "CORP_BOND_DISTRESS",
-     "Float64"
-    ],
-    [
-     "NAIIM_NEG",
-     "Float64"
-    ],
-    [
-     "AAII_NEG",
-     "Float64"
-    ],
-    [
-     "WEI_NEG",
-     "Float64"
-    ],
-    [
-     "ATLANTA_UNC",
-     "Float64"
-    ],
-    [
-     "CFSEC_NEG",
-     "Float64"
-    ],
-    [
-     "CFNAI_FNEG",
-     "Float64"
-    ],
-    [
-     "BUILDING_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "CONSUMER_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "INDUSTRY_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "MAIN_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "RETAIL_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "SERVICES_INDEX_NEG",
-     "Float64"
-    ],
-    [
-     "MAN_NY_NEG",
-     "Float64"
-    ],
-    [
-     "MAN_PHIL_NEG",
-     "Float64"
-    ],
-    [
-     "MICS_ICS_NEG",
-     "Float64"
-    ],
-    [
-     "MICS_ICC_NEG",
-     "Float64"
-    ],
-    [
-     "MICS_ICE_NEG",
-     "Float64"
-    ],
-    [
-     "NEW_TRUCKS",
-     "Float64"
-    ],
-    [
-     "NEW_HOMES",
-     "Float64"
-    ],
-    [
-     "MISERY_INDEX",
-     "Float64"
-    ],
-    [
-     "HOUSING_AFFORD_NEG",
-     "Float64"
-    ],
-    [
-     "NONMAN_OUTLOOK_NEG",
-     "Float64"
-    ],
-    [
-     "MAN_TEX_NEG",
-     "Float64"
-    ],
-    [
-     "ZEW_SENT_NEG",
-     "Float64"
-    ],
-    [
-     "ZEW_ACTUAL_NEG",
-     "Float64"
-    ],
-    [
-     "BUSINESS_RISK",
-     "Float64"
-    ],
-    [
      "US_POLICY_UNC_D",
      "Float64"
     ],
@@ -21366,10 +20892,6 @@
     ],
     [
      "POLITICAL_RISK",
-     "Float64"
-    ],
-    [
-     "TURING_RISK",
      "Float64"
     ],
     [
@@ -21522,15 +21044,11 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [
-    "over_shorted",
-    "over_shorted_chg",
-    "short_prediction"
-   ],
+   "empty_columns": [],
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "date tree",
    "rows": 7418344,
    "seid_share": 1.0,
@@ -21594,15 +21112,11 @@
    ],
    "columns_checked_on": "42 dates spread over the history",
    "constant_columns": [],
-   "empty_columns": [
-    "over_shorted",
-    "over_shorted_chg",
-    "short_prediction"
-   ],
+   "empty_columns": [],
    "files": 1512,
    "first": "1998-01-02",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "date tree",
    "rows": 7418344,
    "seid_share": 1.0,
@@ -21654,7 +21168,7 @@
    "files": 833,
    "first": "2011-01-07",
    "last": "2026-12-18",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-24",
    "read_from": "date tree",
    "rows": 7211228,
    "seid_share": 1.0,

@@ -11,7 +11,7 @@ icon: table-columns
 One row per contract award in its latest known state: the most it can be worth, when the work runs, and who won it.
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
@@ -60,9 +60,9 @@ Matched by name, because the source does not carry tickers. The matching engine 
 
 * Do not backtest on this table. It is restated to the latest state, and value, end dates and `date` all carry later knowledge.
 * `total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. They need every action of an award, and only one per fiscal year is kept.
-* `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent.
+* `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars: 11,767 awards stand above 100 billion and 859 below zero. Take them out before you add up.
 * `time_to_start_performance` is negative when the latest action is a change made after the work began.
-* `similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.
+* `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.
 
 ## Columns
 
@@ -70,7 +70,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 |---|---|---|---|
 | `names` | text | - | Recipient name that was matched to the company. |
 | `subsidiary` | text | - | Name of the reported parent, when the company was found through the parent. Empty otherwise. |
-| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Filled with 1.0 when there is no match. |
+| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |
 | `potential_total_value_of_award` | float64 | US dollars | Most the award can be worth if every option is used. |

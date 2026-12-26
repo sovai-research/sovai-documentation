@@ -12,18 +12,18 @@ icon: piano-keyboard
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`institutional/trading`](../schema/institutional-trading.md) | 2016-12-31 to 2026-09-30 | 187,374 | 4,999 | 99.5% |
-| [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md) | 2016-12-31 to 2026-09-30 | 187,374 | 4,999 | 99.5% |
+| [`institutional/trading`](../schema/institutional-trading.md) | 2016-12-31 to 2026-09-30 | 318,677 | 14,051 | 100% |
+| [`institutional/flow_prediction`](../schema/institutional-flow_prediction.md) | 2016-12-31 to 2026-09-30 | 318,677 | 14,051 | 100% |
 
-**Publication lag.** 56 days after the quarter end (one export). Funds have 45 days to file.
+**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
 
-**Point-in-time.** No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.
+**Point-in-time.** Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
-**Frequency.** Quarterly rows. Refreshed twice a quarter: on the 20th of the month in which filings are due (February, May, August, November) and again on the 20th of the next month to pick up late filings.
+**Frequency.** Quarterly rows, refreshed once a quarter from day 56 after its end (late February, May, August and November).
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 

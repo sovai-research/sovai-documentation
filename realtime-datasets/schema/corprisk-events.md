@@ -18,7 +18,7 @@ One row per company and week in which the company had at least one reported even
 | **Tickers** | 17,925 |
 | **Companies and organisations (SEIDs)** | 17,692 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed once a week on Saturday. |
 | **Filter by** | ticker, date |
 
@@ -62,6 +62,7 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 * **13 kinds count as good news and lower `average`:** `assetacquisitioncompletion`, `definitiveagreement`, `ethicsamendments`, `financialexhibits`, `operationsresults`, `regfddisclosure`, `securitiesactupdate`, `securityholdermodifications`, `shareholdernominations`, `acquisitions`, `mergers`, `spinoffs` and `split`. They enter it as 1 minus their value. The other 26 raise it. This was decided before the result was seen. `definitiveagreement` shows its limit: companies that failed within a year had more of these agreements, not fewer.
 * **Five kinds are practically always 0:** `creditenhancementchange`, `attorneynoticereceipt`, `distributionfailure`, `securitiesactupdate` and `servicertrusteechange`. The source has 3 to 11 filings of each in all years.
 * **The sector is the one the company has today,** applied to its whole history. The vendor moved more than 2,400 companies to another sector between April and December 2026. That shifts `industry_adj_avg` by more than 10 places on 2.6% of rows. `average` and the event columns have no sector in them, so use them for history.
+* 158 of the 2,096,580 rows have no `seid` (counted 2026-12-24). 16 of them, all of 2026, stand under the ticker `ELRY`, for which the source names no company.
 
 ## Columns
 

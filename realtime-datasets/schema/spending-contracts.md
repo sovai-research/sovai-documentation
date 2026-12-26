@@ -11,7 +11,7 @@ icon: table-columns
 One row per award and fiscal year: which agency bought, how the contract was put out to offers, how it is priced and what type it is.
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
@@ -40,9 +40,9 @@ df[["awarding_agency_name", "type_of_contract_pricing", "award_type"]].head()
 
 The action date: the day the agency signed the contract action, either the award itself or a later change to it.
 
-**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
+**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
-**Publication lag.** Half of the contract actions are public within 20 days and 1 in 10 only after 92 days (Defense Department about 90). The newest action was 22 days old at the last export with new data, on 26 November 2026.
+**Publication lag.** About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 22 days old at the last export with new data, on 26 November 2026.
 
 **Point-in-time.** Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.
 
@@ -65,6 +65,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 * Only one action per award and fiscal year is kept. The source lists every change to a contract, and SovAI keeps the first one listed for each award in each yearly file. Changes in the same year are missing, so adding up amounts gives less than the government really committed.
 * `date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.
 * Company links use today's names. Where a recipient is linked through its reported parent, that is the parent named in the file.
+* **A break in October 2014.** The number of rows doubles, from 1.86 million in fiscal year 2014 to 3.70 million in 2015, and the Defense Department's share is 31% to 55% before and 64% to 68% after. Do not read a trend across it.
 * `source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.
 * Always pass a ticker. The tables are very large.
 
@@ -79,8 +80,8 @@ Matched by name, because the source does not carry tickers. The matching engine 
 | `solicitation_date` | text | - | Day the agency asked for offers, stored as text. Often empty. |
 | `solicitation_procedures` | text | - | How the agency asked for offers, for example negotiated proposal or only one source. |
 | `type_of_contract_pricing` | text | - | How the contract is priced, for example firm fixed price or cost no fee. |
-| `award_type` | text | - | Type of award, for example purchase order, delivery order or definitive contract. |
-| `number_of_offers_received` | float64 | offers | Number of offers the agency received. |
+| `award_type` | text | - | Type of award in two spellings: `DELIVERY ORDER` or `DO`, `PURCHASE ORDER` or `PO`, `DEFINITIVE CONTRACT` or `DCA`, `BPA CALL` or `BPA`. |
+| `number_of_offers_received` | float64 | offers | Number of offers the agency received. 999 on 1,857,540 rows is a filler, not a count, and 45% of the rows are empty. Take both out before you average. |
 | `usaspending_permalink` | text | - | Link to the award on USAspending.gov. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day the agency signed the contract action. Not public until weeks later. |

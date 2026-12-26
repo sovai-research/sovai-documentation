@@ -16,7 +16,7 @@ One row per calendar day with business risk and 29 of its 30 inputs: surveys of 
 | **History** | 1960-01-01 to 2026-12-23. A column is blank until its input has five years of its own history: `TURING_RISK` starts in 1965, `POLITICAL_RISK` in October 1990 and `VIX` in 1995 |
 | **Rows** | 24,464 |
 | **SEID** | This table has no `seid` column |
-| **Data through** | 2026-12-21, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-23, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily rows. Designed to refresh once a day at 12:00 UTC. |
 | **Filter by** | one file; filter it after loading |
 
@@ -71,20 +71,6 @@ None. The indexes describe markets, economies and politics, so there is no compa
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
-| `VIX` | float64 | - | CBOE volatility index: the volatility the options market expects over the next 30 days. From 1995. |
-| `HS` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, by historical simulation over the previous 240 days. Median across countries. From 1964. |
-| `MA` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from the standard deviation of the previous 240 days. Median across countries. From 1964. |
-| `EWMA` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from the average squared return of the previous 240 days. Despite the name, all days have equal weight. Median across countries. From 1964. |
-| `GARCH` | float64 | - | Typical one-day 5% value-at-risk of country stock indexes, from a GJR-GARCH volatility model, fitted again each January on the years before. Median across countries. From 1964. |
-| `ENSEMBLE` | float64 | - | Average of the four value-at-risk methods, median across countries. From 1964. |
-| `RECESSION_6` | float64 | - | Model score that a US recession comes within 6 months, blended with the 24-month model. The model is fitted again each January on the outcomes known by then. From 1960. |
-| `RECESSION_12` | float64 | - | Model score that a US recession comes within 12 months, blended with the 6 and 24-month models. Fitted again each January on the outcomes known by then. From 1960. |
-| `RECESSION_24` | float64 | - | Model score that a US recession comes within 24 months, blended with the 6 and 12-month models. Fitted again each January on the outcomes known by then. From 1960. |
-| `TURBULENCE` | float64 | - | Financial turbulence: how unusual the day's moves in Treasury yields and bond funds are compared with the previous 250 days (Mahalanobis distance), smoothed. From 1988. |
-| `SYSTEMIC` | float64 | - | How strongly Treasury yields and bond funds move together over the previous 250 days, from the spread of the eigenvalues of their covariance. From 1988. |
-| `CAPE` | float64 | - | Cyclically adjusted price-to-earnings ratio of the S&P 500, as Robert Shiller publishes it. It enters 45 days after the start of its month. From 1960. |
-| `MARKET_RISK` | float64 | - | Average of the 12 market columns, from `VIX` to `CAPE`. Blank until the inputs add up to five at full weight. From 1965. |
-| `SP500` | float64 | - | Logarithm of the S&P 500, with its trend up to that day removed, put on the range `MARKET_RISK` has had by then. It is not a price. From 1965. |
 | `ADS_BUSINESS_NEG` | float64 | - | Philadelphia Fed ADS index of business conditions, sign flipped. From 5 December 2008 each day carries the newest value posted by that day; earlier days come from the version of that date. From 1965. |
 | `CREDIT_SPREAD` | float64 | - | Yield spread of US high-yield bonds minus the spread of investment-grade bonds. From 2002. |
 | `TERM_SPREAD` | float64 | - | 10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value. It enters on the next business day. From 1982. |
@@ -92,7 +78,6 @@ None. The indexes describe markets, economies and politics, so there is no compa
 | `CORP_BOND_DISTRESS` | float64 | - | New York Fed corporate bond market distress index, for the whole market. From 2010. |
 | `NAIIM_NEG` | float64 | - | NAAIM exposure of active managers to US stocks, sign flipped. The public file stopped in August 2026: blank from 2026-08-29. From 2011. |
 | `AAII_NEG` | float64 | - | AAII survey of individual investors: bearish minus bullish share (40%) mixed with its slow movement up to that week (60%). The public file stopped in September 2026: blank from 2026-09-19. From 1992. |
-| `WEI_NEG` | float64 | - | Weekly Economic Index published by the Dallas Fed, sign flipped. From 16 April 2020 each day carries the newest value posted by that day; earlier days come from the version of that date. From 2013. |
 | `ATLANTA_UNC` | float64 | - | Atlanta Fed Survey of Business Uncertainty: uncertainty about sales and jobs, minus their expected growth. From 2021. |
 | `CFSEC_NEG` | float64 | - | Chicago Fed Survey of Economic Conditions, activity index, sign flipped. Each day carries the newest value posted by that day. From 2018. |
 | `CFNAI_FNEG` | float64 | - | Chicago Fed National Activity Index as first released for the month (20%) mixed with its slow movement up to then (80%), sign flipped. As posted by each day from 5 March 2001; earlier days come from the version of that date. From 1972. |
@@ -116,18 +101,4 @@ None. The indexes describe markets, economies and politics, so there is no compa
 | `ZEW_SENT_NEG` | float64 | - | ZEW survey of financial experts, economic expectations for Germany, sign flipped. From 1996. |
 | `ZEW_ACTUAL_NEG` | float64 | - | ZEW survey of financial experts, current economic situation in Germany, sign flipped. From 1996. |
 | `BUSINESS_RISK` | float64 | - | Average of 30 business columns, including `WEI_NEG`. Blank until the inputs add up to five at full weight. From 1965. |
-| `US_POLICY_UNC_D` | float64 | - | Daily US economic policy uncertainty index, based on newspaper counts. From 1990. |
-| `UK_POLICY_UNC_D` | float64 | - | Daily UK economic policy uncertainty index, based on newspaper counts. From 2006. |
-| `CHINA_POLICY_UNC_M` | float64 | - | Monthly economic policy uncertainty index for China, based on two mainland newspapers (Davis, Liu and Sheng). From 2005. |
-| `US_MARKET_UNC_D` | float64 | - | Daily US equity market uncertainty index, based on newspaper counts. From 1990. |
-| `US_POLICY_VOL_M` | float64 | - | Monthly newspaper-based tracker of US equity market volatility, the overall index. From 1990. |
-| `GLOBAL_POLICY_UNC_M` | float64 | - | Monthly global economic policy uncertainty index, countries weighted by GDP at current prices. From 9 October 2019 each day carries the newest value posted by that day; earlier days come from the version of that date. New months appear sooner from then on, so the column steps on that day. From 2002. |
-| `US_SOVEREIGN_UNC_M` | float64 | - | Monthly US policy uncertainty about sovereign debt and currency crises. From 1990. |
-| `GEO_UNC_D` | float64 | - | Daily geopolitical risk index from newspapers. From 1990. |
-| `GEO_UNC_M` | float64 | - | Monthly global geopolitical risk index from newspapers. From 1990. |
-| `GEO_EQUAL_M` | float64 | - | Monthly geopolitical risk, simple average of 44 country indexes. SovAI works out this average. From 1990. |
-| `WEB_SEARCH_UNC_M` | float64 | - | Monthly US economic uncertainty index based on web searches. Google rescales its past at each update. From 2009. |
-| `THINKTANK_UNC_M` | float64 | - | Monthly World Uncertainty Index, 71 countries weighted by GDP. From 2013. |
-| `POLITICAL_RISK` | float64 | - | Eight-day average of the four daily political columns and one group of six monthly ones. `GEO_UNC_M` and `THINKTANK_UNC_M` are not used in it. From 1990. |
-| `TURING_RISK` | float64 | - | Total risk: 45% market risk, 40% business risk and 15% political risk, with the trend of market risk up to that day taken out. From 1965. |
 | `Date` | datetime | - | Calendar day of the row. |

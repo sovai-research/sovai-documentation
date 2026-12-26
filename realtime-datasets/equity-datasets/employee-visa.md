@@ -1,7 +1,7 @@
 ---
 description: >-
-  The H1B dataset offers quarterly insights into foreign hiring trends, job
-  details, and wages for informed decision-making.
+  Applications of US employers to hire foreign workers on H-1B, H-1B1 and E-3
+  visas: job, place, pay and decision.
 icon: users-between-lines
 ---
 
@@ -29,13 +29,13 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 
 ## Description
 
-The Employee Visa dataset provides quarterly insights into foreign hiring trends among U.S. companies, offering detailed information on job positions, wages, and visa applications across various temporary work visa categories.
+One row per application, dated on the day the Department of Labor received it. All employers are in it, listed and private.
 
-This data can serve as a valuable tool for investors to analyze labor market trends, assess company growth strategies, and gauge the impact of immigration policies on different sectors and businesses.
+An application is a step before a visa. It is not a hire, and many never lead to one.
 
 ## Data Access
 
-**H1B Table**: This table offers quarterly data to track foreign hiring patterns for publicly traded companies.
+The files come out once a quarter; the rows are by day. Give tickers for listed companies, or `PRIVATE` for all other employers.
 
 ```python
 import sovai as sov
@@ -45,8 +45,6 @@ df_visa = sov.data("visas/h1b", start_date="2010-01-01", tickers=["MSFT","TSLA"]
 <figure><img src="../../.gitbook/assets/employee_visa_1 (2).png" alt=""><figcaption></figcaption></figure>
 
 Pictures are from 2024 and show the layout, not today's values.
-
-This dataset encompasses detailed records from labor condition applications, which are indicative of employment patterns within companies that hire foreign workers under various temporary visa categories in the United States. It provides a comprehensive view of job positions, wages, and employment periods.
 
 To compare or average pay, use `yearly_pay`. The other pay columns are in the unit that the filer named, from an hour to a year.
 
@@ -62,10 +60,8 @@ Every column with its type, unit and meaning, what the date means, and when a ro
 
 ## Use Cases
 
-1. **Labor Market Analysis**: Investors can identify trends in employment such as demand for specific roles or average wages offered across sectors, informing investment strategies.
-2. **Compliance Monitoring**: Companies can ensure their wage offerings are competitive and compliant with prevailing wage standards for different visa categories.
-3. **Immigration Impact Assessment**: Policy analysts can evaluate the effects of visa policies on workforce composition and availability in various industries.
-4. **Strategic Planning**: Businesses can plan recruitment strategies based on the availability of talent within certain visa classes and adjust their workforce accordingly.
-5. **Investment Decision Making**: Investors can gauge the health and growth potential of sectors by analyzing the number of new and continuing employment positions.
+* **Hiring plans**: which jobs a company wants to fill with foreign workers, where, and at what pay.
+* **Pay offered**: compare `wage_rate_of_pay_from` across employers for the same occupation and `wage_unit_of_pay`.
+* **Private employers**: `seid` identifies employers that are not listed, so you can follow them too.
 
 ***

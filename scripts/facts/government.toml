@@ -1,7 +1,7 @@
 title = "US government contracts"
 source = "The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master."
 date_means = "The action date: the day the agency signed the contract action, either the award itself or a later change to it."
-available = "Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate."
+available = "Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate."
 revisions = "Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links."
 frequency = "Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little."
 coverage = "Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts."
@@ -10,6 +10,7 @@ caveats = [
   "Only one action per award and fiscal year is kept. The source lists every change to a contract, and SovAI keeps the first one listed for each award in each yearly file. Changes in the same year are missing, so adding up amounts gives less than the government really committed.",
   "`date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.",
   "Company links use today's names. Where a recipient is linked through its reported parent, that is the parent named in the file.",
+  "**A break in October 2014.** The number of rows doubles, from 1.86 million in fiscal year 2014 to 3.70 million in 2015, and the Defense Department's share is 31% to 55% before and 64% to 68% after. Do not read a trend across it.",
   "`source` is `listed` or `private`. Rows with `PRIVATE` as ticker are recipients with no listed company.",
   "Always pass a ticker. The tables are very large.",
 ]
@@ -36,9 +37,9 @@ recipient_name = "Name of the company or organisation that received the contract
 recipient_parent_name = "Name of the recipient's parent company, as reported."
 names = "Recipient name that was matched to the company."
 subsidiary = "Name of the reported parent, when the company was found through the parent. Empty otherwise."
-similarity = "How sure the company match is, from 0 to 1. Filled with 1.0 when there is no match."
+similarity = "How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows."
 solicitation_procedures = "How the agency asked for offers, for example negotiated proposal or only one source."
-number_of_offers_received = "Number of offers the agency received."
+number_of_offers_received = "Number of offers the agency received. 999 on 1,857,540 rows is a filler, not a count, and 45% of the rows are empty. Take both out before you average."
 ticker_partitioned = "Copy of `ticker` used to store the data. Ignore it."
 date_partitioned = "Copy of `date` used to store the data. Ignore it."
 
@@ -55,9 +56,9 @@ revisions = "Yes, by design. A newer action replaces the award's row and moves i
 caveats = [
   "Do not backtest on this table. It is restated to the latest state, and value, end dates and `date` all carry later knowledge.",
   "`total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. They need every action of an award, and only one per fiscal year is kept.",
-  "`potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent.",
+  "`potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars: 11,767 awards stand above 100 billion and 859 below zero. Take them out before you add up.",
   "`time_to_start_performance` is negative when the latest action is a change made after the work began.",
-  "`similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.",
+  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.",
 ]
 example = '''
 df = sov.data("spending/awards", tickers=["LMT"], start_date="2025-01-01")
@@ -94,6 +95,7 @@ what = "Contract actions with the money each one committed or took back. One row
 caveats = [
   "This is not a full list of actions. Of all the actions an award had in a fiscal year, only the first one listed in the yearly file is kept. Sums of `federal_action_obligation` are therefore too low, and a busy contract looks quiet.",
   "`date` is not the day the row became public. Trading on `date` looks ahead by weeks, and by about three months for the Defense Department.",
+  "**A break in October 2014.** The number of rows doubles, from 1.86 million in fiscal year 2014 to 3.70 million in 2015, and the Defense Department's share is 31% to 55% before and 64% to 68% after. Do not read a trend across it.",
   "`federal_action_obligation` is money committed, not money paid. Negative values take back earlier commitments.",
   "Company links use today's names. Rows with `PRIVATE` as ticker are recipients with no listed company.",
   "Always pass a ticker. The tables are very large.",
@@ -124,7 +126,7 @@ awarding_agency_name = "Department or agency that awarded the contract."
 awarding_sub_agency_name = "Part of the agency that awarded the contract."
 solicitation_date = "Day the agency asked for offers, stored as text. Often empty."
 type_of_contract_pricing = "How the contract is priced, for example firm fixed price or cost no fee."
-award_type = "Type of award, for example purchase order, delivery order or definitive contract."
+award_type = "Type of award in two spellings: `DELIVERY ORDER` or `DO`, `PURCHASE ORDER` or `PO`, `DEFINITIVE CONTRACT` or `DCA`, `BPA CALL` or `BPA`."
 usaspending_permalink = "Link to the award on USAspending.gov."
 
 [endpoints."spending/competition"]
@@ -148,7 +150,7 @@ df["product_or_service_code_description"].value_counts().head()
 
 [endpoints."spending/product".columns]
 product_or_service_code_description = "Kind of product or service bought, from the government's product and service codes."
-naics_code = "Industry code (NAICS) of the contract, stored as a number."
+naics_code = "Industry code (NAICS) of the contract, stored as text in two forms: 82% of the rows end in `.0`, such as `541512.0`, the others have six digits. Cut the `.0` off before you filter."
 naics_description = "Name of the industry for `naics_code`."
 country_of_product_or_service_origin = "Country the product or service comes from."
 place_of_manufacture = "Whether the product was made in the US, and if not, which exception was used."
@@ -160,7 +162,8 @@ title = "Pay of contractors' top officers"
 what = "One row per award and fiscal year: the names and total pay of the recipient's five best-paid officers, where the recipient reports them."
 coverage = "All contract recipients, but few report officer pay, so most rows have empty officer columns."
 caveats = [
-  "The officer columns are empty on most rows. Drop empty rows first.",
+  "The officer columns are filled on 8.6% of the rows. Drop empty rows first. 65 rows show pay above 1 billion dollars, the highest 33 trillion. These are mistakes of the filers.",
+  "Always pass a ticker or dates. Without them you get the newest day only.",
   "The same officers repeat on every award of a recipient. There is no award key here, so remove duplicates before you count.",
   "The year the pay relates to is not given.",
   "`date` is the date of the contract action, not of the pay report, and not the day the row became public.",
@@ -189,10 +192,10 @@ date_means = "There is no date. It is a lookup table."
 available = "Not dated, so it cannot be used as a point-in-time signal. Take the timing from the tables that have a `date`."
 revisions = "New recipients are added as they appear. Changes to a recipient already in the table, such as a new name or parent, wait for a full rebuild of the history."
 caveats = [
-  "Pass tickers only, no dates. The table has no `date` column, and a request with a date returns nothing.",
+  "Pass tickers only, no dates. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.",
   "A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.",
   "The link is today's. It does not say when the company bought the recipient.",
-  "`similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.",
+  "`similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.",
 ]
 example = '''
 df = sov.data("spending/entities", tickers=["LMT"])
@@ -205,7 +208,7 @@ what = "At most one row per award and fiscal year: where the recipient is based 
 date_means = "There is no `date` column. `action_date` is the day the agency signed the contract action."
 revisions = "New awards are added as they appear. Changes to an award already in the table wait for a full rebuild of the history."
 caveats = [
-  "Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, and a request with a date returns nothing.",
+  "Pass tickers only, no dates, and filter on `action_date` afterwards. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.",
   "`action_date` is not the day the row became public. Using it directly looks ahead by weeks, and by about three months for the Defense Department.",
   "Later changes of address or place of work are not picked up until the history is rebuilt.",
   "The place of work is the main one only. A contract can be carried out in several places.",

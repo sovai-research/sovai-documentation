@@ -11,7 +11,7 @@ icon: table-columns
 One row per company and contract recipient (it can repeat by fiscal year): name, government ID, reported parent and how sure the link is. Use it to see which units of a company sell to the government, and to check the match.
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
@@ -56,10 +56,10 @@ Matched by name, because the source does not carry tickers. The matching engine 
 
 ## Before you use it
 
-* Pass tickers only, no dates. The table has no `date` column, and a request with a date returns nothing.
+* Pass tickers only, no dates. The table has no `date` column, so a date gives an error; before version 0.3.0 it gave no rows.
 * A recipient can appear more than once, once for each fiscal year it was active in. The year is not shown.
 * The link is today's. It does not say when the company bought the recipient.
-* `similarity` is 1.0 on rows with no match. 1.0 next to `PRIVATE` does not mean a certain match.
+* `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.
 
 ## Columns
 
@@ -71,7 +71,7 @@ Matched by name, because the source does not carry tickers. The matching engine 
 | `recipient_parent_name` | text | - | Name of the recipient's parent company, as reported. |
 | `subsidiary` | text | - | Name of the reported parent, when the company was found through the parent. Empty otherwise. |
 | `names` | text | - | Recipient name that was matched to the company. |
-| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Filled with 1.0 when there is no match. |
+| `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

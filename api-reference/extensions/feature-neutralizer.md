@@ -1,9 +1,5 @@
 # Feature Neutralizer
 
-{% hint style="danger" %}
-**Know the limits of version 0.2.88.** The columns come out close to zero, and `qr` turns some upside down. See [Neutralize Features](../../feature-processing/neutralize-features.md).
-{% endhint %}
-
 API reference for sovai.extensions.feature\_neutralizer
 
 **Module:** `sovai.extensions.feature_neutralizer`
@@ -16,7 +12,7 @@ API reference for sovai.extensions.feature\_neutralizer
 def gram_schmidt_orthogonalization(df)
 ```
 
-Applies Gram-Schmidt process to orthogonalize the features of the DataFrame. Returns a new DataFrame with orthogonalized features in the original scale.
+Each column without the part that the columns before it explain, with its own mean and spread. The first column stays as it is. A column that the ones before it explain in full is empty, with a warning.
 
 **Parameters**
 
@@ -32,7 +28,7 @@ Applies Gram-Schmidt process to orthogonalize the features of the DataFrame. Ret
 def pca_neutralization(df)
 ```
 
-Neutralizes features using PCA by removing all but the last principal component.
+Keeps only the last principal component, the one that explains least, so every column follows the same single series.
 
 **Parameters**
 
@@ -48,7 +44,7 @@ Neutralizes features using PCA by removing all but the last principal component.
 def qr_neutralization(df)
 ```
 
-Neutralizes features using QR decomposition.
+The same answer as `gram_schmidt_orthogonalization()`.
 
 **Parameters**
 
@@ -64,7 +60,7 @@ Neutralizes features using QR decomposition.
 def svd_neutralization(df)
 ```
 
-Neutralizes features using SVD by setting all but the smallest singular value to zero.
+Keeps only the smallest singular value, so every column follows the same single series.
 
 **Parameters**
 
@@ -80,7 +76,7 @@ Neutralizes features using SVD by setting all but the smallest singular value to
 def iterative_regression_neutralization(df, max_iter = 100, tol = 1e-06)
 ```
 
-Neutralizes features using iterative regression.
+Keeps of each column what the others do not explain.
 
 **Parameters**
 

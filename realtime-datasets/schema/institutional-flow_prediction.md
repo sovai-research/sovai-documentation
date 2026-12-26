@@ -14,15 +14,15 @@ One row per stock and quarter: the model's rank of the chance that the share doe
 |---|---|
 | **Call** | `sov.data("institutional/flow_prediction")` |
 | **History** | 2016-12-31 to 2026-09-30 |
-| **Rows** | 187,374 |
-| **Tickers** | 4,999 |
-| **Companies and organisations (SEIDs)** | 4,033 |
-| **Rows with a SEID** | 99.5% |
+| **Rows** | 318,677 |
+| **Tickers** | 14,051 |
+| **Companies and organisations (SEIDs)** | 10,054 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-09-30, fresh when checked on 2026-12-21 |
-| **Frequency** | Quarterly rows. Refreshed twice a quarter: on the 20th of the month in which filings are due (February, May, August, November) and again on the 20th of the next month to pick up late filings. |
+| **Frequency** | Quarterly rows, refreshed once a quarter from day 56 after its end (late February, May, August and November). |
 | **Filter by** | one file; filter it after loading |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -36,31 +36,31 @@ df.tail()
 
 The calendar quarter end that the holdings describe. It is not the filing date.
 
-**When a row is known.** About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served.
+**When a row is known.** From day 56 after `date`. `date` is the end of the quarter. A quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year, so use a row from day 56.
 
-**Can history change?** Yes, all of it, on every run. The model is refitted each time on every quarter except the newest complete one, then rescores all of history. Past values are in-sample, not what the model said at the time.
+**Can history change?** Seldom. The model of each quarter is fitted only on quarters whose outcome was known by then, so a new quarter does not change old scores. They move when the vendor corrects its data or when we repair a fault.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by our market data vendor), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns.
+Quarterly holdings that institutional investors report to the SEC on Form 13F, compiled by our market data vendor. We check the reports against the SEC's own index and filings, value every share position at the close of the quarter's last trading day, build measures per manager and per stock, rank them, and train a LightGBM model on later share returns.
 
 ## Coverage
 
-The most widely held US stocks and the largest filers by number of reported positions. Stocks must have been reported in roughly the last 180 days to be included, so companies that left the market earlier are missing from history. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions.
+Every stock and fund with a US exchange close, from the first quarter in which ten managers held it until it stops trading: 14,051 tickers since 2016, 9,572 in the newest quarter. Companies that left the market are included up to their last quarter. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions.
 
 ## SEID
 
-Attached from the ticker, using the dates each company held it. Empty when the ticker cannot be tied to one company. See [SEID](../../get-started/seid.md).
+Attached from the ticker, using the dates each company held it. A fund's shares carry the SEID of its trust, so several funds can share one. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Do not backtest on served history. The model has already seen those outcomes. Record each new quarter as it arrives instead.
-* Survivorship bias: stocks and funds are chosen from today's reports, then followed back in time. Companies that were delisted earlier are not in the history.
-* A quarter missing between a fund's first and last report, and the quarter on either side, is filled with zero holdings. Before the filing deadline, a fund that has not reported yet looks as if it sold everything.
-* Recent quarters whose outcome is not known yet are labelled as underperformers in training instead of being left out, which adds noise to the model.
-* For the newest quarter, each input is replaced by the average of the stock's last three quarters before scoring, to soften the effect of incomplete filings.
+* Use a row from day 56 after `date`, not from `date` itself.
+* **Expect little.** The rank correlation of the score with the return of the second quarter after `date` was 0.120 on average over the 38 quarters from 2016 to 2026. The size of the institutional holding alone (`totalvalue`) gives 0.097. Costs are not counted.
+* The score of a quarter comes from a model that saw only quarters whose outcome was known by then. The model's settings were chosen in 2026 so that scores stay stable, not for how well they predict.
+* **A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.
+* Some managers file an empty report and reveal the book about a year later (Norges Bank does this in most quarters up to 2025). Those quarters are missing from the flows, and what was revealed later is not added to the old quarter.
 
 ## Columns
 

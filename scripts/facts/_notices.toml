@@ -2,37 +2,43 @@
 # page and guide it covers, and as a line under "Known limits" on the data sheet. When the repair
 # has been published, delete the entry and run scripts/gen_catalog_docs.py: it is gone everywhere.
 
-[[notice]] # delete when the factor regressions have been re-exported with the corrected method
-id = "old-factor-regressions"
-endpoints = '^factors/(coefficients|standard_errors|t_statistics)$'
-text = "**Do not use: the columns are one place off.** Every factor column in `factors/coefficients`, `factors/standard_errors` and `factors/t_statistics` holds the figure of the next factor in the list. `coef_intercept` holds profitability, `coef_profitability` holds value, and so on; `coef_inflation_persistence` holds the intercept. The method is old as well and will be replaced. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical. The standard errors are a rule of thumb, and the t-values rest on them. Do not combine these tables with the corrected scores in `factors/accounting`, `factors/alternative` and `factors/comprehensive`."
-
-[[notice]] # delete when the factor regressions have been re-exported with the corrected method
-id = "old-factor-fit"
-endpoints = '^factors/model_metrics$'
-text = "**Do not use: old method, will be replaced.** The column names in `factors/model_metrics` are right, but the values come from the same old fits as the factor loadings. The groups behind a factor's weekly return were sorted with the scores of the end of the same week, so it is not the return of a portfolio that one could have held. Each fit has 36 weeks for 26 numbers, uses the old scores, and two of its inputs are identical."
-
 [[notice]] # delete when the scores have been made again from what was known at registration, and re-exported
 id = "clinical-scores"
 endpoints = '^clinical/'
 text = "**Do not use `success_prediction`, `success_composite` and `duration_prediction` as forecasts.** The model was given the trial's current status, the reason it stopped and whether results are posted, so it has seen the outcome: `success_prediction` is 0.63 on average for completed trials, 0.18 for terminated and 0.13 for withdrawn ones (measured 2026-12-23). `economic_effect` is no better than chance. Corrected scores, made only from what was known when a trial was registered, are being prepared. The facts of the trials (sponsor, phase, dates, conditions, SEID) are not affected."
 
-[[notice]] # delete when the company news has been rebuilt with the corrected matching rule and re-exported
-id = "company-news-names"
-endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
-text = "**Do not use the per-company news figures until they are rebuilt.** Most articles are filed under the wrong company. We checked 14 days between June 2017 and December 2026, 9.9 million article counts in all: about 5 of every 100 belong to the company they are filed under, and no more than about 8 in 100 can. Example: on 3 July 2018 A.P. Moller-Maersk (`AMKAF`) shows 11,276 articles; our corrected matching finds 28. The others are mostly stories from the news agency AP. Counts, sentiment and tone per company are averages over those articles, so they are wrong too. The figures also miss companies: on the same days about 4 in 10 of the companies really named in the news have no row at all. A rebuild with a corrected matching rule is prepared. The three tables by theme are not affected."
-
-[[notice]] # delete when the company-news history has been rebuilt and re-exported
-id = "company-news-rebuild"
-endpoints = '^news/(?!sentiment_score$|polarity_score$|topic_probability$)'
-text = "**Company news from 2024-11-04 to 2026-06-18 is incomplete.** A typical day covers about 3,200 companies, against 10,600 before and 16,700 after, and 2025-06-15 to 2025-07-01 is missing because the source published nothing. Do not compare levels or article counts across these dates."
-
 [[notice]] # delete when the spending history has been rebuilt with every transaction
 id = "spending-incomplete"
 endpoints = '^spending/'
-text = "**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending."
+text = "**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending."
 
 [[notice]] # delete when wikipedia has been rebuilt with the pages of companies that no longer trade, each under its own SEID
 id = "wikipedia-gone-companies"
 endpoints = '^wikipedia/'
-text = "**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table."
+text = "**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table. Five of the 200 largest companies of today have no row either: SK hynix, Sony, Spotify, PDD and Trane. PayPal and Ferrari are missing too. For a few companies the table counts a page that only forwards to the article, so their views are far too low: Interactive Brokers (`IBKR`) has about 10 a day, its article about 550; Banco Santander (`SAN`) has 90, its article about 430."
+
+[[notice]] # delete when the box office chart is collected again and the data has been refreshed
+id = "boxoffice-ends"
+endpoints = '^movies/'
+text = "**Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only."
+
+[[notice]] # delete when a served column marks these companies, or they are out of the ranking
+id = "bankruptcy-spacs"
+endpoints = '^bankruptcy(/|$)'
+text = "**Many of the highest scores belong to blank-cheque companies (SPACs).** In November 2026 they were 79 of the 100 highest and 246 of the 539 in the worst tenth. They have stood high in the list since the middle of 2025. The score covers bankruptcy or liquidation, and a SPAC that finds no company to buy is wound up, which normally pays its holders back. In 2022 they made up 144 of the 218 failures in the vendor's list. For credit risk, [leave them out](../../realtime-datasets/equity-datasets/bankruptcy-predictions.md#leave-out-blank-cheque-companies): no column marks them, but their accounts give them away. The results on the guide page cover 2001 to 2020, when they were 0.6% of the scored rows, against 11% in 2022 and 5% in 2026 so far, so those results say little about how the score ranks them."
+
+[[notice]] # delete when the lobbying history has been exported again with the corrected owners and the kind of payment
+id = "lobbying-owners"
+endpoints = '^lobbying$'
+text = "**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`, and some symbols return other organisations. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. `BKNG` returns 611 reports, and 509 of them are of other clients: check the `client` column. Before January 2022 every report says `lobbying_income` in `transaction_type`, also where an organisation paid for its own lobbying (156,349 reports). For those years use `performing_own_lobbying`. A corrected file is being prepared."
+
+[[notice]] # delete when the patents have been exported again with the subsidiaries under their owners
+id = "patents-owners"
+endpoints = '^patents/'
+text = "**Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing."
+
+[[notice]] # change when PR 91 is exported: only the smaller jump of grievance_score stays; the banks go when their owners are in the owner table
+id = "complaints-scores"
+endpoints = '^complaints/'
+text = "**The scores jump on 24 April 2017 and on 25 August 2023, and some large banks stand in the table of unlisted companies.** On these two days the CFPB changed its list of products and issues. The average `culpability_score` of TransUnion falls from 0.97 to 0.46 at the first and from 0.42 to 0.07 at the second (28 days before and after). `grievance_score` and `total_risk_rating` move too. The jumps come from the new list, not from the companies. Compare companies on the same day, not one company across these days. Huntington, BMO, TD Bank (to October 2024), Nationstar (to October 2018) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. The number of complaints is right."
+

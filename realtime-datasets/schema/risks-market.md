@@ -16,7 +16,7 @@ One row per calendar day with market risk and its 12 inputs: the VIX, value-at-r
 | **History** | 1960-01-01 to 2026-12-23. A column is blank until its input has five years of its own history: `TURING_RISK` starts in 1965, `POLITICAL_RISK` in October 1990 and `VIX` in 1995 |
 | **Rows** | 24,464 |
 | **SEID** | This table has no `seid` column |
-| **Data through** | 2026-12-21, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-23, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily rows. Designed to refresh once a day at 12:00 UTC. |
 | **Filter by** | one file; filter it after loading |
 
@@ -84,50 +84,4 @@ None. The indexes describe markets, economies and politics, so there is no compa
 | `SYSTEMIC` | float64 | - | How strongly Treasury yields and bond funds move together over the previous 250 days, from the spread of the eigenvalues of their covariance. From 1988. |
 | `CAPE` | float64 | - | Cyclically adjusted price-to-earnings ratio of the S&P 500, as Robert Shiller publishes it. It enters 45 days after the start of its month. From 1960. |
 | `MARKET_RISK` | float64 | - | Average of the 12 market columns, from `VIX` to `CAPE`. Blank until the inputs add up to five at full weight. From 1965. |
-| `SP500` | float64 | - | Logarithm of the S&P 500, with its trend up to that day removed, put on the range `MARKET_RISK` has had by then. It is not a price. From 1965. |
-| `ADS_BUSINESS_NEG` | float64 | - | Philadelphia Fed ADS index of business conditions, sign flipped. From 5 December 2008 each day carries the newest value posted by that day; earlier days come from the version of that date. From 1965. |
-| `CREDIT_SPREAD` | float64 | - | Yield spread of US high-yield bonds minus the spread of investment-grade bonds. From 2002. |
-| `TERM_SPREAD` | float64 | - | 10-year minus 2-year US Treasury yield. Not flipped, so an inverted curve gives a low value. It enters on the next business day. From 1982. |
-| `NEWS_SENT_NEG` | float64 | - | San Francisco Fed daily news sentiment index compared with its previous 365 observations, sign flipped. The source works out its past again every week. From 1986. |
-| `CORP_BOND_DISTRESS` | float64 | - | New York Fed corporate bond market distress index, for the whole market. From 2010. |
-| `NAIIM_NEG` | float64 | - | NAAIM exposure of active managers to US stocks, sign flipped. The public file stopped in August 2026: blank from 2026-08-29. From 2011. |
-| `AAII_NEG` | float64 | - | AAII survey of individual investors: bearish minus bullish share (40%) mixed with its slow movement up to that week (60%). The public file stopped in September 2026: blank from 2026-09-19. From 1992. |
-| `WEI_NEG` | float64 | - | Weekly Economic Index published by the Dallas Fed, sign flipped. From 16 April 2020 each day carries the newest value posted by that day; earlier days come from the version of that date. From 2013. |
-| `ATLANTA_UNC` | float64 | - | Atlanta Fed Survey of Business Uncertainty: uncertainty about sales and jobs, minus their expected growth. From 2021. |
-| `CFSEC_NEG` | float64 | - | Chicago Fed Survey of Economic Conditions, activity index, sign flipped. Each day carries the newest value posted by that day. From 2018. |
-| `CFNAI_FNEG` | float64 | - | Chicago Fed National Activity Index as first released for the month (20%) mixed with its slow movement up to then (80%), sign flipped. As posted by each day from 5 March 2001; earlier days come from the version of that date. From 1972. |
-| `BUILDING_INDEX_NEG` | float64 | - | European Commission construction confidence indicator for the whole EU, sign flipped. From 1990. |
-| `CONSUMER_INDEX_NEG` | float64 | - | European Commission consumer confidence indicator for the whole EU, sign flipped. From 1990. |
-| `INDUSTRY_INDEX_NEG` | float64 | - | European Commission industrial confidence indicator for the whole EU, sign flipped. From 1990. |
-| `MAIN_INDEX_NEG` | float64 | - | European Commission Economic Sentiment Indicator for the whole EU, sign flipped. From 1990. |
-| `RETAIL_INDEX_NEG` | float64 | - | European Commission retail trade confidence indicator for the whole EU, sign flipped. From 1990. |
-| `SERVICES_INDEX_NEG` | float64 | - | European Commission services confidence indicator for the whole EU, sign flipped. From 2000. |
-| `MAN_NY_NEG` | float64 | - | New York Fed Empire State manufacturing survey, general business conditions, sign flipped. From 2006. |
-| `MAN_PHIL_NEG` | float64 | - | Philadelphia Fed manufacturing survey, current general activity, sign flipped. From 1973. |
-| `MICS_ICS_NEG` | float64 | - | University of Michigan index of consumer sentiment, sign flipped. From 1960. |
-| `MICS_ICC_NEG` | float64 | - | University of Michigan index of current economic conditions, sign flipped. From 1960. |
-| `MICS_ICE_NEG` | float64 | - | University of Michigan index of consumer expectations, sign flipped. From 1960. |
-| `NEW_TRUCKS` | float64 | - | US sales of heavy trucks. Not flipped: a high value means strong sales, not high risk. From 1972. |
-| `NEW_HOMES` | float64 | - | New US housing units authorised by building permits. Not flipped: a high value means strong building, not high risk. From 1965. |
-| `MISERY_INDEX` | float64 | - | US unemployment rate plus consumer price inflation over the last 12 months. From 1965. |
-| `HOUSING_AFFORD_NEG` | float64 | - | How unaffordable US housing is: median family income divided by median home price times the mortgage rate, sign flipped. From 1976. |
-| `NONMAN_OUTLOOK_NEG` | float64 | - | Philadelphia Fed survey of non-manufacturing firms, current general activity, sign flipped. From 2016. |
-| `MAN_TEX_NEG` | float64 | - | Dallas Fed Texas manufacturing survey, general business activity, sign flipped. From 2009. |
-| `ZEW_SENT_NEG` | float64 | - | ZEW survey of financial experts, economic expectations for Germany, sign flipped. From 1996. |
-| `ZEW_ACTUAL_NEG` | float64 | - | ZEW survey of financial experts, current economic situation in Germany, sign flipped. From 1996. |
-| `BUSINESS_RISK` | float64 | - | Average of 30 business columns, including `WEI_NEG`. Blank until the inputs add up to five at full weight. From 1965. |
-| `US_POLICY_UNC_D` | float64 | - | Daily US economic policy uncertainty index, based on newspaper counts. From 1990. |
-| `UK_POLICY_UNC_D` | float64 | - | Daily UK economic policy uncertainty index, based on newspaper counts. From 2006. |
-| `CHINA_POLICY_UNC_M` | float64 | - | Monthly economic policy uncertainty index for China, based on two mainland newspapers (Davis, Liu and Sheng). From 2005. |
-| `US_MARKET_UNC_D` | float64 | - | Daily US equity market uncertainty index, based on newspaper counts. From 1990. |
-| `US_POLICY_VOL_M` | float64 | - | Monthly newspaper-based tracker of US equity market volatility, the overall index. From 1990. |
-| `GLOBAL_POLICY_UNC_M` | float64 | - | Monthly global economic policy uncertainty index, countries weighted by GDP at current prices. From 9 October 2019 each day carries the newest value posted by that day; earlier days come from the version of that date. New months appear sooner from then on, so the column steps on that day. From 2002. |
-| `US_SOVEREIGN_UNC_M` | float64 | - | Monthly US policy uncertainty about sovereign debt and currency crises. From 1990. |
-| `GEO_UNC_D` | float64 | - | Daily geopolitical risk index from newspapers. From 1990. |
-| `GEO_UNC_M` | float64 | - | Monthly global geopolitical risk index from newspapers. From 1990. |
-| `GEO_EQUAL_M` | float64 | - | Monthly geopolitical risk, simple average of 44 country indexes. SovAI works out this average. From 1990. |
-| `WEB_SEARCH_UNC_M` | float64 | - | Monthly US economic uncertainty index based on web searches. Google rescales its past at each update. From 2009. |
-| `THINKTANK_UNC_M` | float64 | - | Monthly World Uncertainty Index, 71 countries weighted by GDP. From 2013. |
-| `POLITICAL_RISK` | float64 | - | Eight-day average of the four daily political columns and one group of six monthly ones. `GEO_UNC_M` and `THINKTANK_UNC_M` are not used in it. From 1990. |
-| `TURING_RISK` | float64 | - | Total risk: 45% market risk, 40% business risk and 15% political risk, with the trend of market risk up to that day taken out. From 1965. |
 | `Date` | datetime | - | Calendar day of the row. |

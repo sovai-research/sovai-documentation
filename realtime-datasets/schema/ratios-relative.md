@@ -18,7 +18,7 @@ One row per company and week: each of the 91 columns of `ratios/normal` as a per
 | **Tickers** | 21,098 |
 | **Companies and organisations (SEIDs)** | 18,177 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
@@ -40,7 +40,7 @@ Friday that closes the week. Prices and market values are the last of that week.
 
 **Publication lag.** 3 days at the last export: the week ending Friday 18 December 2026 was served on Monday 21 December. An export in the middle of a week serves that week early, under its coming Friday.
 
-**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later.
+**Point-in-time.** Yes, by filing date. Each row uses only what the company had filed by that Friday, as first reported, and the price of that week. History contains filings the vendor added later. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).
 
 **Can history change?** Not when a company files again. A row that the vendor adds or corrects later moves the ranks of its date a little.
 
@@ -60,6 +60,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
+* **Mergers with blank-cheque companies look ahead** in the weeks before they close: see the note on [`ratios/normal`](ratios-normal.md).
 * A high rank means a high raw value, not a good one. A high rank on `debt_ratio` means more debt.
 * **Blank means unknown.** A ratio that is blank in `ratios/normal` has no rank, and it does not count in the ranks of the others.
 * A rank of 1 is the highest value of the date. Companies with the same value share the average of their places.

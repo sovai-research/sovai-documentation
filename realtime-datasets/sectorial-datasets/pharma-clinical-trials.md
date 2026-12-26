@@ -17,6 +17,8 @@ icon: prescription
 |---|---|--:|--:|--:|
 | [`clinical/trials`](../schema/clinical-trials.md) | 1999-09-17 to 2026-12-18 | 672,669 | 2,849 | 99.2% |
 
+**History.** The table is filed by week, under its Friday. The newest `date` in a row is 16 December 2026.
+
 **Publication lag.** Half of the trials are public within 7 days of being submitted, 1 in 10 only after 44 days, 1 in 100 after 668 days. They are served at the next export.
 
 **Point-in-time.** Partly. A trial is public from `first_posted_date`, but every other field shows today's version of the record, not the version of that day.
@@ -46,7 +48,7 @@ import sovai as sov
 df_clinical = sov.data("clinical/trials", full_history=True)
 ```
 
-This gives the trials of listed companies, 110,553 of the 672,669 rows. Read by dates to have every sponsor, or by ticker: `tickers=["PRIVATE"]` for private companies, `tickers=["GOV"]` for universities, hospitals and governments.
+This gives the trials of private companies and of companies listed in the US today, 176,402 of the 672,669 rows. Read by dates to have every sponsor, or `tickers=["GOV"]` for universities, hospitals and governments.
 
 <figure><img src="../../.gitbook/assets/phrama_clinical_trials_2 (2).png" alt=""><figcaption></figcaption></figure>
 

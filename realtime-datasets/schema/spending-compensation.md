@@ -11,7 +11,7 @@ icon: table-columns
 One row per award and fiscal year: the names and total pay of the recipient's five best-paid officers, where the recipient reports them.
 
 {% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 28% to 43% of the dollars that the agencies report. June to September 2024 are mostly missing, and the newest action is from 4 November 2026. Do not add up amounts as total spending.
+**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
 {% endhint %}
 
 | | |
@@ -40,7 +40,7 @@ df.dropna(subset=["highly_compensated_officer_1_name"]).head()
 
 The action date: the day the agency signed the contract action, either the award itself or a later change to it.
 
-**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions are held back about 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
+**When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
 **Can history change?** Yes. Each run reads the current fiscal year again, and from October to March the previous one too, and replaces those years whole. Agencies correct and delete records, so recent rows change. Older years change only when the full history is rebuilt, which also renews the company links.
 
@@ -58,7 +58,8 @@ Matched by name, because the source does not carry tickers. The matching engine 
 
 ## Before you use it
 
-* The officer columns are empty on most rows. Drop empty rows first.
+* The officer columns are filled on 8.6% of the rows. Drop empty rows first. 65 rows show pay above 1 billion dollars, the highest 33 trillion. These are mistakes of the filers.
+* Always pass a ticker or dates. Without them you get the newest day only.
 * The same officers repeat on every award of a recipient. There is no award key here, so remove duplicates before you count.
 * The year the pay relates to is not given.
 * `date` is the date of the contract action, not of the pay report, and not the day the row became public.

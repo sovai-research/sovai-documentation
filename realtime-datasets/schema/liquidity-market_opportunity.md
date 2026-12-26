@@ -18,7 +18,7 @@ One row per symbol and week: Cboe's figures for the liquidity its exchanges miss
 | **Tickers** | 16,575 |
 | **Companies and organisations (SEIDs)** | 8,628 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-25, fresh when checked on 2026-12-21 |
+| **Data through** | the week dated 2026-12-25, as it stood on 2026-12-21 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
@@ -38,7 +38,7 @@ In general a Friday, for the five-trading-day window that ended on the Tuesday b
 
 **When a row is known.** Cboe publishes a rolling window that ends the previous day, so a window ending on Tuesday is known on Wednesday, two days before `date`.
 
-**Can history change?** Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly.
+**Can history change?** Older rows are frozen. Recent weeks are recalculated at each refresh, and a week first served from an earlier window is replaced when the Tuesday window arrives. Filled values in the six pressure columns can move slightly. The newest row (25 December 2026) comes from the window 14 to 18 December, not from the full week 16 to 22 December; the next refresh replaces it.
 
 ## Source
 
@@ -54,10 +54,11 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. The three longest gaps are 105, 35 and 21 days.
+* Weeks are missing. Cboe shows only the current window and keeps no archive, so a week that was not captured is lost. It has no rows rather than zeros. No rows for the four weeks dated 5 to 26 April 2024, for the 14 weeks dated 31 July to 30 October 2026, and for 13 and 20 November 2026. Since 25 November 2026 every window is captured on the day it appears.
 * The words retail, institutional and algorithmic refer to groups of exchanges chosen by SovAI, not to who placed the orders. The groups overlap.
-* Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A symbol with no activity on all four exchanges shows 8, not 0.
-* A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks.
+* Small numbers are altered. On each exchange 0 and 1 are stored as 2, and 2 as 3, before adding up. A quiet symbol shows 2 or 3 for each exchange that lists it, so 3 to 8, not 0.
+* A missing value in the pressure and pressure ratio columns is filled with the median over the whole history, which includes later weeks. So the three ratio columns are not the quotient of the two pressures on 117,385 rows (`retail_institute_ratio`), 92,706 (`algo_institute_ratio`) and 134,261 (`retail_algo_ratio`).
+* `rolling_daily_vol` averages the last four rows, not the last four weeks. In the first rows after a gap it reaches back across the gap, for example into July 2026. `buy_pressure_log` uses it too.
 * `average_daily_vol` covers Cboe's exchanges only. It is much smaller than the stock's total daily volume.
 
 ## Columns
@@ -69,7 +70,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 | `missed_liquidity` | int64 | shares | Cboe's 'Missed Liquidity' volume for the five-day window, summed over its four US equity exchanges. |
 | `exhausted_liquidity` | int64 | shares | Cboe's 'Exhausted Liquidity' volume for the window, summed over the four exchanges. |
 | `routed_liquidity` | int64 | shares | Cboe's 'Routed Liquidity' volume for the window, summed over the four exchanges. |
-| `volume_opportunity` | int64 | shares | Cboe's 'Volume Opportunity' for the window, summed over the four exchanges. It equals missed plus exhausted plus routed liquidity. |
+| `volume_opportunity` | int64 | shares | Cboe's 'Volume Opportunity' for the window, summed over the four exchanges. Close to missed plus exhausted plus routed liquidity: equal on 14% of the rows, otherwise up to 16 shares apart, because small numbers are altered. |
 | `average_daily_vol` | int64 | shares per day | Average daily volume traded on Cboe's four US equity exchanges. Not the volume of the whole market. |
 | `rolling_daily_vol` | float64 | shares per day | Average of `average_daily_vol` over the company's last four rows. |
 | `buy_pressure_log` | float64 | index | Log of the ratio of log missed liquidity to log exhausted liquidity, scaled up for more heavily traded stocks. Above 0 when missed liquidity is larger than exhausted liquidity. Not a measure of buy orders. |

@@ -52,18 +52,22 @@ Two things to know:
 
 ## Read by SEID
 
-The contracts, lobbying, patents and visa tables can be read by SEID, which is how you reach a private organisation:
+Every dataset with a `seid` column can be read by SEID. In contracts, lobbying, patents and visas that is how you reach a private organisation:
 
 ```python
-apple = sov.data("spending/contracts", "SEID_EQK57WHPFGCCX3", by="seid", start_date="2023-01-01")
+# New in 0.3.0
+apple = sov.data("spending/contracts", seids="SEID_EQK57WHPFGCCX3", start_date="2023-01-01")
 ```
 
-A ticker works there too and is turned into its SEID. An ID that is not known returns an empty table.
+You get every row that carries this ID, whatever ticker the row is filed under. One case to know is company news: rows up to 18 June 2026 got their ID from the ticker, and `FB` belongs to a fund now, so 3,422 of the 3,607 rows of Meta in `news/daily` carry the fund's ID. Ask for `META` there, which gives all of them (checked on 24 December 2026). An ID that is not known gives an empty table and a warning.
+
+In `market/prices`, `market/closeadj` and `earnings/surprise` a few listings are not found by ID yet, because the company list lacks their ticker: 34 of 6,188 tickers in prices. [Which ones, and what you get instead](../realtime-datasets/schema/market-prices.md#before-you-use-it).
+
+In 0.2.88 only contracts, lobbying, patents and visas can be read by SEID, with `by="seid"`.
 
 ## Look one up
 
-Version 0.3.0 will turn any identifier into a SEID, read every dataset that has a `seid` column by SEID, and list subsidiaries. It is not
-released yet: `pip` installs 0.2.88 today, and the calls below do not work with it.
+These functions turn any identifier into a SEID and list subsidiaries. They need version 0.3.0; check yours with `sovai.__version__`.
 
 ```python
 # New in 0.3.0
@@ -90,6 +94,8 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
   whatever number of share classes or foreign listings it has.
 * **Private organisations** get a SEID when they appear in a source with something that identifies them: a government
   identifier (UEI) for contractors, or an exact organisation name together with where it is.
+* **Most funds of one trust share one SEID.** iShares Trust is the largest case: on 18 December 2026 its SEID stands on 364 tickers in `short/volume`, `IVV`,
+  `AGG` and `IWM` among them. Some newer funds have a SEID of their own. Use the ticker for a single fund, and do not join funds on `seid`.
 * **People do not get one.** Names that look like a person are left empty.
 
 ## How a row is matched
@@ -103,11 +109,29 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 ## Renames, mergers and reused tickers
 
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
-* **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. The list keeps from when to when a company used a ticker.
+* **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. `sov.seid("FB")` gives today's holder and warns that Meta had it before; with a `date` it gives the company of that day. The list keeps from when to when a company used a ticker.
 * **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own.
 * **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
   the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
-  From version 0.3.0, reading by the ID that replaced it finds those rows too.
+  Reading by the ID that replaced it finds those rows too (from version 0.3.0).
+
+## Which ticker a table shows
+
+A company that changed its ticker stands under its present one in most tables, and under the one of the day in a few. Checked on 2026-12-24 with
+Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM` until June 2022).
+
+| The `ticker` on an old row is | Tables |
+|---|---|
+| the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views` |
+| the one of the day: ask for `SQ` before the change and `XYZ` after it | `liquidity/price_improvement`, `liquidity/market_opportunity` |
+| an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns). The ID on these older rows can be that of a later holder of the ticker |
+| the one of the studio's owner on that day: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023 | `movies/boxoffice` |
+| the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
+
+* **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
+* **The present ticker was not known at the time.** It is a label. Do not use it as a fact about the past.
+* **A ticker can end in a digit.** When another company has used the symbol since, the earlier one gets a number: `TWX1` is Time Warner until its merger with AOL in January 2001.
+* **In a few tables a company stands under both for some years,** for example Block in company news and Paramount in `breakout`. Keep one row per `seid` and date.
 
 ## Coverage today
 
@@ -122,15 +146,15 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Financial ratios](../realtime-datasets/schema/ratios-normal.md) | 99.9% | 18,177 | from the ticker and date | not checked |
 | [Factor signals](../realtime-datasets/schema/factors-comprehensive.md) | 99.9% | 18,174 | from the ticker and date | not checked |
 | [Price breakout](../realtime-datasets/schema/breakout.md) | 99.8% | 5,348 | from the ticker and date | not checked |
-| [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 98.9% | 14,122 | from the ticker | not checked |
+| [Bankruptcy](../realtime-datasets/schema/bankruptcy.md) | 100% | 16,840 | from the ticker | not checked |
 | [Corporate risk](../realtime-datasets/schema/corprisk-risks.md) | 100% | 17,681 | from the ticker and date | not checked |
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) | 100% | 9,295 | from the ticker and date | not checked |
-| [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 99.5% | 4,033 | from the ticker and date | not checked |
+| [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) | 100% | 10,054 | from the ticker and date | not checked |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) | 100% | 14,957 | from the ticker and date | not checked |
 | [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) | 99.7% | 9,487 | from the ticker and date | not checked |
-| [News by company](../realtime-datasets/schema/news-daily.md) | 87.5% | 32,781 | by company name, older rows from the ticker | 93.6% of rows to June 2026 have the SEID that fits their ticker. Most articles behind them are about other companies: see the warning on the page |
+| [News by company](../realtime-datasets/schema/news-daily.md) | 100% | 26,044 | by company name, older rows from the ticker | 93.4% of the links between article and company are right (91.1 to 95.5), on 6,800 mentions |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) | 99.4% | 3,633 | from the ticker and date, then Wikidata identifiers | not checked |
-| [Congressional trading](../realtime-datasets/schema/congress.md) | 99.3% | 4,299 | from the ticker and date | all 3,265 rows from before a ticker changed hands |
+| [Congressional trading](../realtime-datasets/schema/congress.md) | 94.4% | 3,933 | from the ticker and date | 99.0% on scanned filings (96.4 to 99.9), all 200 rows checked on the others |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) | 97.1% | 466,221 | by organisation name and government identifier (UEI) | 99.3% (96.3 to 99.9) |
 | [Lobbying](../realtime-datasets/schema/lobbying.md) | 97.8% | 56,918 | by client name | 92.0% (86.5 to 95.4) |
 | [Patent grants](../realtime-datasets/schema/patents-grants.md) | 98.6% | 376,097 | by organisation name | 99.3% (96.3 to 99.9) |
@@ -139,11 +163,11 @@ Rows with a SEID, counted in the served files. The last column is the share of m
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) | 99.2% | 34,268 | by sponsor name | 97.3% (93.3 to 99.0) |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) | 100% | 432 | by company name | 100% in the sample (97.5 to 100) |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) | 96.4% | 7,546 | by company name | not checked |
-| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 99.3% | 293 | from the distributor's ticker | not checked |
+| [Box office](../realtime-datasets/schema/movies-boxoffice.md) | 92.5% | 285 | by distributor name and date | not checked |
 
 How the last column was measured, on 2026-12-23. In tables matched by name, 150 rows each were drawn (50 of listed companies, 50 of private
-organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In congressional trades and
-company news, the rows were compared with a dated record of ticker changes; congressional trades again on 2026-12-24, after the repair. Checked in the same way, 99.98% of the rows of `short/volume` from before a
+organisations, 50 of the biggest names) and judged one by one by two AI reviewers working apart; the range is the 95% interval. In company news, the
+links were compared with labelled mentions on 14 days. In congressional trades, 200 rows from scanned filings and 200 others were compared with the filings on 2026-12-24. Checked in the same way, 99.98% of the rows of `short/volume` from before a
 ticker changed hands have the right company. "Not checked" means that no sample has been
 checked yet.
 
@@ -151,10 +175,12 @@ checked yet.
 
 ## Known problems
 
+* **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
+  carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 1.3% in Wikipedia attention, 0.9% in `liquidity/market_opportunity` and about 0.1%
+  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through all of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. The repair is under way.
 * **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
   Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`,
-  91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling and all 3,265 rows in congressional trading. In box office
-  only 356 rows are concerned, and 343 of them, nearly all under `CSSE`, do not have the right company.
+  91.6% in `liquidity/market_opportunity` and 94.3% in Wikipedia attention, against 99% or more in insider trading, bankruptcy and short selling.
 * **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
 * **Lobbying clients that share a client number.** 48,347 rows, about 3%, name the wrong organisation. The cause is fixed; the served rows change at the next export.
 * **Several rows for one SEID in prices.** `market/prices` and `market/closeadj` have one row per share, not per company: Alphabet's `GOOG` and `GOOGL` carry one SEID, and so do

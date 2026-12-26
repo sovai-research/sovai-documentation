@@ -14,15 +14,15 @@ One row per stock and quarter: 110 measures of who holds the stock and how that 
 |---|---|
 | **Call** | `sov.data("institutional/trading")` |
 | **History** | 2016-12-31 to 2026-09-30 |
-| **Rows** | 187,374 |
-| **Tickers** | 4,999 |
-| **Companies and organisations (SEIDs)** | 4,033 |
-| **Rows with a SEID** | 99.5% |
+| **Rows** | 318,677 |
+| **Tickers** | 14,051 |
+| **Companies and organisations (SEIDs)** | 10,054 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-09-30, fresh when checked on 2026-12-21 |
-| **Frequency** | Quarterly rows. Refreshed twice a quarter: on the 20th of the month in which filings are due (February, May, August, November) and again on the 20th of the next month to pick up late filings. |
+| **Frequency** | Quarterly rows, refreshed once a quarter from day 56 after its end (late February, May, August and November). |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-25. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -36,36 +36,38 @@ df[["totalvalue", "growth_shrholders", "overweight"]].tail()
 
 The calendar quarter end that the holdings describe. It is not the filing date.
 
-**When a row is known.** About 45 days after `date`. Funds have 45 days after quarter end to file, so holdings for 31 March are complete only from mid-May. Lag every row by at least 45 days in a backtest. The filing date is not served.
+**When a row is known.** From day 56 after `date`. `date` is the end of the quarter. A quarter holds what was filed with the SEC up to day 55 after it, the same for every manager and year, so use a row from day 56.
 
-**Publication lag.** 56 days after the quarter end (one export). Funds have 45 days to file.
+**Publication lag.** 56 days after the quarter end (one export). A quarter holds what was filed with the SEC up to day 55 after it.
 
-**Point-in-time.** No. Holdings carry the quarter-end date but are public about 45 days later, and past flow predictions come from a model trained on the same history.
+**Point-in-time.** Yes, from day 56 after the quarter end. Holdings carry the quarter-end date, so add the delay yourself. Later reports do not change a closed quarter, and each flow prediction comes from a model that saw only outcomes known by then.
 
-**Can history change?** Yes, all of it, on every run. Late and amended filings change past quarters, and all ranks, gap filling and factor scores are recomputed over the full history.
+**Can history change?** Seldom. A quarter is closed on day 55 after its end, and reports or amendments that come later do not change it. The numbers move when the vendor corrects its data or when we repair a fault. On 25 December 2026 the whole history was replaced by a corrected one: see the release notes.
 
 **How stable is the history?** History contains filings the vendor added later, and a small share of old values was corrected or removed. [How much changes](../../get-started/history-stability.md).
 
 ## Source
 
-Quarterly holdings that institutional investors report to the SEC on Form 13F (compiled by our market data vendor), with market values and share prices. SovAI builds fund and stock measures, ranks them, and trains a LightGBM model on later share returns.
+Quarterly holdings that institutional investors report to the SEC on Form 13F, compiled by our market data vendor. We check the reports against the SEC's own index and filings, value every share position at the close of the quarter's last trading day, build measures per manager and per stock, rank them, and train a LightGBM model on later share returns.
 
 ## Coverage
 
-The most widely held US stocks and the largest filers by number of reported positions. Stocks must have been reported in roughly the last 180 days to be included, so companies that left the market earlier are missing from history. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions.
+Every stock and fund with a US exchange close, from the first quarter in which ten managers held it until it stops trading: 14,051 tickers since 2016, 9,572 in the newest quarter. Companies that left the market are included up to their last quarter. Only institutions that must file Form 13F are covered: US-listed long positions and options, no short positions.
 
 ## SEID
 
-Attached from the ticker, using the dates each company held it. Empty when the ticker cannot be tied to one company. See [SEID](../../get-started/seid.md).
+Attached from the ticker, using the dates each company held it. A fund's shares carry the SEID of its trust, so several funds can share one. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Survivorship bias: stocks and funds are chosen from today's reports, then followed back in time. Companies that were delisted earlier are not in the history.
-* A quarter missing between a fund's first and last report, and the quarter on either side, is filled with zero holdings. Before the filing deadline, a fund that has not reported yet looks as if it sold everything.
-* All net flow, return and appreciation columns carry no information (flat at about 0.5, or numerical noise), because the source no longer gives a price per holding. The affected columns say so in their meaning.
-* `new_investments` and `divestments` are swapped: the first counts closed positions, the second opened ones. For a fund's first quarter the comparison is made with another fund's last quarter.
-* Several missing early values are filled from the same fund's later quarters or from whole-history medians, and the five statistical factors are fitted on all quarters together. Early rows therefore contain some later information.
-* The five tilt columns are statistical factors. Their names (market, sector, strategy, quantitative, instrument) are labels, not measured exposures, and the direction of a factor can flip between runs.
+* Use a row from day 56 after `date`, not from `date` itself.
+* **A missing report is never a sale.** A manager without a report in time counts in value and holders with its last report, at most one quarter old, at today's price. Flows, buyers and sellers only compare managers with a report in time for both quarters.
+* Some managers file an empty report and reveal the book about a year later (Norges Bank does this in most quarters up to 2025). Those quarters are missing from the flows, and what was revealed later is not added to the old quarter.
+* **Blank means unknown or not there.** The put columns are blank for stocks on which no manager holds options (about 38 to 44% of rows), and `overweight` is blank for funds, which have no company market value (about 34%).
+* Every column is a rank within its quarter. A rank says nothing about the size of a move, and a stock's rank can change because others moved.
+* Two share classes of a company are valued at the close of the main one. For most companies this changes nothing. For HEICO the value comes out about 14% too high.
+* For about 1.8% of the dollars only the amended report is in our source, not the first one, so those numbers may be the amended ones.
+* The five tilt columns are statistical factors, fitted on the last eight quarters. Their names (market, sector, strategy, quantitative, instrument) are labels, not measured exposures.
 
 ## Columns
 
@@ -93,22 +95,22 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 | `quantitative_tilt_pca_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's score on the fourth statistical factor of all portfolio weights. |
 | `instrument_tilt_pca_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's score on the fifth statistical factor of all portfolio weights. |
 | `weight_variability_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the standard deviation of the fund's portfolio weights. |
-| `weight_mean_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's average portfolio weight. It is the same for every fund by construction, so it tells funds apart only by rounding. |
-| `weight_coff_variance_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the variation of the fund's portfolio weights relative to their average. In practice the same as `weight_variability`. |
+| `weight_mean_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the sum of the fund's squared portfolio weights, a measure of concentration. |
+| `weight_coff_variance_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the standard deviation of the fund's portfolio weights relative to their average. |
 | `weight_max_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's largest single portfolio weight. |
 | `weight_kurtosis_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the kurtosis of the fund's portfolio weights (how much sits in a few large positions). |
 | `weight_skew_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the skew of the fund's portfolio weights. |
 | `num_investments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the number of stocks the fund holds. |
-| `new_investments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: positions CLOSED since the previous quarter, relative to the number held. The name is misleading: the code counts exits here. |
-| `divestments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: positions OPENED since the previous quarter, relative to the number held. The name is misleading: the code counts new positions here. |
-| `new_investments_to_divestments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: positions closed divided by positions opened since the previous quarter. The name suggests the reverse. |
-| `portfolio_turnover_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the change in the fund's portfolio weights since the previous quarter, per position held. |
-| `net_change_to_investments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the net change in the fund's portfolio weights. Weights always sum to one, so it is close to zero for every fund and carries almost no information. |
+| `new_investments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: positions opened since the previous quarter, relative to the number held now. |
+| `divestments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: positions closed since the previous quarter, relative to the number held before. |
+| `new_investments_to_divestments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: positions opened divided by positions closed since the previous quarter, one added to each. |
+| `portfolio_turnover_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the smaller of purchases and sales over the quarter, relative to the average value of the portfolio. |
+| `net_change_to_investments_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the value of positions opened minus the value of positions closed, relative to the portfolio's value at the start of the quarter. |
 | `uncorrelated_percentile_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: how unlike the crowd the fund's portfolio is, from its scores on the five statistical factors. |
-| `flow_percentage_mean_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's net share purchases relative to its value, averaged over four quarters. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `performance_value_mean_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the change in value of the fund's share positions relative to their value, averaged over four quarters. It includes money added or withdrawn, because the two cannot be separated without a holding price. |
-| `fund_return_quarter_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's estimated return over the quarter. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `fund_flows_percent_quarter_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's net share purchases over the quarter relative to its value. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
+| `flow_percentage_mean_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's net share purchases relative to its value, averaged over four quarters. |
+| `performance_value_mean_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's estimated quarterly return on its share positions, averaged over four quarters. |
+| `fund_return_quarter_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's estimated return over the quarter. |
+| `fund_flows_percent_quarter_median` | float32 | percentile, 0 to 1 | Typical holder (median across the funds that hold the stock), ranked across stocks: the fund's net share purchases over the quarter relative to its value. |
 | `std_percentoftotal_fund_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: how much the fund's share of all 13F value moved over four quarters (standard deviation). |
 | `std_put_call_ratio_fund_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: how much the fund's put/call balance moved over four quarters (standard deviation). |
 | `std_derivative_ratio_fund_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: how much the fund's options-to-shares ratio moved over four quarters (standard deviation). |
@@ -129,35 +131,35 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 | `quantitative_tilt_pca_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's score on the fourth statistical factor of all portfolio weights. |
 | `instrument_tilt_pca_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's score on the fifth statistical factor of all portfolio weights. |
 | `weight_variability_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the standard deviation of the fund's portfolio weights. |
-| `weight_mean_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's average portfolio weight. It is the same for every fund by construction, so it tells funds apart only by rounding. |
-| `weight_coff_variance_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the variation of the fund's portfolio weights relative to their average. In practice the same as `weight_variability`. |
+| `weight_mean_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the sum of the fund's squared portfolio weights, a measure of concentration. |
+| `weight_coff_variance_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the standard deviation of the fund's portfolio weights relative to their average. |
 | `weight_max_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's largest single portfolio weight. |
 | `weight_kurtosis_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the kurtosis of the fund's portfolio weights (how much sits in a few large positions). |
 | `weight_skew_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the skew of the fund's portfolio weights. |
 | `num_investments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the number of stocks the fund holds. |
-| `new_investments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: positions CLOSED since the previous quarter, relative to the number held. The name is misleading: the code counts exits here. |
-| `divestments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: positions OPENED since the previous quarter, relative to the number held. The name is misleading: the code counts new positions here. |
-| `new_investments_to_divestments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: positions closed divided by positions opened since the previous quarter. The name suggests the reverse. |
-| `portfolio_turnover_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the change in the fund's portfolio weights since the previous quarter, per position held. |
-| `net_change_to_investments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the net change in the fund's portfolio weights. Weights always sum to one, so it is close to zero for every fund and carries almost no information. |
+| `new_investments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: positions opened since the previous quarter, relative to the number held now. |
+| `divestments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: positions closed since the previous quarter, relative to the number held before. |
+| `new_investments_to_divestments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: positions opened divided by positions closed since the previous quarter, one added to each. |
+| `portfolio_turnover_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the smaller of purchases and sales over the quarter, relative to the average value of the portfolio. |
+| `net_change_to_investments_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the value of positions opened minus the value of positions closed, relative to the portfolio's value at the start of the quarter. |
 | `uncorrelated_percentile_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: how unlike the crowd the fund's portfolio is, from its scores on the five statistical factors. |
-| `flow_percentage_mean_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's net share purchases relative to its value, averaged over four quarters. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `performance_value_mean_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the change in value of the fund's share positions relative to their value, averaged over four quarters. It includes money added or withdrawn, because the two cannot be separated without a holding price. |
-| `fund_return_quarter_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's estimated return over the quarter. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `fund_flows_percent_quarter_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's net share purchases over the quarter relative to its value. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
+| `flow_percentage_mean_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's net share purchases relative to its value, averaged over four quarters. |
+| `performance_value_mean_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's estimated quarterly return on its share positions, averaged over four quarters. |
+| `fund_return_quarter_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's estimated return over the quarter. |
+| `fund_flows_percent_quarter_std` | float32 | percentile, 0 to 1 | Disagreement among holders (standard deviation across the funds that hold the stock), ranked across stocks: the fund's net share purchases over the quarter relative to its value. |
 | `totalvalue` | float32 | percentile, 0 to 1 | Rank across stocks of the total value of the stock's securities held by 13F filers. |
 | `total_derivatives` | float32 | percentile, 0 to 1 | Rank across stocks of the value of puts and calls on the stock held by 13F filers. |
 | `percentoftotal` | float32 | percentile, 0 to 1 | Rank across stocks of the stock's share of the value of all 13F holdings. |
 | `growth_totalvalue` | float32 | percentile, 0 to 1 | Rank across stocks of the quarterly growth in the value held by 13F filers. |
 | `growth_shrholders` | float32 | percentile, 0 to 1 | Rank across stocks of the quarterly growth in the number of filers holding the shares. |
 | `growth_shrvalue` | float32 | percentile, 0 to 1 | Rank across stocks of the quarterly growth in the value of shares held. |
-| `growth_percentoftotal` | float32 | percentile, 0 to 1 | Rank across stocks of the quarterly growth in the value of shares held. Identical to `growth_shrvalue`, not a change in the stock's share of all 13F value. |
+| `growth_percentoftotal` | float32 | percentile, 0 to 1 | Rank across stocks of the change in the stock's share of the value of all 13F holdings, in points. |
 | `growth_shrholder_value_divergence` | float32 | percentile, 0 to 1 | Rank across stocks of growth in the value of shares held minus growth in the number of holders. |
 | `diversification_score_ticker` | float32 | percentile, 0 to 1 | Rank across stocks of how many of eight security types on the company (shares, puts, calls, debt, preferred, warrants, funds, other) are held. |
 | `derivative_ratio_ticker` | float32 | percentile, 0 to 1 | Rank across stocks of the value of puts and calls held relative to the value of shares held. |
 | `derivative_holder_ratio` | float32 | percentile, 0 to 1 | Rank across stocks of the number of holders of puts and calls relative to holders of shares. |
 | `derivative_holder_value_divergence` | float32 | percentile, 0 to 1 | Rank across stocks of `derivative_holder_ratio` minus `derivative_ratio_ticker`, before ranking. |
-| `short_interest` | float32 | percentile, 0 to 1 | Rank across stocks of the value of puts held minus the value of shares held. This is not exchange-reported short interest. |
+| `short_interest` | float32 | percentile, 0 to 1 | Rank across stocks of the value of puts held relative to the value of shares held. This is not exchange-reported short interest. |
 | `security_concentration` | float32 | percentile, 0 to 1 | Rank across stocks of the part of the total value held that is in ordinary shares. |
 | `put_call_ratio_ticker` | float32 | percentile, 0 to 1 | Rank across stocks of the put/call balance by value: puts minus calls, over puts plus calls. |
 | `put_call_holder_ratio` | float32 | percentile, 0 to 1 | Rank across stocks of the put/call balance by number of holders: put holders minus call holders, over their sum. |
@@ -170,17 +172,17 @@ Attached from the ticker, using the dates each company held it. Empty when the t
 | `percentage_above_previous_high` | float32 | percentile, 0 to 1 | Rank across stocks of how far the value of shares held is above the previous high, in percent. |
 | `overweight` | float32 | percentile, 0 to 1 | Rank across stocks of the stock's weight in 13F portfolios relative to its weight in total market value. A high rank means institutions are overweight. |
 | `allocation_pressure_percentile` | float32 | percentile, 0 to 1 | Rank across stocks of how much the stock is held by funds of the styles that are gaining assets, using the five statistical factors. |
-| `net_flows_sum` | float32 | percentile, 0 to 1 | Rank across stocks of total net share purchases by holders, in value. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `net_flows_max` | float32 | percentile, 0 to 1 | Rank across stocks of the largest net purchase by one holder, in value. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `net_flows_std` | float32 | percentile, 0 to 1 | Rank across stocks of the spread of net purchases across holders. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `net_flows_mean` | float32 | percentile, 0 to 1 | Rank across stocks of the average net purchase per holder, in value. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `net_flows_inflow_outflow_value_ratio` | float32 | percentile, 0 to 1 | Rank across stocks of the value of purchases divided by the value of sales. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `net_flows_inflow_outflow_count_ratio` | float32 | percentile, 0 to 1 | Rank across stocks of the number of buyers divided by the number of sellers. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `appreciation_value_sum` | float32 | percentile, 0 to 1 | Rank across stocks of the gain in value of shares held that is not due to purchases. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `new_value_sum` | float32 | percentile, 0 to 1 | Rank across stocks of the value of shares held, using the previous quarter's value for a holder that sold out. |
-| `turnover_percentage_median` | float32 | percentile, 0 to 1 | Rank across stocks of the median holder's net trading relative to its position. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `quarter_return` | float32 | percentile, 0 to 1 | Rank across stocks of the estimated return on shares held over the quarter. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
-| `quarter_flows` | float32 | percentile, 0 to 1 | Rank across stocks of net purchases over the quarter relative to the value held. Carries no information at present: the source gives no holding price, so it is flat at about 0.5 or numerical noise. |
+| `net_flows_sum` | float32 | percentile, 0 to 1 | Rank across stocks of total net share purchases by holders, in value. |
+| `net_flows_max` | float32 | percentile, 0 to 1 | Rank across stocks of the largest net purchase by one holder, in value. |
+| `net_flows_std` | float32 | percentile, 0 to 1 | Rank across stocks of the spread of net purchases across holders. |
+| `net_flows_mean` | float32 | percentile, 0 to 1 | Rank across stocks of the average net purchase per holder, in value. |
+| `net_flows_inflow_outflow_value_ratio` | float32 | percentile, 0 to 1 | Rank across stocks of the value bought as a share of the value bought and sold. |
+| `net_flows_inflow_outflow_count_ratio` | float32 | percentile, 0 to 1 | Rank across stocks of the number of buyers as a share of buyers and sellers. |
+| `appreciation_value_sum` | float32 | percentile, 0 to 1 | Rank across stocks of the gain in value of shares held that is not due to purchases. |
+| `new_value_sum` | float32 | percentile, 0 to 1 | Rank across stocks of the value of positions opened this quarter by managers that did not hold the stock before. |
+| `turnover_percentage_median` | float32 | percentile, 0 to 1 | Rank across stocks of the median holder's net trading relative to its position. |
+| `quarter_return` | float32 | percentile, 0 to 1 | Rank across stocks of the return on shares held over the quarter that ends on `date`. It looks back, not forward. |
+| `quarter_flows` | float32 | percentile, 0 to 1 | Rank across stocks of net purchases over the quarter relative to the value held. |
 | `derivative_overloaded` | float32 | percentile, 0 to 1 | Rank across stocks of the stock's options-to-shares rank minus that of its typical holder. A high rank means options are used more here than its holders usually do. |
 | `put_overloaded` | float32 | percentile, 0 to 1 | Rank across stocks of the stock's put/call rank minus that of its typical holder. A high rank means more puts here than its holders usually hold. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

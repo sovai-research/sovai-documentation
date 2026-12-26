@@ -18,7 +18,7 @@ One row per company and week: price, volume, market capitalisation and 88 ratios
 | **Tickers** | 21,098 |
 | **Companies and organisations (SEIDs)** | 18,177 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-24 |
 | **Frequency** | Weekly rows, refreshed weekly. The price moves every week, the company figures when the company files, usually once a quarter. |
 | **Filter by** | ticker, date |
 
@@ -60,6 +60,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * **Balances are those of the newest filing.** Four ratios use an average instead: return on assets, return on equity, return on invested capital and asset turnover divide by the mean of the last four quarter-ends.
 * **A company that reports by half-years or once a year** gets the year from its newest annual report, for at most 15 months after that report was filed. The balance sheet is the one in its newest filing, so it can be more recent than the income.
 * **You may see a step.** If a company that normally reports quarters leaves one quarter blank, its ratios use the last annual report for that filing. They then stay blank until four quarters are complete again.
+* **Mergers with blank-cheque companies look ahead.** In the same weeks as in [`accounting/weekly`](accounting-weekly.md) (2,752 rows there) the ratios are those of the business before the day of the merger. Leave such a company out until then.
 * **Blank means unknown:** the filing did not state a number the ratio needs, or the ratio divides by zero. A 0 is a real 0, for example no dividends paid.
 * A loss or negative equity gives a negative ratio. A negative `price_to_earnings` is not cheap: leave those rows out, or use the earnings over the price.
 * Market values are converted to the currency the company reports in before they are compared with its figures, so the ratios can be compared across countries. Per-share amounts and `rough_ffo` stay in the reporting currency, except `eps_usd`.

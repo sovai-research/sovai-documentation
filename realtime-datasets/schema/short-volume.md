@@ -18,11 +18,11 @@ One row per company and week: shares sold short and shares traded on the NYSE gr
 | **Tickers** | 22,633 |
 | **Companies and organisations (SEIDs)** | 13,458 |
 | **Rows with a SEID** | 100% |
-| **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-18, fresh when checked on 2026-12-23 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -60,6 +60,7 @@ Attached from the ticker and date. See [SEID](../../get-started/seid.md).
 * Short sale volume is not short interest. Much of it is closed again within the day.
 * A group ratio is empty where the group had no venue yet (market maker before November 2019) or the company had no short sale that day.
 * A venue's row that reports more shares sold short than traded is left out: about 6,200 rows, mostly units and warrants on their first day.
+* **About 29% of the symbols of a day have no row** (read on 20 days from 2011 to 2026). They are securities outside our list: above all shares traded over the counter, foreign shares, units and warrants. Of the listed shares 0.06% of the days are missing, mostly in the weeks after a bankruptcy or around a new symbol.
 * The price vendor dates a few changes of symbol wrongly, so traded weeks are missing: MCF (2011 to 2020), PTIX (to April 2021, in part), IESC (to May 2016), PARR (to November 2015) and CRD.A (to September 2015).
 
 ## Columns

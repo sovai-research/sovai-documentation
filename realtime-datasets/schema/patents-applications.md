@@ -10,6 +10,14 @@ icon: table-columns
 
 One row per published US patent application: its title, abstract, claims and full text, with the company that filed it. Use it to follow what companies are working on before a patent is granted.
 
+{% hint style="warning" %}
+**The number of applications rises for a reason that has nothing to do with the companies.** An application that names no organisation is left out: 1,818,288 of 7,934,187, or 22.9%. That was about 76% in 2005, 49% in 2009, 27% in 2013, 12% in 2015, 6% in 2020 and 4% in 2026 (read in one week of each year). So nearly every company seems to apply for more from year to year. To count over time use `patents/grants`: 7.3% are left out there, about 10% in 2005 and 5% in 2026.
+{% endhint %}
+
+{% hint style="danger" %}
+**Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing.
+{% endhint %}
+
 | | |
 |---|---|
 | **Call** | `sov.data("patents/applications")` |
@@ -77,7 +85,7 @@ Attached by matching the organisation name printed on the document to SovAI's li
 | `claims` | text | - | Full text of the claims. |
 | `country` | text | - | Country code of the office the application was filed with. This is the US office, not the country of the company. |
 | `location` | text | - | Location of the organisation as printed: the state when one is given, otherwise the city. |
-| `ipc3` | text | - | First three characters of the first international patent class (IPC), for example `H01` for electric elements. Empty when the document has no IPC class. |
+| `ipc3` | text | - | First three characters of the first international patent class (IPC), for example `H01` for electric elements. Empty when the document has no IPC class, and on all documents of 2005. |
 | `naics` | float64 | - | NAICS industry code. Not in the source files, and empty in rows built by the current pipeline. |
 | `app_type` | text | - | USPTO application type, such as utility, design, plant or reissue. |
 | `kind` | text | - | USPTO kind code of the document, for example `A1` for a first published application. |

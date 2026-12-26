@@ -1,9 +1,5 @@
 # Anomalies
 
-{% hint style="danger" %}
-**`global` gives wrong results in version 0.2.88.** See [Anomaly Detection](../../pattern-recognition/anomaly-detection.md).
-{% endhint %}
-
 API reference for sovai.extensions.anomalies
 
 **Module:** `sovai.extensions.anomalies`

@@ -6,6 +6,10 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+{% hint style="info" %}
+**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
+{% endhint %}
+
 ### **Work visas: offered pay corrected, and pay for a full year**
 
 **Live since: date to be filled in on the day of publication**
@@ -13,8 +17,108 @@ description: What changed in the data and in the sovai package.
 * **`predicted_pay` for fiscal 2016 to 2018 was shown at half its value** on 1.46 million filings in [`visas/h1b`](../realtime-datasets/schema/visas-h1b.md), because the government files write 0 for a missing upper end. `wage_potential_increase` was negative there. Both are corrected.
 * **A new column, `yearly_pay`,** gives the middle of the offered pay range for a full year. It is the last column and is filled on about 94% of rows.
 * **Unknown is blank.** Before, it was 0 or empty text. This concerns pay, the pay units, the industry code and the counts of workers.
-* **`similarity` is blank where no company was matched.** Before, it said 1.0.
+* **`similarity` is blank where no comparison of names decided,** on 1,744,474 rows. Before, it said 1.0 there.
+* **Some filings moved to another company.** 49,213 rows (0.5%) change `ticker` or `seid`. 34,040 of them stood under a listed company and no longer do, most of them (23,906) filings of UST Global, which is not UST Inc. (`UST1`).
+* **Some old companies have a symbol of their own now,** because another company uses the old one today. The old SanDisk is `SNDK1`, the old Ultimate Software `ULTI1`, the old SailPoint `SAIL1`.
 * **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.
+
+### **Corrected history: company news**
+
+**Live since: 2026-12-25**
+
+Every day of [`news/daily`](../realtime-datasets/schema/news-daily.md) and its 15 single-measure tables was matched again. Column names and types stay the same. The three tables by theme are unchanged.
+
+* **Articles now stand under the company they name.** Before, about 5 of every 100 did. On a labelled sample it is now 93.4%, and 84.6% of the mentions are found.
+* **Far fewer mentions, for good reason.** The table has 12,966,026 rows of 31,219 tickers and 191 million mentions, before 32,781,560 rows of 39,153 tickers and 2,321 million. The rest were false matches.
+* **Do not join old and new figures.** If you saved the old table, replace all of it.
+* **The break of 19 June 2026 is gone. There is one on 1 January 2019**, where the source of the names changes. From then on `sentiment` is a function of `tone` alone. Before this rebuild that was so only from 19 June 2026.
+* **Every row has a `seid`,** before 87.5%. A company has one history under one ticker: Bank of Montreal (`BMO`) and Deutsche Bank (`DB`), which ended in June 2026, run to 23 December.
+
+### **Corrected history: institutional holdings (13F)**
+
+**Live since: 2026-12-25**
+
+The history of [`institutional/trading`](../realtime-datasets/schema/institutional-trading.md) and [`institutional/flow_prediction`](../realtime-datasets/schema/institutional-flow_prediction.md) was built again. Column names and types stay the same, and it still ends on 30 September 2026.
+
+* **Companies that left the market are in.** The tables have 318,677 rows of 14,051 tickers, before 187,374 rows of 4,999. A stock is in from the first quarter in which ten managers held it until it stops trading.
+* **A quarter holds only what was filed by day 55 after its end.** Later reports and amendments no longer enter old quarters. Use a row from day 56.
+* **The flow and return columns work.** Before, they carried no information, because every price was zero. Each position is now valued at the close of the quarter's last trading day.
+* **`new_investments` and `divestments` now mean what they say.** Before, they were swapped.
+* **Each flow prediction comes from a model that saw only outcomes known by then.** Before, the model had been fitted on the history it scored. Expect little: its rank correlation with the return of the second quarter after `date` was 0.120 on average over the 38 quarters from 2016 to 2026. The size of the institutional holding alone (`totalvalue`) gives 0.097.
+* **Unknown is blank.** Before, gaps were filled. The put columns are blank where no manager holds options, and `overweight` is blank for funds.
+* **11,076 old rows are gone.** 7,733 lay after the stock had stopped trading, 3,179 before ten managers held it, 160 belong to four symbols without a US exchange close, such as `TCEHY` and `RHHBY`, and 4 are single quarters.
+* **Every row has a `seid`,** before 99.5%. Seven symbols moved to the right company, among them `RIO` (Rio Tinto plc) and `SNDK` (today's SanDisk).
+
+### **Corrected history: box office**
+
+**Live since: 2026-12-24**
+
+The history of [`movies/boxoffice`](../realtime-datasets/schema/movies-boxoffice.md) was built again. Column names and types stay the same. It still ends on 3 March 2026.
+
+* **No film is left out any more.** The table has 297,895 rows, before 238,362, and US$242.3 billion of ticket sales, before US$186.8 billion. Before, a film was dropped when its distributor was not on our list. Walt Disney, Fox Searchlight, DreamWorks, Focus Features and United Artists are back.
+* **Disney in 2019:** US$4.18 billion, before 0.47. These sums leave out the preview rows (`days_in_release` = 0), because the first day holds them again. [How to add up](../realtime-datasets/sectorial-datasets/box-office-stats.md#adding-up-ticket-sales).
+* **A film stands under the owner of its day.** Before, today's owner was applied to all years, which looks ahead in a backtest. Warner Bros. is now under `TWX1`, `TWX`, `T` and, since 8 April 2022, `WBD`. So `WBD` returns 2,545 rows, before 39,218: that is meant.
+* **Paramount has its own `seid` again.** Before, 28,600 rows carried that of another company. Ask for `SKYD` and `VIAB`. `PSKY` returns nothing with package 0.2.88, and `PARA` nothing in any version for now.
+* **Unknown owners stay empty.** 3,228 rows have no `ticker` and no `seid`, so 92.5% of the rows have a SEID, before 99.3%. The rows without an owner were simply missing before.
+* **Accents are back** in the titles of more than 130 films.
+
+### **Corrected history: earnings surprise**
+
+**Live since: 2026-12-24**
+
+[`earnings/surprise`](../realtime-datasets/equity-datasets/earnings-surprise.md) was built again. Column names and types stay the same.
+
+* **A row holds only what was public on its Friday.** Before, 93% of the rows held the company's next report, half of them more than 52 days before it was out. In 1.8% of the weeks a later quarter was public already, but our source lacks it.
+* **The newest week is 5 June 2026, no longer 17 July.** The last six weeks held no result, only estimates for reports to come. The source feed has stopped, so no new weeks follow.
+* **`surprise_probability` is blank in every row.** The score was taught on those early rows, and on companies that survived.
+* **`date_pub` is the first day on which a filing shows that results were out.** It differs from the feed's own report day for 11.1% of the reports, by 1 day in the median and by at most 48 days for 95% of them.
+* **Later splits are out of the numbers.** Results above 1,000 dollars a share fell from 8,914 rows to 43, all of them losses.
+* **417,427 rows are new.** 306,769 of them lie before 30 December 2016, where the old table began. The new one begins on 9 January 2015. 655 tickers are new.
+* **289,104 rows up to 5 June 2026 are gone.** 99% of them showed a report that was not out yet. A row now needs a report from the 182 days before that a filing shows was out, and these weeks have none.
+* **128 tickers are gone.** 90 of them are companies that now stand under the ticker they have today, with 23,941 of their 30,368 old rows: `EQR` under `VMRK`, `PLCE` under `PLCEQ`, `ANSS` under `ANSS1`, `GAMB` under `GRSD`. The other 38 are gone for good, because no filing that we count shows their reports, or the source's later copy lacks them: Argenx (`ARGX`, 17 results), Kubient (`KBNT`, 11) and Cyanotech (`CYAN`, 6) among them.
+* **The time before a bankruptcy or merger is gone for a few companies,** such as Denbury, Parker Drilling, Penn Virginia, Midstates and Core Scientific.
+* **In all** there are 2,269,781 rows of 6,474 tickers. Before, there were 2,167,198 rows of 5,947 tickers.
+* **About half of the companies that later failed or were bought are missing.** Before, it was 63% of those that failed and 52% of those bought. Do not test a strategy on this set.
+
+### **Congressional trading: trades that were dropped as repeats are back**
+
+**Live since: 2026-12-24**
+
+* **13,467 trades are back in [`congress`](../realtime-datasets/schema/congress.md)** that had been dropped as repeats, for filings from January 2014 on. They are one member's equal trades in several accounts.
+* **Counts and sums per member or company go up,** most for Michael McCaul (7,925 more rows) and Ro Khanna (2,087 more).
+* **The `seid` is left blank where it is not certain.** 5.6% of the rows have none, before 0.7%. 5,864 rows lost theirs, 5,730 of them read from scanned filings, and 178 rows have another company now.
+* **The chamber comes from the House Clerk's own list.** It changed on 2,173 rows.
+* **New filings came in too:** 3,039 trades filed from 18 to 22 December 2026. 2,929 of them are in filings of one member on one day and go back to 2019.
+* **Do not drop equal rows yourself.** The source does not say which account a trade belongs to, so separate trades can look the same.
+
+### **Corrected history: bankruptcy**
+
+**Live since: 2026-12-24**
+
+The whole history of [`bankruptcy`](../realtime-datasets/schema/bankruptcy.md), [`bankruptcy/shapleys`](../realtime-datasets/schema/bankruptcy-shapleys.md) and [`bankruptcy/description`](../realtime-datasets/schema/bankruptcy-description.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each year is scored by models fitted only on failures and survivals that were known before it. Before, models fitted on all history scored it, so they had seen the failures they were scored on.
+* **Months before 2001 have no score,** because no model could know them.
+* **More companies:** 1,871,339 rows and 17,058 names, against 1,840,715 and 14,464. A company no longer needs 24 months of history to be in. Blank-cheque companies (SPACs) are among them and hold many of the highest scores.
+* **Later splits are out.** Prices, volumes and share counts are those of the month. Before, they were adjusted for splits that came later.
+* **Blank stays blank.** Before, gaps in the filings were filled, about half of them with a later number.
+* **`probability_convolution` and `probability_encoder` are empty.** They were fitted once on all history and cannot be fitted on the past alone. `probability` is now the average of the other two models.
+* **`probability_fundamental` and `sans_market` are filled for every scored month.** Before, they ended in September 2025.
+* **The label in `bankruptcy/description` is empty while its 24 months are running.**
+* **Withdrawn, because they came from the old model:** `bankruptcy/daily`, `bankruptcy/versions` and `bankruptcy/shapleys/tickers`, and all charts except `line`, `shapley`, `stack`, `box`, `waterfall` and `compare`. A call answers with the reason (status 410). Use `bankruptcy` and `bankruptcy/shapleys`.
+* **What the ranking is worth** is now [on the page](../realtime-datasets/equity-datasets/bankruptcy-predictions.md#how-good-is-the-ranking).
+
+### **Corrected history: factor regressions**
+
+**Live since: 2026-12-24**
+
+[`factors/coefficients`](../realtime-datasets/schema/factors-coefficients.md), [`factors/standard_errors`](../realtime-datasets/schema/factors-standard_errors.md), [`factors/t_statistics`](../realtime-datasets/schema/factors-t_statistics.md) and [`factors/model_metrics`](../realtime-datasets/schema/factors-model_metrics.md) were built again on the corrected scores. Column names and types stay the same.
+
+* **Each column holds the factor it is named after.** Before, the names in the first three tables were one place off.
+* **A factor return is one that somebody could have earned.** Companies are sorted by their scores of the Friday before. Before, they were sorted by the scores of the end of the same week.
+* **The fit uses the last 156 weeks, three years.** Before, it used 36 weeks for up to 26 numbers, which left the loadings mostly noise.
+* **Errors and t-statistics are those of the fit.** Before, they were a rule of thumb.
+* **Fewer rows:** 7,482,229 rows of 16,844 companies, from 7 January 2000. Before, there were 8,764,882 rows of 20,221 tickers. A company needs a return in at least 104 of the 156 weeks, so its first row comes later.
 
 ### **Corrected history: asset allocation**
 
@@ -22,11 +126,11 @@ description: What changed in the data and in the sovai package.
 
 The history of [`allocation/all`](../realtime-datasets/schema/allocation-all.md) and [`allocation/returns`](../realtime-datasets/schema/allocation-returns.md) was made anew. Column names, types and units stay the same.
 
-* **Each month comes from models trained on earlier months only.** Before, one model was trained on all months and then described those same months.
+* **Each month comes from models trained on earlier months only,** with [small exceptions](../realtime-datasets/economic-datasets/asset-rotation.md#what-to-know-before-you-use-it). Before, one model was trained on all months and then described those same months.
 * **The tables get shorter,** because no model could have been trained before that. `allocation/all` starts in May 1986 and has 583 rows, before 901. `allocation/returns` starts in December 1985 and has 588, before 906.
 * **The months that stay have other values.** The new scores correlate 0.02 to 0.34 with those served until now.
 * **The same answer on every machine.** The figures served before depended a little on the computer they were made on.
-* **The new history shows no forecasting skill** in any of the five asset classes: the weights earned what equal weights earned, 6.38% a year against 6.38%, before costs, over the 486 months to October 2026.
+* **The new history shows no gain that an investor could have earned.** The page of the dataset has the figures.
 * **The past stays as it is from run to run.** The 96 forecast rows do not: do not use them as a forecast.
 
 ### **Economic indicators: gaps filled from earlier months only**
@@ -49,7 +153,7 @@ The whole history was built again. Column names stay the same. Numbers you saved
 * **`days_to_cover` is now short interest divided by daily volume.** Before, it was upside down.
 * **The short interest of the right company.** 0.48% of the rows (655 tickers) held the short interest of another company, mostly after mergers or where a symbol was used again. Corrected. Which company a figure belongs to is confirmed by FINRA's own files since 29 December 2017; before that date it is not.
 * **Units of the day.** Shares and volumes are those of the day. Before, they were restated for later splits. For 119 companies the price vendor had also raised the volume before a spin-off or a special dividend (Abbott before 2013: 2.1 times). That is taken out again.
-* **`over_shorted`, `over_shorted_chg` and `short_prediction` are empty for now.** Before, their model had seen the whole history, so old scores looked better than they could have been at the time. The new model learns from the past only. Its score comes back when it is steady.
+* **`over_shorted`, `over_shorted_chg` and `short_prediction` come from a model fitted on earlier weeks only, live since 2026-12-24.** On 23 December 2026 the three columns were empty. Before that day, the model had seen the whole history. The score says whether a company is shorted more than usual for a company like this. It does not predict returns or short squeezes.
 * **Blank means unknown.** Before, an unknown share count was written as 0.
 * **`short/volume` counts the same venues in every week since 2011:** the NYSE group and FINRA's off-exchange facilities. Before, FINRA's venues ended in June 2023 and the level fell by about 70%. Cboe's venues are left out, because its free files end there.
 * **A symbol that changed hands:** each day's volume goes to the company that held the symbol on that day.
@@ -158,16 +262,48 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 
 ### **Sovai 0.3.0**
 
-**Not released yet (checked on December 23, 2026)**
+**Release Date: December 24, 2026**
 
-* **Companies**: `sov.seid()`, `sov.entities()`, `sov.subsidiaries()` and `sov.parent()`. `sov.data(..., seids=[...])` works on every dataset with a `seid` column. See [Company Identifiers](../api-reference/identifiers.md).
-* **Complete answers**: a download that fails part of the way raises `DataReadError`, where it used to return the rows it had. Unknown tickers, companies without rows and ignored dates give a `SovaiDataWarning`.
-* **Lighter**: `pip install sovai` brings 15 packages instead of 135. Reading many days or companies is several times faster.
-* **Full histories**: `full_history=True` on the largest tables takes about a third of the time and half the memory. Distances over dates are much faster, with the same numbers.
-* **Charts and reports**: every one was run on live data and repaired. Dashboards open on the company you ask for, and the news and corporate-risk charts work with Plotly 6.
-* **Weight optimization**: works again on a fresh install.
-* **Filter**: `frame.filter(["market_cap > 10b", "debt_ratio < 0.5"])` and `frame.merge_data("market_cap")` work again.
-* **Check your code**: plots, reports and the analysis methods need `sovai[full]`. Without it `sov.data()` returns a plain pandas DataFrame. Packages such as seaborn, networkx and s3fs no longer come with `pip install sovai`. A rejected token raises an error. `frame.filter()` no longer reads conditions in plain words.
+**In short: what changes for a script that works today**
+
+* **Update.** 0.2.88 gives no row, or one, for a company whose ticker changed (FB, UTX, ANTM, XYZ, FISV), and none for any SEID, without an error.
+* **`sov.data()` calls stay as they are** and give the same rows, or more where rows were missing. Gaps and unknown tickers now give a warning. A failed download is an error.
+* **One thing can stop a script:** an argument that a dataset cannot apply is an error now. 0.2.88 gave all rows, or none. The usual cases are dates on `spending/entities` and `spending/location`, and `tickers=` on macro, risk and market-wide news data. The message is a `ValueError` that names the datasets which take the argument.
+* **Plots, reports and tools need `sovai[full]`.** Plain `sovai` is the data alone: about 15 packages instead of 135.
+* **`sov.sec_search()` needs one more line:** `pip install 'edgar-tool>=2'`. That program has a licence of its own (GPLv3) and is no longer part of `sovai[full]`.
+* **These tools give other numbers, because the old ones were wrong.** Run what depends on them again: `importance`, `select_features`, `orthogonalize_features`, `regime_change`, `pca_regime_change`, `change_point`,
+  `weight_optimization` (its `daily_weights` had wrong dates), `signal_evaluator`, `fractional_difference`, `anomalies("global")`, `percentile` of unknown values, `distance(orient="time-series")` when companies start on different dates, and some of its measures.
+* **`importance("random_projection")` and `importance("sparse_projection")` raise an error:** they never looked at the data.
+* **The heavy tools use 2 processes, not every core.** Give `n_jobs=-1`, or set `SOVAI_N_JOBS`, to have all of them.
+
+What is new
+
+* **Company IDs:** `sov.seid()` turns a ticker, name, CIK, LEI, ISIN, CUSIP or FIGI into a [SEID](seid.md). `sov.entities()`, `sov.subsidiaries()` and `sov.parent()` look companies up. `sov.data(endpoint, seids=[...])` works on every dataset with a `seid` column.
+* **Former tickers:** `"FB"` gives all 3,668 days of Meta in `market/prices`. Since June 2025 a fund trades as `FB`. A table that holds the fund too, such as `short/volume`, gives the fund's rows from then on, so ask for `"META"` or the SEID. `"XYZ"` gives 117 congress trades of Block, where 0.2.88 gives 7. Another 17, filed as `SQ` after the change of ticker, have no company ID yet, so only `"SQ"` finds them. `"ALL"` is Allstate; for every company leave `tickers=` out.
+* **Dates:** a year or a month means all of it. `end_date="2024"` ended on the first of January. Every dataset has the same type of date, so any two join on `date`.
+* **`limit=`** keeps the newest rows on every dataset. It was ignored on most.
+* **`senators/transactions`** gives all 11,820 trades. 0.2.88 stops at the newest 5,000 without a word, unless you pass `limit=20000`.
+* **`market/fundprices`** has the prices of ETFs, other funds and indexes. `allocation/future` has the forecast months of the [asset rotation](../realtime-datasets/economic-datasets/asset-rotation.md), `allocation/past` the observed ones, and the charts mark the forecasts.
+* **Fresh answers:** results are kept for an hour at most, and never across a new version of the data. Before, for 12 hours.
+* **Faster:** many days or companies read several times faster, and `full_history=True` on the largest tables takes a third of the time and half the memory.
+* **Unknown stays unknown:** no tool, chart or report turns an empty cell into a number, or leaves a company out, without a warning. A company or a day without any known value gets no result from `pca`, `reduce_dimensions`, `distance`, `relative_distance`, `cointegration`, `cluster`, `anomalies`, `extract_features` and `technical_indicators`. Where a tool needs every value, it fills a single gap with the last known value of the company, or else the median of the column, and its help says so.
+* **Works again:** `frame.filter(["market_cap > 10b", "debt_ratio < 0.5"])`, `frame.merge_data("market_cap")`, weight optimization on a fresh install, `sov.sec_filing()` with today's edgartools, and every chart and report, each run on live data.
+* **Dashboards** never take a port that is in use. They stopped other programs to get it.
+* **pandas 2 and 3**, Python 3.10 to 3.13.
+* **Licence:** from 0.3.0 the package is under a proprietary licence; the terms are in its `LICENSE` file. Earlier versions keep the licence they were published with.
+
+Check your code
+
+* Without `sovai[full]`, `sov.data()` returns a plain pandas DataFrame. Packages such as seaborn, networkx and s3fs no longer come with `pip install sovai`.
+* A rejected token raises an error, and no longer overwrites your `.env`.
+* `frame.signal_evaluator()` refuses a signal that is not on a scale from 0 to 100.
+* `frame.weight_optimization()` gives lower, honest results: it no longer chooses its settings on the days it is tested on.
+* `frame.cointegration()` warns that it is no test for cointegration.
+* `frame.filter()` no longer reads conditions in plain words.
+* The bankruptcy charts and reports speak of a "Bankruptcy score", not a probability: the order of the companies holds, the percentage does not. Column names stay.
+* `sov.plot("earnings/surprise", chart_type="tree")` raises an error that says why: it showed `surprise_probability`, which is no longer calculated. In 0.2.88 it fails with "403 Forbidden". `chart_type="line"` shows the reported surprise.
+* `sovai.extensions.pfa_feature_selector` and `sovai.extensions.cum_sum_torch` were unused and are removed.
+* `sov.explain()`, `sov.sec_graph()` and `sov.code()` are experimental: a language model writes what they say. The first two need your own key.
 
 ### **Sovai 0.2.88**
 
@@ -178,7 +314,7 @@ The whole history of [`insider/trading`](../realtime-datasets/schema/insider-tra
 * **Patents**: the full-text `description` column is left out unless you ask for it with `columns=`.
 * **Speed**: DTW distance is exact and about five times faster. Clustering of large companies finishes in under a minute.
 * **Install**: `sovai[full]` now brings everything the SEC and feature-extraction tools need.
-* **Known errors**: several analysis methods give wrong results in this version, for example feature importance, signal evaluation and weight optimization. [See the list](../api-reference/extensions/pandas-extensions.md).
+* **Known errors**: several analysis methods give wrong results in this version, for example feature importance, signal evaluation and weight optimization. Version 0.3.0 repairs them: update, and run what depends on them again.
 
 ### **Sovai 0.2.87**
 

@@ -11,7 +11,7 @@ icon: table-columns
 One row per company and day: how often its English Wikipedia article was viewed, how that ranks against other companies, and whether attention is rising or fading. Use it as a measure of public interest in a company.
 
 {% hint style="warning" %}
-**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table.
+**Companies that no longer trade are often missing, or stand under another company.** In June 2018 only about half of the largest companies that were bought later have a row, against more than nine in ten of those that still trade. Where a symbol was used again, the old company's views can stand under its new holder: Anadarko's page is under ARKO Petroleum (`APC`). For 80 tickers the views of two companies' pages are added up, for example Citigroup and Chrysler under `C`. Do not test a strategy on companies that failed or were bought with this table. Five of the 200 largest companies of today have no row either: SK hynix, Sony, Spotify, PDD and Trane. PayPal and Ferrari are missing too. For a few companies the table counts a page that only forwards to the article, so their views are far too low: Interactive Brokers (`IBKR`) has about 10 a day, its article about 550; Banco Santander (`SAN`) has 90, its article about 430.
 {% endhint %}
 
 | | |
@@ -22,7 +22,7 @@ One row per company and day: how often its English Wikipedia article was viewed,
 | **Tickers** | 3,689 |
 | **Companies and organisations (SEIDs)** | 3,633 |
 | **Rows with a SEID** | 99.4% |
-| **Data through** | 2026-12-19, fresh when checked on 2026-12-21 |
+| **Data through** | 2026-12-19, fresh when checked on 2026-12-23 |
 | **Frequency** | Daily rows, refreshed once a week on Friday. |
 | **Filter by** | ticker, date |
 
