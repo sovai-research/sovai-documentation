@@ -79,7 +79,7 @@ spend["at_most"] = spend["reported"] + 5000 * spend["blanks"]
 spend.tail()
 ```
 
-`reported` is the sum of the stated amounts. A blank `spend` means "less than $5,000": the filer ticked a box instead of giving an amount. It is unknown and small, not zero, so `at_most` adds $5,000 for each. On the listed companies of 2020 and 2021 the column turns a plain sum of $3.83 billion into $2.80 billion.
+`reported` is the sum of the stated amounts. A blank `spend` means "less than $5,000": the filer ticked a box instead of giving an amount. It is unknown and small, not zero, so `at_most` adds $5,000 for each. On the listed companies of 2020 and 2021 the column turns a plain sum of $3.83 billion into $2.79 billion.
 
 **For a backtest,** ask what was known on the day. An amendment or an own report can come later than the report it replaces:
 
