@@ -50,7 +50,7 @@ Every symbol in the Cboe files, including funds, preferred shares and warrants. 
 
 ## SEID
 
-From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. Until the merger a blank-cheque company (SPAC) has its own company ID here; files under today's ticker give the same days to the later company. Where we have no ID for the shell, the later company's stands. `HYAC` is Haymaker Acquisition Corp. 4 up to 8 April 2026 and Haymaker Acquisition Corp. V later in 2026; Suncrete, which the first one became, trades as `RMIX`. See [SEID](../../get-started/seid.md).
+From the ticker and the date: `ticker` is the one used in that week, and `seid` is the company that held it on the last day of the week on which it traded. When a ticker changed hands inside the week, it is the company with the most shares traded, and blank if that cannot be told. The last trades of a company, reported up to 14 days after its end, stay with it. A blank-cheque company (SPAC) and the business it merged with are one company here: the days of the shell carry the ID of the later company. `HYAC` up to 8 April 2026 has the ID of Suncrete, today `RMIX`, which that shell became; after that it is Haymaker Acquisition Corp. V. [Prices](market-prices.md), [`breakout`](breakout.md) and [`congress`](congress.md) do the same; [news](news-daily.md) keep the shell's own ID until the merger. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 

@@ -15349,12 +15349,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "institutional/trading": {
    "columns": [
@@ -15817,12 +15817,12 @@
    "files": 1,
    "first": "2016-12-31",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 187374,
-   "seid_share": 0.9948,
-   "seids": 4033,
-   "tickers": 4999
+   "rows": 318677,
+   "seid_share": 1.0,
+   "seids": 10054,
+   "tickers": 14051
   },
   "liquidity/market_opportunity": {
    "columns": [
@@ -17494,13 +17494,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/article_count": {
    "columns": [
@@ -17526,13 +17526,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/associated_companies": {
    "columns": [
@@ -17558,13 +17558,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/associated_people": {
    "columns": [
@@ -17590,13 +17590,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/daily": {
    "columns": [
@@ -17678,13 +17678,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/magnitude": {
    "columns": [
@@ -17710,13 +17710,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/match_quality": {
    "columns": [
@@ -17742,13 +17742,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/negative": {
    "columns": [
@@ -17774,13 +17774,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/polarity": {
    "columns": [
@@ -17806,13 +17806,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/polarity_score": {
    "columns": [
@@ -18255,7 +18255,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -18283,13 +18283,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/pronouns": {
    "columns": [
@@ -18315,13 +18315,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/relevance": {
    "columns": [
@@ -18347,13 +18347,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/sentiment": {
    "columns": [
@@ -18379,13 +18379,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/sentiment_score": {
    "columns": [
@@ -18828,7 +18828,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -18856,13 +18856,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/topic_probability": {
    "columns": [
@@ -19305,7 +19305,7 @@
    "files": 1,
    "first": "2016-07-01",
    "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
    "rows": 42075
   },
@@ -19333,13 +19333,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "news/word_count": {
    "columns": [
@@ -19365,13 +19365,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2017-01-01",
-   "last": "2026-12-20",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-23",
+   "measured_on": "2026-12-25",
    "read_from": "file",
-   "rows": 32781560,
-   "seid_share": 0.8749,
-   "seids": 32781,
-   "tickers": 39153
+   "rows": 12966026,
+   "seid_share": 1.0,
+   "seids": 26044,
+   "tickers": 31219
   },
   "patents/applications": {
    "columns": [
