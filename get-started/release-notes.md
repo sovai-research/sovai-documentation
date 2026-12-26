@@ -37,9 +37,9 @@ The whole history of [`wikipedia/views`](../realtime-datasets/schema/wikipedia-v
 | 50,775 | smaller causes, for example days before the article was made |
 
 * **More companies: 4,509 tickers, before 3,689.** 820 more, among them Sony, Spotify, PDD, Trane, PayPal, Ferrari and SK hynix. Many are companies that were bought or failed: each has its rows up to its end.
-* **No rows before the listing.** Nobody could know the symbol then. Uber begins in June 2019 and Airbnb in January 2021, 30 days after each went public; both had rows from 2015 before.
+* **No rows before the listing.** Nobody could know the symbol then. Uber begins in June 2019 and Airbnb in January 2021, 30 days after each went public; both had rows from 2015 before. This concerns 404 symbols and 557,951 rows. The table above counts each row once, under its first cause, so its figure is a little lower.
 * **A company that only left the US exchange goes on,** for example PetroChina, ABB, NTT and Orange.
-* **All ranks moved a little.** On 19 December 2026 the table has 3,001 companies, before 3,687, because those that ended are out. `relative_views` and the seven columns made from it rank against the companies of the day. Where the count of views is the same, `relative_views` moved by 0.011 in the middle case and by less than 0.042 in 95 of 100.
+* **Nearly all ranks changed slightly.** On 19 December 2026 the table has 3,001 companies, before 3,687, because those that ended are out. `relative_views` and the seven columns made from it rank against the companies of the day. Where the count of views is the same, `relative_views` moved by 0.011 in the middle case and by less than 0.042 in 95 of 100.
 * **The view counts of 131 tickers changed,** because the page was another one's or several pages were added up. For all others the counts are the same on the days that both tables have.
 * **Every company has one row a day.** Before, 127,235 rows were a second one. Rows without a `seid` fell from 91,283 to 26,759, all of eight companies.
 * **Old symbols still answer.** `GOOG`, `SYMC`, `WAG` and `FEYE` give the rows of their company, now up to its end. For Facebook ask for `META`, also for 2015.
@@ -51,11 +51,56 @@ The whole history of [`wikipedia/views`](../realtime-datasets/schema/wikipedia-v
   * 6: the article was made only after the share had stopped trading: `BSI`, `CSSE`, `DESP`, `HMNY`, `PGTI` and `XONE`.
 * **Do not join old and new figures.** If you saved the old table, replace all of it.
 
+Known faults that stay for now:
+
+* **Four Chinese companies end with their buy-out in New York,** like every company that was bought: Mindray (`MR`), Ming Yang (`MY`), Qihoo 360 (`QIHU`) and JA Solar (`JASO`), 14,662 rows. Their businesses went on, but the later years are not in the table.
+* **At least 7 small companies may end too early:** Ferrellgas, Pyxus, Qualstar, Westell, FalconStor, Nu Ride and Capstone, 11,487 rows. Our price data calls them bankrupt or closed, while Wikipedia still names a symbol over the counter.
+* **`STRZ` and `WCN` begin with the change of symbol.** The earlier days are under `LGF.B` and `BIN`, or ask by `seid` for all of them.
+
+### **Corrected history: price breakout**
+
+**Live since: 2026-12-26**
+
+The whole history of [`breakout`](../realtime-datasets/schema/breakout.md) was built again. Column names and types stay the same. Numbers you saved before this date will differ.
+
+* **Every score knows only its past.** Each quarter is scored by models that were fitted on outcomes closed before it. Before, models fitted on prices up to April 2026 scored all history, so they had seen the outcomes they were scored on.
+* **Companies that stopped trading are in,** up to their last day.
+* **`target` and `future_returns` are empty until the outcome is known.** Before, the newest 56 trading days said "up" and a return of 0.
+* **More rows overall: 6,551,919 of 7,412 tickers, before 5,282,296 of 6,584.** But 476,914 of the old rows are not there any more under their symbol and day:
+  * 290,010 are of shares with less than about two years of daily prices on that day. The score needs that much, so a company has no score in its first two years or so of prices. The first two years of `GEV`, `SNOW`, `COIN`, `ARM` and `PLTR` are not there any more.
+  * 110,296 rows of 379 symbols stand under the company's present symbol now. In the whole table the `ticker` column holds today's symbol for all years, so filter by `seid` or by today's symbol: a filter on an old symbol such as `FULC` finds nothing, the rows are under `SLTE`. A call for the old symbol, `tickers=["FULC"]`, still brings them. Where two companies had a symbol one after the other, as with `BBBY`, each day shows the company that had it then, with its `seid`.
+  * 73,662 are of warrants, rights, units, preferred shares and notes. These are no longer scored.
+  * The other 2,946 are mostly days that our price file lacks.
+* **These have no row any more:** OFS Credit (`OCCI`, 1,974 rows with its preferred shares `OCCIN` and `OCCIO`), Commercial National Financial (`CNAF`, 681), Diamondhead Casino (`DHCC`, 231), Northwest Biotherapeutics (`NWBO`, 201), CN Healthy Food Tech (`UCFI`, 79), the preferred shares `GGN-PB` (208), `TFINP` (113) and `ECF-PA` (90), and 425 warrants, units and rights.
+* **The band is built anew.** `bottom_conformal` to `top_conformal` is sized on earlier outcomes. It is wide and of no practical use.
+* **What the score is worth** is now [on the page](../realtime-datasets/equity-datasets/price-breakout.md#how-it-compares-with-simple-measures): plain low volatility and last year's return did better.
+
+### **Factor scores: second share classes, tracking stocks and Biglari Holdings**
+
+**Live since: 2026-12-26**
+
+This is about [`factors/accounting`](../realtime-datasets/schema/factors-accounting.md) and [`factors/comprehensive`](../realtime-datasets/schema/factors-comprehensive.md). They get the changes that the ratios got on 26 December. Rows, column names and types stay the same.
+
+* **Second share classes have their scores.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had only the seven scores made from prices. They now have the 13 others too, which are those of their company. The company is ranked once. Keep one `ticker` per `seid` and `date` before you form portfolios.
+* **Tracking stocks are blank in the years in which the vendor gave them the numbers of the whole company,** in up to seven scores, among them `value`, `profitability` and `small_size`; `FWONA` has no `low_depreciation_growth` until February 2028, because that score compares with two years before. [Which scores and why](../realtime-datasets/schema/factors-accounting.md#before-you-use-it).
+* **Biglari Holdings (`BH`) is corrected since May 2018.** Its market value was 26% too low.
+
+| Ticker and week | Of 20 scores | Before | Now |
+|---|---|--:|--:|
+| `GOOG`, 18 December 2026 | Scores with a number | 7 | 20 |
+| | `profitability` | blank | 95 |
+| `FWONA`, 10 January 2020 | Scores with a number | 19 | 13 |
+| | `value` | 73 | blank |
+| `BH`, 18 December 2026 | `value` | 44 | 36 |
+
+* **`HZN`, `NORD`, `DCM`, `SUPN`, `RAIN`, `ZYN` and `LION` point to another company ID,** as in the ratios. With one row of `PTCHF` these are 3,973 rows in `factors/accounting`, `factors/alternative` and `factors/comprehensive`, and 3,342 in each of the four regression tables.
+* **All other companies keep their scores.**
+
 ### **Ratios: second share classes, tracking stocks and Biglari Holdings**
 
 **Live since: 2026-12-26**
 
-This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md). Rows, column names and types stay the same. The [factor scores](../realtime-datasets/schema/factors-accounting.md) do not have these changes yet; they get a note of their own.
+This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) and [`ratios/relative`](../realtime-datasets/schema/ratios-relative.md). Rows, column names and types stay the same.
 
 * **Second share classes have their numbers.** `GOOG`, `BRK.A`, `FOX`, `NWS` and 54 more had little more than a price, because our vendor files the statements of a company under one ticker only. They now have the numbers of their company, 54,671 weeks in all.
 * **Count a company once.** `GOOG` and `GOOGL` now show the same market value. Keep one `ticker` per `seid` and `date` before you rank, average or add up.
@@ -74,7 +119,7 @@ This is about [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md) an
 | `BH`, 18 December 2026 | Market value | US$1.03 billion | US$1.40 billion |
 | | Earnings per share | -US$84.87 | -US$16.97 |
 
-* **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again. In the factor tables the eight symbols still have the former ID.
+* **Eight symbols point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, and one row of `PTCHF`. These are 3,981 rows in each of the two tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. If you joined these tables on `seid`, load them again and join again.
 * **All other companies keep their ratios and ranks.**
 
 ### **Liquidity: one missing week is back, empty weeks are gone**

@@ -20,7 +20,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`bankruptcy`](schema/bankruptcy.md) | Bankruptcy probability, monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
 | [`bankruptcy/description`](schema/bankruptcy-description.md) | Bankruptcy training labels, monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
 | [`bankruptcy/shapleys`](schema/bankruptcy-shapleys.md) | Bankruptcy model explanations (SHAP), monthly | 1998-02-28 to 2026-11-30 | 1,871,339 | 16,838 | 100% |
-| [`breakout`](schema/breakout.md) | Price breakout predictions, daily | 2022-01-14 to 2026-12-18 | 5,282,296 | 5,348 | 99.8% |
+| [`breakout`](schema/breakout.md) | Price breakout scores, daily | 2022-01-14 to 2026-12-18 | 6,551,919 | 6,636 | 100% |
 | [`clinical/trials`](schema/clinical-trials.md) | Clinical trials | 1999-09-17 to 2026-12-18 | 672,669 | 34,268 | 99.2% |
 | [`complaints/private`](schema/complaints-private.md) | Consumer complaints, companies without a ticker | 2011-12-01 to 2026-12-19 | 1,718,213 | 7,546 | 96.4% |
 | [`complaints/public`](schema/complaints-public.md) | Consumer complaints, listed companies | 2011-12-01 to 2026-12-20 | 18,282,161 | 432 | 100% |
@@ -29,13 +29,13 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`corprisk/events`](schema/corprisk-events.md) | Corporate event risk, weekly | 1993-11-12 to 2026-12-18 | 2,096,580 | 17,692 | 99.9% |
 | [`corprisk/misstatements`](schema/corprisk-misstatements.md) | Numbers the company later reported differently, weekly | 1998-01-02 to 2026-12-18 | 7,572,392 | 16,173 | 100% |
 | [`corprisk/risks`](schema/corprisk-risks.md) | Corporate risk scores, weekly | 1998-01-02 to 2026-12-18 | 8,647,281 | 17,681 | 100% |
-| [`factors/accounting`](schema/factors-accounting.md) | Accounting and price factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
-| [`factors/alternative`](schema/factors-alternative.md) | Risk and inflation factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
-| [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
-| [`factors/comprehensive`](schema/factors-comprehensive.md) | All factor scores with weekly returns | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,174 | 99.9% |
-| [`factors/model_metrics`](schema/factors-model_metrics.md) | Fit of the factor regressions, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
-| [`factors/standard_errors`](schema/factors-standard_errors.md) | Standard errors of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
-| [`factors/t_statistics`](schema/factors-t_statistics.md) | T-statistics of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,171 | 100% |
+| [`factors/accounting`](schema/factors-accounting.md) | Accounting and price factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,173 | 99.9% |
+| [`factors/alternative`](schema/factors-alternative.md) | Risk and inflation factor scores, weekly | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,173 | 99.9% |
+| [`factors/coefficients`](schema/factors-coefficients.md) | Factor loadings per company, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,170 | 100% |
+| [`factors/comprehensive`](schema/factors-comprehensive.md) | All factor scores with weekly returns | 1998-01-09 to 2026-12-18 | 9,494,556 | 18,173 | 99.9% |
+| [`factors/model_metrics`](schema/factors-model_metrics.md) | Fit of the factor regressions, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,170 | 100% |
+| [`factors/standard_errors`](schema/factors-standard_errors.md) | Standard errors of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,170 | 100% |
+| [`factors/t_statistics`](schema/factors-t_statistics.md) | T-statistics of the factor loadings, weekly | 2000-01-07 to 2026-12-18 | 7,482,229 | 15,170 | 100% |
 | [`government/traffic/agencies`](schema/government-traffic-agencies.md) | Government website traffic, by agency | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`government/traffic/domains`](schema/government-traffic-domains.md) | Government website traffic, by website | 2017-04-25 to 2026-12-20 | 3,518 | - | - |
 | [`house/documents`](schema/house-documents.md) | House trade filings | 2014-01-02 to 2026-12-17 | 8,510 | - | - |
