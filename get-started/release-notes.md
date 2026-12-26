@@ -6,6 +6,10 @@ description: What changed in the data and in the sovai package.
 
 ## Data
 
+{% hint style="info" %}
+**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
+{% endhint %}
+
 ### **Bankruptcy: no score for companies without a business**
 
 **Live since: 2026-12-26**
@@ -16,10 +20,6 @@ description: What changed in the data and in the sovai package.
 * **Scores to December 2022 did not change,** apart from the blanks.
 * **No look ahead before a merger any more.** A blank-cheque company gets a score from the month of its merger. Before, 612 company months read the accounts of the bought business too early.
 * **Nine symbols point to another company ID** (1,041 rows): `DCM`, `HAXS`, `HZN`, `LION`, `NORD`, `PTCHF`, `RAIN`, `SUPN` and `ZYN`.
-
-{% hint style="info" %}
-**To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, 0.3.0 for one hour at most.
-{% endhint %}
 
 ### **Congressional trading: more trades have their company**
 
