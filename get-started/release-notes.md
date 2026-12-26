@@ -10,6 +10,21 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Short selling: symbols that changed hands show the right company**
+
+**Live since: 2026-12-26**
+
+Only `seid` changed. All rows and all other columns are as before.
+
+| Table | Rows with another `seid` | Tickers |
+|---|--:|--:|
+| [`short/over_shorted`](../realtime-datasets/schema/short-over_shorted.md) and [`short/maker`](../realtime-datasets/schema/short-maker.md) | 3,539 | 9 |
+| [`short/volume`](../realtime-datasets/schema/short-volume.md) | 2,979 | 20 |
+
+* **Most of these rows belong to `HZN`, `DCM` and `NORD`,** as in accounting and insider trading below.
+* If you joined one of these tables on `seid`, load the rows again and join again.
+* Corporate risk does not have this correction yet.
+
 ### **Patents: `grant_length` only where the document prints a term**
 
 **Live since: 2026-12-26**
@@ -88,7 +103,6 @@ Only `seid` changed. All rows and all other columns are as before.
 * **Most of these rows belong to `HZN`, `DCM` and `NORD`.** `HZN` is Bright Horizon Energy, the former Black Hills. Its rows from before the change of ticker carried the `seid` of Horizon Global, which had the ticker until 2023.
 * **278 rows of `accounting/weekly` had no `seid`.** They have one now.
 * If you joined one of these tables on `seid`, load the rows again and join again.
-* Short selling and corporate risk do not have this correction yet.
 
 ### **Prices: symbols that changed hands show today's company**
 
