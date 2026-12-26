@@ -10,7 +10,7 @@ icon: chart-line-up
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`breakout`](../schema/breakout.md) | 2022-01-14 to 2026-12-18 | 5,282,296 | 6,584 | 99.8% |
+| [`breakout`](../schema/breakout.md) | 2022-01-14 to 2026-12-18 | 6,551,919 | 7,412 | 100% |
 
 **Publication lag.** 1 day on a weekday, 3 over a weekend (three exports).
 
@@ -20,7 +20,7 @@ icon: chart-line-up
 
 **Frequency.** Daily rows, refreshed after each trading day.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 

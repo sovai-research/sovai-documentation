@@ -18,15 +18,15 @@ One row per symbol and week: how much better than the quoted price orders were f
 |---|---|
 | **Call** | `sov.data("liquidity/price_improvement")` |
 | **History** | 2022-11-25 to 2026-12-25 |
-| **Rows** | 2,385,867 |
-| **Tickers** | 18,454 |
-| **Companies and organisations (SEIDs)** | 9,487 |
+| **Rows** | 2,362,140 |
+| **Tickers** | 18,466 |
+| **Companies and organisations (SEIDs)** | 9,559 |
 | **Rows with a SEID** | 99.7% |
-| **Data through** | the week dated 2026-12-25, as it stood on 2026-12-21 |
+| **Data through** | 2026-12-25, counted on 2026-12-26 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -44,9 +44,9 @@ A Friday, but the week it describes runs from Wednesday to Tuesday and ends thre
 
 **Publication lag.** None after the date in the row: it is the Friday after the week it covers (Wednesday to Tuesday), and rows were served 2 to 4 days before it.
 
-**Point-in-time.** Yes. Each row uses only exchange files that were public before its date; the newest row (25 December 2026) covers an unfinished week.
+**Point-in-time.** Yes. Each row uses only exchange files that were public before its date. One row came late: the week of 20 November 2026 in `liquidity/market_opportunity` is served since 26 December 2026.
 
-**Can history change?** The newest row can be incomplete: it may cover only part of its week and carry a Friday that has not come yet. The row of 25 December 2026 holds two trading days, 16 and 17 December. The next refresh replaces it. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen.
+**Can history change?** A week is served only after it has ended, and its row can carry a Friday that has not come yet. Older weeks change only if Cboe's files arrive late, and weeks before November 2024 are frozen.
 
 ## Source
 
@@ -58,13 +58,13 @@ Every symbol in the Cboe files, including funds, preferred shares and warrants. 
 
 ## SEID
 
-Attached from the ticker and date. See [SEID](../../get-started/seid.md).
+From the ticker and the date of the row: `ticker` is the one used in that week. For one or two weeks around the day a ticker changed hands, a row can carry the ID of its other holder. A blank-cheque company (SPAC) and the business it merged with are one company here: the days of the shell carry the ID of the later company. `HYAC` up to the row of 3 April 2026 has the ID of Suncrete, today `RMIX`, which that shell became; from 10 April 2026 it is Haymaker Acquisition Corp. V. So for a shell the ID knows the future. [Prices](market-prices.md), [`breakout`](breakout.md) and [`congress`](congress.md) do the same; [news](news-daily.md) keep the shell's own ID until the merger. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
-* Drop the newest week, or any row dated in the future, unless the full Wednesday-to-Tuesday week has passed.
+* **71 weeks are sums of fewer days, because Cboe's files for the other days are empty.** The two weeks dated 6 and 13 March 2026 have no file at all, so they have no rows. Of the 20 files of a full week, 11 have data in the week dated 27 February 2026 and 13 in that of 20 March 2026. All 15 weeks from 18 September to 25 December 2026 lack the Friday of two to four of the four exchanges. 52 other weeks from 15 November 2024 to 4 September 2026 lack one to three files, nearly always of a Friday. Leave these weeks out when you compare totals, or use the figures per share.
 * Weeks with no improved shares have 0 in the totals and nothing in the two per-share columns.
-* `total_price_improvement` can be negative: 4,358 rows, the lowest -1,391,106 dollars. And 3,991 rows average more than 1 dollar a share, the highest 143.39 (`VTWG`). Cap such values.
+* `total_price_improvement` can be negative: 4,356 rows, the lowest -1,391,106 dollars. And 3,989 rows average more than 1 dollar a share, the highest 143.39 (`VTWG`). Cap such values.
 * `price_improvement_per_share` treats a quiet exchange-day like a busy one. Use `average_price_improvement` for the size-weighted figure.
 
 ## Columns

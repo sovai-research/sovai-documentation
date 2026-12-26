@@ -14,15 +14,15 @@ One row per company and trading day: a model score for whether the price will be
 |---|---|
 | **Call** | `sov.data("breakout")` |
 | **History** | 2022-01-14 to 2026-12-18 |
-| **Rows** | 5,282,296 |
-| **Tickers** | 6,584 |
-| **Companies and organisations (SEIDs)** | 5,348 |
-| **Rows with a SEID** | 99.8% |
+| **Rows** | 6,551,919 |
+| **Tickers** | 7,412 |
+| **Companies and organisations (SEIDs)** | 6,636 |
+| **Rows with a SEID** | 100% |
 | **Data through** | 2026-12-18, fresh when checked on 2026-12-21 |
 | **Frequency** | Daily rows, refreshed after each trading day. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
