@@ -233,7 +233,9 @@ def render_dataset(ds: dict[str, Any], data: dict[str, Any], problems: list[str]
         last, counted = str(got.get("last") or ""), str(got.get("measured_on") or "")
         through = str(last if last and last <= counted else fresh["watermark"])
         seen = f", {verdict} when checked on {checked}" if verdict not in (None, "unknown") else ""
-        if checked and through > checked:  # the label of a week that was not over yet, not a day of knowledge
+        if checked and checked < through <= counted:  # exported and counted after the check
+            seen = f", counted on {counted}"
+        elif checked and through > checked:  # the label of a week that was not over yet, not a day of knowledge
             through, seen = f"the week dated {through}, as it stood on {checked}", ""
         lines.append(row("Data through", through + seen))
     lines += [row("Frequency", f["frequency"]),

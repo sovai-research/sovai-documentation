@@ -38,7 +38,7 @@ One row per trial and sponsor: the registry record (design, phase, conditions, t
 `success_prediction` is the chance that a trial is completed and not stopped. It does not say whether the drug works.
 
 * **It uses only what was public.** Each trial is scored with a model fitted on 1 January of the year it was registered, on endings that were public by then. A score once given does not change.
-* **It is a modest score.** For trials registered from 2008 to 2018 it ranks finished above stopped trials with 0.54 to 0.66, where 0.5 is guessing and 1 is perfect. The success rate of the phase alone gives 0.51 to 0.59. It was better in every year. Measured on whether a trial was stopped within four years.
+* **It is a modest score.** For trials registered from 2008 to 2018 it ranks finished above stopped trials with 0.55 to 0.65, where 0.5 is guessing and 1 is perfect. The success rate of the phase alone gives 0.51 to 0.59. It was better in every year. Measured on whether a trial was stopped within four years.
 * **It is blank on 19% of rows:** trials registered before 2008, trials already over when they were registered, and trials without a study type.
 * **It reads today's version of the facts a sponsor stated at registration** (phase, design, sponsor and so on). We hold no earlier versions. In our tests later edits did not lean towards the outcome.
 

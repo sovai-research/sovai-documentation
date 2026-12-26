@@ -12,7 +12,7 @@ Five companies are free to read: AAPL, TSLA, MSFT, AMZN and META. Three datasets
 
 * [`ratios/normal`](../realtime-datasets/schema/ratios-normal.md): financial ratios, weekly
 * [`short/volume`](../realtime-datasets/schema/short-volume.md): short selling volume, weekly
-* [`news/sentiment`](../realtime-datasets/schema/news-sentiment.md): news sentiment, daily. Read the box on its page first: most articles are filed under the wrong company until it is rebuilt.
+* [`news/sentiment`](../realtime-datasets/schema/news-sentiment.md): news sentiment, daily.
 
 Paste this line into a terminal. It needs no account and no installation:
 
