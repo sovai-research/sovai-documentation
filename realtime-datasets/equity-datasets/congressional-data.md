@@ -11,7 +11,7 @@ icon: users-between-lines
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-22 | 119,574 | 5,202 | 94.4% |
+| [`congress`](../schema/congress.md) | 2014-01-03 to 2026-12-22 | 119,574 | 5,202 | 94.7% |
 
 **Publication lag.** 1 to 6 days after the report was filed (four exports). The trade itself is older: half are reported within 28 days, 1 in 10 only after 52 days.
 
@@ -19,7 +19,7 @@ icon: users-between-lines
 
 **Frequency.** Trades arrive as members file. Built to refresh daily.
 
-Counted in the served files on 2026-12-24. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -48,7 +48,7 @@ Pictures are from 2024 and show the layout, not today's values.
 
 #### Leave out the filings on paper
 
-Nearly half of the rows come from filings that were handed in on paper and scanned, almost all of Ro Khanna and Michael McCaul. The ticker on such a row is read by machine and was wrong in 4.5% of the rows we checked. The company behind `seid` was wrong in 1.0%, so join on `seid`. Michael McCaul's filings are the most affected, often with a bond or a fund under a company's `seid`. We are correcting them. This line leaves the scans out:
+Nearly half of the rows come from filings that were handed in on paper and scanned, almost all of Ro Khanna and Michael McCaul. The ticker on such a row is read by machine and was wrong in 4.5% of the rows we checked. The company behind `seid` was wrong in 1.0%, so join on `seid`. Michael McCaul's filings are the most affected, often with a bond or a fund under a company's `seid`. The cases we found are corrected, pages we have not read can hold more. This line leaves the scans out:
 
 ```python
 text_only = df_congress[~((df_congress["house"] == "Representatives") & df_congress["TickerType"].isna())]

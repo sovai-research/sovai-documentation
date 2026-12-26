@@ -75,6 +75,7 @@ Attached by matching the company name in the complaint to SovAI's entity list. O
 * `complaint_score` comes from a language model that compares the first 400 characters of the text with 30 example sentences written by us, 15 severe and 15 less severe. Texts with the same first 400 characters always get the same score. `grievance_score` does the same with the product and the issue named in the row. They learn nothing from complaints or from how complaints ended, so they do not look ahead.
 * The CFPB took `consumer_consent_provided` and `consumer_disputed` out of its file in 2026. We keep what it published until 9 December 2025, so complaints received after that day have neither. They are filled on 51% and 3% of the rows of `complaints/public`. Consumers were asked whether they dispute an answer only until April 2017.
 * **Rows can be equal in every column. Do not remove repeats when you count complaints:** each is a complaint with its own number at the CFPB. In `complaints/public` 2,351,002 of 18,282,017 rows are equal to an earlier row (12.9%), in `complaints/private` 28,632 of 1,718,357 (1.7%). None of them has a text.
+* Credit Karma stands under `INTU` for every year. Intuit bought it on 3 December 2020, so its 1,027 complaints from before that day do not belong to Intuit.
 * Complaint counts follow company size and changes in how the CFPB collects complaints. Scale them by the company's size.
 
 ## Columns
