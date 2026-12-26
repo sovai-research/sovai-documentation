@@ -48,7 +48,7 @@ df_institute = sov.data("institutional/trading")
 
 <figure><img src="../../.gitbook/assets/institutional_trading_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The first picture is from 26 December 2026. The others are from 2024 and show the layout, not today's values.
 
 #### All Data
 

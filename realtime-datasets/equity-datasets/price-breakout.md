@@ -54,7 +54,7 @@ df_breakout = sov.data("breakout")
 
 <figure><img src="../../.gitbook/assets/price_breakout_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The first picture is from 26 December 2026. The other one is from 2024 and shows the layout, not today's values.
 
 #### Full history
 

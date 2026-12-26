@@ -52,7 +52,7 @@ df_risks = sov.data("risks")
 
 <figure><img src="../../.gitbook/assets/turing_risk_index_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+Pictures are from 26 December 2026.
 
 #### Market Risks
 
