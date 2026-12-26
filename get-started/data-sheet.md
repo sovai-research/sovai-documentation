@@ -26,7 +26,7 @@ Counted in the served files between 2026-12-23 and 2026-12-26.
 | [Insider trading](../realtime-datasets/schema/insider-trading.md) (`insider/trading`) | 2008-12-26 | 2026-12-18 | 3.8 M | 9,363 | 9,295 | 100% | weekly |
 | [Institutional trading (13F)](../realtime-datasets/schema/institutional-trading.md) (`institutional/trading` and 1 more) | 2016-12-31 | 2026-09-30 | 318,677 | 14,051 | 10,054 | 100% | twice a quarter |
 | [Short selling](../realtime-datasets/schema/short-over_shorted.md) (`short/over_shorted` and 2 more) | 1998-01-02 | 2026-12-18 | 7.4 M | 16,833 | 14,957 | 100% | weekly |
-| [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) (`liquidity/price_improvement` and 1 more) | 2022-11-25 | 2026-12-25 (the date is the Friday after the week it covers) | 2.4 M | 18,454 | 9,487 | 99.7% | weekly |
+| [Liquidity](../realtime-datasets/schema/liquidity-price_improvement.md) (`liquidity/price_improvement` and 1 more) | 2022-11-25 | 2026-12-25 (the date is the Friday after the week it covers) | 2.4 M | 18,466 | 9,559 | 99.7% | weekly |
 | [News by company](../realtime-datasets/schema/news-daily.md) (`news/daily` and 15 more) | 2017-01-01 | 2026-12-23 | 13.0 M | 31,219 | 26,044 | 100% | daily |
 | [News by theme](../realtime-datasets/schema/news-sentiment_score.md) (`news/sentiment_score` and 2 more) | 2016-07-01 | 2026-12-20 | 42,075 | - | - | - | daily |
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) (`wikipedia/views`) | 2015-07-31 | 2026-12-19 | 14.7 M | 3,689 | 3,633 | 99.4% | weekly |

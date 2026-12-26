@@ -18,15 +18,15 @@ One row per symbol and week: how much better than the quoted price orders were f
 |---|---|
 | **Call** | `sov.data("liquidity/price_improvement")` |
 | **History** | 2022-11-25 to 2026-12-25 |
-| **Rows** | 2,385,867 |
-| **Tickers** | 18,454 |
-| **Companies and organisations (SEIDs)** | 9,487 |
+| **Rows** | 2,362,140 |
+| **Tickers** | 18,466 |
+| **Companies and organisations (SEIDs)** | 9,559 |
 | **Rows with a SEID** | 99.7% |
-| **Data through** | the week dated 2026-12-25, as it stood on 2026-12-21 |
+| **Data through** | 2026-12-25, counted on 2026-12-26 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 

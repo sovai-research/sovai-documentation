@@ -14,15 +14,15 @@ One row per symbol and week: Cboe's figures for the liquidity its exchanges miss
 |---|---|
 | **Call** | `sov.data("liquidity/market_opportunity")` |
 | **History** | 2023-11-27 to 2026-12-25 |
-| **Rows** | 1,532,711 |
-| **Tickers** | 16,575 |
-| **Companies and organisations (SEIDs)** | 8,628 |
+| **Rows** | 1,543,913 |
+| **Tickers** | 16,605 |
+| **Companies and organisations (SEIDs)** | 8,640 |
 | **Rows with a SEID** | 99.9% |
-| **Data through** | the week dated 2026-12-25, as it stood on 2026-12-21 |
+| **Data through** | 2026-12-25, counted on 2026-12-26 |
 | **Frequency** | Weekly rows, refreshed weekly. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
