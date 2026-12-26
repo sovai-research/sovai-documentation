@@ -63,7 +63,7 @@
      "served": "2026-12-24"
     }
    ],
-   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view. One exception: the weeks before a merger with a blank-cheque company closes (see the notes).",
+   "pointInTime": "Yes. Each month holds what had been filed by then, and each year is scored by models fitted only on outcomes known before it. The settings of the models were chosen years ago, with later years in view.",
    "pointInTimeBasis": "tested on the served files"
   },
   "employee-visa": {
