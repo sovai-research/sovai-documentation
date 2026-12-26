@@ -10,6 +10,17 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Prices: symbols that changed hands show today's company**
+
+**Live since: 2026-12-26**
+
+This is about [`market/prices`](../realtime-datasets/schema/market-prices.md), [`market/closeadj`](../realtime-datasets/schema/market-closeadj.md) and `market/fundprices`. The whole tables keep all rows and all prices; only `seid` changed.
+
+* **Eight tickers point to another company ID:** `DCM`, `HZN`, `LION`, `NORD`, `RAIN`, `STRRP`, `SUPN` and `ZYN`, 19,186 rows in each of the two price tables. `HZN` is Bright Horizon Energy, the former Black Hills; most of its rows carried the `seid` of Horizon Global. In `market/fundprices` it is seven tickers: `CHGX`, `DADS`, `ENDW`, `NVDW`, `OWNS`, `TSLW` and `XLKM`, 2,163 rows. If you joined on `seid`, load the rows again and join again.
+* **`tickers="ANT"` gives the company that has the ticker today.** Until now the API answered with a former one, whose rows ended in 2006. The same holds for `HYAC.U`, `LEDRU` and `RAPT1`. The former rows are under `ANT1`, `HYAC` and `HYAC.U1`, `LEDR` and `RAPT2`.
+* **Every ticker answers from its first day.** Until now the raw API needed about 30 trading days. This adds 42 tickers, `FBLL` and `AGXI` among them.
+* **`tickers="BIP"` is up to date again and whole.** It ended in October and November 2026, because Brookfield Infrastructure has a new permanent record and with it a new `seid` since 23 November. You get all days since 2008 now, each with the `seid` of its day. The package gives no rows any more for `BIP1`, the vendor's name for the former line, and a warning names the `seid` to ask for: use `BIP`. The `closeadj` of the former days takes in the dividend of 30 November now, factor 0.990716.
+
 ### **Corrected scores: consumer complaints**
 
 **Live since: 2026-12-26**
