@@ -44,7 +44,7 @@ df_visa = sov.data("visas/h1b", start_date="2010-01-01", tickers=["MSFT","TSLA"]
 
 <figure><img src="../../.gitbook/assets/employee_visa_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The picture is from 27 December 2026 and shows the last five rows and the first 13 columns.
 
 To compare or average pay, use `yearly_pay`. The other pay columns are in the unit that the filer named, from an hour to a year.
 
