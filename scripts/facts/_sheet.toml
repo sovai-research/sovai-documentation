@@ -147,7 +147,7 @@ match = "by organisation name"
 [[dataset]]
 name = "Work visas (H-1B)"
 main = "visas/h1b"
-refresh = "monthly"
+refresh = "quarterly"
 match = "by employer name"
 
 [[dataset]]

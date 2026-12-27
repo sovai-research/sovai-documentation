@@ -15,7 +15,7 @@ One row per published US patent application: its title, abstract, claims and ful
 {% endhint %}
 
 {% hint style="warning" %}
-**Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). The documents are all in the table, with the right name in `org_name`: only the owner is missing or old.
+**Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). And a company that was bought later can stand under today's owner for earlier years too: Sprint Spectrum's documents of 2005 to March 2020 are under `TMUS`. `SHERF` returns Sprint Communications, not Sherritt. The documents are all in the table, with the right name in `org_name`: only the owner is missing or not that of the day.
 {% endhint %}
 
 | | |

@@ -16,7 +16,7 @@ description: >-
 This looks at all rows you pass, later dates included, so old values change when new dates come in. For a backtest pass only the rows known on the day. The values for old dates are the model's fit, not forecasts that were made then.
 {% endhint %}
 
-It works with pandas 2 and 3 from version 0.3.0; 0.2.88 needs `pip install "sovai[full]" "pandas<3"`.
+`nowcast_data()` works with pandas 2 and 3 from version 0.3.0. The dashboard, `nowcast_plot()`, needs older packages for now, see [below](nowcasting-series.md#visualization).
 
 ### Setup
 
@@ -49,6 +49,10 @@ df_accounting.nowcast_data("accounts_receivable")
 ```
 
 ### Visualization
+
+{% hint style="warning" %}
+In version 0.3.1 the dashboard needs older versions of three packages: `pip install "sovai[full]" "pandas<3" "plotly<7" "scipy<1.18"`. With pandas 3 it stays empty; with plotly 7 or scipy 1.18 "Show Correlation Heatmap" gives nothing. Version 0.3.2, not out yet, repairs this.
+{% endhint %}
 
 A dashboard with the history and the forecast. It runs until you stop it:
 

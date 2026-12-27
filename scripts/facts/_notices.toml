@@ -12,15 +12,10 @@ id = "boxoffice-ends"
 endpoints = '^movies/'
 text = "**Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only."
 
-[[notice]] # delete when the lobbying history has been exported again with the owner lists of notes/status-2026-12-23: count the names below again on the live file
-id = "lobbying-owners"
-endpoints = '^lobbying$'
-text = "**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared."
-
 [[notice]] # delete when the small subsidiaries and the dead symbols have their owners: count them again on the live file
 id = "patents-owners"
 endpoints = '^patents/'
-text = "**Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). The documents are all in the table, with the right name in `org_name`: only the owner is missing or old."
+text = "**Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). And a company that was bought later can stand under today's owner for earlier years too: Sprint Spectrum's documents of 2005 to March 2020 are under `TMUS`. `SHERF` returns Sprint Communications, not Sherritt. The documents are all in the table, with the right name in `org_name`: only the owner is missing or not that of the day."
 
 [[notice]] # delete when these companies have their owners: count them again on the live file
 id = "complaints-owners"

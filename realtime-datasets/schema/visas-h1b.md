@@ -15,14 +15,14 @@ One row per labor condition application: which employer wants to hire a foreign 
 | **Call** | `sov.data("visas/h1b")` |
 | **History** | 2007-09-26 to 2026-09-30 |
 | **Rows** | 9,701,162 |
-| **Tickers** | 9,125 |
-| **Companies and organisations (SEIDs)** | 423,398 |
+| **Tickers** | 9,123 |
+| **Companies and organisations (SEIDs)** | 423,392 |
 | **Rows with a SEID** | 98.3% |
 | **Data through** | 2026-09-30, fresh when checked on 2026-12-26 |
-| **Frequency** | The department publishes quarterly. Built to refresh once a month. |
+| **Frequency** | The department publishes quarterly. Built to refresh once a quarter, on 25 February, May, August and November. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-26. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-27. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -64,6 +64,7 @@ Matched by name, because the files carry no company ID. The employer name is cle
 * **Blank means unknown.** The filing did not say, or the form did not ask yet.
 * **Use `yearly_pay` to compare or average pay.** The other pay columns are in the unit that the filer named, an hour, a week, two weeks, a month or a year.
 * **When `yearly_pay` is blank:** the filing names no pay unit (all of fiscal 2010); part-time hourly pay; hourly pay without a mark whether the job is full-time, which is all of fiscal 2008 and most of 2009 and 2016 (97,438 rows); a yearly salary filed under a shorter unit, such as 65,000 dollars a month (218 rows); and pay above 11 times the prevailing wage of the filing, which also blanks a few real salaries (1,055 rows filed by the year).
+* **`worksite_state` is not always two letters.** It is written in full, `CALIFORNIA` and not `CA`, on 578,735 rows, all received from November 2018 to September 2019: 6% of the applications of 2018 and 82% of 2019.
 * Filers' mistakes stay as filed, such as a yearly wage marked as hourly or a figure with a digit too many: on 1,606 rows the upper end of the pay is over five times the lower one. The words `N/A` or `NA` stand in 108 employer names, job titles and occupation codes.
 * **Numbers of `predicted_pay` saved before the correction are half the pay offered on 1.46 million filings,** 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. The employer had named no upper end, the government files write 0 for it, and the middle was taken of the pay and 0. Load those years again.
 * Where the employer gave one figure and no upper end, `wage_rate_of_pay_to` is that figure and `wage_potential_increase` is 0, as it is where both ends are the same (7,290,770 rows together). It does not mean that no rise is planned.
