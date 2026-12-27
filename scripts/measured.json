@@ -16148,8 +16148,8 @@
    "read_from": "file",
    "rows": 1536442,
    "seid_share": 0.9749,
-   "seids": 58456,
-   "tickers": 4386
+   "seids": 58446,
+   "tickers": 4385
   },
   "macro/features": {
    "columns": [
@@ -22194,12 +22194,12 @@
    "files": 6879,
    "first": "2007-09-26",
    "last": "2026-09-30",
-   "measured_on": "2026-12-26",
+   "measured_on": "2026-12-27",
    "read_from": "date tree",
    "rows": 9701162,
    "seid_share": 0.9828,
-   "seids": 423398,
-   "tickers": 9125
+   "seids": 423392,
+   "tickers": 9123
   },
   "wikipedia/views": {
    "columns": [
