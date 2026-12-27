@@ -10,8 +10,8 @@ icon: table-columns
 
 One row per patent granted in the US: its title, abstract, claims and full text, with the company it was granted to.
 
-{% hint style="danger" %}
-**Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing.
+{% hint style="warning" %}
+**Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). And a company that was bought later can stand under today's owner for earlier years too: Sprint Spectrum's documents of 2005 to March 2020 are under `TMUS`. `SHERF` returns Sprint Communications, not Sherritt. The documents are all in the table, with the right name in `org_name`: only the owner is missing or not that of the day.
 {% endhint %}
 
 | | |
@@ -19,14 +19,14 @@ One row per patent granted in the US: its title, abstract, claims and full text,
 | **Call** | `sov.data("patents/grants")` |
 | **History** | 2005-01-04 to 2026-12-15 |
 | **Rows** | 6,167,744 |
-| **Tickers** | 13,176 |
-| **Companies and organisations (SEIDs)** | 376,097 |
-| **Rows with a SEID** | 98.6% |
+| **Tickers** | 13,485 |
+| **Companies and organisations (SEIDs)** | 376,903 |
+| **Rows with a SEID** | 98.8% |
 | **Data through** | 2026-12-15, fresh when checked on 2026-12-21 |
-| **Frequency** | The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed once a week, on Friday. |
+| **Frequency** | The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed twice a month, on the 8th and the 22nd. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-27. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -40,7 +40,7 @@ df[["org_name", "title", "ipc3", "file_date"]].tail()
 
 The date the USPTO granted the patent. The filing date is in `file_date`.
 
-**When a row is known.** Public on `date`, a Tuesday. It is added here in the Friday run of the same week.
+**When a row is known.** Public on `date`, a Tuesday. It is added here with the next refresh, on the 8th or the 22nd.
 
 **Publication lag.** 6 days after the grant (one export).
 
@@ -58,7 +58,7 @@ US filings only: documents published by the USPTO, whatever country the company 
 
 ## SEID
 
-Attached by matching the organisation name printed on the document to SovAI's list of companies, by exact name, known alias, or a close spelling with no rival. Names that this does not settle are compared by text similarity with listed, delisted and foreign companies and their subsidiaries, and a pair is accepted only when a language model confirmed it. A private organisation can have a `seid` with the ticker `PRIVATE`. A subsidiary's patents are shown under its listed parent's ticker for the dates it was owned, while `seid` stays the subsidiary's. Empty when no match was accepted. See [SEID](../../get-started/seid.md).
+Attached by matching the organisation name printed on the document to SovAI's list of companies, by exact name, known alias, or a close spelling with no rival. Names that this does not settle are compared by text similarity with listed, delisted and foreign companies and their subsidiaries, and a pair is accepted only when a language model confirmed it. A private organisation can have a `seid` with the ticker `PRIVATE`. A subsidiary's patents are shown under the ticker of the listed company that owned it on the publication date. Their `seid` is that owner's, or in part of the rows still the subsidiary's own. Empty when no match was accepted. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -66,6 +66,7 @@ Attached by matching the organisation name printed on the document to SovAI's li
 * Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.
 * Patents sold or reassigned after publication stay with the organisation printed on the document.
 * `country` is the country of the filing office, so it does not tell you where the company is based. `naics` is not in the source files and is empty in rows built by the current pipeline.
+* **Ask by ticker to get all patents of a company.** A subsidiary with a record of its own keeps its own `seid`, so one SEID returns only a part. On 27 December 2026 `AMZN` had 25,326 grants: 23,738 on the SEID of Amazon Technologies and 1,577 on the SEID that carries Amazon's prices.
 * Always pass `tickers=`. The full text makes the table very large.
 
 ## Columns
@@ -95,6 +96,6 @@ Attached by matching the organisation name printed on the document to SovAI's li
 | `drawings_num` | text | count | Number of drawings (figures). Stored as text here: convert it before doing arithmetic. |
 | `file_name` | text | - | Name of the USPTO weekly file the row was read from. |
 | `file_date` | date | - | Date the application was filed with the USPTO. The grant date is used when the file gives none. |
-| `seid` | text | - | SovAI entity ID (SEID) of the organisation named on the document. For a subsidiary it is the subsidiary's own ID, not the parent's. Empty when no match was accepted. |
+| `seid` | text | - | SovAI entity ID (SEID) of the organisation named on the document. For a subsidiary it is the ID of the listed company that owned it on the publication date, or in part of the rows the subsidiary's own. For a whole group read by `ticker`. Empty when no match was accepted. |
 
 Empty (checked on 42 dates spread over the history): `naics`.

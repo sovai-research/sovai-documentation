@@ -70,8 +70,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`news/topic_probability`](schema/news-topic_probability.md) | News attention by theme, daily | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 | [`news/within_article`](schema/news-within_article.md) | News mentions per article, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`news/word_count`](schema/news-word_count.md) | News word count, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
-| [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 388,884 | 98.7% |
-| [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,097 | 98.6% |
+| [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 391,910 | 98.9% |
+| [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,903 | 98.8% |
 | [`payment/practices`](schema/payment-practices.md) | UK supplier payment reports | 2017-11-07 to 2026-12-24 | 117,456 | 2,735 | 55.7% |
 | [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
 | [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
