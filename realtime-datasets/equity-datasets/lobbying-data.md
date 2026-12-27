@@ -9,13 +9,9 @@ icon: microblog
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="danger" %}
-**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`lobbying`](../schema/lobbying.md) | 2007-07-20 to 2026-12-20 | 1,536,442 | 4,386 | 97.5% |
+| [`lobbying`](../schema/lobbying.md) | 2007-07-20 to 2026-12-20 | 1,536,442 | 4,385 | 97.5% |
 
 **Publication lag.** 0 to 2 days after the filing was posted (two exports).
 
