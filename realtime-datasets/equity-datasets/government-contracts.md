@@ -88,11 +88,41 @@ Every contract action and every order under a contract that [USAspending](https:
 * **`owner_basis` says how sure the owner of that day is.** `dated`: a record with dates says that the listed company owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither of the two gave a company, so it is the listed parent that USAspending reports for the action. This is weaker than `dated`: nobody checked the owner, and USAspending sometimes fills that field in later. With `dated` the start of the ownership is certain; when nobody recorded its end, the row stays with that owner until today. For a backtest that must not look ahead, keep the rows with `dated`. The column is filled only for listed owners; the file of a private organisation may not have it yet.
 * **A joint venture stands under one partner, with the whole amount.** It is the partner with the largest share, or the one that leads the contract when the shares are equal. If no source names it, it is the listed parent that USAspending reports; without one the row is `PRIVATE`.
 * **`recipient_name` and `recipient_parent_name` are the names of today.** USAspending writes a new name or parent back to a recipient's first award. MicroPact, for example, stands as Tyler Federal in 2008, although Tyler Technologies bought it in 2019.
-* **`PRIVATE` means that no listed company was found, or that nobody could confirm who owned the business on that day.** Some early rows may have belonged to one, but the business is known only under a later owner or name. We do not guess. In fiscal years 2008 to
-  2015 up to 484,000 rows have no listed company although one may have owned them, and up to 739,000 rows ($159 billion) in all years. (Estimate, to be counted again after the last load.)
-* **Known fault: some rows lost their listed company on days when its share traded.** We know of FILL_WRONG_ROWS actions ($FILL_WRONG_USD billion) that had the right company before and now stand under `PRIVATE`, for example some of Leidos, Kratos and L3Harris. Another FILL_UNJUDGED_ROWS actions ($FILL_UNJUDGED_USD billion) under FILL_UNJUDGED_NAMES names also lost their company, and we have not checked each name. Together that is less than 1% of the dollars that had a listed company.
-* **The reported name is not always the name of that day either.** An old contract carries the name that stood on the record at its last change. A business that was sold can go on reporting the seller's name for years and then stands under the seller: some contracts of CSRA under DXC after 2018, of Vertex under L3Harris after 2018.
+* **`PRIVATE` means that no listed company was found, or that nobody could confirm who owned the business on that day.** Some early rows may have belonged to one, but the business is known only under a later owner or name. We do not guess.
+* **Some contracts lost the right company, and some show a wrong one.** See [Not yet right](#not-yet-right).
+* **The reported name is not always the name of that day either.** An old contract carries the name that stood on the record at its last change. A business that was sold can go on reporting the seller's name for years and then stands under the seller: for example the former hearing-aid business of Siemens (today WS Audiology) under Siemens after January 2015.
 * **A row of [`spending/awards`](../schema/spending-awards.md) is a whole contract, and its company is the owner on the day of its last action.** Money that an earlier owner earned stands under the later one there. For history by owner use [`spending/transactions`](../schema/spending-transactions.md).
+
+### Not yet right
+
+Counted by contract, with the company of its last action. Of $5,904 billion that had a listed company before, $5,032 billion keep it, $604 billion have another one now, and $268 billion have none. Contracts worth $480 billion had none before and have one now. Of the changes that we read, about nine in ten are better. What is still wrong:
+
+* **About $9 billion of contracts had the right company before and now have none or another one** (estimate, $7 to $11 billion; $3 billion of it was read name by name).
+* **About $6 billion of contracts show a company that is not right** (estimate; $3 billion read name by name). No single name is above $1 billion.
+* **At least $9 billion more have no company, or a wrong one, although we know the right one.** The data before had it wrong or empty too. The largest: Johnson Controls Building Automation ($0.8 billion), Carelon Health Federal Services ($0.5 billion), GE Renewables ($0.4 billion).
+* **Joint ventures and some foreign-owned firms have no listed company** (`PRIVATE`), for example United Launch Services ($30.4 billion), Austal USA ($14.5 billion) and the Patriot Team ($8.6 billion). They had none before either.
+
+The ten largest names that were right before:
+
+| Recipient | Right company, as before | Last action of the contracts | Contracts | $ million | What you see now |
+|---|---|---|--:|--:|---|
+| Leidos, Inc. (one contract, reported as Leidos Innovations) | `LMT` | 20 April 2016 | 1 | 349 | `PRIVATE` |
+| Johnson Controls (the company before the merger with Tyco) | `0Y7S.L` | to 2 September 2016 | 5,538 | 339 | `PRIVATE` |
+| L3 Technologies, Inc., older units | `LLL1`, from 29 June 2019 `LHX` | October 2007 to July 2023 | 703 | 316 | mostly `PRIVATE` |
+| Vital Link, Inc. | none, a private firm | May 2017 to September 2026 | 174 | 233 | `ATCN` |
+| BlueHalo, LLC | `AVAV` | from May 2025 | 34 | 114 | `PRIVATE` |
+| Aerostar International, LLC | `RAVN` | October 2007 to October 2021 | 317 | 103 | `PRIVATE` |
+| Nova Research, Inc. | `TDY` | from October 2011 | 47 | 89 | `PRIVATE` |
+| Cerner Federal Solutions LLC | `CERN` | October 2019 to June 2021 | 5 | 87 | `PRIVATE` |
+| Curtiss-Wright DS, Inc. | `CW` | October 2007 to July 2025 | 330 | 85 | `PRIVATE` |
+| DT Global, contracts reported as Emerging Markets Group (Cardno) | `CDD.AX` | to November 2021 | 32 | 82 | `PRIVATE` |
+
+**Until they are repaired,** take these contracts by name. The names are right, only the company is missing or wrong:
+
+```python
+df = sov.data("spending/awards", start_date="2016-04-19", end_date="2016-04-21").reset_index()
+df = df[df["recipient_name"].str.contains("LEIDOS", na=False) & (df["ticker"] == "PRIVATE")]
+```
 
 ### Every year against USAspending
 

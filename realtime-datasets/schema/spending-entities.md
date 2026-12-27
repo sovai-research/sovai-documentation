@@ -48,7 +48,7 @@ Every contract action and every order under a contract that USAspending publishe
 
 ## SEID
 
-Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is used only when nothing else gives a company (`owner_basis` = `parent`), because for businesses that changed hands it often names the owner of today. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -65,7 +65,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `recipient_parent_uei` | text | - | Unique Entity Identifier of the recipient's parent company, as the source has it today. |
 | `recipient_name` | text | - | Name of the company or organisation that received the contract, as the source writes it today. On old rows it can be a later name. |
 | `recipient_parent_name` | text | - | Name of the recipient's parent company, as the source writes it today. It is not always the parent of that day. |
-| `subsidiary` | text | - | Always empty. It held the parent that the source reports, which is no longer used to find the company. |
+| `subsidiary` | text | - | Always empty. It held the parent that the source reports. That parent now counts only when nothing else gives a company, see `owner_basis`. |
 | `names` | text | - | Recipient name that was matched to the company. |
 | `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |

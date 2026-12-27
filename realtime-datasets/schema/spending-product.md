@@ -50,7 +50,7 @@ Every contract action and every order under a contract that USAspending publishe
 
 ## SEID
 
-Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is not used: for businesses that changed hands it named the wrong company on 24.8% of 268,804 rows. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is used only when nothing else gives a company (`owner_basis` = `parent`), because for businesses that changed hands it often names the owner of today. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the largest other organisations.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -71,7 +71,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |
 | `product_or_service_code_description` | text | - | Kind of product or service bought, from the government's product and service codes. |
-| `naics_code` | text | - | Industry code (NAICS) of the contract, stored as text in two forms: with `.0` at the end, such as `541512.0`, or with six digits only. Cut the `.0` off before you filter. |
+| `naics_code` | text | - | Industry code (NAICS) of the contract, stored as text with six digits, such as `541512`. |
 | `naics_description` | text | - | Name of the industry for `naics_code`. |
 | `country_of_product_or_service_origin` | text | - | Country the product or service comes from. |
 | `place_of_manufacture` | text | - | Whether the product was made in the US, and if not, which exception was used. |
