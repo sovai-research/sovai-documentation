@@ -38,16 +38,16 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 ## Description
 
 {% hint style="warning" %}
-**`seids=` is complete for every company that is or was listed, and for the FILL_LARGEST largest other organisations. For the rest it is not yet.** For FILL_OLD_ORGS other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before FILL_DATE. Together FILL_OLD_ROWS actions and $FILL_OLD_USD billion are missing there. Calls by ticker and by date are complete for everybody.
+**`seids=` is complete for every company that is or was listed, and for the 7,000 largest other organisations. For the rest it is not yet.** For about 250,000 other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before FILL_DATE. Together 5.2 million actions and $252 billion are missing there. Calls by ticker and by date are complete for everybody.
 
 To get such an organisation now, load the days and filter:
 
 ```python
 df = sov.data("spending/transactions", start_date="2025-03-03", end_date="2025-03-07").reset_index()
-df = df[df["seid"] == "FILL_EXAMPLE_SEID"]
+df = df[df["seid"] == "SEID_0ZZ8EH1593NFGG"]
 ```
 
-For example FILL_EXAMPLE_NAME: FILL_EXAMPLE_OLD actions by `seids=`, FILL_EXAMPLE_NEW in the full data.
+For example Midwestern University: 435 actions by `seids=`, 914 in the full data.
 {% endhint %}
 
 {% hint style="info" %}
