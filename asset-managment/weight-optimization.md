@@ -60,6 +60,7 @@ It returns the portfolios, or raises an error that says why. `n_jobs=-1` uses ev
 * Four portfolios: hierarchical risk parity (`HRP`), hierarchical equal risk contribution (`HERC`), nested clusters (`NCO`) and equal weights (`EQUAL`).
 * Each is fitted on 252 days and tested on the 90 days after them. Then both windows move on by 90 days. The settings are fixed.
 * **How the companies here were chosen:** by size in January 2021 and by the returns of 2021, so before the first test day. Four of the 100 drop out because their prices end early: CHL and DCMYY in early 2021, BBL and RDS.B in January 2022. 96 remain.
+  Leaving out BBL and RDS.B uses knowledge from after the first test day, 4 January 2022 (their prices end on 28 January 2022), so the example has a small look-ahead.
   The figures below show what the module prints. They are no evidence of skill.
 * **Choose your companies the same way.** `select_stocks("mega")` takes the companies that are largest today, and so the winners. With those, equal weights reach a Sharpe ratio of 0.94 over the same days, not 0.53.
 
