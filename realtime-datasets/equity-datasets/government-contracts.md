@@ -95,7 +95,7 @@ Every contract action and every order under a contract that [USAspending](https:
 
 ### Not yet right
 
-Counted by contract, with the company of its last action. Of $5,904 billion that had a listed company before, $5,032 billion keep it, $604 billion have another one now, and $268 billion have none. Contracts worth $480 billion had none before and have one now. Of the changes that we read, about nine in ten are better. What is still wrong:
+Counted by contract, with the company of its last action. Of $5,904 billion that had a listed company before, $5,033 billion keep it, $603 billion have another one now, and $268 billion have none. Contracts worth $480 billion had none before and have one now. Of the changes that we read, about nine in ten are better. What is still wrong:
 
 * **About $9 billion of contracts had the right company before and now have none or another one** (estimate, $7 to $11 billion; $3 billion of it was read name by name).
 * **About $6 billion of contracts show a company that is not right** (estimate; $3 billion read name by name). No single name is above $1 billion.
