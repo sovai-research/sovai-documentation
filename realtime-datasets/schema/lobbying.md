@@ -10,17 +10,13 @@ icon: table-columns
 
 One row per lobbying report: who paid, which firm did the work, how much, on which issues, before which government bodies and by which lobbyists.
 
-{% hint style="danger" %}
-**Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("lobbying")` |
 | **History** | 2007-07-20 to 2026-12-20 |
 | **Rows** | 1,536,442 |
-| **Tickers** | 4,386 |
-| **Companies and organisations (SEIDs)** | 58,456 |
+| **Tickers** | 4,385 |
+| **Companies and organisations (SEIDs)** | 58,446 |
 | **Rows with a SEID** | 97.5% |
 | **Data through** | 2026-12-20, fresh when checked on 2026-12-26 |
 | **Frequency** | Filings bunch around the quarterly deadlines, with amendments in between. Built to refresh daily. |

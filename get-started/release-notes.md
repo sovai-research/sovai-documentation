@@ -30,6 +30,23 @@ All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/
 * **29,978 keys of actions are gone.** 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
 * **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide.
 
+### **Work visas: offered pay corrected, and pay for a full year**
+
+**Live since: 2026-12-26**
+
+* **`predicted_pay` is now twice as high on 1.46 million filings, most of fiscal 2016 to 2018. Pay did not rise: our old figure was half the pay offered.** On these filings the employer named one figure and no upper end, and the government files write 0 for the upper end. `predicted_pay` is the middle of the two ends, so we had averaged the real figure with 0: an offer of 100,000 dollars showed as 50,000. Now it shows 100,000. The middle value of the pay filed by the year fell from 70,259 dollars in 2015 to 41,355 in 2016 and jumped from 55,000 in 2018 to 95,500 in 2019. That was this fault: it is 75,000, 77,000, 91,000 and 95,500 now.
+* **`wage_potential_increase` was minus the whole pay on the same filings.** It is 0 there now, and `wage_rate_of_pay_to` is the one figure given instead of 0.
+* **A new column, `yearly_pay`,** gives the middle of the offered pay range for a full year. It is the last column and is filled on about 94% of rows.
+* **Unknown is blank.** Before, it was 0 or empty text. This concerns pay, the pay units, the industry code and the counts of workers.
+* **`similarity` is blank where no comparison of names decided,** on 1,744,474 rows. Before, it said 1.0 there.
+* **Some filings moved to another company.** 49,213 rows (0.5%) change `ticker` or `seid`. 34,040 of them stood under a listed company and no longer do, most of them (23,906) filings of UST Global, which is not UST Inc. (`UST1`).
+* **Some old companies have a symbol of their own now,** because another company uses the old one today. The old SanDisk is `SNDK1`, the old Ultimate Software `ULTI1`, the old SailPoint `SAIL1`. The filings of the new SanDisk (from 24 February 2025) and the new SailPoint (from 13 February 2025) stay under `SNDK` and `SAIL`, now with the SEID of the new company.
+* **T-Mobile US, United Airlines, PG&E and Altria have their filings under their own symbol.** 7,829 filings changed company: `TMUS` has 5,466 filings (before 25), `UAL` 503 (6), `PCG` 551 (1) and `MO` 184 (30). T-Mobile's filings up to 30 April 2013 stand under Deutsche Telekom (`DTEGF`), its owner until then.
+* **71 filings of SanDisk from its years under Western Digital moved to `WDC`,** and 84 of SailPoint from its years as an unlisted company to `PRIVATE`.
+* **106 symbols and 75 values of `seid` end.** They have no rows any more, because the filings stand under another symbol or under `PRIVATE`. Find the filings by the new symbol, or by the name in `employer_name`.
+* **One spelling for each pay unit:** Year, Month, Bi-Weekly, Week and Hour. If you filter on the old spellings, change the filter.
+* **Known fault that stays for now:** the filings of Altera Digital Health belong to Constellation Software (`CNSWF`) and stand under `PRIVATE`; 34 of them were right before.
+
 ### **Corporate risk: symbols that changed hands show the right company**
 
 **Live since: 2026-12-26**
@@ -54,17 +71,18 @@ Only `seid` changed. All rows and all other columns are as before.
 The reports in [`lobbying`](../realtime-datasets/schema/lobbying.md) are the same, and three are new. One column is new, `counts_until`; the others keep their names, types and order.
 
 * **An amount the filer left blank is now blank.** The form lets a filer tick "less than $5,000" instead of giving an amount. Before, such rows showed 5,000 dollars, which nobody had reported: 376,301 rows, 14.3% of the rows of listed companies and 27.3% of the others. The 10,580 reports that really state $5,000 keep it.
-* **New column `counts_until`:** a plain sum counts an amended report twice, and the fees of lobbying firms twice. Add only the rows where this column is blank. For the listed companies all years together come to $26.8 billion that way, against a plain sum of $39.4 billion. [How to add up amounts](../realtime-datasets/equity-datasets/lobbying-data.md#how-to-add-up-amounts).
+* **New column `counts_until`:** a plain sum counts an amended report twice, and the fees of lobbying firms twice. Add only the rows where this column is blank. For the listed companies all years together come to $26.9 billion that way, against a plain sum of $39.6 billion. [How to add up amounts](../realtime-datasets/equity-datasets/lobbying-data.md#how-to-add-up-amounts).
 * **Own reports are labelled as expenses in every year.** Before, `transaction_type` called all but one of the own reports of 2008 to 2021 `lobbying_income`; 153,000 reports have the right label now. New is a fifth value, `lobbying_expense`, for the 19 own reports that name no method.
 * **`similarity` is blank where no company was matched.** Before, it was 1.0, which read as a perfect match.
 * **More reports without asking for `source="private"`.** 17,227 reports of listed companies were kept with the private ones and came only when you asked for the ticker. They are in the main table now.
+* **T-Mobile US, United Airlines, PG&E and Altria have their reports under their own symbol.** 3,674 reports changed company: `TMUS` has 1,622 reports (before 754), `UAL` 601 (33), `PCG` 511 (58) and `MO` 1,841 (470). T-Mobile's reports up to 30 April 2013 stand under Deutsche Telekom (`DTEGF`), its owner until then. 85 reports under United's name from before its merger with Continental on 1 October 2010 stay under `CAL1`; 20 of them were filed for Continental.
 * **Fewer wrong companies.** About 4,100 reports of other organisations no longer stand under a listed company: `BKNG` has 102 reports, before 611, and `EBAY` 523, before 844. FCA US stands under `STLA`, Ricoh USA under `7752.T`, Smiths Detection under `SMGZY`.
 * **46,888 reports of private organisations have an ID of their own.** Before, unlike organisations shared one `seid`.
-* **26 symbols end, with 1,115 reports.** Ask with the new symbol, or with the `seid`. The old one gives an empty answer in most cases. Package 0.3.1 still finds `BAY` and the former listings by it, with a warning, but not `SAIL`, and for `SNDK` only 3 of the 17 reports. A number at the end marks a former listing under that symbol.
-  * New symbol: `RTPPF` is `RIO`, `BKH` is `HZN`, `OMEX` is `AOMC`, `FULC` is `SLTE`, `LAB` is `TRLN`, `GETY` is `GYI`, `AFE.V` is `ANLDF`, `TIGO` is `MICCF`.
-  * Symbol with a number: `ANS1`, `APC1`, `APPX1`, `ATCX1`, `IFLO1`, `ITG1`, `LMNX1`, `NUTR1`, `NVRI1`, `SAIL1`, `SNDK1`, `SUPN1`, `ULTI1`.
+* **26 symbols end, with 2,589 reports.** Ask with the new symbol, or with the `seid`. The old one gives an empty answer in most cases. Package 0.3.1 still finds `BAY` and the former listings by it, with a warning. A number at the end marks a former listing under that symbol.
+  * New symbol: `VSTR1` is `TMUS`, `PCG6.F` is `PCG`, `RTPPF` is `RIO`, `BKH` is `HZN`, `OMEX` is `AOMC`, `FULC` is `SLTE`, `LAB` is `TRLN`, `GETY` is `GYI`, `AFE.V` is `ANLDF`, `TIGO` is `MICCF`.
+  * Symbol with a number: `ANS1`, `APC1`, `APPX1`, `ATCX1`, `IFLO1`, `ITG1`, `LMNX1`, `NUTR1`, `NVRI1`, `SUPN1`, `ULTI1`.
   * Now under `PRIVATE`: `BAY` (British Airways), and `JOYY`, `MIDD`, `SFSL` and `WNDW`, whose reports were of other clients.
-* **122 values of `seid` end too, with 1,649 reports.** They give an empty answer. Find the reports by ticker, or by the name in `client`.
+* **133 values of `seid` end too, with 3,367 reports.** They give an empty answer. Find the reports by ticker, or by the name in `client`.
 
 ### **Corrected scores: clinical trials**
 
@@ -109,6 +127,28 @@ Only `seid` changed. All rows and all other columns are as before.
 
 * **Most of these rows belong to `HZN`, `DCM` and `NORD`,** as in accounting and insider trading below.
 * If you joined one of these tables on `seid`, load the rows again and join again.
+
+### **Patents: subsidiaries under their owners**
+
+**Live since: 2026-12-26 (applications) and 2026-12-27 (grants)**
+
+All documents in [`patents/applications`](../realtime-datasets/schema/patents-applications.md) and [`patents/grants`](../realtime-datasets/schema/patents-grants.md) are the same. In about 7% of the rows of each the company changes: `ticker`, `seid`, `source` or `subsidiary`.
+
+| Rows, all years since 2005 | Applications | Grants |
+|---|--:|--:|
+| From `PRIVATE` to a listed company | 289,148 | 274,872 |
+| From one listed company to another | 58,585 | 59,668 |
+| From a listed company to `PRIVATE` | 10,357 | 10,757 |
+| Same ticker, or still `PRIVATE`: another `seid`, `source` or `subsidiary` | 72,023 | 65,616 |
+| **All changed rows** | **430,113** | **410,913** |
+
+* **Subsidiaries now count for the listed company that owned them on the publication date.** Dell Products is under `DELL`, Schlumberger Technology under `SLB`, Capital One Services under `COF`, NXP B.V. under `NXPI` and ASML Netherlands under `ASML`. Covidien is under `COV` until Medtronic bought it and under `MDT` after that.
+* **Some large companies were missing and are now there,** such as Denso (`DNZOF`), Brother (`BRTHY`) and Konica Minolta (`4902.T`).
+* **A purchase counts from the day it closed,** not from the day it was announced. For a few small companies, such as Barrx and GATR, we do not have that day: their earlier documents stand under the later owner too. The largest case we know is Sprint Spectrum, whose 2,024 documents of 2005 to March 2020 are under `TMUS`.
+* **Part of this is catching up:** 122,606 rows of the applications and 109,957 of the grants change because our company list has been corrected since they were written, most of them only in `seid`.
+* **If you count patents by company, load both tables again.** Older counts for these companies are too low.
+* **Still open:** about 9,300 documents of smaller subsidiaries stay under `PRIVATE`, such as Michelin's and Cartier's, and about 9,900 of owners that we do not have in the list, such as Funai and Epistar. Paramount's patents are under `PARA` and `SKYD`, not `PSKY`. `SHERF` returns Sprint Communications, not Sherritt.
+* **`description` can be read for every company again.** Until now a request for it failed for `ROSGQ` (Rosetta Genomics) in 2012 and for one unlisted company in 2019, because of very long gene sequences.
 
 ### **Patents: `grant_length` only where the document prints a term**
 

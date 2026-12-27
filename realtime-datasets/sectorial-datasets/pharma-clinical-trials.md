@@ -84,7 +84,7 @@ This gives the trials of private companies and of companies listed in the US tod
 
 <figure><img src="../../.gitbook/assets/phrama_clinical_trials_2 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The picture is from 26 December 2026.
 
 ### Accessing Specific Tickers
 

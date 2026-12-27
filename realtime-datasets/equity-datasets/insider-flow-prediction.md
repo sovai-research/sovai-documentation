@@ -46,7 +46,7 @@ df_insider = sov.data("insider/trading")
 
 <figure><img src="../../.gitbook/assets/insider_flow_prediction_1.png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The picture is from 26 December 2026.
 
 #### All Data
 

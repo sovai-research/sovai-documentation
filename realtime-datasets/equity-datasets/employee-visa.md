@@ -9,21 +9,17 @@ icon: users-between-lines
 
 <!-- BEGIN GENERATED: FACTS -->
 
-{% hint style="danger" %}
-**Do not use `predicted_pay` and `wage_potential_increase` on rows where `wage_rate_of_pay_to` is 0.** There the employer gave no upper end, and both columns count it as zero: `predicted_pay` is half the pay offered and `wage_potential_increase` is minus the whole pay. That is so on 1,456,318 rows, 15% of all: 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. Use `wage_rate_of_pay_from` there. A corrected file is prepared.
-{% endhint %}
-
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`visas/h1b`](../schema/visas-h1b.md) | 2007-09-26 to 2026-09-30 | 9,701,162 | 9,112 | 98.6% |
+| [`visas/h1b`](../schema/visas-h1b.md) | 2007-09-26 to 2026-09-30 | 9,701,162 | 9,123 | 98.3% |
 
 **Publication lag.** About 4 months. For the newest file (decisions of July to September 2026) half of the applications were served within 115 days of being received and 1 in 10 only after 154 days; the newest took 57.
 
 **Point-in-time.** Partly. The date is the day the Labor Department received the application, not the day it was published, and the publication day is not stored.
 
-**Frequency.** The department publishes quarterly. Built to refresh once a month.
+**Frequency.** The department publishes quarterly. Built to refresh once a quarter, on 25 February, May, August and November.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-27. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -48,7 +44,9 @@ df_visa = sov.data("visas/h1b", start_date="2010-01-01", tickers=["MSFT","TSLA"]
 
 <figure><img src="../../.gitbook/assets/employee_visa_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The picture is from 27 December 2026 and shows the last five rows and the first 13 columns.
+
+To compare or average pay, use `yearly_pay`. The other pay columns are in the unit that the filer named, from an hour to a year.
 
 ## Columns
 
@@ -56,7 +54,7 @@ Pictures are from 2024 and show the layout, not today's values.
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`visas/h1b`](../schema/visas-h1b.md): Work visa applications (H-1B, H-1B1, E-3) (44 columns)
+* [`visas/h1b`](../schema/visas-h1b.md): Work visa applications (H-1B, H-1B1, E-3) (45 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

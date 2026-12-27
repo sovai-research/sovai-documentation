@@ -56,7 +56,7 @@ df_actg_risk = sov.data("corprisk/accounting")
 
 <figure><img src="../../.gitbook/assets/risk_indicators_1 (2).png" alt=""><figcaption></figcaption></figure>
 
-Pictures are from 2024 and show the layout, not today's values.
+The tables of events and of aggregated risks are from 26 December 2026. The other pictures are from 2024 and show the layout, not today's values.
 
 ### Financial Event Risk
 

@@ -45,7 +45,7 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`institutional/trading`](schema/institutional-trading.md) | Institutional trading signals (13F), quarterly | 2016-12-31 to 2026-09-30 | 318,677 | 10,054 | 100% |
 | [`liquidity/market_opportunity`](schema/liquidity-market_opportunity.md) | Market maker opportunity on Cboe exchanges, weekly | 2023-11-27 to 2026-12-25 | 1,543,913 | 8,640 | 99.9% |
 | [`liquidity/price_improvement`](schema/liquidity-price_improvement.md) | Price improvement on Cboe exchanges, weekly | 2022-11-25 to 2026-12-25 | 2,362,140 | 9,559 | 99.7% |
-| [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,442 | 58,456 | 97.5% |
+| [`lobbying`](schema/lobbying.md) | US federal lobbying | 2007-07-20 to 2026-12-20 | 1,536,442 | 58,446 | 97.5% |
 | [`macro/features`](schema/macro-features.md) | US economic indicators, monthly panel | 1959-02-28 to 2026-11-30 | 814 | - | - |
 | [`macro/returns`](schema/macro-returns.md) | Asset class series for the allocation models, monthly and scaled | 1877-02-28 to 2026-11-30 | 1,798 | - | - |
 | [`market/closeadj`](schema/market-closeadj.md) | Daily adjusted closing prices | 1997-12-31 to 2026-12-18 | 45,801,878 | 18,177 | 99.9% |
@@ -70,8 +70,8 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`news/topic_probability`](schema/news-topic_probability.md) | News attention by theme, daily | 2016-07-01 to 2026-12-20 | 42,075 | - | - |
 | [`news/within_article`](schema/news-within_article.md) | News mentions per article, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
 | [`news/word_count`](schema/news-word_count.md) | News word count, daily by company | 2017-01-01 to 2026-12-23 | 12,966,026 | 26,044 | 100% |
-| [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 388,884 | 98.7% |
-| [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,097 | 98.6% |
+| [`patents/applications`](schema/patents-applications.md) | US patent applications | 2005-01-06 to 2026-12-17 | 6,224,218 | 391,910 | 98.9% |
+| [`patents/grants`](schema/patents-grants.md) | US patent grants | 2005-01-04 to 2026-12-15 | 6,167,744 | 376,903 | 98.8% |
 | [`payment/practices`](schema/payment-practices.md) | UK supplier payment reports | 2017-11-07 to 2026-12-24 | 117,456 | 2,735 | 55.7% |
 | [`ratios/normal`](schema/ratios-normal.md) | Financial ratios, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
 | [`ratios/relative`](schema/ratios-relative.md) | Financial ratios ranked across companies, weekly | 1998-01-02 to 2026-12-18 | 9,515,654 | 18,176 | 99.9% |
@@ -93,5 +93,5 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`spending/product`](schema/spending-product.md) | Government contract products | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`spending/transactions`](schema/spending-transactions.md) | Government contract actions | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
 | [`union/contracts`](schema/union-contracts.md) | US union contract notices | 2017-10-02 to 2026-11-30 | 156,480 | 8,274 | 32.3% |
-| [`visas/h1b`](schema/visas-h1b.md) | Work visa applications (H-1B, H-1B1, E-3) | 2007-09-26 to 2026-09-30 | 9,701,162 | 421,351 | 98.6% |
+| [`visas/h1b`](schema/visas-h1b.md) | Work visa applications (H-1B, H-1B1, E-3) | 2007-09-26 to 2026-09-30 | 9,701,162 | 423,392 | 98.3% |
 | [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 12,719,209 | 4,467 | 99.8% |

@@ -10,22 +10,22 @@ icon: brackets-square
 **The number of applications rises for a reason that has nothing to do with the companies.** An application that names no organisation is left out: 1,818,288 of 7,934,187, or 22.9%. That was about 76% in 2005, 49% in 2009, 27% in 2013, 12% in 2015, 6% in 2020 and 4% in 2026 (read in one week of each year). So nearly every company seems to apply for more from year to year. To count over time use `patents/grants`: 7.3% are left out there, about 10% in 2005 and 5% in 2026.
 {% endhint %}
 
-{% hint style="danger" %}
-**Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing.
+{% hint style="warning" %}
+**Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). And a company that was bought later can stand under today's owner for earlier years too: Sprint Spectrum's documents of 2005 to March 2020 are under `TMUS`. `SHERF` returns Sprint Communications, not Sherritt. The documents are all in the table, with the right name in `org_name`: only the owner is missing or not that of the day.
 {% endhint %}
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`patents/applications`](../schema/patents-applications.md) | 2005-01-06 to 2026-12-17 | 6,224,218 | 13,221 | 98.7% |
-| [`patents/grants`](../schema/patents-grants.md) | 2005-01-04 to 2026-12-15 | 6,167,744 | 13,176 | 98.6% |
+| [`patents/applications`](../schema/patents-applications.md) | 2005-01-06 to 2026-12-17 | 6,224,218 | 13,513 | 98.9% |
+| [`patents/grants`](../schema/patents-grants.md) | 2005-01-04 to 2026-12-15 | 6,167,744 | 13,485 | 98.8% |
 
 **Publication lag.** 6 days after the grant (one export).
 
 **Point-in-time.** Yes. The date is the day the Patent Office made the grant public; the link to a company follows today's company list.
 
-**Frequency.** The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed once a week, on Friday.
+**Frequency.** The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed twice a month, on the 8th and the 22nd.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-27. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 

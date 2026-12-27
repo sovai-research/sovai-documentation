@@ -12,7 +12,7 @@ SovAI serves US company, government and economy data as tables you read from Pyt
 object storage. This page is the short version: what there is, how far back it goes, how much of it
 there is, how fresh it is, and how it joins together. Each name links to its full page.
 
-Counted in the served files between 2026-12-23 and 2026-12-26.
+Counted in the served files between 2026-12-23 and 2026-12-27.
 
 | Dataset | History starts | Data through | Rows | Tickers | SEIDs | Rows with a SEID | Refresh design |
 |---|---|---|--:|--:|--:|--:|---|
@@ -32,12 +32,12 @@ Counted in the served files between 2026-12-23 and 2026-12-26.
 | [Wikipedia attention](../realtime-datasets/schema/wikipedia-views.md) (`wikipedia/views`) | 2015-07-31 | 2026-12-19 | 12.7 M | 4,509 | 4,467 | 99.8% | weekly |
 | [Congressional trading](../realtime-datasets/schema/congress.md) (`congress` and 4 more) | 2014-01-03 | 2026-12-22 | 119,574 | 5,202 | 3,924 | 94.7% | daily |
 | [Government contracts](../realtime-datasets/schema/spending-awards.md) (`spending/awards` and 7 more) | 2007-10-01 | 2026-11-04 | 71.2 M | 7,506 | 466,221 | 97.1% | weekly |
-| [Lobbying](../realtime-datasets/schema/lobbying.md) (`lobbying`) | 2007-07-20 | 2026-12-20 | 1.5 M | 4,386 | 58,456 | 97.5% | daily |
+| [Lobbying](../realtime-datasets/schema/lobbying.md) (`lobbying`) | 2007-07-20 | 2026-12-20 | 1.5 M | 4,385 | 58,446 | 97.5% | daily |
 | [UK supplier payments](../realtime-datasets/schema/payment-practices.md) (`payment/practices`) | 2017-11-07 | 2026-12-24 | 117,456 | 1,715 | 2,735 | 55.7% | by hand for now |
 | [US union contract notices](../realtime-datasets/schema/union-contracts.md) (`union/contracts`) | 2017-10-02 | 2026-11-30 | 156,480 | 1,449 | 8,274 | 32.3% | by hand for now |
-| [Patent grants](../realtime-datasets/schema/patents-grants.md) (`patents/grants`) | 2005-01-04 | 2026-12-15 | 6.2 M | 13,176 | 376,097 | 98.6% | weekly |
-| [Patent applications](../realtime-datasets/schema/patents-applications.md) (`patents/applications`) | 2005-01-06 | 2026-12-17 | 6.2 M | 13,221 | 388,884 | 98.7% | weekly |
-| [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) (`visas/h1b`) | 2007-09-26 | 2026-09-30 | 9.7 M | 9,112 | 421,351 | 98.6% | monthly |
+| [Patent grants](../realtime-datasets/schema/patents-grants.md) (`patents/grants`) | 2005-01-04 | 2026-12-15 | 6.2 M | 13,485 | 376,903 | 98.8% | twice a month |
+| [Patent applications](../realtime-datasets/schema/patents-applications.md) (`patents/applications`) | 2005-01-06 | 2026-12-17 | 6.2 M | 13,513 | 391,910 | 98.9% | twice a month |
+| [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) (`visas/h1b`) | 2007-09-26 | 2026-09-30 | 9.7 M | 9,123 | 423,392 | 98.3% | quarterly |
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) (`clinical/trials`) | 1999-09-17 | 2026-12-18 | 672,669 | 2,796 | 34,619 | 98.8% | weekly |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) (`complaints/public`) | 2011-12-01 | 2026-12-20 | 18.3 M | 405 | 434 | 100% | weekly |
 | [Consumer complaints, unlisted companies](../realtime-datasets/schema/complaints-private.md) (`complaints/private`) | 2011-12-01 | 2026-12-19 | 1.7 M | - | 7,546 | 96.4% | weekly |
@@ -125,8 +125,6 @@ corporate risk, bankruptcy, insider trading, short selling, 13F holdings and pri
 * Box office stopped in March 2026, when our collection of the chart ended.
 * [Earnings surprise](../realtime-datasets/equity-datasets/earnings-surprise.md) (`earnings/surprise`) is served but not counted above: it ends on 2026-06-05, and about half of the companies that later failed or were bought are missing. Do not test a strategy on it.
 * Column descriptions on these pages come from the pipeline code. Where the code does not settle a meaning, the page says so.
-* **Do not use `predicted_pay` and `wage_potential_increase` on rows where `wage_rate_of_pay_to` is 0.** There the employer gave no upper end, and both columns count it as zero: `predicted_pay` is half the pay offered and `wage_potential_increase` is minus the whole pay. That is so on 1,456,318 rows, 15% of all: 78% of those received in 2016 and 2017, 65% of 2018 and 15% of 2015. Use `wage_rate_of_pay_from` there. A corrected file is prepared.
 * **Ends on 3 March 2026.** Our collection of the chart stopped on that day. Use this dataset as history only.
-* **Do not add up `spend` by company yet.** Some large companies stand under an old symbol or under `PRIVATE`. T-Mobile USA's 1,067 reports are under `VSTR1`, United Airlines' 638 under `CAL1`, Pacific Gas and Electric's 434 under `PCG6.F`, and 1,361 of the 1,831 reports of Altria are under `PRIVATE`. The reports of SanDisk and SailPoint since their new listing in 2025 are under the old symbols `SNDK1` and `SAIL1`. A corrected list of owners is being prepared.
-* **Do not compare companies by their number of patents yet.** Some subsidiaries of listed companies stand under `PRIVATE`, so the ticker of the owner returns too few. In `patents/grants` these are 13,828 patents of Dell Products (`DELL`), 8,870 of Schlumberger Technology (`SLB`), 8,667 of Covidien (`MDT`), 6,996 of Capital One Services (`COF`), 4,349 of NXP (`NXPI`) and 4,248 of ASML Netherlands (`ASML`). About 6% of the rows stand under a ticker that ended more than a year before the document. The documents are all in the table, with the right name in `org_name`: only the owner is missing.
+* **Some patents are not under their owner yet.** About 19,000 documents stand under `PRIVATE` though the organisation was a listed company or belonged to one, such as Michelin, Funai and Epistar. At least 1.3% of the rows stand under a ticker that ended more than a year before the document, such as `DNA1` (Genentech) or `AV1` (Avaya). And a company that was bought later can stand under today's owner for earlier years too: Sprint Spectrum's documents of 2005 to March 2020 are under `TMUS`. `SHERF` returns Sprint Communications, not Sherritt. The documents are all in the table, with the right name in `org_name`: only the owner is missing or not that of the day.
 * **Some large banks stand in the table of unlisted companies.** Huntington, BMO, BBVA USA, TD Bank (to October 2024), Nationstar (to October 2018), LexisNexis (to 2022) and Rocket Mortgage (to 2021) are in `complaints/private`. Santander's US holding stands under `SOV` and GM Financial under `ACF`. CoreLogic, Discover, Santander Consumer and Mr. Cooper keep their symbol after they were bought. Together that is about 0.6% of the rows. The number of complaints is right.

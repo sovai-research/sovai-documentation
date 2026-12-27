@@ -16148,8 +16148,8 @@
    "read_from": "file",
    "rows": 1536442,
    "seid_share": 0.9749,
-   "seids": 58456,
-   "tickers": 4386
+   "seids": 58446,
+   "tickers": 4385
   },
   "macro/features": {
    "columns": [
@@ -19487,12 +19487,12 @@
    "files": 1146,
    "first": "2005-01-06",
    "last": "2026-12-17",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-27",
    "read_from": "date tree",
    "rows": 6224218,
-   "seid_share": 0.987,
-   "seids": 388884,
-   "tickers": 13221
+   "seid_share": 0.989,
+   "seids": 391910,
+   "tickers": 13513
   },
   "patents/grants": {
    "columns": [
@@ -19601,12 +19601,12 @@
    "files": 1146,
    "first": "2005-01-04",
    "last": "2026-12-15",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-27",
    "read_from": "date tree",
    "rows": 6167744,
-   "seid_share": 0.9862,
-   "seids": 376097,
-   "tickers": 13176
+   "seid_share": 0.9876,
+   "seids": 376903,
+   "tickers": 13485
   },
   "payment/practices": {
    "columns": [
@@ -22182,6 +22182,10 @@
     [
      "seid",
      "String"
+    ],
+    [
+     "yearly_pay",
+     "Float32"
     ]
    ],
    "columns_checked_on": "42 dates spread over the history",
@@ -22190,12 +22194,12 @@
    "files": 6879,
    "first": "2007-09-26",
    "last": "2026-09-30",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-27",
    "read_from": "date tree",
    "rows": 9701162,
-   "seid_share": 0.9859,
-   "seids": 421351,
-   "tickers": 9112
+   "seid_share": 0.9828,
+   "seids": 423392,
+   "tickers": 9123
   },
   "wikipedia/views": {
    "columns": [
