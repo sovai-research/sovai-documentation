@@ -23,14 +23,14 @@ One row per published US patent application: its title, abstract, claims and ful
 | **Call** | `sov.data("patents/applications")` |
 | **History** | 2005-01-06 to 2026-12-17 |
 | **Rows** | 6,224,218 |
-| **Tickers** | 13,221 |
-| **Companies and organisations (SEIDs)** | 388,884 |
-| **Rows with a SEID** | 98.7% |
+| **Tickers** | 13,513 |
+| **Companies and organisations (SEIDs)** | 391,910 |
+| **Rows with a SEID** | 98.9% |
 | **Data through** | 2026-12-17, fresh when checked on 2026-12-21 |
 | **Frequency** | The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed twice a month, on the 8th and the 22nd. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-27. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -44,7 +44,7 @@ df[["org_name", "title", "ipc3", "file_date"]].tail()
 
 The date the USPTO published the application. The application was filed earlier, often more than a year before, on `file_date`.
 
-**When a row is known.** Public on `date`, a Thursday. It is added here in the Friday run of the same week.
+**When a row is known.** Public on `date`, a Thursday. It is added here with the next refresh, on the 8th or the 22nd.
 
 **Can history change?** Document text does not change once published, except when the USPTO re-issues a weekly file. Then the whole week is replaced, and withdrawn documents drop out. Company links (`ticker`, `source`, `subsidiary`, `seid`) can change for any past row when the company list is updated.
 
@@ -67,6 +67,7 @@ Attached by matching the organisation name printed on the document to SovAI's li
 * Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.
 * Patents sold or reassigned after publication stay with the organisation printed on the document.
 * `country` is the country of the filing office, so it does not tell you where the company is based. `naics` is not in the source files and is empty in rows built by the current pipeline.
+* **Ask by ticker to get all patents of a company.** A subsidiary with a record of its own keeps its own `seid`, so one SEID returns only a part. On 27 December 2026 `AMZN` had 6,634 applications: 5,967 on the SEID of Amazon Technologies and 667 on the SEID that carries Amazon's prices.
 * Always pass `tickers=`. The full text makes the table very large.
 
 ## Columns

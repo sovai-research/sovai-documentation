@@ -19,14 +19,14 @@ One row per patent granted in the US: its title, abstract, claims and full text,
 | **Call** | `sov.data("patents/grants")` |
 | **History** | 2005-01-04 to 2026-12-15 |
 | **Rows** | 6,167,744 |
-| **Tickers** | 13,176 |
-| **Companies and organisations (SEIDs)** | 376,097 |
-| **Rows with a SEID** | 98.6% |
+| **Tickers** | 13,485 |
+| **Companies and organisations (SEIDs)** | 376,903 |
+| **Rows with a SEID** | 98.8% |
 | **Data through** | 2026-12-15, fresh when checked on 2026-12-21 |
 | **Frequency** | The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed twice a month, on the 8th and the 22nd. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-27. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -40,7 +40,7 @@ df[["org_name", "title", "ipc3", "file_date"]].tail()
 
 The date the USPTO granted the patent. The filing date is in `file_date`.
 
-**When a row is known.** Public on `date`, a Tuesday. It is added here in the Friday run of the same week.
+**When a row is known.** Public on `date`, a Tuesday. It is added here with the next refresh, on the 8th or the 22nd.
 
 **Publication lag.** 6 days after the grant (one export).
 
@@ -66,6 +66,7 @@ Attached by matching the organisation name printed on the document to SovAI's li
 * Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.
 * Patents sold or reassigned after publication stay with the organisation printed on the document.
 * `country` is the country of the filing office, so it does not tell you where the company is based. `naics` is not in the source files and is empty in rows built by the current pipeline.
+* **Ask by ticker to get all patents of a company.** A subsidiary with a record of its own keeps its own `seid`, so one SEID returns only a part. On 27 December 2026 `AMZN` had 25,326 grants: 23,738 on the SEID of Amazon Technologies and 1,577 on the SEID that carries Amazon's prices.
 * Always pass `tickers=`. The full text makes the table very large.
 
 ## Columns

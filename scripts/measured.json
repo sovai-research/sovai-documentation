@@ -19487,12 +19487,12 @@
    "files": 1146,
    "first": "2005-01-06",
    "last": "2026-12-17",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-27",
    "read_from": "date tree",
    "rows": 6224218,
-   "seid_share": 0.987,
-   "seids": 388884,
-   "tickers": 13221
+   "seid_share": 0.989,
+   "seids": 391910,
+   "tickers": 13513
   },
   "patents/grants": {
    "columns": [
@@ -19601,12 +19601,12 @@
    "files": 1146,
    "first": "2005-01-04",
    "last": "2026-12-15",
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-27",
    "read_from": "date tree",
    "rows": 6167744,
-   "seid_share": 0.9862,
-   "seids": 376097,
-   "tickers": 13176
+   "seid_share": 0.9876,
+   "seids": 376903,
+   "tickers": 13485
   },
   "payment/practices": {
    "columns": [

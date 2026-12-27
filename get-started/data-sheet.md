@@ -35,8 +35,8 @@ Counted in the served files between 2026-12-23 and 2026-12-27.
 | [Lobbying](../realtime-datasets/schema/lobbying.md) (`lobbying`) | 2007-07-20 | 2026-12-20 | 1.5 M | 4,385 | 58,446 | 97.5% | daily |
 | [UK supplier payments](../realtime-datasets/schema/payment-practices.md) (`payment/practices`) | 2017-11-07 | 2026-12-24 | 117,456 | 1,715 | 2,735 | 55.7% | by hand for now |
 | [US union contract notices](../realtime-datasets/schema/union-contracts.md) (`union/contracts`) | 2017-10-02 | 2026-11-30 | 156,480 | 1,449 | 8,274 | 32.3% | by hand for now |
-| [Patent grants](../realtime-datasets/schema/patents-grants.md) (`patents/grants`) | 2005-01-04 | 2026-12-15 | 6.2 M | 13,176 | 376,097 | 98.6% | twice a month |
-| [Patent applications](../realtime-datasets/schema/patents-applications.md) (`patents/applications`) | 2005-01-06 | 2026-12-17 | 6.2 M | 13,221 | 388,884 | 98.7% | twice a month |
+| [Patent grants](../realtime-datasets/schema/patents-grants.md) (`patents/grants`) | 2005-01-04 | 2026-12-15 | 6.2 M | 13,485 | 376,903 | 98.8% | twice a month |
+| [Patent applications](../realtime-datasets/schema/patents-applications.md) (`patents/applications`) | 2005-01-06 | 2026-12-17 | 6.2 M | 13,513 | 391,910 | 98.9% | twice a month |
 | [Work visas (H-1B)](../realtime-datasets/schema/visas-h1b.md) (`visas/h1b`) | 2007-09-26 | 2026-09-30 | 9.7 M | 9,123 | 423,392 | 98.3% | quarterly |
 | [Clinical trials](../realtime-datasets/schema/clinical-trials.md) (`clinical/trials`) | 1999-09-17 | 2026-12-18 | 672,669 | 2,796 | 34,619 | 98.8% | weekly |
 | [Consumer complaints, listed companies](../realtime-datasets/schema/complaints-public.md) (`complaints/public`) | 2011-12-01 | 2026-12-20 | 18.3 M | 405 | 434 | 100% | weekly |

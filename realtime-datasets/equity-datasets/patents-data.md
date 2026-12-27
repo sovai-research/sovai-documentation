@@ -16,8 +16,8 @@ icon: brackets-square
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`patents/applications`](../schema/patents-applications.md) | 2005-01-06 to 2026-12-17 | 6,224,218 | 13,221 | 98.7% |
-| [`patents/grants`](../schema/patents-grants.md) | 2005-01-04 to 2026-12-15 | 6,167,744 | 13,176 | 98.6% |
+| [`patents/applications`](../schema/patents-applications.md) | 2005-01-06 to 2026-12-17 | 6,224,218 | 13,513 | 98.9% |
+| [`patents/grants`](../schema/patents-grants.md) | 2005-01-04 to 2026-12-15 | 6,167,744 | 13,485 | 98.8% |
 
 **Publication lag.** 6 days after the grant (one export).
 
@@ -25,7 +25,7 @@ icon: brackets-square
 
 **Frequency.** The USPTO publishes applications every Thursday and grants every Tuesday. This dataset is refreshed twice a month, on the 8th and the 22nd.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-27. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 

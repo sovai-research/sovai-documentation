@@ -7,6 +7,7 @@ caveats = [
   "Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.",
   "Patents sold or reassigned after publication stay with the organisation printed on the document.",
   "`country` is the country of the filing office, so it does not tell you where the company is based. `naics` is not in the source files and is empty in rows built by the current pipeline.",
+  "**Ask by ticker to get all patents of a company.** A subsidiary with a record of its own keeps its own `seid`, so one SEID returns only a part. On 27 December 2026 `AMZN` had 25,326 grants: 23,738 on the SEID of Amazon Technologies and 1,577 on the SEID that carries Amazon's prices.",
   "Always pass `tickers=`. The full text makes the table very large.",
 ]
 code = [
@@ -45,12 +46,13 @@ caveats = [
   "Company links reflect what is known at the latest run, not on the publication date. The names and matches behind past rows can change.",
   "Patents sold or reassigned after publication stay with the organisation printed on the document.",
   "`country` is the country of the filing office, so it does not tell you where the company is based. `naics` is not in the source files and is empty in rows built by the current pipeline.",
+  "**Ask by ticker to get all patents of a company.** A subsidiary with a record of its own keeps its own `seid`, so one SEID returns only a part. On 27 December 2026 `AMZN` had 6,634 applications: 5,967 on the SEID of Amazon Technologies and 667 on the SEID that carries Amazon's prices.",
   "Always pass `tickers=`. The full text makes the table very large.",
 ]
 title = "US patent applications"
 what = "One row per published US patent application: its title, abstract, claims and full text, with the company that filed it. Use it to follow what companies are working on before a patent is granted."
 date_means = "The date the USPTO published the application. The application was filed earlier, often more than a year before, on `file_date`."
-available = "Public on `date`, a Thursday. It is added here in the Friday run of the same week."
+available = "Public on `date`, a Thursday. It is added here with the next refresh, on the 8th or the 22nd."
 revisions = "Document text does not change once published, except when the USPTO re-issues a weekly file. Then the whole week is replaced, and withdrawn documents drop out. Company links (`ticker`, `source`, `subsidiary`, `seid`) can change for any past row when the company list is updated."
 example = '''
 df = sov.data("patents/applications", tickers=["AAPL"], start_date="2025-01-01")
@@ -73,7 +75,7 @@ drawings_num = "count"
 title = "US patent grants"
 what = "One row per patent granted in the US: its title, abstract, claims and full text, with the company it was granted to."
 date_means = "The date the USPTO granted the patent. The filing date is in `file_date`."
-available = "Public on `date`, a Tuesday. It is added here in the Friday run of the same week."
+available = "Public on `date`, a Tuesday. It is added here with the next refresh, on the 8th or the 22nd."
 revisions = "Document text does not change once published, except when the USPTO re-issues a weekly file. Then the whole week is replaced, and withdrawn documents drop out. Company links (`ticker`, `source`, `subsidiary`, `seid`) can change for any past row when the company list is updated."
 example = '''
 df = sov.data("patents/grants", tickers=["AAPL"], start_date="2025-01-01")
