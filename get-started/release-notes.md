@@ -16,7 +16,7 @@ description: What changed in the data and in the sovai package.
 
 All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/government-contracts.md) were built again from 1 October 2007. One column is new, `owner_basis`; the others keep their names and types. Numbers you saved before this date will differ.
 
-* **By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary now has a SEID of its own and the ticker of its listed parent. Northrop Grumman by its SEID was 81,058 rows and is now 11,945; by ticker (`NOC`) none was lost. For the whole group from a SEID: `sov.data("spending/transactions", tickers=list(sov.entities("SEID_E1E4V18HKFT5GX")["ticker"]))`.
+* **By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary now has a SEID of its own and the ticker of its listed parent. Northrop Grumman had 114,059 actions under both. Now it has 89,035 by its SEID, those of the parent itself, and 259,018 by ticker (`NOC`). For the whole group from a SEID: `sov.data("spending/transactions", tickers=list(sov.entities("SEID_E1E4V18HKFT5GX")["ticker"]))`.
 * **`seids=` is not complete for every private organisation yet.** It is for every company that is or was listed and for the FILL_LARGEST largest other organisations. For FILL_OLD_ORGS others it still gives the earlier history, with FILL_OLD_ROWS actions ($FILL_OLD_USD billion) missing. By ticker and by date everything is new. [How to get such an organisation](../realtime-datasets/equity-datasets/government-contracts.md#description).
 * **Some rows lose their company.** Most of them belonged to a company that did not own the business on that day. For contracts worth about $9 billion (estimate) the old company was right, and contracts worth about $6 billion show a wrong one. [The ten largest names, and what to do until they are repaired](../realtime-datasets/equity-datasets/government-contracts.md#not-yet-right).
 * **More rows without a SEID.** About 1.0 million contracts in [`spending/awards`](../realtime-datasets/schema/spending-awards.md) stood under a listed company before; now they show `PRIVATE` and have no `seid`: the company was not listed yet on that day (Booz Allen Hamilton until November 2010), did not own the business, or nobody could confirm it, and the business has no SEID of its own. You find them by date and `recipient_name`.
@@ -27,7 +27,7 @@ All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/
 * **`naics_code` is six digits in every year.** Before, most years had it as "541330.0"; now it is "541330". If you filter on the old spelling, change it. `place_of_manufacture` and `recovered_materials_sustainability` carry the full text of the source in more rows.
 * **`subsidiary` is now always empty.** It held the parent that the source reports.
 * **The other tables keep one row per contract and fiscal year,** now in its latest state of that year. Before, it was the first action listed in the yearly file.
-* **30,581 keys of actions are gone.** 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
+* **29,978 keys of actions are gone.** 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
 * **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide.
 
 ### **Corporate risk: symbols that changed hands show the right company**

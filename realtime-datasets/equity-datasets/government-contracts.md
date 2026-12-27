@@ -51,7 +51,7 @@ For example FILL_EXAMPLE_NAME: FILL_EXAMPLE_OLD actions by `seids=`, FILL_EXAMPL
 {% endhint %}
 
 {% hint style="info" %}
-**By `seid` you get the legal entity, by `ticker` the whole group.** Since the history was built again, a subsidiary has a SEID of its own and the ticker of its listed parent. Northrop Grumman by its SEID was 81,058 rows and is now 11,945: the actions signed by the parent itself. By ticker (`NOC`) none was lost.
+**By `seid` you get the legal entity, by `ticker` the whole group.** Since the history was built again, a subsidiary has a SEID of its own and the ticker of its listed parent. Northrop Grumman had 114,059 actions under both. Now it has 89,035 by its SEID, those of the parent itself, and 259,018 by ticker (`NOC`).
 
 To get the whole group from a SEID, ask by its ticker:
 
@@ -76,7 +76,7 @@ Every contract action and every order under a contract that [USAspending](https:
 * **`date` is the day of the contract action,** not the day it was published. The publication day is not in the data.
 * **The newest three months are too low.** The Defense Department publishes 90 days late, and it signs about 70% of all contract actions. When a month ends, about 28% of its actions are public; one month later about 30%, two months later 32%, three months later 98%, four months later 99%. In dollars it is 35%, 39%, 41%, 98% and 99%. Single months differ. Do not read the drop at the end as a fall in spending.
 * **Past totals keep moving.** Agencies correct old actions for years.
-* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update. In the update of FILL_DATE 30,581 of the 78,716,955 old keys went: 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
+* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update. In the update of FILL_DATE 29,978 of the 78.7 million old keys went: 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
 * **`naics_code` in [`spending/product`](../schema/spending-product.md) is written without a decimal point now:** `453210`, before the rebuild `453210.0`. Change saved filters.
 * **Typing errors that were taken back.** A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above
   $5 billion. For example $344.7 billion on 26 September 2013 and the same amount with a minus on the 27th, or $116.1 billion for Fluor on 24 August 2009, taken back on the 27th. Months and
