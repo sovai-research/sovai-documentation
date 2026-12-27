@@ -38,7 +38,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 ## Description
 
 {% hint style="warning" %}
-**`seids=` is complete for every company that is or was listed, and for the 7,000 largest other organisations. For the rest it is not yet.** For about 250,000 other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before FILL_DATE. Together 5.2 million actions and $252 billion are missing there. Calls by ticker and by date are complete for everybody.
+**`seids=` is complete for every company that is or was listed, and for the 7,000 other organisations where the most dollars were missing. For the rest it is not yet.** For about 250,000 other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before FILL_DATE. Together 5.2 million actions and $252 billion are missing there. Calls by ticker and by date are complete for everybody.
 
 To get such an organisation now, load the days and filter:
 
@@ -99,7 +99,7 @@ Counted by contract, with the company of its last action. Of $5,904 billion that
 
 * **About $9 billion of contracts had the right company before and now have none or another one** (estimate, $7 to $11 billion; $3 billion of it was read name by name).
 * **About $6 billion of contracts show a company that is not right** (estimate; $3 billion read name by name). No single name is above $1 billion.
-* **At least $9 billion more have no company, or a wrong one, although we know the right one.** The data before had it wrong or empty too. The largest: Johnson Controls Building Automation ($0.8 billion), Carelon Health Federal Services ($0.5 billion), GE Renewables ($0.4 billion).
+* **At least $9 billion more have no company, or a wrong one, although we know the right one.** The data before had it wrong or empty too. The largest: Johnson Controls Building Automation ($0.8 billion), Carelon Health Federal Services ($0.6 billion), GE Renewables ($0.4 billion).
 * **Joint ventures and some foreign-owned firms have no listed company** (`PRIVATE`), for example United Launch Services ($30.4 billion), Austal USA ($14.5 billion) and the Patriot Team ($8.6 billion). They had none before either.
 
 The ten largest names that were right before:
