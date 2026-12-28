@@ -14,7 +14,7 @@ description: What changed in the data and in the sovai package.
 
 **Live since 28 December 2026**
 
-* **A new page, [Who owns a row](owners.md),** says which listed company a contract, visa, patent, trial, complaint or lobbying report stands under when the business was sold, how many names have dated owners in each dataset, and what an empty owner means. The list of owners by date can be opened with your SovAI token.
+* **A new page, [Who owns a row](owners.md),** says which listed company a contract, visa, patent, trial, complaint or lobbying report stands under when the business was sold, how many names have dated owners in each dataset, and what an empty owner means.
 * **The wrong company IDs are corrected.** Between 25 and 28 December the tables were written again, and rows from before a ticker changed hands carry the `seid` of the right company. If you joined on `seid` with older data, load the table again. [Which tables, and since when](seid.md#tables-to-load-again).
 * **Not corrected yet:** fourteen pairs of merged companies, such as Tyco (`TYC`) and Johnson Controls (`JCI`), still share one `seid` for the years before their merger, and a few smaller cases remain. [The list, and what to do](seid.md#known-problems).
 

@@ -32,7 +32,7 @@ other datasets. Counted on 28 December 2026:
 | Lobbying | 226 | 222 | 120 |
 | Work visas, clinical trials, consumer complaints | 216 | 212 | 120 |
 
-For every other name the company is the one that the name finds. For a subsidiary, the dates in SovAI's company list are used where it has them.
+For every other name, and on a day that the list does not cover, the company is the one that the name finds. For a subsidiary, the dates in SovAI's company list are used where it has them.
 **So an old row can stand under a later owner, and a row of today under a former one.** In lobbying, Genentech stands under its own old ticker `DNA1` up to October 2026,
 although Roche has owned all of it since 2009.
 
@@ -80,9 +80,9 @@ The list is written with what we know today. It says who owned a business on a d
 
 ## What an empty owner means
 
-The datasets do not say why there is no owner. The owner list does, in the column `reason`:
+The datasets do not say why there is no owner. SovAI's list of owners keeps one of these reasons for each period:
 
-| `reason` | What it means | Names |
+| Reason | What it means | Names |
 |---|---|--:|
 | `later owner not confirmed` | An earlier owner is known, but no source confirms who came after it. | 4,498 |
 | `no source for this name` | Only a similar name is known, and nothing else ties the two. | 2,174 |
@@ -98,23 +98,3 @@ The datasets do not say why there is no owner. The owner list does, in the colum
 
 **Only `no listed owner` says that there was none.** With all others, the owner is not known or not in SovAI's list. We leave it empty rather than fill in the owner
 of today. One name can have several reasons, one for each period.
-
-## Look the reason up
-
-The owner list is one small file next to the company list. Your SovAI token opens it:
-
-```python
-import polars as pl
-import pyarrow.parquet as pq
-import sovai as sov
-from sovai.tools.authentication import authentication
-
-sov.token_auth(token="your_token_here")
-files = authentication.get_s3_filesystem_json("r2", verbose=False)
-owners = pl.from_arrow(pq.read_table("sovai-master-na/security_master/latest/owner_eras.parquet", filesystem=files))
-
-owners.filter(pl.col("name").str.contains("(?i)hu-friedy")).select("company", "ticker", "valid_from", "valid_to", "reason")
-```
-
-One row is one period. `valid_from` and `valid_to` both belong to it, and an empty one means open. `datasets` is filled when a period holds only for
-the datasets named there. On a day that no period covers, the row keeps the company that its name finds.
