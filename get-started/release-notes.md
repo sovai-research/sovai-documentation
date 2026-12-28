@@ -10,6 +10,26 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Full history: government contracts**
+
+**Live since 28 December 2026**
+
+All eight tables of [Government Contracts](../realtime-datasets/equity-datasets/government-contracts.md) were built again from 1 October 2007. One column is new, `owner_basis`; the others keep their names and types. Numbers you saved before this date will differ.
+
+* **By `seid` you get the legal entity, by `ticker` the whole group.** A subsidiary now has a SEID of its own and the ticker of its listed parent. Northrop Grumman had 114,059 actions under both. Now it has 89,035 by its SEID, those of the parent itself, and 259,018 by ticker (`NOC`). For the whole group from a SEID: `sov.data("spending/transactions", tickers=list(sov.entities("SEID_E1E4V18HKFT5GX")["ticker"]))`.
+* **`seids=` is not complete for every private organisation yet.** It is for every company that is or was listed and for the 7,000 other organisations where the most dollars were missing. For about 250,000 others it still gives the earlier history, with 5.2 million actions ($252 billion) missing. By ticker and by date everything is new. [How to get such an organisation](../realtime-datasets/equity-datasets/government-contracts.md#description).
+* **Some rows lose their company.** Most of them belonged to a company that did not own the business on that day. For contracts worth about $9 billion (estimate) the old company was right, and contracts worth about $6 billion show a wrong one. [The ten largest names, and what to do until they are repaired](../realtime-datasets/equity-datasets/government-contracts.md#not-yet-right). A ticker that has no rows any more, for example `MUFG`, stops packages 0.3.0 and 0.3.1 with "has no tickers: its rows are not about companies"; it only means that there are no rows.
+* **More rows without a SEID.** About 1.0 million contracts in [`spending/awards`](../realtime-datasets/schema/spending-awards.md) stood under a listed company before; now they show `PRIVATE` and have no `seid`: the company was not listed yet on that day (Booz Allen Hamilton until November 2010), did not own the business, or nobody could confirm it, and the business has no SEID of its own. You find them by date and `recipient_name`.
+* **New column `owner_basis`.** `dated`: a record with dates says that the listed company owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked. `parent`: the listed parent that USAspending reports, used only when the other two give nothing; weaker than `dated`, because nobody checked it. The column is filled only for listed owners; the file of a private organisation may not have it yet.
+* **Every contract action is in [`spending/transactions`](../realtime-datasets/schema/spending-transactions.md).** Before, only one action per contract and fiscal year was kept, so a fiscal year held 27% to 42% of the dollars that agencies report. Now each year is within 1% of USAspending, in actions and in dollars. The page has [the table of all years](../realtime-datasets/equity-datasets/government-contracts.md#every-year-against-usaspending).
+* **More rows:** 95,450,399 actions, against 78,716,955 before.
+* **The holes are filled:** 7 May to 30 September 2024, 8 to 30 September 2025 and the months from September 2026 on. Before, the months from May to September 2024 held 10% to 37% of their actions, and September 2025 held 39%. Now every month from October 2022 to November 2026 is within 0.3% of USAspending in actions and within 0.8% in dollars.
+* **`naics_code` is six digits in every year.** Before, most years had it as "541330.0"; now it is "541330". If you filter on the old spelling, change it. `place_of_manufacture` and `recovered_materials_sustainability` carry the full text of the source in more rows.
+* **`subsidiary` is now always empty.** It held the parent that the source reports.
+* **The other tables keep one row per contract and fiscal year,** now in its latest state of that year. Before, it was the first action listed in the yearly file.
+* **29,978 keys of actions are gone.** 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
+* **`ticker` and `seid` follow the name reported at the time.** Before, a later name or owner could decide.
+
 ### **Work visas: offered pay corrected, and pay for a full year**
 
 **Live since: 2026-12-26**

@@ -84,14 +84,14 @@ The numbers were counted in the served files; each page gives the day. Since 202
 | [`short/maker`](schema/short-maker.md) | Short interest and over-shorted score, weekly (second name) | 1998-01-02 to 2026-12-18 | 7,418,344 | 14,957 | 100% |
 | [`short/over_shorted`](schema/short-over_shorted.md) | Short interest and over-shorted score, weekly | 1998-01-02 to 2026-12-18 | 7,418,344 | 14,957 | 100% |
 | [`short/volume`](schema/short-volume.md) | Short sale volume, weekly | 2011-01-07 to 2026-12-18 | 7,211,228 | 13,458 | 100% |
-| [`spending/awards`](schema/spending-awards.md) | Government contract awards | 2007-10-01 to 2026-11-04 | 71,246,514 | 466,221 | 97.1% |
-| [`spending/compensation`](schema/spending-compensation.md) | Pay of contractors' top officers | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
-| [`spending/competition`](schema/spending-competition.md) | Government contract competition | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
-| [`spending/contracts`](schema/spending-contracts.md) | Government contract terms | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
-| [`spending/entities`](schema/spending-entities.md) | Government contract recipients | no date | 2,747,965 | 466,840 | 90.5% |
-| [`spending/location`](schema/spending-location.md) | Government contract locations | 2007-10-01 to 2026-11-04 | 78,701,394 | 466,858 | 96.9% |
-| [`spending/product`](schema/spending-product.md) | Government contract products | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
-| [`spending/transactions`](schema/spending-transactions.md) | Government contract actions | 2007-10-01 to 2026-11-04 | 78,716,955 | 466,909 | 96.9% |
+| [`spending/awards`](schema/spending-awards.md) | Government contract awards | 2007-10-01 to 2026-12-21 | 73,821,562 | 470,446 | 95.9% |
+| [`spending/compensation`](schema/spending-compensation.md) | Pay of contractors' top officers | 2007-10-01 to 2026-12-21 | 81,539,534 | 471,150 | 95.6% |
+| [`spending/competition`](schema/spending-competition.md) | Government contract competition | 2007-10-01 to 2026-12-21 | 81,539,534 | 471,150 | 95.6% |
+| [`spending/contracts`](schema/spending-contracts.md) | Government contract terms | 2007-10-01 to 2026-12-21 | 81,539,534 | 471,150 | 95.6% |
+| [`spending/entities`](schema/spending-entities.md) | Government contract recipients | no date | 2,795,413 | 470,692 | 89.5% |
+| [`spending/location`](schema/spending-location.md) | Government contract locations | 2007-10-01 to 2026-12-21 | 81,539,534 | 471,150 | 95.6% |
+| [`spending/product`](schema/spending-product.md) | Government contract products | 2007-10-01 to 2026-12-21 | 81,539,534 | 471,150 | 95.6% |
+| [`spending/transactions`](schema/spending-transactions.md) | Government contract actions | 2007-10-01 to 2026-12-21 | 95,450,399 | 471,332 | 95.2% |
 | [`union/contracts`](schema/union-contracts.md) | US union contract notices | 2017-10-02 to 2026-11-30 | 156,480 | 8,274 | 32.3% |
 | [`visas/h1b`](schema/visas-h1b.md) | Work visa applications (H-1B, H-1B1, E-3) | 2007-09-26 to 2026-09-30 | 9,701,162 | 423,392 | 98.3% |
 | [`wikipedia/views`](schema/wikipedia-views.md) | Wikipedia attention, daily | 2015-07-31 to 2026-12-19 | 12,719,209 | 4,467 | 99.8% |

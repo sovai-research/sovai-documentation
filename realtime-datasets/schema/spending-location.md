@@ -10,22 +10,18 @@ icon: table-columns
 
 At most one row per award and fiscal year: where the recipient is based and where the work is done, down to the postal code.
 
-{% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("spending/location")` |
-| **History** | 2007-10-01 to 2026-11-04 |
-| **Rows** | 78,701,394 |
-| **Tickers** | 7,508 |
-| **Companies and organisations (SEIDs)** | 466,858 |
-| **Rows with a SEID** | 96.9% |
-| **Frequency** | Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little. |
+| **History** | 2007-10-01 to 2026-12-21 |
+| **Rows** | 81,539,534 |
+| **Tickers** | 6,241 |
+| **Companies and organisations (SEIDs)** | 471,150 |
+| **Rows with a SEID** | 95.6% |
+| **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -45,15 +41,15 @@ There is no `date` column. `action_date` is the day the agency signed the contra
 
 ## Source
 
-The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master.
+The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps every action on a prime contract and every order under one, splits them into eight tables and links each recipient to a company through its security master.
 
 ## Coverage
 
-Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts.
+Every contract action and every order under a contract that USAspending publishes, from 1 October 2007 (the start of fiscal year 2008), for all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts. Fiscal year 2027 holds October to December 2026 so far.
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is used only when nothing else gives a company (`owner_basis` = `parent`), because for businesses that changed hands it often names the owner of today. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the 7,000 other organisations where the most dollars were missing.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
@@ -84,5 +80,6 @@ Matched by name, because the source does not carry tickers. The matching engine 
 | `primary_place_of_performance_state_code` | text | - | State where most of the work is done, two letters. |
 | `primary_place_of_performance_state_name` | text | - | State where most of the work is done, full name. |
 | `primary_place_of_performance_zip_4` | text | - | Postal code where most of the work is done. |
-| `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `owner_basis` | text | - | How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither gave a company, so it is the listed parent that USAspending reports. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet. |
+| `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |

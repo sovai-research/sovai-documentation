@@ -10,23 +10,19 @@ icon: table-columns
 
 One row per contract award in its latest known state: the most it can be worth, when the work runs, and who won it.
 
-{% hint style="warning" %}
-**Contract spending is incomplete.** Only one action per award and fiscal year is kept, so a year holds 27% to 42% of the dollars that the agencies report, and a single month 5% to 76%. From 7 May to 30 September 2024 and from 8 to 30 September 2025 half or more of the usual actions are missing, and from 5 to 15 August and 16 to 30 September 2024 there are none. From 3 September 2026 on the days are thin too: the Defense Department publishes 90 days late. The newest action is from 4 November 2026. Do not add up amounts as total spending.
-{% endhint %}
-
 | | |
 |---|---|
 | **Call** | `sov.data("spending/awards")` |
-| **History** | 2007-10-01 to 2026-11-04 |
-| **Rows** | 71,246,514 |
-| **Tickers** | 7,506 |
-| **Companies and organisations (SEIDs)** | 466,221 |
-| **Rows with a SEID** | 97.1% |
-| **Data through** | 2026-11-04 |
-| **Frequency** | Built to refresh weekly. The source itself moves about once a month, so most weekly runs bring little. |
+| **History** | 2007-10-01 to 2026-12-21 |
+| **Rows** | 73,821,562 |
+| **Tickers** | 6,167 |
+| **Companies and organisations (SEIDs)** | 470,446 |
+| **Rows with a SEID** | 95.9% |
+| **Data through** | 2026-12-21 |
+| **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -46,30 +42,30 @@ The action date of the award's latest action in the data. When an award gets a n
 
 ## Source
 
-The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps prime contracts, splits them into eight tables and links each recipient to a company through its security master.
+The yearly contract archives of USAspending.gov, the US government's public record of federal spending. SovAI keeps every action on a prime contract and every order under one, splits them into eight tables and links each recipient to a company through its security master.
 
 ## Coverage
 
-Prime contracts of all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts.
+Every contract action and every order under a contract that USAspending publishes, from 1 October 2007 (the start of fiscal year 2008), for all US federal agencies, with listed and private recipients. Grants, loans and other assistance are left out, and so are subcontracts. Fiscal year 2027 holds October to December 2026 so far.
 
 ## SEID
 
-Matched by name, because the source does not carry tickers. The matching engine of SovAI's security master links the recipient's name to a company when one company clearly fits. If it does not, the parent company the recipient reports is tried, and used only when it points to exactly one listed company. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name and government identifier (UEI), because the source does not carry tickers. The name that the agency reported at the time decides. SovAI's security master links it to a company when one company clearly fits. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. Today's name is used only when it is the same name in another spelling, or when it is that of an organisation that is not listed. The parent that the source reports is used only when nothing else gives a company (`owner_basis` = `parent`), because for businesses that changed hands it often names the owner of today. A recipient that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation (by its UEI or its name), still a SEID. Names that look like a person get none. **`seids=` is complete for every company that is or was listed and for the 7,000 other organisations where the most dollars were missing.** For the other organisations it still gives the earlier, incomplete history; by ticker and by date they are complete. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 
 * Do not backtest on this table. It is restated to the latest state, and value, end dates and `date` all carry later knowledge.
-* `total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. They need every action of an award, and only one per fiscal year is kept.
-* `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars: 11,767 awards stand above 100 billion and 859 below zero. Take them out before you add up.
+* `total_federal_action_obligation`, `obligation_value_difference`, `transactions_per_award` and `awards_past_year` are always empty. Add up `spending/transactions` by `contract_award_unique_key` instead.
+* `potential_total_value_of_award` is a ceiling: what the contract is worth if every option is used. It is not money spent. Agencies also put in fillers, up to 9,999,999,999,999 dollars. Take values above 100 billion and below zero out before you add up.
 * `time_to_start_performance` is negative when the latest action is a change made after the work began.
-* `similarity` says nothing on `PRIVATE` rows. It is 1.0 on 25% of them, and on the others the value of a name comparison.
+* `similarity` says nothing on `PRIVATE` rows. It is 1.0 there, or the value of a name comparison.
 
 ## Columns
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
 | `names` | text | - | Recipient name that was matched to the company. |
-| `subsidiary` | text | - | Name of the reported parent, when the company was found through the parent. Empty otherwise. |
+| `subsidiary` | text | - | Always empty. It held the parent that the source reports. That parent now counts only when nothing else gives a company, see `owner_basis`. |
 | `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
 | `contract_award_unique_key` | text | - | USAspending's key of the award. Joins the spending tables to each other. |
@@ -87,10 +83,11 @@ Matched by name, because the source does not carry tickers. The matching engine 
 | `time_to_start_performance` | int64 | days | Start date of the work minus `date`. Negative when the action came after the start. |
 | `modification_number` | text | - | Number of the change this action made to the award. 0 is the award itself. |
 | `last_modified_date` | datetime | - | Day the record was last changed at the source. The row in this form was not known before that day. |
-| `recipient_name` | text | - | Name of the company or organisation that received the contract. |
+| `recipient_name` | text | - | Name of the company or organisation that received the contract, as the source writes it today. On old rows it can be a later name. |
 | `recipient_uei` | text | - | Unique Entity Identifier of the recipient, the US government's ID for a contractor. |
+| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `owner_basis` | text | - | How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither gave a company, so it is the listed parent that USAspending reports. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day of the award's latest action. It moves when the award changes. |
-| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
 
-Empty (checked on the whole file): `total_federal_action_obligation`, `obligation_value_difference`, `awards_past_year`, `transactions_per_award`.
+Empty (checked on the whole file): `subsidiary`, `total_federal_action_obligation`, `obligation_value_difference`, `awards_past_year`, `transactions_per_award`.
