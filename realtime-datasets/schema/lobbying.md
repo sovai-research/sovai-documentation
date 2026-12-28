@@ -54,7 +54,7 @@ All lobbying activity and termination reports in the LDA service, for listed com
 
 ## SEID
 
-Matched by name, because filings carry no company ID. The client name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known. A client that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
+Matched by name, because filings carry no company ID. The client name is cleaned and compared, with text embeddings, to the names of listed, delisted and foreign companies and their subsidiaries. Two language models check each candidate, names reviewed by a person overrule them, and the matching engine of SovAI's security master decides the rest. A subsidiary keeps its own SEID, while `ticker` is that of its listed parent for the time the parent owned it, where the ownership dates are known: see [Who owns a row](../../get-started/owners.md). A client that is not listed gets the ticker `PRIVATE` and, when the security master knows the organisation, still a SEID. Names that look like a person get none. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 

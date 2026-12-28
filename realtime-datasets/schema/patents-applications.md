@@ -58,7 +58,7 @@ US filings only: documents published by the USPTO, whatever country the company 
 
 ## SEID
 
-Attached by matching the organisation name printed on the document to SovAI's list of companies, by exact name, known alias, or a close spelling with no rival. Names that this does not settle are compared by text similarity with listed, delisted and foreign companies and their subsidiaries, and a pair is accepted only when a language model confirmed it. A private organisation can have a `seid` with the ticker `PRIVATE`. A subsidiary's patents are shown under the ticker of the listed company that owned it on the publication date. Their `seid` is that owner's, or in part of the rows still the subsidiary's own. Empty when no match was accepted. See [SEID](../../get-started/seid.md).
+Attached by matching the organisation name printed on the document to SovAI's list of companies, by exact name, known alias, or a close spelling with no rival. Names that this does not settle are compared by text similarity with listed, delisted and foreign companies and their subsidiaries, and a pair is accepted only when a language model confirmed it. A private organisation can have a `seid` with the ticker `PRIVATE`. A subsidiary's patents are shown under the ticker of the listed company that owned it on the publication date, where the ownership dates are known: see [Who owns a row](../../get-started/owners.md). Their `seid` is that owner's, or in part of the rows still the subsidiary's own. Empty when no match was accepted. See [SEID](../../get-started/seid.md).
 
 ## Before you use it
 

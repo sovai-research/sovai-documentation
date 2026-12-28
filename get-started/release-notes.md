@@ -10,6 +10,14 @@ description: What changed in the data and in the sovai package.
 **To get corrected numbers at once, add `purge_cache=True` to your call.** Package 0.2.88 keeps every answer for 12 hours in a folder `cache` where you run it, versions from 0.3.0 for one hour at most.
 {% endhint %}
 
+### **Who owns a row, and tables to load again if you use `seid`**
+
+**Live since 28 December 2026**
+
+* **A new page, [Who owns a row](owners.md),** says which listed company a contract, visa, patent, trial, complaint or lobbying report stands under when the business was sold, how many names have dated owners in each dataset, and what an empty owner means. The list of owners by date can be opened with your SovAI token.
+* **The wrong company IDs are corrected.** Between 25 and 28 December the tables were written again, and rows from before a ticker changed hands carry the `seid` of the right company. If you joined on `seid` with older data, load the table again. [Which tables, and since when](seid.md#tables-to-load-again).
+* **Not corrected yet:** fourteen pairs of merged companies, such as Tyco (`TYC`) and Johnson Controls (`JCI`), still share one `seid` for the years before their merger, and a few smaller cases remain. [The list, and what to do](seid.md#known-problems).
+
 ### **Full history: government contracts**
 
 **Live since 28 December 2026**

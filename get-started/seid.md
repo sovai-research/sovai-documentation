@@ -46,10 +46,10 @@ joined = pd.merge_asof(lobbying.dropna(subset=["seid"]).sort_values("date"), rat
 Two things to know:
 
 * **Drop empty SEIDs before you join.** An empty `seid` means "not known", so two empty ones are not the same company.
-* **A subsidiary has its own SEID.** In contracts, lobbying, visas, trials and complaints, `ticker` is the listed parent
-  and `seid` is the organisation itself. Lockheed Martin's contract rows hold three SEIDs under the ticker `LMT`.
-  In patents, `seid` is the parent's in most rows and the subsidiary's own in the rest.
-  Join on `seid` for exactly one organisation; group by `ticker` for the whole group.
+* **A subsidiary can have its own SEID.** In contracts, lobbying, patents, visas and trials, `ticker` is the listed company
+  and `seid` is that company's too in about 93% of such rows. In the rest it is the subsidiary's own, and in `complaints/public` in almost half. Lockheed Martin's
+  contracts hold ten SEIDs under the ticker `LMT`, that of Sikorsky among them.
+  Join on `seid` for exactly one organisation; group by `ticker` for the whole group. [Who owns a row](owners.md) explains which company that is after a takeover.
 
 ## Read by SEID
 
@@ -60,7 +60,7 @@ Every dataset with a `seid` column can be read by SEID. In contracts, lobbying, 
 apple = sov.data("spending/contracts", seids="SEID_EQK57WHPFGCCX3", start_date="2023-01-01")
 ```
 
-You get every row that carries this ID, whatever ticker the row is filed under. One case to know is company news: rows up to 18 June 2026 got their ID from the ticker, and `FB` belongs to a fund now, so 3,422 of the 3,607 rows of Meta in `news/daily` carry the fund's ID. Ask for `META` there, which gives all of them (checked on 24 December 2026). An ID that is not known gives an empty table and a warning.
+You get every row that carries this ID, whatever ticker the row is filed under. An ID that is not known gives an empty table and a warning. In contracts, a call by ID does not give the whole history of about 250,000 smaller organisations yet. [What to do](../realtime-datasets/equity-datasets/government-contracts.md#description).
 
 In `market/prices`, `market/closeadj` and `earnings/surprise` a few listings are not found by ID yet, because the company list lacks their ticker: 34 of 6,188 tickers in prices. [Which ones, and what you get instead](../realtime-datasets/schema/market-prices.md#before-you-use-it).
 
@@ -111,28 +111,27 @@ The list behind SEID held **3,262,857 records** on 2026-12-23, 2,571,062 of them
 
 * **Rename:** the SEID does not change. Facebook became Meta, and rows from before and after the change share `SEID_KPP7ADCQZKVZZ0`. Square became Block, and `SQ` and `XYZ` share one SEID.
 * **Reused ticker:** `FB` was Meta's ticker until June 2022, and another issuer uses it now. `sov.seid("FB")` gives today's holder and warns that Meta had it before; with a `date` it gives the company of that day. The list keeps from when to when a company used a ticker.
-* **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own.
-* **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 2026-12-23 every ID in
-  the served tables was in the list. A new list published that day retired 65 of them; at most 17 are still in any one table until its next export.
+* **Merger or takeover:** both companies keep their SEID, so the acquired company's history stays its own. [A few older mergers](#known-problems) are not split yet.
+  In tables that name a business, such as contracts, the listed company changes with the owner: see [Who owns a row](owners.md).
+* **Duplicates:** when two IDs turn out to be the same organisation, one is retired and points to the other. On 28 December 2026 only two of the tables we checked still held
+  retired IDs: 102 rows of the UK supplier payments and 34 of the US union contract notices.
   Reading by the ID that replaced it finds those rows too (from version 0.3.0).
 
 ## Which ticker a table shows
 
-A company that changed its ticker stands under its present one in most tables, and under the one of the day in a few. Checked on 2026-12-24 with
+A company that changed its ticker stands under its present one in most tables, and under the one of the day in a few. Checked on 2026-12-28 with
 Meta (`FB` until June 2022), Block (`SQ` until January 2025) and Elevance (`ANTM` until June 2022).
 
 | The `ticker` on an old row is | Tables |
 |---|---|
-| the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views` |
-| the one of the day: ask for `SQ` before the change and `XYZ` after it | `liquidity/price_improvement`, `liquidity/market_opportunity` |
-| an old one until 18 June 2026, also long after the change, and the present one since: Meta is under `FB` to that day | the company news tables (`news/daily` and its single columns). The ID on these older rows can be that of a later holder of the ticker |
+| the present one: ask for `META`, also for 2015 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `bankruptcy`, `breakout`, `earnings/surprise`, `short/*`, `insider/trading`, `institutional/*`, `lobbying`, `patents/*`, `visas/h1b`, `clinical/trials`, `complaints/public`, `spending/*`, `wikipedia/views`, the company news tables (`news/daily` and its single columns) |
+| the one of the day: `SQ` before the change and `XYZ` after it. A call for either one gives both | `liquidity/price_improvement`, `liquidity/market_opportunity` |
 | the one of the studio's owner on that day: Warner Bros. is under `TWX` in 2015 and under `WBD` in 2023 | `movies/boxoffice` |
-| the one written on the form: ask for `FB` and for `META`, one call each | `congress` |
+| the one written on the form: `FB` and `META`. A call for `META` gives both | `congress` |
 
 * **Join tables of different kinds on `seid`, not on `ticker`.** On `ticker` a renamed company loses its years before the change.
 * **The present ticker was not known at the time.** It is a label. Do not use it as a fact about the past.
 * **A ticker can end in a digit.** When another company has used the symbol since, the earlier one gets a number: `TWX1` is Time Warner until its merger with AOL in January 2001.
-* **In a few tables a company stands under both for some years,** for example Block in company news and Paramount in `breakout`. Keep one row per `seid` and date.
 
 ## Coverage today
 
@@ -176,15 +175,33 @@ checked yet.
 
 <!-- END GENERATED: SEID COVERAGE -->
 
+## Tables to load again
+
+Until the last week of December 2026, some rows carried the SEID of another company, mostly from the time before a ticker changed hands. `HZN`, for example, is Bright Horizon
+Energy today, the former Black Hills, and most of its rows carried the SEID of Horizon Global. If you joined on `seid`, or asked by `seid`, with data from before the day in this
+table, load the table again and join again.
+
+| Corrected on | Tables |
+|---|---|
+| 25 December 2026 | `institutional/*`, `news/daily` and its single columns |
+| 26 December 2026 | `market/prices`, `market/closeadj`, `accounting/weekly`, `ratios/*`, `factors/*`, `corprisk/*`, `short/*`, `insider/trading`, `bankruptcy`, `breakout`, `liquidity/*`, `wikipedia/views`, `congress`, `lobbying`, `visas/h1b`, `clinical/trials`, `complaints/*`, `patents/applications` |
+| 27 December 2026 | `patents/grants` |
+| 28 December 2026 | `spending/*` |
+
+In lobbying the reason was another one: clients that share a client number got one name, so 48,347 rows named the wrong organisation. The [release notes](release-notes.md) say for each table what changed.
+
 ## Known problems
 
-* **Rows with the SEID of another company.** Counted on 2026-12-24 in the served files: where a ticker has changed hands or two companies have merged, some rows
-  carry the SEID of the other company. These are 1.5% of the rows of `liquidity/price_improvement`, 0.9% in `liquidity/market_opportunity` and about 0.1%
-  or less in prices, accounting, ratios, factors, corporate risk, short selling, breakout, insider trading, bankruptcy and 13F. One case runs through most of them: rows of Bright Horizon Energy (`HZN`, the former Black Hills) carry the SEID of Horizon Global. They have their own now in prices, accounting, insider trading, short selling, corporate risk, ratios, factors and bankruptcy; the other tables follow.
-* **Old rows under a reused ticker.** In company news and liquidity, rows from before a ticker changed hands can carry the later company.
-  Checked on 2026-12-24 in the served files, on the rows from before a ticker changed hands: the right company stands on 62.0% of them in company news, 85.2% in `liquidity/price_improvement`
-  and 91.6% in `liquidity/market_opportunity`, against 99% or more in insider trading, bankruptcy and short selling. Wikipedia attention has been built again since and is not in these two counts.
-* **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has three.
-* **Lobbying clients that share a client number.** 48,347 rows, about 3%, name the wrong organisation. The cause is fixed; the served rows change at the next export.
+Checked on 28 December 2026 in the served files.
+
+* **Fourteen pairs of merged companies share one SEID,** also for the years before the merger. Tyco (`TYC`) and Johnson Controls (`JCI`) both stand on `SEID_47RP5GYAE76DS4` up to
+  2 September 2016, so a join on `seid` and `date` mixes the two. The others: `BIN` and `WCN`, `SGP1` and `MRK`, `HAXS` and `BPOM`, `NEWM` and `TDAY`, `TRNX1` and `WMGI`,
+  `FCL1` and `ANRZQ`, `SBCO` and `ALLE1`, `BOG` and `WRC2`, `USB1` and `USB`, `UMG` and `USW`, `PLH` and `IRM`, `PVT1` and `UNM`, `ITGI` and `ITG1`. The first tickers of the
+  pairs have 22,067 rows in `market/prices` together. It is the same in accounting, ratios, factors, corporate risk, short selling, insider trading and bankruptcy. Join on `ticker`, `seid`
+  and `date` there, or leave the first ticker out.
+* **A few other rows still have the SEID of another company.** About 0.15% in the two liquidity tables, 205 rows of `PARA` and `STRR` in `breakout`, and 0.02% or less in the other tables that arrive with a ticker, counted against our list of wrong rows of 23 December. Wikipedia attention is not in this count.
+  The largest case there: `NSTB` and `NSTC`, two blank-cheque companies of one sponsor, share one SEID.
+* **`HZN` in patents and visas is another company.** 343 patent documents and 50 visa applications under `HZN` belong to businesses of Horizon Global, which had the ticker before. Their `seid` is right, so join them on `seid`, not on `ticker`.
+* **Several IDs for one private organisation.** Spelling variants that nothing ties together keep separate SEIDs. Sikorsky Aircraft, for example, has eight, most of them for misspelt names.
 * **Several rows for one SEID in prices.** `market/prices` and `market/closeadj` have one row per share, not per company: Alphabet's `GOOG` and `GOOGL` carry one SEID, and so do
   preferred shares. Keep one `ticker` per company before you join prices to another table on `seid` and `date`, or every row of the other table is repeated.
