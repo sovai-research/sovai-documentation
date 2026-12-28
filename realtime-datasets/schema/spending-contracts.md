@@ -13,16 +13,16 @@ One row per award and fiscal year: which agency bought, how the contract was put
 | | |
 |---|---|
 | **Call** | `sov.data("spending/contracts")` |
-| **History** | 2007-10-01 to 2026-11-04 |
-| **Rows** | 78,716,955 |
-| **Tickers** | 7,517 |
-| **Companies and organisations (SEIDs)** | 466,909 |
-| **Rows with a SEID** | 96.9% |
-| **Data through** | 2026-11-04 |
+| **History** | 2007-10-01 to 2026-12-21 |
+| **Rows** | 81,539,534 |
+| **Tickers** | 6,241 |
+| **Companies and organisations (SEIDs)** | 471,150 |
+| **Rows with a SEID** | 95.6% |
+| **Data through** | 2026-12-21 |
 | **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -38,7 +38,7 @@ The action date: the day the agency signed the contract action, either the award
 
 **When a row is known.** Usually up to about a month after `date`. USAspending publishes the archive once a month, and its newest actions are a few days old by then. Defense Department actions, about 70% of all, are held back 90 days. The publication day is not stored, so for a backtest wait at least one month after `date`, and about four for the Defense Department. Those waits are our estimate.
 
-**Publication lag.** About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 22 days old at the last export with new data, on 26 November 2026.
+**Publication lag.** About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 7 days old at the last export with new data, on 28 December 2026, and 22 days at the one before, on 26 November.
 
 **Point-in-time.** Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.
 
@@ -82,6 +82,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `award_type` | text | - | Type of award in two spellings: `DELIVERY ORDER` or `DO`, `PURCHASE ORDER` or `PO`, `DEFINITIVE CONTRACT` or `DCA`, `BPA CALL` or `BPA`. |
 | `number_of_offers_received` | float64 | offers | Number of offers the agency received. 999 is a filler, not a count, and many rows are empty. Take both out before you average. |
 | `usaspending_permalink` | text | - | Link to the award on USAspending.gov. |
+| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `owner_basis` | text | - | How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither gave a company, so it is the listed parent that USAspending reports. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day the agency signed the contract action. Not public until weeks later. |
-| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

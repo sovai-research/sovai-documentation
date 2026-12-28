@@ -16829,7 +16829,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 24,
+      "column_count": 25,
       "columns": [
         {
           "name": "names",
@@ -16986,6 +16986,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17013,16 +17020,16 @@
         ],
         "aliases": []
       },
-      "row_count": 71246514,
-      "seid_coverage": 0.9710359583347474,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 73821562,
+      "seid_coverage": 0.958592274165101,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
-        "watermark": "2026-11-04",
-        "observed_at": "2026-12-22T14:17:20.346215+00:00",
+        "watermark": "2026-12-21",
+        "observed_at": "2026-12-28T00:28:09.415987+00:00",
         "tolerance_days": 2,
         "publish_lag_days": 0,
-        "detail": "9555d978506c"
+        "detail": "cee60767128e"
       }
     },
     {
@@ -17030,7 +17037,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 17,
+      "column_count": 18,
       "columns": [
         {
           "name": "recipient_uei",
@@ -17138,6 +17145,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17165,16 +17179,16 @@
         ],
         "aliases": []
       },
-      "row_count": 78716955,
-      "seid_coverage": 0.9688275416649437,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 81539534,
+      "seid_coverage": 0.9558946216199862,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
-        "watermark": "2026-11-04",
-        "observed_at": "2026-12-22T14:17:50.949182+00:00",
+        "watermark": "2026-12-21",
+        "observed_at": "2026-12-28T00:29:12.559480+00:00",
         "tolerance_days": 2,
         "publish_lag_days": 0,
-        "detail": "9555d978506c"
+        "detail": "cee60767128e"
       }
     },
     {
@@ -17182,7 +17196,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 8,
+      "column_count": 9,
       "columns": [
         {
           "name": "source",
@@ -17227,6 +17241,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17254,16 +17275,16 @@
         ],
         "aliases": []
       },
-      "row_count": 78716955,
-      "seid_coverage": 0.9688275416649437,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 81539534,
+      "seid_coverage": 0.9558946216199862,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
-        "watermark": "2026-11-04",
-        "observed_at": "2026-12-22T14:17:44.997762+00:00",
+        "watermark": "2026-12-21",
+        "observed_at": "2026-12-28T00:28:34.882106+00:00",
         "tolerance_days": 2,
         "publish_lag_days": 0,
-        "detail": "9555d978506c"
+        "detail": "cee60767128e"
       }
     },
     {
@@ -17271,7 +17292,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 13,
+      "column_count": 14,
       "columns": [
         {
           "name": "source",
@@ -17351,6 +17372,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17378,16 +17406,16 @@
         ],
         "aliases": []
       },
-      "row_count": 78716955,
-      "seid_coverage": 0.9688275416649437,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 81539534,
+      "seid_coverage": 0.9558946216199862,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
-        "watermark": "2026-11-04",
-        "observed_at": "2026-12-22T14:17:14.225461+00:00",
+        "watermark": "2026-12-21",
+        "observed_at": "2026-12-28T00:28:00.791516+00:00",
         "tolerance_days": 2,
         "publish_lag_days": 0,
-        "detail": "9555d978506c"
+        "detail": "cee60767128e"
       }
     },
     {
@@ -17395,7 +17423,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 10,
+      "column_count": 11,
       "columns": [
         {
           "name": "recipient_uei",
@@ -17461,6 +17489,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17479,9 +17514,9 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 2747965,
-      "seid_coverage": 0.9046297896807274,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 2795413,
+      "seid_coverage": 0.8945783682053421,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
         "watermark": null,
@@ -17496,7 +17531,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 19,
+      "column_count": 20,
       "columns": [
         {
           "name": "action_date",
@@ -17625,6 +17660,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17643,9 +17685,9 @@
         "partition_cols_date": [],
         "aliases": []
       },
-      "row_count": 78701394,
-      "seid_coverage": 0.9688272611791349,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 81539534,
+      "seid_coverage": 0.9558946216199862,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
         "watermark": null,
@@ -17660,7 +17702,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 12,
+      "column_count": 13,
       "columns": [
         {
           "name": "source",
@@ -17733,6 +17775,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17760,16 +17809,16 @@
         ],
         "aliases": []
       },
-      "row_count": 78716955,
-      "seid_coverage": 0.9688275416649437,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 81539534,
+      "seid_coverage": 0.9558946216199862,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
-        "watermark": "2026-11-04",
-        "observed_at": "2026-12-22T14:17:32.309026+00:00",
+        "watermark": "2026-12-21",
+        "observed_at": "2026-12-28T00:28:27.219729+00:00",
         "tolerance_days": 2,
         "publish_lag_days": 0,
-        "detail": "9555d978506c"
+        "detail": "cee60767128e"
       }
     },
     {
@@ -17777,7 +17826,7 @@
       "pipeline": "government",
       "serving_bucket": "sovai-government-enam",
       "layout_version": "1.0.0",
-      "column_count": 9,
+      "column_count": 10,
       "columns": [
         {
           "name": "source",
@@ -17829,6 +17878,13 @@
           "unit": ""
         },
         {
+          "name": "owner_basis",
+          "dtype": null,
+          "nullable": true,
+          "description": "",
+          "unit": ""
+        },
+        {
           "name": "ticker_partitioned",
           "dtype": "String",
           "nullable": false,
@@ -17856,16 +17912,16 @@
         ],
         "aliases": []
       },
-      "row_count": 78716955,
-      "seid_coverage": 0.9688275416649437,
-      "master_vintage": "2026-11-26-seid-v4-listings",
+      "row_count": 95450399,
+      "seid_coverage": 0.9524312831840546,
+      "master_vintage": "2026-12-23-seid-v5-3-dated-owners",
       "freshness": {
         "verdict": "unknown",
-        "watermark": "2026-11-04",
-        "observed_at": "2026-12-22T14:17:25.667153+00:00",
+        "watermark": "2026-12-21",
+        "observed_at": "2026-12-28T00:28:18.371557+00:00",
         "tolerance_days": 2,
         "publish_lag_days": 0,
-        "detail": "9555d978506c"
+        "detail": "cee60767128e"
       }
     },
     {

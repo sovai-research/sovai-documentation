@@ -13,16 +13,16 @@ One row per award and fiscal year: the names and total pay of the recipient's fi
 | | |
 |---|---|
 | **Call** | `sov.data("spending/compensation")` |
-| **History** | 2007-10-01 to 2026-11-04 |
-| **Rows** | 78,716,955 |
-| **Tickers** | 7,517 |
-| **Companies and organisations (SEIDs)** | 466,909 |
-| **Rows with a SEID** | 96.9% |
-| **Data through** | 2026-11-04 |
+| **History** | 2007-10-01 to 2026-12-21 |
+| **Rows** | 81,539,534 |
+| **Tickers** | 6,241 |
+| **Companies and organisations (SEIDs)** | 471,150 |
+| **Rows with a SEID** | 95.6% |
+| **Data through** | 2026-12-21 |
 | **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -79,6 +79,7 @@ Matched by name and government identifier (UEI), because the source does not car
 | `highly_compensated_officer_4_amount` | float64 | US dollars | Total pay of officer number 4, in US dollars, as reported. |
 | `highly_compensated_officer_5_name` | text | - | Name of officer number 5 among the recipient's five best-paid officers, as reported. |
 | `highly_compensated_officer_5_amount` | float64 | US dollars | Total pay of officer number 5, in US dollars, as reported. |
+| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `owner_basis` | text | - | How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither gave a company, so it is the listed parent that USAspending reports. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day the agency signed the contract action. Not public until weeks later. |
-| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |

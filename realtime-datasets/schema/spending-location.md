@@ -13,15 +13,15 @@ At most one row per award and fiscal year: where the recipient is based and wher
 | | |
 |---|---|
 | **Call** | `sov.data("spending/location")` |
-| **History** | 2007-10-01 to 2026-11-04 |
-| **Rows** | 78,701,394 |
-| **Tickers** | 7,508 |
-| **Companies and organisations (SEIDs)** | 466,858 |
-| **Rows with a SEID** | 96.9% |
+| **History** | 2007-10-01 to 2026-12-21 |
+| **Rows** | 81,539,534 |
+| **Tickers** | 6,241 |
+| **Companies and organisations (SEIDs)** | 471,150 |
+| **Rows with a SEID** | 95.6% |
 | **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -80,5 +80,6 @@ Matched by name and government identifier (UEI), because the source does not car
 | `primary_place_of_performance_state_code` | text | - | State where most of the work is done, two letters. |
 | `primary_place_of_performance_state_name` | text | - | State where most of the work is done, full name. |
 | `primary_place_of_performance_zip_4` | text | - | Postal code where most of the work is done. |
-| `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `owner_basis` | text | - | How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither gave a company, so it is the listed parent that USAspending reports. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet. |
+| `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |

@@ -12,22 +12,22 @@ icon: file-signature
 
 | Dataset | History | Rows | Tickers | Rows with a SEID |
 |---|---|--:|--:|--:|
-| [`spending/awards`](../schema/spending-awards.md) | 2007-10-01 to 2026-11-04 | 71,246,514 | 7,506 | 97.1% |
-| [`spending/transactions`](../schema/spending-transactions.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
-| [`spending/contracts`](../schema/spending-contracts.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
-| [`spending/product`](../schema/spending-product.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
-| [`spending/entities`](../schema/spending-entities.md) | no date | 2,747,965 | 7,506 | 90.5% |
-| [`spending/location`](../schema/spending-location.md) | 2007-10-01 to 2026-11-04 | 78,701,394 | 7,508 | 96.9% |
-| [`spending/competition`](../schema/spending-competition.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
-| [`spending/compensation`](../schema/spending-compensation.md) | 2007-10-01 to 2026-11-04 | 78,716,955 | 7,517 | 96.9% |
+| [`spending/awards`](../schema/spending-awards.md) | 2007-10-01 to 2026-12-21 | 73,821,562 | 6,167 | 95.9% |
+| [`spending/transactions`](../schema/spending-transactions.md) | 2007-10-01 to 2026-12-21 | 95,450,399 | 6,253 | 95.2% |
+| [`spending/contracts`](../schema/spending-contracts.md) | 2007-10-01 to 2026-12-21 | 81,539,534 | 6,241 | 95.6% |
+| [`spending/product`](../schema/spending-product.md) | 2007-10-01 to 2026-12-21 | 81,539,534 | 6,241 | 95.6% |
+| [`spending/entities`](../schema/spending-entities.md) | no date | 2,795,413 | 6,239 | 89.5% |
+| [`spending/location`](../schema/spending-location.md) | 2007-10-01 to 2026-12-21 | 81,539,534 | 6,241 | 95.6% |
+| [`spending/competition`](../schema/spending-competition.md) | 2007-10-01 to 2026-12-21 | 81,539,534 | 6,241 | 95.6% |
+| [`spending/compensation`](../schema/spending-compensation.md) | 2007-10-01 to 2026-12-21 | 81,539,534 | 6,241 | 95.6% |
 
-**Publication lag.** About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 22 days old at the last export with new data, on 26 November 2026.
+**Publication lag.** About 70% of the contract actions are the Defense Department's, and they come 90 days late. When a month ends, about 28% of its actions are public, one month later 30%, two months later 32%, three months later 98%. For the other agencies alone it is 91% when the month ends. Derived from each record's first-report day and the 90-day Defense rule. The newest action was 7 days old at the last export with new data, on 28 December 2026, and 22 days at the one before, on 26 November.
 
 **Point-in-time.** Partly. Rows are dated on the day the contract was signed, not the day it became public, and that day is not stored.
 
 **Frequency.** Built to refresh once a month, on the 21st. The source itself publishes about once a month.
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 <!-- END GENERATED: FACTS -->
 
@@ -38,7 +38,7 @@ Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automati
 ## Description
 
 {% hint style="warning" %}
-**`seids=` is complete for every company that is or was listed, and for the 7,000 other organisations where the most dollars were missing. For the rest it is not yet.** For about 250,000 other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before FILL_DATE. Together 5.2 million actions and $252 billion are missing there. Calls by ticker and by date are complete for everybody.
+**`seids=` is complete for every company that is or was listed, and for the 7,000 other organisations where the most dollars were missing. For the rest it is not yet.** For about 250,000 other organisations (private firms, universities, hospitals, local governments) `seids=` still gives the history from before 28 December 2026. Together 5.2 million actions and $252 billion are missing there. Calls by ticker and by date are complete for everybody.
 
 To get such an organisation now, load the days and filter:
 
@@ -76,7 +76,7 @@ Every contract action and every order under a contract that [USAspending](https:
 * **`date` is the day of the contract action,** not the day it was published. The publication day is not in the data.
 * **The newest three months are too low.** The Defense Department publishes 90 days late, and it signs about 70% of all contract actions. When a month ends, about 28% of its actions are public; one month later about 30%, two months later 32%, three months later 98%, four months later 99%. In dollars it is 35%, 39%, 41%, 98% and 99%. Single months differ. Do not read the drop at the end as a fall in spending.
 * **Past totals keep moving.** Agencies correct old actions for years.
-* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update. In the update of FILL_DATE 29,978 of the 78.7 million old keys went: 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
+* **The key of an action can change.** `contract_transaction_unique_key` comes from USAspending, which sometimes gives an action a new running number at the end of its key, or takes the action back. If you store keys, match them again after a history update. In the update of 28 December 2026, 29,978 of the 78.7 million old keys went: 24,772 of those actions have a new key at USAspending; the others were changed or taken out there.
 * **`naics_code` in [`spending/product`](../schema/spending-product.md) is written without a decimal point now:** `453210`, before the rebuild `453210.0`. Change saved filters.
 * **Typing errors that were taken back.** A few very large amounts are typing errors that the agency reversed days later. Both entries are in the data, so check single days above
   $5 billion. For example $344.7 billion on 26 September 2013 and the same amount with a minus on the 27th, or $116.1 billion for Fluor on 24 August 2009, taken back on the 27th. Months and
@@ -90,6 +90,7 @@ Every contract action and every order under a contract that [USAspending](https:
 * **`recipient_name` and `recipient_parent_name` are the names of today.** USAspending writes a new name or parent back to a recipient's first award. MicroPact, for example, stands as Tyler Federal in 2008, although Tyler Technologies bought it in 2019.
 * **`PRIVATE` means that no listed company was found, or that nobody could confirm who owned the business on that day.** Some early rows may have belonged to one, but the business is known only under a later owner or name. We do not guess. Such a row can be without a `seid` as well, when the business has no SEID of its own; you find it by date and `recipient_name`.
 * **Some contracts lost the right company, and some show a wrong one.** See [Not yet right](#not-yet-right).
+* **A ticker without rows gives a misleading error.** Some tickers have no rows any more, for example `MUFG`. Packages 0.3.0 and 0.3.1 then stop with "has no tickers: its rows are not about companies". It only means that this ticker has no rows.
 * **The reported name is not always the name of that day either.** An old contract carries the name that stood on the record at its last change. A business that was sold can go on reporting the seller's name for years and then stands under the seller: for example the former hearing-aid business of Siemens (today WS Audiology) under Siemens after January 2015.
 * **A row of [`spending/awards`](../schema/spending-awards.md) is a whole contract, and its company is the owner on the day of its last action.** Money that an earlier owner earned stands under the later one there. For history by owner use [`spending/transactions`](../schema/spending-transactions.md).
 
@@ -228,14 +229,14 @@ df_compensation = sov.data("spending/compensation", tickers=["LMT"])
 
 Every column with its type, unit and meaning, what the date means, and when a row is known:
 
-* [`spending/awards`](../schema/spending-awards.md): Government contract awards (24 columns)
-* [`spending/transactions`](../schema/spending-transactions.md): Government contract actions (9 columns)
-* [`spending/contracts`](../schema/spending-contracts.md): Government contract terms (13 columns)
-* [`spending/product`](../schema/spending-product.md): Government contract products (12 columns)
-* [`spending/entities`](../schema/spending-entities.md): Government contract recipients (10 columns)
-* [`spending/location`](../schema/spending-location.md): Government contract locations (19 columns)
-* [`spending/competition`](../schema/spending-competition.md): Government contract competition (8 columns)
-* [`spending/compensation`](../schema/spending-compensation.md): Pay of contractors' top officers (17 columns)
+* [`spending/awards`](../schema/spending-awards.md): Government contract awards (25 columns)
+* [`spending/transactions`](../schema/spending-transactions.md): Government contract actions (10 columns)
+* [`spending/contracts`](../schema/spending-contracts.md): Government contract terms (14 columns)
+* [`spending/product`](../schema/spending-product.md): Government contract products (13 columns)
+* [`spending/entities`](../schema/spending-entities.md): Government contract recipients (11 columns)
+* [`spending/location`](../schema/spending-location.md): Government contract locations (20 columns)
+* [`spending/competition`](../schema/spending-competition.md): Government contract competition (9 columns)
+* [`spending/compensation`](../schema/spending-compensation.md): Pay of contractors' top officers (18 columns)
 
 <!-- END GENERATED: COLUMNS -->
 

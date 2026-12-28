@@ -13,14 +13,14 @@ One row per company and contract recipient (it can repeat by fiscal year): name,
 | | |
 |---|---|
 | **Call** | `sov.data("spending/entities")` |
-| **Rows** | 2,747,965 |
-| **Tickers** | 7,506 |
-| **Companies and organisations (SEIDs)** | 466,840 |
-| **Rows with a SEID** | 90.5% |
+| **Rows** | 2,795,413 |
+| **Tickers** | 6,239 |
+| **Companies and organisations (SEIDs)** | 470,692 |
+| **Rows with a SEID** | 89.5% |
 | **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -69,5 +69,8 @@ Matched by name and government identifier (UEI), because the source does not car
 | `names` | text | - | Recipient name that was matched to the company. |
 | `similarity` | float64 | 0 to 1 | How sure the company match is, from 0 to 1. Says nothing on `PRIVATE` rows. |
 | `source` | text | - | Whether the recipient is linked to a listed company: listed or private. |
-| `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `owner_basis` | text | - | How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither gave a company, so it is the listed parent that USAspending reports. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet. |
+| `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
+
+Empty (checked on the whole file): `subsidiary`.

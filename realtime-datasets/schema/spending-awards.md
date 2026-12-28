@@ -13,16 +13,16 @@ One row per contract award in its latest known state: the most it can be worth, 
 | | |
 |---|---|
 | **Call** | `sov.data("spending/awards")` |
-| **History** | 2007-10-01 to 2026-11-04 |
-| **Rows** | 71,246,514 |
-| **Tickers** | 7,506 |
-| **Companies and organisations (SEIDs)** | 466,221 |
-| **Rows with a SEID** | 97.1% |
-| **Data through** | 2026-11-04 |
+| **History** | 2007-10-01 to 2026-12-21 |
+| **Rows** | 73,821,562 |
+| **Tickers** | 6,167 |
+| **Companies and organisations (SEIDs)** | 470,446 |
+| **Rows with a SEID** | 95.9% |
+| **Data through** | 2026-12-21 |
 | **Frequency** | Built to refresh once a month, on the 21st. The source itself publishes about once a month. |
 | **Filter by** | ticker, date |
 
-Counted in the served files on 2026-12-23. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
+Counted in the served files on 2026-12-28. Since 2026-12-23 there is no automatic refresh: the data is refreshed by hand, so check the last date before you rely on it.
 
 ## Example
 
@@ -85,8 +85,9 @@ Matched by name and government identifier (UEI), because the source does not car
 | `last_modified_date` | datetime | - | Day the record was last changed at the source. The row in this form was not known before that day. |
 | `recipient_name` | text | - | Name of the company or organisation that received the contract, as the source writes it today. On old rows it can be a later name. |
 | `recipient_uei` | text | - | Unique Entity Identifier of the recipient, the US government's ID for a contractor. |
+| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
+| `owner_basis` | text | - | How the listed company of the row was found. `dated`: a record with dates says that it owned the business on that day. `name`: the company that the name finds, whose earlier owners nobody has checked, so an old row can stand under a later owner. `parent`: neither gave a company, so it is the listed parent that USAspending reports. Filled only for listed owners: empty on `PRIVATE` rows, and the file of a private organisation may not have the column yet. |
 | `ticker` | text | - | Ticker of the listed company the recipient belongs to, or PRIVATE when the recipient is not linked to one. |
 | `date` | date | - | Day of the award's latest action. It moves when the award changes. |
-| `seid` | text | - | SovAI entity ID (SEID): the permanent identifier of the company or organisation. Empty when no entity could be matched with confidence. |
 
-Empty (checked on the whole file): `total_federal_action_obligation`, `obligation_value_difference`, `awards_past_year`, `transactions_per_award`.
+Empty (checked on the whole file): `subsidiary`, `total_federal_action_obligation`, `obligation_value_difference`, `awards_past_year`, `transactions_per_award`.

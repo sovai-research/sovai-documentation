@@ -21409,21 +21409,26 @@
      "String"
     ],
     [
+     "seid",
+     "String"
+    ],
+    [
+     "owner_basis",
+     "String"
+    ],
+    [
      "ticker",
      "String"
     ],
     [
      "date",
      "Date"
-    ],
-    [
-     "seid",
-     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
    "constant_columns": [],
    "empty_columns": [
+    "subsidiary",
     "total_federal_action_obligation",
     "obligation_value_difference",
     "awards_past_year",
@@ -21431,13 +21436,13 @@
    ],
    "files": 1,
    "first": "2007-10-01",
-   "last": "2026-11-04",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-21",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 71246514,
-   "seid_share": 0.971,
-   "seids": 466221,
-   "tickers": 7506
+   "rows": 73821562,
+   "seid_share": 0.9586,
+   "seids": 470446,
+   "tickers": 6167
   },
   "spending/compensation": {
    "columns": [
@@ -21498,16 +21503,20 @@
      "Float64"
     ],
     [
+     "seid",
+     "String"
+    ],
+    [
+     "owner_basis",
+     "String"
+    ],
+    [
      "ticker",
      "String"
     ],
     [
      "date",
      "Date"
-    ],
-    [
-     "seid",
-     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -21515,13 +21524,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2007-10-01",
-   "last": "2026-11-04",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-21",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 78716955,
-   "seid_share": 0.9688,
-   "seids": 466909,
-   "tickers": 7517
+   "rows": 81539534,
+   "seid_share": 0.9559,
+   "seids": 471150,
+   "tickers": 6241
   },
   "spending/competition": {
    "columns": [
@@ -21546,16 +21555,20 @@
      "String"
     ],
     [
+     "seid",
+     "String"
+    ],
+    [
+     "owner_basis",
+     "String"
+    ],
+    [
      "ticker",
      "String"
     ],
     [
      "date",
      "Date"
-    ],
-    [
-     "seid",
-     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -21563,13 +21576,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2007-10-01",
-   "last": "2026-11-04",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-21",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 78716955,
-   "seid_share": 0.9688,
-   "seids": 466909,
-   "tickers": 7517
+   "rows": 81539534,
+   "seid_share": 0.9559,
+   "seids": 471150,
+   "tickers": 6241
   },
   "spending/contracts": {
    "columns": [
@@ -21614,16 +21627,20 @@
      "String"
     ],
     [
+     "seid",
+     "String"
+    ],
+    [
+     "owner_basis",
+     "String"
+    ],
+    [
      "ticker",
      "String"
     ],
     [
      "date",
      "Date"
-    ],
-    [
-     "seid",
-     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -21631,13 +21648,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2007-10-01",
-   "last": "2026-11-04",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-21",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 78716955,
-   "seid_share": 0.9688,
-   "seids": 466909,
-   "tickers": 7517
+   "rows": 81539534,
+   "seid_share": 0.9559,
+   "seids": 471150,
+   "tickers": 6241
   },
   "spending/entities": {
    "columns": [
@@ -21674,24 +21691,30 @@
      "String"
     ],
     [
-     "ticker",
+     "seid",
      "String"
     ],
     [
-     "seid",
+     "owner_basis",
+     "String"
+    ],
+    [
+     "ticker",
      "String"
     ]
    ],
    "columns_checked_on": "the whole file",
    "constant_columns": [],
-   "empty_columns": [],
+   "empty_columns": [
+    "subsidiary"
+   ],
    "files": 1,
-   "measured_on": "2026-12-23",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 2747965,
-   "seid_share": 0.9046,
-   "seids": 466840,
-   "tickers": 7506
+   "rows": 2795413,
+   "seid_share": 0.8946,
+   "seids": 470692,
+   "tickers": 6239
   },
   "spending/location": {
    "columns": [
@@ -21764,11 +21787,15 @@
      "String"
     ],
     [
-     "ticker",
+     "seid",
      "String"
     ],
     [
-     "seid",
+     "owner_basis",
+     "String"
+    ],
+    [
+     "ticker",
      "String"
     ]
    ],
@@ -21777,13 +21804,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2007-10-01",
-   "last": "2026-11-04",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-21",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 78701394,
-   "seid_share": 0.9688,
-   "seids": 466858,
-   "tickers": 7508
+   "rows": 81539534,
+   "seid_share": 0.9559,
+   "seids": 471150,
+   "tickers": 6241
   },
   "spending/product": {
    "columns": [
@@ -21824,16 +21851,20 @@
      "String"
     ],
     [
+     "seid",
+     "String"
+    ],
+    [
+     "owner_basis",
+     "String"
+    ],
+    [
      "ticker",
      "String"
     ],
     [
      "date",
      "Date"
-    ],
-    [
-     "seid",
-     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -21841,13 +21872,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2007-10-01",
-   "last": "2026-11-04",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-21",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 78716955,
-   "seid_share": 0.9688,
-   "seids": 466909,
-   "tickers": 7517
+   "rows": 81539534,
+   "seid_share": 0.9559,
+   "seids": 471150,
+   "tickers": 6241
   },
   "spending/transactions": {
    "columns": [
@@ -21876,16 +21907,20 @@
      "Datetime(time_unit='us', time_zone=None)"
     ],
     [
+     "seid",
+     "String"
+    ],
+    [
+     "owner_basis",
+     "String"
+    ],
+    [
      "ticker",
      "String"
     ],
     [
      "date",
      "Date"
-    ],
-    [
-     "seid",
-     "String"
     ]
    ],
    "columns_checked_on": "the whole file",
@@ -21893,13 +21928,13 @@
    "empty_columns": [],
    "files": 1,
    "first": "2007-10-01",
-   "last": "2026-11-04",
-   "measured_on": "2026-12-23",
+   "last": "2026-12-21",
+   "measured_on": "2026-12-28",
    "read_from": "file",
-   "rows": 78716955,
-   "seid_share": 0.9688,
-   "seids": 466909,
-   "tickers": 7517
+   "rows": 95450399,
+   "seid_share": 0.9524,
+   "seids": 471332,
+   "tickers": 6253
   },
   "union/contracts": {
    "columns": [
